@@ -52,6 +52,7 @@ public import MizarCCL.XCMPLX_0
 public import MizarCCL.XXREAL_0
 public import MizarCCL.XREAL_0
 public import MizarCCL.XCMPLX_1
+public import MizarCCL.XREAL_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

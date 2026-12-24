@@ -1037,3 +1037,7 @@ Translates `vendor/mml/xreal_0.miz` (index 50 in `mizarccl_translation_order.yam
 ## 54. `XCMPLX_1` — Complex Numbers — Basic Theorems (`MizarCCL/XCMPLX_1.lean`)
 
 Translates `vendor/mml/xcmplx_1.miz` (index 51 of 368). Proves all 235 theorems (`th1`–`th235`, 0 canceled) and all 19 lemmas (`lm1`–`lm19`) governing field arithmetic on `NUMBERS.COMPLEX`: associativity, cancellation, distributivity, subtraction and negation identities, division and fraction algebra (common denominators, compound fractions, cross-multiplication), reciprocals, zero-product cancellation, and small-numeral identities (`2`, `3`, `4`, `5` via `CARD_1`).
+
+## 55. `XREAL_1` — Real Numbers — Basic Theorems (`MizarCCL/XREAL_1.lean`)
+
+Translates `vendor/mml/xreal_1.miz` (index 52 of 368). Proves all 237 theorems (`th1`–`th237`, 0 canceled), all 38 local lemmas (`lm1`–`lm38`), and the `Element of REAL -> ext-real` cluster registration, establishing the ordered-field inequality calculus on `NUMBERS.REAL`, density and limit-bound theorems on `NUMBERS.ExtREAL` (`th227`–`th229`), and identities/inequalities for truncated real difference `-'` (`th232`–`th237`).
