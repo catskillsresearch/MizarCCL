@@ -1103,3 +1103,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/FINSEQ_3.lean` (~2,830 lines), wired into `MizarCCL.lean`.
 - Translated all 150 active numbered theorems (`th1`–`th152`, with `th27`–`th28` canceled in MML) and all 4 definitions (`subseqDiff` `p - A` / `def1`, `Del` / `def2`, `ExtendRel` / `def3`, `isRepresentativesFS` / `def4`).
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `FINSEQ_3`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### MARGREL1 (index 88) — COMPLETE
+- `MizarCCL/MARGREL1.lean` (~660 lines), wired into `MizarCCL.lean`.
+- Translated all 21 active numbered theorems (`th1`–`th9`, `th11`–`th22`; `th10` canceled in MML), all 3 schemes (`sch_relexist`, `sch_relDexist`, `sch_relDexist2`), and all 26 definitions/redefinitions (`def1`–`def26`: `isRelation`, `theArityOf`, `isRelationLength`, `isRelationOf`, `isRelationOfLen`, `relationsOn`, `emptyRel`, `BOOLEAN`, `ALL`, `isBooleanValued`, `fnot`, `fand`, `isHomogeneous`, `isQuasiTotal`, `isPFuncFinSequence`, `isHomogeneousPFS`, `isQuasiTotalPFS`, `arity`, `isPFuncsDomHQN`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `MARGREL1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
