@@ -1177,3 +1177,7 @@ Translated `vendor/mml/comseq_2.miz` into `MizarCCL/COMSEQ_2.lean`: all 31 activ
 
 ### 87. `SEQ_2` (Convergent Sequences and the Limits of Sequences, index 85)
 Translated `vendor/mml/seq_2.miz` into `MizarCCL/SEQ_2.lean`: all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+## 88. `FINSEQOP` — Binary Operations on Finite Sequences (index 86)
+
+Translated `vendor/mml/finseqop.miz` into `MizarCCL/FINSEQOP.lean` (~1,495 lines) with all 4 definitions (`isInverseOpWrt` `def1`, `isHavingAnInverseOp` `def2`, `theInverseOpWrt` `def3`, `binComp` `F*(f,g)` `def4`) and all 89 numbered theorems (`th1`–`th89`, 0 canceled): empty-domain lifting (`th1`–`th4`), constant-function lifting (`th5`–`th7`), composition and pointwise binary operations on finite-sequence concatenations, singletons, and constant tuples (`th8`–`th23`), algebraic laws (associativity, commutativity, distributivity, homomorphisms, unities, and idempotency) lifted to function spaces (`th24`–`th57`), inverse operations in monoids/groups (`th58`–`th68`), and induced binary-operation lifting on `i-tuples_on D` and `Funcs(C, D)` (`th69`–`th89`).
