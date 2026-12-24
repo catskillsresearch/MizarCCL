@@ -1092,3 +1092,7 @@ Translates `vendor/mml/nat_d.miz` (index 64 of 368). Proves all 70 theorems (`th
 ## 67. `BINOP_2` — Binary Operations on Numbers (`MizarCCL/BINOP_2.lean`)
 
 Translates `vendor/mml/binop_2.miz` (index 65 of 368). Proves all 10 theorems (`th1`–`th10`, 0 canceled), all 24 unary/binary operation definitions (`def1`–`def24`), all 22 uniqueness and existence schemes, all 12 unity lemmas (`lm1`–`lm12`), and commutativity, associativity, and `having_a_unity` registrations.
+
+## 68. `XXREAL_1` — Intervals (`MizarCCL/XXREAL_1.lean`)
+
+Translates `vendor/mml/xxreal_1.miz` (index 66 of 368). Proves the extended-real Dedekind completeness scheme `sch_Conti`, defines the four interval constructors (`def1`–`def4`), proves all cluster registrations (`ext-real-membered`, `real-membered`, `empty`, `non empty`), and proves all 428 theorems (`th1`–`th428`, 0 canceled).

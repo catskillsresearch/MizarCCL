@@ -996,3 +996,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/BINOP_2.lean` and `public import MizarCCL.BINOP_2` in `MizarCCL.lean`.
 - 10 theorems (`th1`–`th10`, 0 canceled), 24 definitions (`def1`–`def24`: unary/binary arithmetic operations on `COMPLEX`, `REAL`, `RAT`, `INT`, `NAT`), 22 schemes (`sch_FuncDefUniq`, `sch_BinOpDefuniq`, typed `*FuncDefUniq`/`*BinOpDefuniq`/`*Lambda2D`/`*LambdaD`), 12 local lemmas (`lm1`–`lm12`), and commutativity/associativity/`having_a_unity` cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `BINOP_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `XXREAL_1` (index 66)
+- Added `MizarCCL/XXREAL_1.lean` and `public import MizarCCL.XXREAL_1` in `MizarCCL.lean`.
+- 428 theorems (`th1`–`th428`, 0 canceled), 4 interval definitions (`def1`–`def4`: `closedInt`, `halfOpenR`, `halfOpenL`, `openInt`), 1 Dedekind completeness scheme (`sch_Conti`), and `ext-real-membered`, `real-membered`, `empty`, and `non empty` cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `XXREAL_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

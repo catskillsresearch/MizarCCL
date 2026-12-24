@@ -66,6 +66,7 @@ public import MizarCCL.ABSVALUE
 public import MizarCCL.INT_2
 public import MizarCCL.NAT_D
 public import MizarCCL.BINOP_2
+public import MizarCCL.XXREAL_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
