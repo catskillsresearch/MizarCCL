@@ -1067,3 +1067,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/FINSEQ_2.lean` (~1,790 lines), wired into `MizarCCL.lean`.
 - Coverage: 146 theorems (`th1`–`th146`, 0 canceled), 7 definitions (`idseq` `def1`, `constSeq` `i |-> a` `def2`, `isFinSequenceSetOf` `def3`, `isTupleOf` `def4`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#` `def5`, `starMapsTo` `*-->a` `def6`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations.
 - Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.FINSEQ_2`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `SEQ_1` (index 80)
+- File: `MizarCCL/SEQ_1.lean` (~840 lines), wired into `MizarCCL.lean`.
+- Coverage: 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`).
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.SEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.

@@ -1150,3 +1150,9 @@ Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise comple
 - **Module:** `MizarCCL/FINSEQ_2.lean` (index 79 in `mizarccl_translation_order.yaml`).
 - **Contents:** 146 theorems (`th1`–`th146`), 7 definitions (`idseq`, `constSeq` `i |-> a`, `isFinSequenceSetOf`, `isTupleOf`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#`, `starMapsTo` `*-->a`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations covering segment min/max arithmetic, finite sequence induction and lambda construction, function-composition and pointwise binary-operation lifting (`F.:(p,q)`, `F[;](a,p)`, `F[:](p,a)`), fixed-length tuple sets (`i-tuples_on D = Funcs(Seg i, D)`), many-sorted products `M#`, and `Shift` inclusion (`th146`).
 - **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `FINSEQ_2`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 82. `SEQ_1` — Real Sequences and Basic Operations on Them
+
+- **Module:** `MizarCCL/SEQ_1.lean` (index 80 in `mizarccl_translation_order.yaml`).
+- **Contents:** 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`), covering pointwise ring/field/absolute-value algebra on real sequences built over `VALUED_1`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `SEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
