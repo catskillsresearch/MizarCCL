@@ -940,3 +940,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Wired `public import MizarCCL.REAL_1` into `MizarCCL.lean`.
 - `lake build` passes with 0 errors and 0 warnings on `REAL_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1` and `exists_positive_Real` uses only `[propext, Classical.choice, Quot.sound]`.
 - Next in `mizarccl_translation_order.yaml`: `SQUARE_1` (index 55).
+
+### SQUARE_1 (2026-12-24)
+- Translated `MizarCCL/SQUARE_1.lean` (index 55 of 368; 55/368 done): scheme `sch_RealContinuity`, both definitions (`def1`: `sq`; `def2`: `sqrt`), all 9 local lemmas (`lm1`–`lm9`), all 59 theorems (`th1`–`th59`, 0 canceled), and all cluster registrations and redefinitions (`min`, `max`, `sq`, `sqrt`).
+- Wired `public import MizarCCL.SQUARE_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `SQUARE_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `sch_RealContinuity`, `def2`, `th20`, `th40`, `th59` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `NAT_1` (index 56).

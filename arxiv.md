@@ -1049,3 +1049,7 @@ Translates `vendor/mml/axioms.miz` (index 53 of 368). Proves all 4 theorems (`th
 ## 57. `REAL_1` — Basic Properties of Real Numbers (`MizarCCL/REAL_1.lean`)
 
 Translates `vendor/mml/real_1.miz` (index 54 of 368). Covers the mode `Real` (`Element of REAL`), both cluster registrations, all 10 arithmetic redefinitions returning `Real`, and theorem `th1` (`REAL+ = { r ∈ REAL | 0 ≤ r }`, 0 canceled).
+
+## 58. `SQUARE_1` — Some Properties of Real Numbers (`MizarCCL/SQUARE_1.lean`)
+
+Translates `vendor/mml/square_1.miz` (index 55 of 368). Covers scheme `sch_RealContinuity`, definitions `sq` (`def1`) and `sqrt` (`def2`, constructed via Dedekind continuity), all 9 local lemmas (`lm1`–`lm9`), all 59 theorems (`th1`–`th59`, 0 canceled), and all `min`/`max`/`sq`/`sqrt` registrations and redefinitions.
