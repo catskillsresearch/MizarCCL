@@ -84,6 +84,7 @@ public import MizarCCL.SEQ_1
 public import MizarCCL.COMSEQ_1
 public import MizarCCL.XBOOLEAN
 public import MizarCCL.EQREL_1
+public import MizarCCL.COMSEQ_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

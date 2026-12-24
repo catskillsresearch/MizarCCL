@@ -1087,3 +1087,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/EQREL_1.lean` (~1,520 lines), wired into `MizarCCL.lean`.
 - Translated all 70 numbered theorems (`th1`–`th70`, 0 canceled), 14 definitions (`nabla` `def1`, `isTolerance`, `isEquivalenceRelation`, `eqJoin` `def2`, `Class`, `Classes` `def3`, `isPartition` `def4`, `SmallestPartition` `def5`, `EqClass` `def6`, `isFamilyClass`, `isPartitionMembered` `def7`, `isPartFamily`, `Intersection` `def8`, `proj` `def9`), 1 scheme (`sch_ExEqRel`), 3 lemmas (`lm1`–`lm3`), and cluster registrations.
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `EQREL_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### COMSEQ_2 (index 84) — COMPLETE
+- `MizarCCL/COMSEQ_2.lean` (~1,150 lines), wired into `MizarCCL.lean`.
+- Translated all 31 active theorems (`th1`–`th10`, `th12`, `th14`, `th16`, `th18`, `th20`, `th22`, `th24`, `th26`, `th28`, `th30`, `th32`–`th35`, `th37`–`th39`, `th41`–`th43`, `th45`; 14 canceled in MML), 6 definitions (`conj` / `def1`, redef `def2`, `isBounded` / `def3`, redef `def4`, `isConvergent` / `def5`, `lim` / `def6`), and all cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `COMSEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
