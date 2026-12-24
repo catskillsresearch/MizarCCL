@@ -1016,3 +1016,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/XXREAL_3.lean` and `public import MizarCCL.XXREAL_3` in `MizarCCL.lean`.
 - 105 theorems (`th1`–`th105`, 0 canceled), 6 definitions (`def1`–`def6`: extended real `≤`, `extAdd`, `extNeg`, `extSub`, `extMul`, `extInv`, plus `extDiv`), 27 local lemmas (`lm1`–`lm27`), and all cluster registrations (non-real positive/negative existence, sign/order/realness closures for `+`, `-`, `*`, `"`, `/`).
 - `lake build` passes with 0 errors and 0 warnings on `XXREAL_3`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `MEMBER_1` (index 70)
+- Added `MizarCCL/MEMBER_1.lean` and `public import MizarCCL.MEMBER_1` in `MizarCCL.lean`.
+- 235 theorems (`th1`–`th235`, 0 canceled), 24 definitions (`def1`–`def24`: pointwise negation, reciprocal, addition, subtraction, multiplication, division on extended-real-membered and complex-membered sets plus all 12 scalar-set variants), 5 local lemmas (`lm1`–`lm5`), and all cluster registrations (empty, non-empty, ext-real/complex/real/rational/integer/natural-membered closures, and real-set compatibility identifications).
+- `lake build` passes with 0 errors and 0 warnings on `MEMBER_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

@@ -1108,3 +1108,7 @@ Translates `vendor/mml/xxreal_2.miz` (index 68 of 368). Defines minorants, major
 ## 71. `XXREAL_3` — Basic Operations on Extended Real Numbers (`MizarCCL/XXREAL_3.lean`)
 
 Translates `vendor/mml/xxreal_3.miz` (index 69 of 368). Defines extended real addition, negation, subtraction, multiplication, inversion, and division (`def1`–`def6` and `extDiv`), proves all 27 local lemmas (`lm1`–`lm27`), all sign/realness/order cluster registrations, and all 105 theorems (`th1`–`th105`, 0 canceled).
+
+## 72. `MEMBER_1` — Operations on Sets of Numbers (`MizarCCL/MEMBER_1.lean`)
+
+Translates `vendor/mml/member_1.miz` (index 70 of 368). Defines all 24 pointwise set and scalar-set arithmetic operations over extended reals and complex numbers (`def1`–`def24`), proves all 5 local lemmas (`lm1`–`lm5`), all cluster registrations (emptiness, non-emptiness, number-type closures, and real-set compatibility), and all 235 theorems (`th1`–`th235`, 0 canceled).
