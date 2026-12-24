@@ -898,3 +898,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Root `MizarCCL.lean` imports `CARD_3`. Full `lake build` green,
   zero `sorry`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_6`.
+
+- **FUNCT_6** (index 42, `MizarCCL/FUNCT_6.lean`, 1,703 lines): All 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Full `lake build` passes with zero warnings and zero `sorry`. Next article: `ARYTM_3` (index 43).

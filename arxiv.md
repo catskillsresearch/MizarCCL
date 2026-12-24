@@ -997,3 +997,7 @@ Full `lake build` passes with zero `sorry` and axioms within
 - [`MizarCCL/CARD_3.lean`](MizarCCL/CARD_3.lean) — König's theorem
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
+
+### 45. `FUNCT_6` (`MizarCCL/FUNCT_6.lean`)
+
+Translates `vendor/mml/funct_6.miz` (index 42 in `mizarccl_translation_order.yaml`): all 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Covers pointwise domains/ranges and intersection of function families, Cartesian products of function families (`prodFun`), Frege's higher-order function combinator (`Frege`), left/right composition maps (`FuncsL`, `FuncsR`), and argument-commutation (`commute`) on curried function spaces.
