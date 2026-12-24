@@ -1042,3 +1042,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - 73 theorems (`th1`–`th73`, 0 canceled), 5 definitions (`def1` `isUniversal` + mode `isUniverse`, `def2` `FinSETS`, `def3` `SETS`, `def4` `UniverseClosure`, `def5` `UNIVERSE`), 7 local lemmas (`lm1`–`lm7`), and all cluster registrations.
 - Follows `CLASSES1` axiom-free discipline (`hasTarskiClass` / `hasAllTarskiClasses` passed as explicit hypotheses where Grothendieck's universe axiom is needed; `hasTarskiClass ∅` and `FinSETS = Rank ω` proved unconditionally in ZFC).
 - `lake build` passes with 0 errors and 0 warnings on `CLASSES2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `ORDINAL4` (index 75)
+- Added `MizarCCL/ORDINAL4.lean` and `public import MizarCCL.ORDINAL4` in `MizarCCL.lean`.
+- 38 theorems (`th1`–`th38`, 0 canceled), 1 main definition (`def1` `concat` `fi ^ psi`), modes `isOrdinalOf` (`Ordinal of W`) and `isOrdinalSequenceOf` (`Ordinal-Sequence of W`), constants `zeroOf` (`0-element_of W`) and `oneOf` (`1-element_of W`), closure redefinitions (`apply_isOrdinalOf`, `comp_isOrdinalSequenceOf`, `succ_isOrdinalOf`, `add_isOrdinalOf`, `mul_isOrdinalOf`), 2 schemes (`sch_CriticalNumber`, `sch_UOSLambda`), and all cluster registrations (`last_isOrdinal`, `concat_isOrdinalSequence`, `concat_rng_subset`, `on_nonempty`, `isOrdinalSequence_of_isOrdinalSequenceOf`).
+- `lake build` passes with 0 errors and 0 warnings on `ORDINAL4`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
