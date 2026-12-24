@@ -1060,3 +1060,7 @@ Formalized `vendor/mml/nat_1.miz` in `MizarCCL/NAT_1.lean`: all 60 theorems (`th
 ## 59. `INT_1` — Integers (`MizarCCL/INT_1.lean`)
 
 Translates `vendor/mml/int_1.miz` (index 57 of 368). Proves all 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), all 10 definitions (`def1`–`def10`: `INT` characterization, `isInteger`, `divides`, `are_congruent_mod`, `floor`, `ceil`, `frac`, `intDiv`, `intMod`), all 8 local lemmas (`lm1`–`lm8`, including the Archimedean property `lm8`), all 8 integer and finite induction/extremum schemes, and all cluster registrations and redefinitions.
+
+## 60. `RAT_1` — Basic Properties of Rational Numbers (`MizarCCL/RAT_1.lean`)
+
+Translates `vendor/mml/rat_1.miz` (index 58 of 368). Proves all 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), all 4 definitions (`def1`–`def4`: `RAT` characterization, `isRational`, `denominator`, `numerator`), all 7 local lemmas (`lm1`–`lm7`), and all field-closure cluster registrations for `RAT`, including density of `RAT` in `REAL` (`th7`) and lowest-terms canonical representation (`th27`–`th45`).

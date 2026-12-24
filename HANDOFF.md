@@ -956,3 +956,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/INT_1.lean` and `public import MizarCCL.INT_1` in `MizarCCL.lean`.
 - 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), 10 definitions (`def1`: `INT` characterization; `def2`: `isInteger` / mode `Integer`; `def3`: `divides`; `def4`/`def5`: `are_congruent_mod`; `def6`: `floor`; `def7`: `ceil`; `def8`: `frac`; `def9`: `intDiv`; `def10`: `intMod`), 8 local lemmas (`lm1`–`lm8`), 8 schemes (`sch_SepInt`, `sch_IntIndUp`, `sch_IntIndDown`, `sch_IntIndFull`, `sch_IntMin`, `sch_IntMax`, `sch_FinInd`, `sch_FinInd2`), plus all cluster registrations and redefinitions.
 - `lake build` passes with 0 errors and 0 warnings on `INT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `RAT_1` (index 58)
+- Added `MizarCCL/RAT_1.lean` and `public import MizarCCL.RAT_1` in `MizarCCL.lean`.
+- 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), 4 definitions (`def1`: `RAT` characterization; `def2`: `isRational` / mode `Rational`; `def3`: `denominator`; `def4`: `numerator`), 7 local lemmas (`lm1`–`lm7`), plus all cluster registrations (closure of `RAT` under `+`, `-`, `*`, `/`, unary `-`, `"`).
+- `lake build` passes with 0 errors and 0 warnings on `RAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
