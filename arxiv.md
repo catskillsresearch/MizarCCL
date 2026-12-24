@@ -1100,3 +1100,7 @@ Translates `vendor/mml/xxreal_1.miz` (index 66 of 368). Proves the extended-real
 ## 69. `CARD_2` — Cardinal Numbers and Finite Sets (`MizarCCL/CARD_2.lean`)
 
 Translates `vendor/mml/card_2.miz` (index 67 of 368). Defines cardinal addition, multiplication, and exponentiation (`def1`–`def3`), proves both finite-set extremality schemes (`sch_FinRegularity`, `sch_MaxFinSetElem`), proves all 10 local lemmas (`lm1`–`lm10`) and all 4 cluster registrations (including infinite cardinals being limit ordinals and finiteness of `Union f` and `product f`), and proves all 101 theorems (`th1`–`th101`, 0 canceled) covering finite and transfinite cardinal arithmetic, finite-set cardinality bounds, countability, and the infinite pigeonhole principle.
+
+## 70. `XXREAL_2` — Extended Real Numbers: Bounds, Suprema, Infima, and Intervals (`MizarCCL/XXREAL_2.lean`)
+
+Translates `vendor/mml/xxreal_2.miz` (index 68 of 368). Defines minorants, majorants, supremum, infimum, left/right ends, and boundedness predicates (`def1`–`def12`), proves the finite-intersection scheme `sch_FinInter`, all 4 local lemmas (`lm1`–`lm3`, `lm5`), all cluster registrations (including finite nonempty sets having left/right ends, bounded integer sets having ends and real-bounded integer sets being finite), and all 96 theorems (`th1`–`th96`, 0 canceled).
