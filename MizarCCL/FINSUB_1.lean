@@ -1,4 +1,6 @@
-import MizarCCL.FINSET_1
+module
+
+public import MizarCCL.FINSET_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
@@ -17,6 +19,8 @@ The file contains all 18 absolute theorem slots, five numbered definitions,
 four operation redefinitions, the `Finite_Subset` mode, and all six claims
 in five registration blocks. The source has no schemes or canceled items.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -1,4 +1,6 @@
-import MizarCCL.FUNCT_2
+module
+
+public import MizarCCL.FUNCT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Michal Muzalewski, Wojciech Skaba (Mizar),
 (`DOMAIN_1` is in the Mizar environ but unused by proofs;
 `MCART_1` / `XTUPLE_0` arrive via `FUNCT_2`).
 -/
+
+@[expose] public section
 
 universe u
 

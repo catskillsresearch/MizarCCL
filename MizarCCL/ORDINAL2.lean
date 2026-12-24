@@ -1,5 +1,7 @@
-import MizarCCL.FUNCOP_1
-import MizarCCL.ORDINAL1
+module
+
+public import MizarCCL.FUNCOP_1
+public import MizarCCL.ORDINAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -31,6 +33,8 @@ hypotheses.  Mizar's overloaded sequence `sup`/`inf` are named
 `sequenceSup`/`sequenceInf`; guarded `lim` is totalized by the empty ordinal
 outside its defining existence guard.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -203,7 +207,7 @@ private theorem on_sub_succ_union (X : TarskiSet.{u}) :
   exact (ORDINAL1.th22 hxord
     (ORDINAL1.th23 (fun a ha => ((ORDINAL1.def9 X a).mp ha).2))).mpr hxsub
 
-private theorem sup_exists (X : TarskiSet.{u}) :
+theorem sup_exists (X : TarskiSet.{u}) :
     ∃ A, ORDINAL1.isOrdinal A ∧ ORDINAL1.On X ⊆ A ∧
       ∀ B, ORDINAL1.isOrdinal B → ORDINAL1.On X ⊆ B → A ⊆ B := by
   let U := TARSKI.union (ORDINAL1.On X)
@@ -1197,7 +1201,7 @@ theorem th26 (L : TarskiSet.{u}) :
       sequenceInf L = inf (RELAT_1.rng L) :=
   ⟨rfl, rfl⟩
 
-private theorem tailSup_exists (L : TarskiSet.{u})
+theorem tailSup_exists (L : TarskiSet.{u})
     (hL : ORDINAL1.isTSequence L) :
     ∃ fi, isOrdinalSequence fi ∧ RELAT_1.dom fi = RELAT_1.dom L ∧
       ∀ A, ORDINAL1.isOrdinal A → A ∈ RELAT_1.dom L →
@@ -1209,7 +1213,7 @@ private theorem tailSup_exists (L : TarskiSet.{u})
       (XBOOLE_0.sdiffSet (RELAT_1.dom L) A)))
     (fun _ _ _ => sequenceSup_isOrdinal _)
 
-private theorem tailInf_exists (L : TarskiSet.{u})
+theorem tailInf_exists (L : TarskiSet.{u})
     (hL : ORDINAL1.isTSequence L) :
     ∃ fi, isOrdinalSequence fi ∧ RELAT_1.dom fi = RELAT_1.dom L ∧
       ∀ A, ORDINAL1.isOrdinal A → A ∈ RELAT_1.dom L →
@@ -1426,7 +1430,7 @@ theorem def13 (L : TarskiSet.{u}) :
 
 /-! ## Ordinal addition -/
 
-private theorem add_exists (A B : TarskiSet.{u})
+theorem add_exists (A B : TarskiSet.{u})
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
     ∃ x, ORDINAL1.isOrdinal x ∧
       OSRecWitness B x A
@@ -1722,7 +1726,7 @@ theorem th34 {A B C : TarskiSet.{u}}
 
 /-! ## Ordinal multiplication -/
 
-private theorem mul_exists (A B : TarskiSet.{u})
+theorem mul_exists (A B : TarskiSet.{u})
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
     ∃ x, ORDINAL1.isOrdinal x ∧
       OSRecWitness A x (∅ : TarskiSet.{u})
@@ -2079,7 +2083,7 @@ theorem th42 {A B C : TarskiSet.{u}}
 
 /-! ## Ordinal exponentiation -/
 
-private theorem exp_exists (A B : TarskiSet.{u})
+theorem exp_exists (A B : TarskiSet.{u})
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
     ∃ x, ORDINAL1.isOrdinal x ∧
       OSRecWitness B x FUNCT_3.one

@@ -1,3 +1,7 @@
+module
+
+public import MizarCCL.SETWISEO
+
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
@@ -6,7 +10,6 @@ Released under Apache-2.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/tarski.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
-import MizarCCL.SETWISEO
 
 /-!
 # Solutions to the Challenge
@@ -33,6 +36,8 @@ Compared theorems audit to `{propext, Classical.choice, Quot.sound}`
 (see `comparator.json` → `permitted_axioms`). Choice appears only in regularity
 (`th2`) and Fraenkel (`sch1`).
 -/
+
+@[expose] public section
 
 namespace PalomarExperiment
 

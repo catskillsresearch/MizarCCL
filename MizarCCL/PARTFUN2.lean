@@ -1,4 +1,6 @@
-import MizarCCL.FUNCOP_1
+module
+
+public import MizarCCL.FUNCOP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Jarosław Kotowicz (Mizar), Lars Warren Ericson (Lean 4).
 Mizar `f/.c` is `PARTFUN1.apply_at`; Mizar `A --> z` is
 `FUNCOP_1.mapsTo`.
 -/
+
+@[expose] public section
 
 universe u
 

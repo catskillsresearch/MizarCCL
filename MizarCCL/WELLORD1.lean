@@ -1,5 +1,7 @@
-import MizarCCL.FUNCT_1
-import MizarCCL.RELAT_2
+module
+
+public import MizarCCL.FUNCT_1
+public import MizarCCL.RELAT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -16,6 +18,8 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 1–1 Lean rendering of Mizar article `WELLORD1`
 (`vendor/mml/wellord1.miz`). Import is `FUNCT_1` and `RELAT_2`.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -1,5 +1,7 @@
-import MizarCCL.MCART_1
-import MizarCCL.ORDINAL1
+module
+
+public import MizarCCL.MCART_1
+public import MizarCCL.ORDINAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/domain_1.miz`). Import is `MCART_1` and `ORDINAL1`
 (last queue deps; `ORDINAL1` for the `c=-linear` registration).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -165,7 +169,7 @@ theorem imageSep_iff (A : TarskiSet.{u}) (F : TarskiSet.{u} → TarskiSet.{u})
     (TARSKI.fraenkel A (fun y x => P y ∧ x = F y)
       (fun _y _x1 _x2 h1 h2 => h1.2.trans h2.2.symm)) w
 
-private theorem imageSep2_functional {A B : TarskiSet.{u}}
+theorem imageSep2_functional {A B : TarskiSet.{u}}
     (F : TarskiSet.{u} → TarskiSet.{u} → TarskiSet.{u})
     (P : TarskiSet.{u} → TarskiSet.{u} → Prop)
     (p w1 w2 : TarskiSet.{u})

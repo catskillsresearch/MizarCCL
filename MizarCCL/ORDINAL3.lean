@@ -1,4 +1,6 @@
-import MizarCCL.ORDINAL2
+module
+
+public import MizarCCL.ORDINAL2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -20,6 +22,8 @@ The article has no schemes and no canceled items.
 Mizar's ordinal and natural modes are predicates on the common `TarskiSet`
 carrier, so their typing assumptions are explicit hypotheses.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -617,11 +621,11 @@ theorem th38 {A B C : TarskiSet.{u}}
 
 /-! ## Pointwise ordinal-sequence operations (`ORDINAL3:def 1`–`def 4`) -/
 
-private noncomputable def seqMap
+noncomputable def seqMap
     (F : TarskiSet.{u} → TarskiSet.{u}) (fi : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose (FUNCT_1.sch_Lambda (RELAT_1.dom fi) F)
 
-private theorem seqMap_spec
+theorem seqMap_spec
     (F : TarskiSet.{u} → TarskiSet.{u}) (fi : TarskiSet.{u}) :
     FUNCT_1.isFunction (seqMap F fi) ∧
       RELAT_1.dom (seqMap F fi) = RELAT_1.dom fi ∧
@@ -664,7 +668,7 @@ theorem def4 (fi C : TarskiSet.{u}) :
         FUNCT_1.apply (mulRightSequence fi C) A = FUNCT_1.apply fi A *ᵒ C :=
   (seqMap_spec (fun A => FUNCT_1.apply fi A *ᵒ C) fi).2
 
-private theorem seqMap_isOrdinalSequence
+theorem seqMap_isOrdinalSequence
     {F : TarskiSet.{u} → TarskiSet.{u}} {fi : TarskiSet.{u}}
     (hfi : ORDINAL2.isOrdinalSequence fi)
     (hF : ∀ A, A ∈ RELAT_1.dom fi → ORDINAL1.isOrdinal (F A)) :
@@ -1176,7 +1180,7 @@ theorem th50 {A B C : TarskiSet.{u}}
 
 /-! ## Ordinal subtraction, quotient, and remainder -/
 
-private theorem sub_exists {A B : TarskiSet.{u}}
+theorem sub_exists {A B : TarskiSet.{u}}
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
     (hBA : B ⊆ A) :
     ∃ C, ORDINAL1.isOrdinal C ∧ A = B +ᵒ C :=
@@ -1212,7 +1216,7 @@ theorem def5 {A B : TarskiSet.{u}}
     unfold ordinalSub
     rw [dif_neg (fun h => hn h.2.2)]
 
-private theorem div_exists {A B : TarskiSet.{u}}
+theorem div_exists {A B : TarskiSet.{u}}
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
     (hne : B ≠ (∅ : TarskiSet.{u})) :
     ∃ Q, ORDINAL1.isOrdinal Q ∧

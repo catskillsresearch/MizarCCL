@@ -1,5 +1,7 @@
-import MizarCCL.FUNCT_3
-import MizarCCL.WELLORD1
+module
+
+public import MizarCCL.FUNCT_3
+public import MizarCCL.WELLORD1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -19,6 +21,8 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 Mizar `f~` (pair-component swap on a function) is Lean `tilde f`
 (distinct from `RELAT_1.converse`).
 -/
+
+@[expose] public section
 
 universe u
 

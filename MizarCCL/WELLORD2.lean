@@ -1,6 +1,8 @@
-import MizarCCL.WELLORD1
-import MizarCCL.MCART_1
-import MizarCCL.ORDINAL1
+module
+
+public import MizarCCL.WELLORD1
+public import MizarCCL.MCART_1
+public import MizarCCL.ORDINAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/wellord2.miz`). Import is `WELLORD1`, `MCART_1`, and
 `ORDINAL1`.
 -/
+
+@[expose] public section
 
 universe u
 

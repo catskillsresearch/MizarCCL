@@ -1,7 +1,9 @@
-import MizarCCL.FINSUB_1
-import MizarCCL.WELLORD2
-import MizarCCL.SETFAM_1
-import MizarCCL.ORDINAL1
+module
+
+public import MizarCCL.FINSUB_1
+public import MizarCCL.WELLORD2
+public import MizarCCL.SETFAM_1
+public import MizarCCL.ORDINAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
@@ -19,6 +21,8 @@ Eighty-eight absolute theorem slots (`th1`–`th88`), seventeen exported
 lemmas (`lm1`–`lm17` at the end), definitions, two schemes, and five
 registration blocks.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -118,7 +122,7 @@ private theorem comp_isFunctionOf {f g X Y Z : TarskiSet.{u}}
     (FUNCT_1.comp_isFunction (FUNCT_2.functionOf_isFunction hf)
       (FUNCT_2.functionOf_isFunction hg)) hdom hrng
 
-private theorem choiceFunction_exists {M : TarskiSet.{u}}
+theorem choiceFunction_exists {M : TarskiSet.{u}}
     (hMne : M ≠ (∅ : TarskiSet.{u}))
     (hMno : (∅ : TarskiSet.{u}) ∉ M) :
     ∃ f, isChoiceFunctionOf f M := by

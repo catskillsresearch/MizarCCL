@@ -1,4 +1,6 @@
-import MizarCCL.XBOOLE_0
+module
+
+public import MizarCCL.XBOOLE_0
 
 /-
 Copyright (c) 2002-2012 Association of Mizar Users
@@ -19,6 +21,8 @@ Environ imports `TARSKI` and `XBOOLE_0`. Proofs follow the Mizar
 article: membership via `def 3`–`def 5`, inclusion via `TARSKI:def 3`,
 extensionality via `TARSKI:1`. No Mathlib.
 -/
+
+@[expose] public section
 
 universe u
 

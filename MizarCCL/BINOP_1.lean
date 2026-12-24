@@ -1,4 +1,6 @@
-import MizarCCL.FUNCT_2
+module
+
+public import MizarCCL.FUNCT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -16,6 +18,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/binop_1.miz`). Import is `FUNCT_2` only. Canceled
 redefines of commutative / associative / idempotent (3) are omitted.
 -/
+
+@[expose] public section
 
 universe u
 

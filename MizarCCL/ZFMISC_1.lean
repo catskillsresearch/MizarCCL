@@ -1,5 +1,7 @@
-import MizarCCL.XREGULAR
-import MizarCCL.XTUPLE_0
+module
+
+public import MizarCCL.XREGULAR
+public import MizarCCL.XTUPLE_0
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -19,6 +21,8 @@ subsets (same universe). Cartesian product is Separation on
 `bool (bool (X ∪ Y))` as in the article. Mizar `ZFMISC_1:27` is
 canceled and omitted.
 -/
+
+@[expose] public section
 
 universe u
 

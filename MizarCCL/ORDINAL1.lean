@@ -1,5 +1,7 @@
-import MizarCCL.FUNCT_1
-import MizarCCL.XREGULAR
+module
+
+public import MizarCCL.FUNCT_1
+public import MizarCCL.XREGULAR
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/ordinal1.miz`). Import is `FUNCT_1` and `XREGULAR`.
 Canceled: `th1`–`th4`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -1062,7 +1066,7 @@ theorem th36 {D : TarskiSet.{u}} (hD : isOrdinal D) :
     (XBOOLE_0.def10 (X := A) (Y := TARSKI.union A)).mpr ⟨hAsubU, hUsubA⟩
   exact ⟨A, hAord, hDin, hlim⟩
 
-private theorem omega_hex :
+theorem omega_hex :
     ∃ A, isOrdinal A ∧
       ((∅ : TarskiSet.{u}) ∈ A ∧ isLimitOrdinal A) :=
   let ⟨A, hA, h0, hlim⟩ := th36 empty_isOrdinal

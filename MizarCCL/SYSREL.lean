@@ -1,4 +1,6 @@
-import MizarCCL.RELAT_1
+module
+
+public import MizarCCL.RELAT_1
 
 /-
 Copyright (c) 1992-2012 Association of Mizar Users
@@ -16,6 +18,8 @@ Authors: Waldemar Korczyński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/sysrel.miz`). Diagonal and closure relations on
 binary relations. Import is `RELAT_1` only. Nothing canceled.
 -/
+
+@[expose] public section
 
 universe u
 

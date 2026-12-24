@@ -1,4 +1,6 @@
-import MizarCCL.SUBSET_1
+module
+
+public import MizarCCL.SUBSET_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Edmund Woronowicz (Mizar), Lars Warren Ericson (Lean 4).
 `116`–`117`, and `136`–`137` are canceled and omitted. Import is
 `SUBSET_1` only (`XTUPLE_0` arrives via `ZFMISC_1`).
 -/
+
+@[expose] public section
 
 universe u
 

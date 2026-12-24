@@ -1,6 +1,8 @@
-import MizarCCL.PARTFUN1
-import MizarCCL.MCART_1
-import MizarCCL.SETFAM_1
+module
+
+public import MizarCCL.PARTFUN1
+public import MizarCCL.MCART_1
+public import MizarCCL.SETFAM_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/funct_2.miz`). Import is `PARTFUN1`, `MCART_1`, and
 `SETFAM_1`. `Th37` is canceled; Def7/Def8 are absent in the source.
 -/
+
+@[expose] public section
 
 universe u
 

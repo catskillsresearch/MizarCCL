@@ -1,4 +1,6 @@
-import MizarCCL.ENUMSET1
+module
+
+public import MizarCCL.ENUMSET1
 
 /-
 Copyright (c) 2011-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Grzegorz Bancerek, Artur Korniłowicz, Andrzej Trybulec (Mizar),
 `XBOOLE_0`, `XBOOLE_1`; schemes: `XBOOLE_0`. Ordered pairs are
 `TARSKI.pair`. Lean list notation is not used for tuples.
 -/
+
+@[expose] public section
 
 universe u
 

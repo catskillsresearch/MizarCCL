@@ -1,5 +1,7 @@
-import MizarCCL.ORDINAL3
-import MizarCCL.FUNCT_4
+module
+
+public import MizarCCL.ORDINAL3
+public import MizarCCL.FUNCT_4
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
@@ -17,6 +19,8 @@ slots, six definition blocks (including two redefinitions), three lemmas,
 two schemes, and all 54 claims in 50 registration blocks.  The source has
 no canceled theorem slots.
 -/
+
+@[expose] public section
 
 universe u
 

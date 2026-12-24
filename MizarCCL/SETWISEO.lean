@@ -1,5 +1,7 @@
-import MizarCCL.FINSUB_1
-import MizarCCL.FUNCOP_1
+module
+
+public import MizarCCL.FINSUB_1
+public import MizarCCL.FUNCOP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
@@ -16,6 +18,8 @@ Faithful 1–1 Lean rendering of Mizar article `SETWISEO` (queue index 34).
 Absolute theorem slots 3--5 are canceled in the source; the declarations
 below therefore preserve `th1`, `th2`, and `th6` through `th59`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -111,7 +115,7 @@ theorem th11 {X A B : TarskiSet.{u}} (hB : B ∈ FINSUB_1.Fin X)
     ⟨XBOOLE_1.th1 hAB hb.1, FINSET_1.subset_isFinite hAB hb.2⟩
 
 /-- `SETWISEO:Lm1`: finite images are finite subsets of the codomain. -/
-private theorem lm1_aux {X Y A f : TarskiSet.{u}} (hA : A ∈ FINSUB_1.Fin X)
+theorem lm1_aux {X Y A f : TarskiSet.{u}} (hA : A ∈ FINSUB_1.Fin X)
     (hf : FUNCT_2.isFunctionOf f X Y) :
     RELAT_1.image f A ∈ FINSUB_1.Fin Y := by
   apply (FINSUB_1.def5 Y _).mpr
@@ -290,17 +294,17 @@ theorem th15 {F Y : TarskiSet.{u}} (_hY : Y ≠ (∅ : TarskiSet.{u}))
   th15_aux h
 
 /-- Singletons, unordered pairs, and triples are finite subsets. -/
-private theorem singleton_mem_Fin_aux {X x : TarskiSet.{u}} (hx : x ∈ X) :
+theorem singleton_mem_Fin_aux {X x : TarskiSet.{u}} (hx : x ∈ X) :
     TARSKI.singleton x ∈ FINSUB_1.Fin X :=
   (FINSUB_1.def5 X _).mpr
     ⟨(ZFMISC_1.th31).2 hx, FINSET_1.singleton_isFinite x⟩
 
-private theorem upair_mem_Fin_aux {X x y : TarskiSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
+theorem upair_mem_Fin_aux {X x y : TarskiSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
     TARSKI.upair x y ∈ FINSUB_1.Fin X :=
   (FINSUB_1.def5 X _).mpr
     ⟨(ZFMISC_1.th32).2 ⟨hx, hy⟩, FINSET_1.upair_isFinite x y⟩
 
-private theorem enumset3_mem_Fin_aux {X x y z : TarskiSet.{u}}
+theorem enumset3_mem_Fin_aux {X x y z : TarskiSet.{u}}
     (hx : x ∈ X) (hy : y ∈ X) (hz : z ∈ X) :
     ENUMSET1.enumset3 x y z ∈ FINSUB_1.Fin X :=
   (FINSUB_1.def5 X _).mpr
@@ -403,7 +407,7 @@ identity.  This is the usual free adjunction of a unity to a semigroup and
 allows the Mizar operation to cover both the nonempty and unity cases.
 -/
 
-private theorem finite_has_nodup_list {B : TarskiSet.{u}}
+theorem finite_has_nodup_list {B : TarskiSet.{u}}
     (hB : FINSET_1.isFinite B) :
     ∃ xs : List TarskiSet.{u}, xs.Nodup ∧
       ∀ x, x ∈ xs ↔ x ∈ B := by
@@ -429,7 +433,7 @@ private theorem finite_has_nodup_list {B : TarskiSet.{u}}
       simp only [List.mem_cons, hmem, XBOOLE_0.def3, singleton_iff]
       exact or_comm
 
-private noncomputable def elems (B : TarskiSet.{u})
+noncomputable def elems (B : TarskiSet.{u})
     (hB : FINSET_1.isFinite B) : List TarskiSet.{u} :=
   Classical.choose (finite_has_nodup_list hB)
 
@@ -450,7 +454,7 @@ private theorem nodup_ext_perm {xs ys : List TarskiSet.{u}}
   rw [hx.count, hy.count]
   simp only [hm z]
 
-private noncomputable def optMul (F Y : TarskiSet.{u})
+noncomputable def optMul (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F Y) :
     Option {y : TarskiSet.{u} // y ∈ Y} →
       Option {y : TarskiSet.{u} // y ∈ Y} →
@@ -464,7 +468,7 @@ private noncomputable def optMul (F Y : TarskiSet.{u})
           (BINOP_1.apply2_binop_isElement hF
             (SUBSET_1.isElement_of a.2) (SUBSET_1.isElement_of b.2))⟩
 
-private noncomputable def defaultElement (Y : TarskiSet.{u})
+noncomputable def defaultElement (Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) : TarskiSet.{u} :=
   Classical.choose (XBOOLE_0.th7 hY)
 
@@ -472,7 +476,7 @@ private theorem defaultElement_mem (Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) : defaultElement Y hY ∈ Y :=
   Classical.choose_spec (XBOOLE_0.th7 hY)
 
-private noncomputable def norm (Y : TarskiSet.{u})
+noncomputable def norm (Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) (x : TarskiSet.{u}) : TarskiSet.{u} :=
   by
     classical
@@ -492,7 +496,7 @@ private theorem norm_eq {Y x : TarskiSet.{u}}
   classical
   rw [norm, if_pos hx]
 
-private noncomputable def mul (F Y : TarskiSet.{u})
+noncomputable def mul (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) (x y : TarskiSet.{u}) : TarskiSet.{u} :=
   BINOP_1.apply2 F (norm Y hY x) (norm Y hY y)
 
@@ -533,7 +537,7 @@ private theorem mul_assoc {F Y : TarskiSet.{u}}
     (SUBSET_1.isElement_of (norm_mem Y hY y))
     (SUBSET_1.isElement_of (norm_mem Y hY z))
 
-private noncomputable def optMulRaw (F Y : TarskiSet.{u})
+noncomputable def optMulRaw (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) :
     Option TarskiSet.{u} → Option TarskiSet.{u} → Option TarskiSet.{u}
   | none, b => b
@@ -565,7 +569,7 @@ private theorem optMulRaw_interchange {F Y : TarskiSet.{u}}
         _ = mul F Y hY x (mul F Y hY y z) :=
           (mul_assoc hY hF ha x y z).symm
 
-private noncomputable def foldValues (F Y : TarskiSet.{u})
+noncomputable def foldValues (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) (f : TarskiSet.{u})
     (xs : List TarskiSet.{u}) : Option TarskiSet.{u} :=
   (xs.map (fun x => some (FUNCT_1.apply f x))).foldr
@@ -587,14 +591,14 @@ private theorem foldValues_perm {F Y f : TarskiSet.{u}}
       | none => rfl
       | some y => exact optMulRaw_interchange hY hF hc ha x y z
 
-private noncomputable def finishFold (F Y : TarskiSet.{u})
+noncomputable def finishFold (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) : Option TarskiSet.{u} → TarskiSet.{u}
   | some y => y
   | none => by
       classical
       exact if h : isHavingAUnity F Y then unity F Y else defaultElement Y hY
 
-private theorem finishFold_none_of_unity {F Y : TarskiSet.{u}}
+theorem finishFold_none_of_unity {F Y : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hu : isHavingAUnity F Y) :
     finishFold F Y hY none = unity F Y := by
   unfold finishFold
@@ -1222,7 +1226,7 @@ theorem setwiseFold_mem {F X Y B f : TarskiSet.{u}}
   have hfold := fold_eq_some_setwise hY hB hneB hF hf
   exact Option.some.inj (hfold.symm.trans hey) ▸ hy
 
-private theorem comp_functionOf {X Y A f g : TarskiSet.{u}}
+theorem comp_functionOf {X Y A f g : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hA : A ≠ (∅ : TarskiSet.{u}))
     (hf : FUNCT_2.isFunctionOf f X Y) (hg : FUNCT_2.isFunctionOf g Y A) :
     FUNCT_2.isFunctionOf (RELAT_1.comp f g) X A := by
@@ -1737,7 +1741,7 @@ private theorem setwiseFold_insert_fresh {F X Y C f x : TarskiSet.{u}}
   exact hc _ _ (SUBSET_1.isElement_of (FUNCT_2.th5 hf hY hx))
     (SUBSET_1.isElement_of (setwiseFold_mem hY hC hneC hF hf))
 
-private theorem finishFold_none_of_no_unity {F Y : TarskiSet.{u}}
+theorem finishFold_none_of_no_unity {F Y : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hu : ¬ isHavingAUnity F Y) :
     finishFold F Y hY none = defaultElement Y hY := by
   unfold finishFold

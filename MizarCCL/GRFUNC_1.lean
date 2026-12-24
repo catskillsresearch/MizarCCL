@@ -1,5 +1,7 @@
-import MizarCCL.FUNCT_1
-import MizarCCL.ENUMSET1
+module
+
+public import MizarCCL.FUNCT_1
+public import MizarCCL.ENUMSET1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/grfunc_1.miz`). A subset of a function is a function.
 Import is `FUNCT_1` and `ENUMSET1`. Canceled: `th18`, `th19`.
 -/
+
+@[expose] public section
 
 universe u
 

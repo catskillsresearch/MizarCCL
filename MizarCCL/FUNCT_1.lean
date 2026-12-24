@@ -1,5 +1,7 @@
-import MizarCCL.RELAT_1
-import MizarCCL.SETFAM_1
+module
+
+public import MizarCCL.RELAT_1
+public import MizarCCL.SETFAM_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/funct_1.miz`). A function is a function-like relation.
 Import is `RELAT_1` and `SETFAM_1` (siblings under `SUBSET_1`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -169,7 +173,7 @@ theorem th4 {f x : TarskiSet.{u}} (hf : isFunctionLike f)
     have : y = apply f x := (singleton_iff (apply f x) y).mp hy
     exact (def3 hf).mpr ⟨x, hd ▸ (singleton_iff x x).mpr rfl, this⟩
 
-private theorem exists_mem_of_ne {A : TarskiSet.{u}}
+theorem exists_mem_of_ne {A : TarskiSet.{u}}
     (h : A ≠ (∅ : TarskiSet.{u})) : ∃ x, x ∈ A :=
   Classical.byContradiction fun hne =>
     h (XBOOLE_0.empty_eq (fun hex => hne hex))

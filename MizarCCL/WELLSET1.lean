@@ -1,5 +1,7 @@
-import MizarCCL.WELLORD1
-import MizarCCL.WELLORD2
+module
+
+public import MizarCCL.WELLORD1
+public import MizarCCL.WELLORD2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Bogdan Nowak, Sławomir Białecki (Mizar), Lars Warren Ericson (Lean 4)
 (`vendor/mml/wellset1.miz`). Import is `WELLORD1` and `WELLORD2`
 (the latter only for the Zermelo theorem proof variation).
 -/
+
+@[expose] public section
 
 universe u
 

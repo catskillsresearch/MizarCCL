@@ -1,4 +1,6 @@
-import MizarCCL.ZFMISC_1
+module
+
+public import MizarCCL.ZFMISC_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ is nonempty and the empty set when `X` is empty. `Subset of X` is
 `Element of bool X`, which is `Y ⊆ X` because `bool X` is never
 empty. Modes are predicates on `TarskiSet`, not Lean subtypes.
 -/
+
+@[expose] public section
 
 universe u
 

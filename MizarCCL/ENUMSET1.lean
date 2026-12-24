@@ -1,4 +1,6 @@
-import MizarCCL.XBOOLE_1
+module
+
+public import MizarCCL.XBOOLE_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 Finite enumerations are `union({{x1,…,x_{n-1}},{xn}})` as in the
 article. Lean insert notation is not used.
 -/
+
+@[expose] public section
 
 universe u
 

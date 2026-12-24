@@ -1,6 +1,8 @@
-import MizarCCL.FUNCT_1
-import MizarCCL.ENUMSET1
-import MizarCCL.XREGULAR
+module
+
+public import MizarCCL.FUNCT_1
+public import MizarCCL.ENUMSET1
+public import MizarCCL.XREGULAR
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/mcart_1.miz`). Import is `FUNCT_1`, `ENUMSET1`, and
 `XREGULAR`.
 -/
+
+@[expose] public section
 
 universe u
 

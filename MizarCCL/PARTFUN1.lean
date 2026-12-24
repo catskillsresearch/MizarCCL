@@ -1,6 +1,8 @@
-import MizarCCL.GRFUNC_1
-import MizarCCL.RELAT_2
-import MizarCCL.RELSET_1
+module
+
+public import MizarCCL.GRFUNC_1
+public import MizarCCL.RELAT_2
+public import MizarCCL.RELSET_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/partfun1.miz`). Import is `GRFUNC_1`, `RELAT_2`, and
 `RELSET_1`.
 -/
+
+@[expose] public section
 
 universe u
 

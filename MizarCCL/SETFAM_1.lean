@@ -1,4 +1,6 @@
-import MizarCCL.SUBSET_1
+module
+
+public import MizarCCL.SUBSET_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -17,6 +19,8 @@ Authors: Beata Padlewska (Mizar), Lars Warren Ericson (Lean 4).
 Pairwise `UNION` / `INTERSECTION` / `DIFFERENCE` are Separation on
 a `bool` of unions as in the article. Import is `SUBSET_1` only.
 -/
+
+@[expose] public section
 
 universe u
 

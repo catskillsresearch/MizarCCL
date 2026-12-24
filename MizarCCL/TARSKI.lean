@@ -1,4 +1,6 @@
-import MizarCCL.HIDDEN
+module
+
+public import MizarCCL.HIDDEN
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -63,6 +65,8 @@ See the docstring on `WELLORD2.th17` for the full English sketch.
 `ZFMISC_1.th112` inherits the weaker `TARSKI.th3` and documents the
 same gap.
 -/
+
+@[expose] public section
 
 universe u
 

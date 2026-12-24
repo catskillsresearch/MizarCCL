@@ -1,4 +1,6 @@
-import MizarCCL.ENUMSET1
+module
+
+public import MizarCCL.ENUMSET1
 
 /-
 Copyright (c) 2012 Association of Mizar Users
@@ -16,6 +18,8 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/xregular.miz`). Environ: `TARSKI`, `XBOOLE_0`,
 `XBOOLE_1`, `ENUMSET1`. Does not import `XTUPLE_0`.
 -/
+
+@[expose] public section
 
 universe u
 

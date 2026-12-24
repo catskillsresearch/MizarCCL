@@ -1,4 +1,6 @@
-import MizarCCL.RELAT_1
+module
+
+public import MizarCCL.RELAT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -19,6 +21,8 @@ related attributes of a relation, on a set and on the field.
 Import is `RELAT_1` only. Canceled: `th5`–`th11`, `th14`–`th21`,
 `th23`–`th26`, `th29`.
 -/
+
+@[expose] public section
 
 universe u
 

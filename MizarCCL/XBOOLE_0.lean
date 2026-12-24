@@ -1,4 +1,6 @@
-import MizarCCL.TARSKI
+module
+
+public import MizarCCL.TARSKI
 
 /-
 Copyright (c) 2002-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Library Committee (Mizar), Lars Warren Ericson (Lean 4).
 Environ imports `TARSKI` (notations, constructors, theorems, schemes).
 No Mathlib: these constructors live on untyped `TarskiSet`.
 -/
+
+@[expose] public section
 
 universe u
 

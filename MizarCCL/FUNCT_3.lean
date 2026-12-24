@@ -1,5 +1,7 @@
-import MizarCCL.BINOP_1
-import MizarCCL.DOMAIN_1
+module
+
+public import MizarCCL.BINOP_1
+public import MizarCCL.DOMAIN_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -18,6 +20,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 (last queue deps; both used). Mizar `g*f` is Lean `RELAT_1.comp f g`.
 Ordinal `1` is `TARSKI.singleton ∅`.
 -/
+
+@[expose] public section
 
 universe u
 

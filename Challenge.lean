@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
@@ -48,6 +50,8 @@ Mizar built-ins that every article sees: a type of sets and membership
 extensional equivalence). It is not a synonym for `Type` and is not
 introduced with `axiom`. Lean notation `x ∈ X` is Mizar `x in X`.
 -/
+
+@[expose] public section
 
 universe u v
 

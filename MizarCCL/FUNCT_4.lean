@@ -1,5 +1,7 @@
-import MizarCCL.FUNCOP_1
-import MizarCCL.ORDINAL1
+module
+
+public import MizarCCL.FUNCOP_1
+public import MizarCCL.ORDINAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -19,6 +21,8 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 Mizar `f +* g` is Lean `override f g`. Mizar domain-swap `~f` is Lean
 `swapDom f` (distinct from `FUNCOP_1.tilde`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -750,7 +754,7 @@ theorem th40 {f g X Y : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f X Y)
 
 /-! ## `~f` (`FUNCT_4:def 2`) — domain-pair swap (`swapDom`) -/
 
-private def swapDomPred (f x v : TarskiSet.{u}) : Prop :=
+def swapDomPred (f x v : TarskiSet.{u}) : Prop :=
   ∃ y z, x = TARSKI.pair z y ∧ v = FUNCT_1.apply f (TARSKI.pair y z)
 
 noncomputable def swapDomDomain (f : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -769,7 +773,7 @@ private theorem swapDomDomain_spec (f : TarskiSet.{u}) :
       (TARSKI.union (TARSKI.union (RELAT_1.dom f))))
     (fun x => ∃ y z, x = TARSKI.pair z y ∧ TARSKI.pair y z ∈ RELAT_1.dom f))
 
-private theorem swapDom_exists (f : TarskiSet.{u}) :
+theorem swapDom_exists (f : TarskiSet.{u}) :
     ∃ h, FUNCT_1.isFunction h ∧ RELAT_1.dom h = swapDomDomain f ∧
       ∀ x, x ∈ swapDomDomain f → swapDomPred f x (FUNCT_1.apply h x) := by
   refine FUNCT_1.sch_FuncEx (swapDomDomain f) (swapDomPred f) ?_ ?_
@@ -1025,13 +1029,13 @@ theorem th53 {f X Y Z : TarskiSet.{u}}
 
 /-! ## `|：f,g：|` (`FUNCT_4:def 3`) — product of binary functions (`productPair`) -/
 
-private def productPairPred (f g z v : TarskiSet.{u}) : Prop :=
+def productPairPred (f g z v : TarskiSet.{u}) : Prop :=
   ∃ x y x9 y9,
     z = TARSKI.pair (TARSKI.pair x x9) (TARSKI.pair y y9) ∧
     v = TARSKI.pair (FUNCT_1.apply f (TARSKI.pair x y))
       (FUNCT_1.apply g (TARSKI.pair x9 y9))
 
-private noncomputable def productPairDomain (f g : TarskiSet.{u}) : TarskiSet.{u} :=
+noncomputable def productPairDomain (f g : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose (XBOOLE_0.sch_separation
     (ZFMISC_1.product
       (ZFMISC_1.product
@@ -1045,7 +1049,7 @@ private noncomputable def productPairDomain (f g : TarskiSet.{u}) : TarskiSet.{u
       TARSKI.pair x y ∈ RELAT_1.dom f ∧
       TARSKI.pair x9 y9 ∈ RELAT_1.dom g))
 
-private theorem productPairDomain_spec (f g : TarskiSet.{u}) :
+theorem productPairDomain_spec (f g : TarskiSet.{u}) :
     ∀ z, z ∈ productPairDomain f g ↔
       z ∈ ZFMISC_1.product
         (ZFMISC_1.product
@@ -1071,7 +1075,7 @@ private theorem productPairDomain_spec (f g : TarskiSet.{u}) :
       TARSKI.pair x y ∈ RELAT_1.dom f ∧
       TARSKI.pair x9 y9 ∈ RELAT_1.dom g))
 
-private theorem productPair_exists (f g : TarskiSet.{u}) :
+theorem productPair_exists (f g : TarskiSet.{u}) :
     ∃ h, FUNCT_1.isFunction h ∧ RELAT_1.dom h = productPairDomain f g ∧
       ∀ z, z ∈ productPairDomain f g →
         productPairPred f g z (FUNCT_1.apply h z) := by

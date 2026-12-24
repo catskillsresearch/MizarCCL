@@ -1,4 +1,6 @@
-import MizarCCL.RELAT_1
+module
+
+public import MizarCCL.RELAT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -16,6 +18,8 @@ Authors: Edmund Woronowicz (Mizar), Lars Warren Ericson (Lean 4).
 (`vendor/mml/relset_1.miz`). Import is `RELAT_1` only.
 `Relation of X,Y` is a subset of `[:X,Y:]`.
 -/
+
+@[expose] public section
 
 universe u
 
