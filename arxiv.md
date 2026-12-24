@@ -1076,3 +1076,7 @@ Translates `vendor/mml/valued_0.miz` (index 60 of 368). Proves all 32 theorems (
 ## 63. `COMPLEX1` — The Complex Numbers (`MizarCCL/COMPLEX1.lean`)
 
 Translates `vendor/mml/complex1.miz` (index 61 of 368). Proves all 80 theorems (`th1`–`th80`, 0 canceled), all 12 definitions and redefinitions (`Re`, `Im`, `one_r`, algebraic coordinate formulas, complex conjugate `conj`, modulus `cabs` / `abs`), all 26 local lemmas, and all cluster registrations including the triangle inequality and reverse triangle inequality.
+
+## 64. `ABSVALUE` — Some Properties of Functions Modul and Signum (`MizarCCL/ABSVALUE.lean`)
+
+Translates `vendor/mml/absvalue.miz` (index 62 of 368). Proves all 29 theorems (`th1`–`th18`, `th20`–`th30`; 1 canceled slot `th19`), both definitions (`def1` piecewise real absolute value, `def2` signum function `sgn`), and cluster registrations including `sgn x -> integer`.

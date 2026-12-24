@@ -976,3 +976,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/COMPLEX1.lean` and `public import MizarCCL.COMPLEX1` in `MizarCCL.lean`.
 - 80 theorems (`th1`–`th80`, 0 canceled), 12 definitions/redefinitions (`def1`–`def12`: `Re`, `Im`, equality redef, `one_r` = `1r`, algebraic redefinitions `+`, `*`, `-`, `-ᶜ`, `⁻¹`, `/`, `conj` = `z*'`, `cabs` = `|.z.|`, `abs` synonym), 26 local lemmas (`lm1`–`lm26`), plus all cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `COMPLEX1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `ABSVALUE` (index 62)
+- Added `MizarCCL/ABSVALUE.lean` and `public import MizarCCL.ABSVALUE` in `MizarCCL.lean`.
+- 29 theorems (`th1`–`th18`, `th20`–`th30`; 1 canceled slot `th19`), 2 definitions (`def1` redefinition of `|.x.|` on reals, `def2` `sgn x` with projectivity), and cluster registrations (`sgn x -> integer`, `sgn x -> Real`).
+- `lake build` passes with 0 errors and 0 warnings on `ABSVALUE`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
