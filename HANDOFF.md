@@ -1108,3 +1108,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/MARGREL1.lean` (~660 lines), wired into `MizarCCL.lean`.
 - Translated all 21 active numbered theorems (`th1`–`th9`, `th11`–`th22`; `th10` canceled in MML), all 3 schemes (`sch_relexist`, `sch_relDexist`, `sch_relDexist2`), and all 26 definitions/redefinitions (`def1`–`def26`: `isRelation`, `theArityOf`, `isRelationLength`, `isRelationOf`, `isRelationOfLen`, `relationsOn`, `emptyRel`, `BOOLEAN`, `ALL`, `isBooleanValued`, `fnot`, `fand`, `isHomogeneous`, `isQuasiTotal`, `isPFuncFinSequence`, `isHomogeneousPFS`, `isQuasiTotalPFS`, `arity`, `isPFuncsDomHQN`).
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `MARGREL1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### TOLER_1 (index 89) — COMPLETE
+- `MizarCCL/TOLER_1.lean` (~580 lines), wired into `MizarCCL.lean`.
+- Translated all 40 numbered theorems (`th1`–`th40`, 0 canceled), all 4 definitions (`isTolSet` / `def1`, `isTolClassLike` / `def2`, `TolSets` / `def3`, `TolClasses` / `def4`), modes/synonyms (`isTolClass`, `neighbourhood`), 1 scheme (`sch_ToleranceEx`), and cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `TOLER_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
