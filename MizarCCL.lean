@@ -37,6 +37,7 @@ public import MizarCCL.PARTFUN2
 public import MizarCCL.ORDERS_1
 public import MizarCCL.SETWISEO
 public import MizarCCL.FRAENKEL
+public import MizarCCL.CARD_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

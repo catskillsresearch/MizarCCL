@@ -79,7 +79,7 @@ files, and not per-prefix Palomar kits along the way.
   `MizarCCL` (no Mathlib). Root `MizarCCL.lean` imports translated
   articles. First article: `TARSKI` (`MizarCCL/TARSKI.lean`), with
   `HIDDEN` defining `TarskiSet` (Aczel quotient; no `axiom`/`sorry`).
-  Next unused: `CARD_1` (sequential). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
+  Next unused: `FUNCT_5` (sequential). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
   `ORDINAL3`, `FINSET_1` / `FINSUB_1`, `WELLSET1`, and `PARTFUN2` are
   done, as are `MULTOP_1` / `FUNCT_4` / `FUNCT_3` / `SYSREL` /
   `FUNCOP_1`.
@@ -815,3 +815,19 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Root `MizarCCL.lean` imports `FRAENKEL`. Full `lake build` green,
   zero `sorry` in `MizarCCL/`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_1`.
+
+### 2026-12-24 — CARD_1
+
+- `MizarCCL/CARD_1.lean`: initial ordinals (`isCardinal`), cardinality
+  `card X`, Cantor–Bernstein (`th10`), Cantor's theorem (`th14`),
+  `nextcard`, limit cardinals, the transfinite `alef` sequence
+  (`def5`, `th19`–`th23`, `th46`), finite cardinals and numerals
+  `0`–`10` (`th49`–`th58`), `Segm`, and `N`-element sets
+  (`def7`, `th65`–`th70`).
+- All 70 absolute theorem slots (`th1`–`th70`), definitions
+  `def1`–`def7`, lemmas `lm1`–`lm4`, schemes `sch_CardinalInd`
+  and `sch_CardinalCompInd`, and registration claims are represented.
+  No canceled slots in the source.
+- Root `MizarCCL.lean` imports `CARD_1`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_5`.

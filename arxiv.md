@@ -868,6 +868,26 @@ Representative axiom checks (`th1`, `th4`, `th6`, `sch_Finiteness`,
 `sch_ImFin`, `sch_FunctChoice`, `sch_FraenkelFin9`) are contained in
 `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_1`.
 
+## 40. Cardinal numbers (`CARD_1`)
+
+Initial ordinals, cardinality `card X`, Cantor–Bernstein and Cantor's
+theorem, successor cardinals `nextcard`, limit cardinals, the `alef`
+transfinite sequence, finite cardinals and numerals `0`–`10`,
+initial segments `Segm`, and `N`-element sets.
+
+| Mizar | Lean | Notes |
+| --- | --- | --- |
+| Def1–Def7 | `isCardinal`, `card`, `nextcard`, `isLimitCardinal`, `alef`, `Segm`, `isNElement` | plus `isSingletonOf` mode and numerals `num0`–`num10` |
+| `CARD_1:1`–`70` | `th1`–`th70` | all 70 absolute theorem slots (no canceled slots) |
+| Lm1–Lm4 | `lm1_zero`/`lm1_succ`/`lm1_limit`, `lm2`–`lm4` | aleph recursion, natural equipotence, finite ordinals = `omega` |
+| 2 schemes | `sch_CardinalInd`, `sch_CardinalCompInd` | transfinite and complete induction on cardinals |
+| registrations | 27 named registration theorems | cardinal/ordinal, finite/infinite `card`, `omega`, `bool`, products, `RelIncl`, `N`-element |
+
+**Complete?** Yes. Full `lake build` passes with zero `sorry`.
+Representative axiom checks (`th1`, `th10`, `th14`, `th21`,
+`th46`, `th62`, `th66`, `sch_CardinalInd`) are contained in
+`{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_5`.
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -906,6 +926,7 @@ Representative axiom checks (`th1`, `th4`, `th6`, `sch_Finiteness`,
 - [`MizarCCL/PARTFUN2.lean`](MizarCCL/PARTFUN2.lean) — partial functions between domains
 - [`MizarCCL/ORDERS_1.lean`](MizarCCL/ORDERS_1.lean) — partially ordered sets
 - [`MizarCCL/SETWISEO.lean`](MizarCCL/SETWISEO.lean)
-- [`MizarCCL/FRAENKEL.lean`](MizarCCL/FRAENKEL.lean) — function domains and Fraenkel operator — semilattice operations on finite subsets
+- [`MizarCCL/FRAENKEL.lean`](MizarCCL/FRAENKEL.lean) — function domains and Fraenkel operator
+- [`MizarCCL/CARD_1.lean`](MizarCCL/CARD_1.lean) — cardinal numbers — semilattice operations on finite subsets
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
