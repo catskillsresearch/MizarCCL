@@ -45,6 +45,7 @@ public import MizarCCL.CARD_3
 public import MizarCCL.FUNCT_6
 public import MizarCCL.ARYTM_3
 public import MizarCCL.ARYTM_2
+public import MizarCCL.ARYTM_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

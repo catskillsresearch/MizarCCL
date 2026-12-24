@@ -1009,3 +1009,7 @@ Translates `vendor/mml/arytm_3.miz` (index 43 in `mizarccl_translation_order.yam
 ### 47. `ARYTM_2` (`MizarCCL/ARYTM_2.lean`)
 
 Translates `vendor/mml/arytm_2.miz` (index 44 in `mizarccl_translation_order.yaml`): all 21 theorems (`th1`–`th21`, zero canceled slots), 9 definitions (`def1`–`def9`: `DEDEKIND_CUTS`, `REALplus`, `DEDEKIND_CUT`, `GLUED`, `le` / `lt`, `cutAdd`, `cutMul`, `add`, `mul`), 47 lemmas (`lm1`–`lm47`), and registrations. Constructs the non-negative reals `REAL+` via Dedekind cuts of `RAT+`, proving Dedekind completeness (`th8`), subtraction (`th9`), cancellation (`th11`), distributivity (`th13`), and reciprocals (`th14`).
+
+### 48. `ARYTM_1` (`MizarCCL/ARYTM_1.lean`)
+
+Translates `vendor/mml/arytm_1.miz` (index 45 in `mizarccl_translation_order.yaml`): all 28 theorems (`th1`–`th28`, zero canceled slots), 2 definitions (`def1`–`def2`: truncated subtraction `subPlus` `x -' y` and signed subtraction `sub` `x - y`), and 14 lemmas (`lm1`–`lm14`) on `REAL+`.
