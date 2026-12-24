@@ -1096,3 +1096,7 @@ Translates `vendor/mml/binop_2.miz` (index 65 of 368). Proves all 10 theorems (`
 ## 68. `XXREAL_1` — Intervals (`MizarCCL/XXREAL_1.lean`)
 
 Translates `vendor/mml/xxreal_1.miz` (index 66 of 368). Proves the extended-real Dedekind completeness scheme `sch_Conti`, defines the four interval constructors (`def1`–`def4`), proves all cluster registrations (`ext-real-membered`, `real-membered`, `empty`, `non empty`), and proves all 428 theorems (`th1`–`th428`, 0 canceled).
+
+## 69. `CARD_2` — Cardinal Numbers and Finite Sets (`MizarCCL/CARD_2.lean`)
+
+Translates `vendor/mml/card_2.miz` (index 67 of 368). Defines cardinal addition, multiplication, and exponentiation (`def1`–`def3`), proves both finite-set extremality schemes (`sch_FinRegularity`, `sch_MaxFinSetElem`), proves all 10 local lemmas (`lm1`–`lm10`) and all 4 cluster registrations (including infinite cardinals being limit ordinals and finiteness of `Union f` and `product f`), and proves all 101 theorems (`th1`–`th101`, 0 canceled) covering finite and transfinite cardinal arithmetic, finite-set cardinality bounds, countability, and the infinite pigeonhole principle.

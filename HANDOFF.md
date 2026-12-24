@@ -1001,3 +1001,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/XXREAL_1.lean` and `public import MizarCCL.XXREAL_1` in `MizarCCL.lean`.
 - 428 theorems (`th1`–`th428`, 0 canceled), 4 interval definitions (`def1`–`def4`: `closedInt`, `halfOpenR`, `halfOpenL`, `openInt`), 1 Dedekind completeness scheme (`sch_Conti`), and `ext-real-membered`, `real-membered`, `empty`, and `non empty` cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `XXREAL_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `CARD_2` (index 67)
+- Added `MizarCCL/CARD_2.lean` and `public import MizarCCL.CARD_2` in `MizarCCL.lean`.
+- 101 theorems (`th1`–`th101`, 0 canceled), 3 definitions (`def1` `cardAdd`, `def2` `cardMul`, `def3` `cardExp`) with commutativity of `cardAdd` and `cardMul`, 2 schemes (`sch_FinRegularity`, `sch_MaxFinSetElem`), 10 local lemmas (`lm1`–`lm10`), and all 4 cluster registrations (`[x, y]` non-natural, infinite cardinal `-> limit_ordinal`, `Union f -> finite` for `Function of A, Fin B`, `product f -> finite` for finite finite-yielding `f`).
+- `lake build` passes with 0 errors and 0 warnings on `CARD_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
