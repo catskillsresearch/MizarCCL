@@ -1082,3 +1082,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/XBOOLEAN.lean` (~1,080 lines), wired into `MizarCCL.lean`.
 - Coverage: 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE` `def1`, `TRUE` `def2`, `isBoolean` `def3`, `bnot` `def4`, `band` `def5`, `bor` `def6`, `bimp` `def7`, `biff` `def8`, `bnand` `def9`, `bnor` `def10`, `bxor` `def11`, `bdiff` `def12`), and all cluster registrations.
 - Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.XBOOLEAN`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### EQREL_1 (index 83) — COMPLETE
+- `MizarCCL/EQREL_1.lean` (~1,520 lines), wired into `MizarCCL.lean`.
+- Translated all 70 numbered theorems (`th1`–`th70`, 0 canceled), 14 definitions (`nabla` `def1`, `isTolerance`, `isEquivalenceRelation`, `eqJoin` `def2`, `Class`, `Classes` `def3`, `isPartition` `def4`, `SmallestPartition` `def5`, `EqClass` `def6`, `isFamilyClass`, `isPartitionMembered` `def7`, `isPartFamily`, `Intersection` `def8`, `proj` `def9`), 1 scheme (`sch_ExEqRel`), 3 lemmas (`lm1`–`lm3`), and cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `EQREL_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.

@@ -1168,3 +1168,6 @@ Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise comple
 - **Module:** `MizarCCL/XBOOLEAN.lean` (index 82 in `mizarccl_translation_order.yaml`).
 - **Contents:** 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE`, `TRUE`, `isBoolean`, `bnot`, `band`, `bor`, `bimp`, `biff`, `bnand`, `bnor`, `bxor`, `bdiff`), and all cluster registrations for two-valued Boolean arithmetic over `{0, 1}`.
 - **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `XBOOLEAN`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+### 85. `EQREL_1` (Equivalence Relations, index 83)
+Translated `vendor/mml/eqrel_1.miz` into `MizarCCL/EQREL_1.lean`: all 70 numbered theorems (`th1`–`th70`, 0 canceled), 14 definitions (`nabla` / `def1`, `isTolerance`, `isEquivalenceRelation`, `eqJoin` / `def2`, `Class`, `Classes` / `def3`, `isPartition` / `def4`, `SmallestPartition` / `def5`, `EqClass` / `def6`, `isFamilyClass`, `isPartitionMembered` / `def7`, `isPartFamily`, `Intersection` / `def8`, `proj` / `def9`), 1 scheme (`sch_ExEqRel`), 3 lemmas (`lm1`–`lm3`), and registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
