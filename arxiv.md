@@ -1041,3 +1041,7 @@ Translates `vendor/mml/xcmplx_1.miz` (index 51 of 368). Proves all 235 theorems 
 ## 55. `XREAL_1` — Real Numbers — Basic Theorems (`MizarCCL/XREAL_1.lean`)
 
 Translates `vendor/mml/xreal_1.miz` (index 52 of 368). Proves all 237 theorems (`th1`–`th237`, 0 canceled), all 38 local lemmas (`lm1`–`lm38`), and the `Element of REAL -> ext-real` cluster registration, establishing the ordered-field inequality calculus on `NUMBERS.REAL`, density and limit-bound theorems on `NUMBERS.ExtREAL` (`th227`–`th229`), and identities/inequalities for truncated real difference `-'` (`th232`–`th237`).
+
+## 56. `AXIOMS` — Strong arithmetic of real numbers (`MizarCCL/AXIOMS.lean`)
+
+Translates `vendor/mml/axioms.miz` (index 53 of 368). Proves all 4 theorems (`th1`–`th4`, 0 canceled) and all 4 local lemmas (`lm1`–`lm4`): Dedekind completeness of `NUMBERS.REAL` (`th1`), closure of `ORDINAL1.omega` (`NAT`) under complex/real addition (`th2`), induction for subsets of `REAL` containing `0` and closed under `+ 1` (`th3`), and `k = { i ∈ NAT | i < k }` (`th4`).

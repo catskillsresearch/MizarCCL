@@ -928,3 +928,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Wired `public import MizarCCL.XREAL_1` into `MizarCCL.lean`.
 - `lake build` passes with 0 errors and 0 warnings on `XREAL_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`, `th41`, `th169`, `th227`, `th237` uses only `[propext, Classical.choice, Quot.sound]`.
 - Next in `mizarccl_translation_order.yaml`: `AXIOMS` (index 53).
+
+### AXIOMS (2026-12-24)
+- Translated `MizarCCL/AXIOMS.lean` (index 53 of 368; 53/368 done): all 4 theorems (`th1`–`th4`, 0 canceled — Dedekind completeness of `REAL`, closure of `NAT` under `+`, induction on `NAT ⊆ A`, and `k = { i ∈ NAT | i < k }`) and all 4 local lemmas (`lm1`–`lm4`).
+- Wired `public import MizarCCL.AXIOMS` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `AXIOMS`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`–`th4` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `REAL_1` (index 54).
