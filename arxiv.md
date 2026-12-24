@@ -903,6 +903,23 @@ in module-system format.
 Full `lake build` passes with zero `sorry` and axioms within
 `{propext, Classical.choice, Quot.sound}`. Next unused: `CLASSES1`.
 
+## 42. Tarski's classes and ranks (`CLASSES1`)
+
+`MizarCCL/CLASSES1.lean` translates `vendor/mml/classes1.miz` (index 39)
+in module-system format.
+
+| Mizar item | Lean name | Summary |
+| --- | --- | --- |
+| `CLASSES1:def 1`–`5` | `isSubsetClosed`, `isTarski`, `isTarskiClassOf`, `TarskiClass`, `TarskiClassAt` | Subset-closed and Tarski classes (under `hasTarskiClass`) |
+| `CLASSES1:def 6` | `Rank` | Von Neumann cumulative hierarchy |
+| `CLASSES1:def 7`–`8` | `theTransitiveClosureOf`, `theRankOf` | Transitive closure and set rank (unconditional via ε-induction) |
+| `CLASSES1:sch 1` | `sch_NonUniqFuncEx` | Choice-function existence scheme |
+| `CLASSES1:def 9` | `areFiberwiseEquipotent` | Fiberwise equipotence of functions |
+| `CLASSES1:1`–`83` | `th1`–`th83` | All 83 theorem slots, `lm1`–`lm3`, registrations, and redefinition |
+
+Full `lake build` passes with zero `sorry` and axioms within
+`{propext, Classical.choice, Quot.sound}`. Next unused: `PBOOLE`.
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -944,5 +961,6 @@ Full `lake build` passes with zero `sorry` and axioms within
 - [`MizarCCL/FRAENKEL.lean`](MizarCCL/FRAENKEL.lean) — function domains and Fraenkel operator
 - [`MizarCCL/CARD_1.lean`](MizarCCL/CARD_1.lean) — cardinal numbers
 - [`MizarCCL/FUNCT_5.lean`](MizarCCL/FUNCT_5.lean) — currying and uncurrying
+- [`MizarCCL/CLASSES1.lean`](MizarCCL/CLASSES1.lean) — Tarski's classes and ranks
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs

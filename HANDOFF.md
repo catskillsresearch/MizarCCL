@@ -845,3 +845,21 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   zero `sorry`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `CLASSES1`
   (since `PARTFUN2` at index 38 is already done).
+
+### 2026-12-24 — CLASSES1
+
+- `MizarCCL/CLASSES1.lean`: subset-closed and Tarski classes
+  (`isSubsetClosed`, `isTarski`, `isTarskiClassOf`, `TarskiClass`,
+  `TarskiClassAt`), von Neumann cumulative hierarchy `Rank` (`def6`,
+  `th29`–`th47`), transitive closure `theTransitiveClosureOf`
+  (`def7`, `th48`–`th62`), set rank `theRankOf` (`def8`,
+  `th63`–`th74`), choice scheme `sch_NonUniqFuncEx`, and fiberwise
+  equipotence (`areFiberwiseEquipotent`, `def9`, `th75`–`th83`).
+- All 83 theorem slots (`th1`–`th83`), definitions `def1`–`def9`,
+  lemmas `lm1`–`lm3`, scheme `sch_NonUniqFuncEx`, registrations, and
+  redefinition are represented; no canceled slots. `TarskiClass` items
+  take `hasTarskiClass X` explicitly to stay axiom-free; `th62` and
+  `theRankOf` (`th63`–`th73`) are unconditional via ε-induction.
+- Root `MizarCCL.lean` imports `CLASSES1`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `PBOOLE`.
