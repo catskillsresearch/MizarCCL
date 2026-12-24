@@ -1021,3 +1021,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/MEMBER_1.lean` and `public import MizarCCL.MEMBER_1` in `MizarCCL.lean`.
 - 235 theorems (`th1`–`th235`, 0 canceled), 24 definitions (`def1`–`def24`: pointwise negation, reciprocal, addition, subtraction, multiplication, division on extended-real-membered and complex-membered sets plus all 12 scalar-set variants), 5 local lemmas (`lm1`–`lm5`), and all cluster registrations (empty, non-empty, ext-real/complex/real/rational/integer/natural-membered closures, and real-set compatibility identifications).
 - `lake build` passes with 0 errors and 0 warnings on `MEMBER_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `SUPINF_1` (index 71)
+- Added `MizarCCL/SUPINF_1.lean` and `public import MizarCCL.SUPINF_1` in `MizarCCL.lean`.
+- 9 theorems (`th1`–`th9`, 0 canceled), 4 definitions (`def1` `SetMajorant`, `def2` `SetMinorant`, `def3` `SUP`, `def4` `INF`) plus modes `isR_eal` and `isBoolDomain`, and all 5 cluster registrations (non-emptiness of `SetMajorant`, `SetMinorant`, `SUP`, `INF`, and existence of `bool_DOMAIN`).
+- `lake build` passes with 0 errors and 0 warnings on `SUPINF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

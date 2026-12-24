@@ -1112,3 +1112,7 @@ Translates `vendor/mml/xxreal_3.miz` (index 69 of 368). Defines extended real ad
 ## 72. `MEMBER_1` — Operations on Sets of Numbers (`MizarCCL/MEMBER_1.lean`)
 
 Translates `vendor/mml/member_1.miz` (index 70 of 368). Defines all 24 pointwise set and scalar-set arithmetic operations over extended reals and complex numbers (`def1`–`def24`), proves all 5 local lemmas (`lm1`–`lm5`), all cluster registrations (emptiness, non-emptiness, number-type closures, and real-set compatibility), and all 235 theorems (`th1`–`th235`, 0 canceled).
+
+## 73. `SUPINF_1` — Infimum and Supremum of the Set of Real Numbers (`MizarCCL/SUPINF_1.lean`)
+
+Translates `vendor/mml/supinf_1.miz` (index 71 of 368). Defines `SetMajorant`, `SetMinorant`, `SUP`, and `INF` (`def1`–`def4`) along with `isR_eal` and `isBoolDomain`, proves all 5 cluster registrations, and proves all 9 theorems (`th1`–`th9`, 0 canceled) including `sup X = inf SetMajorant(X)`, `inf X = sup SetMinorant(X)`, `sup (union F) = sup (SUP F)`, and `inf (union F) = inf (INF F)`.

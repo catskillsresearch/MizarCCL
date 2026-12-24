@@ -71,6 +71,7 @@ public import MizarCCL.CARD_2
 public import MizarCCL.XXREAL_2
 public import MizarCCL.XXREAL_3
 public import MizarCCL.MEMBER_1
+public import MizarCCL.SUPINF_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
