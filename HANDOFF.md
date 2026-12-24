@@ -966,3 +966,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/MEMBERED.lean` and `public import MizarCCL.MEMBERED` in `MizarCCL.lean`.
 - 37 theorems (`th1`–`th37`, 0 canceled), 7 attribute definitions (`def1`–`def6` for `*-membered` and `isAddClosed`), 18 predicate redefinitions (`def7`–`def12` for `⊆`, plus `=` and `meets`), 6 separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), plus all cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `MEMBERED`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `VALUED_0` (index 60)
+- Added `MizarCCL/VALUED_0.lean` and `public import MizarCCL.VALUED_0` in `MizarCCL.lean`.
+- 32 theorems (`th1`–`th32`, 0 canceled), 18 definitions/redefinitions (`def1`–`def6`: `*-valued` for relations; `def7`–`def12`: function redefinitions; `def13`–`def16`: `isIncreasing`, `isDecreasing`, `isNonDecreasing`, `isNonIncreasing`; `def17`: mode `isSubsequence`; `def18`: `isZeroed`), 1 local lemma (`lm1`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `VALUED_0`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

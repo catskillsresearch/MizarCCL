@@ -1068,3 +1068,7 @@ Translates `vendor/mml/rat_1.miz` (index 58 of 368). Proves all 42 theorems (`th
 ## 61. `MEMBERED` — On the Sets in Which All the Elements Are Numbers (`MizarCCL/MEMBERED.lean`)
 
 Translates `vendor/mml/membered.miz` (index 59 of 368). Proves all 37 theorems (`th1`–`th37`, 0 canceled), all 7 attribute definitions (`isComplexMembered`, `isExtRealMembered`, `isRealMembered`, `isRationalMembered`, `isIntegerMembered`, `isNaturalMembered`, `isAddClosed`), all 18 predicate redefinitions (`⊆`, `=`, `meets`), all 6 typed separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), and all cluster registrations for sets of numbers.
+
+## 62. `VALUED_0` — Number-Valued Functions (`MizarCCL/VALUED_0.lean`)
+
+Translates `vendor/mml/valued_0.miz` (index 60 of 368). Proves all 32 theorems (`th1`–`th32`, 0 canceled), all 18 definitions and redefinitions (`def1`–`def12` for number-valued relations and functions, `def13`–`def16` for monotonicity attributes, `def17` for subsequences, and `def18` for zeroed functions), local lemma `lm1`, and all cluster registrations.
