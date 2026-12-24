@@ -1062,3 +1062,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/VALUED_1.lean` and `public import MizarCCL.VALUED_1` in `MizarCCL.lean`.
 - 39 theorems (`th1`–`th39`, 0 canceled), all 15 definitions (`fadd` `def1`, `sadd` `def2`, `fsubr` `def3`, `fmul` `def4`, `smul` `def5`, `fneg` `def6`, `finv` `def7`, `fsq` `def8`, `fsub` `def9`, `fdiv` `def10`, `fabs` `def11`, `Shift` `def12`, `LastLoc` `def13`, `CutLastLoc` `def14`, `FirstLoc` `def15`), and all cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `VALUED_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `FINSEQ_2` (index 79)
+- File: `MizarCCL/FINSEQ_2.lean` (~1,790 lines), wired into `MizarCCL.lean`.
+- Coverage: 146 theorems (`th1`–`th146`, 0 canceled), 7 definitions (`idseq` `def1`, `constSeq` `i |-> a` `def2`, `isFinSequenceSetOf` `def3`, `isTupleOf` `def4`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#` `def5`, `starMapsTo` `*-->a` `def6`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations.
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.FINSEQ_2`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.

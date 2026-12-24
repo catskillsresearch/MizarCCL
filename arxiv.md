@@ -1144,3 +1144,9 @@ Translates `vendor/mml/recdef_1.miz` (index 77 of 368). Provides `lm1`, the natu
 ## 80. `VALUED_1` — Properties of Number-Valued Functions (`MizarCCL/VALUED_1.lean`)
 
 Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise complex/real/rational/integer/natural function arithmetic (`fadd`, `sadd`, `fsubr`, `fmul`, `smul`, `fneg`, `finv`, `fsq`, `fsub`, `fdiv`, `fabs`), `Shift(p, k)`, and finite `NAT`-defined function location operators (`LastLoc`, `CutLastLoc`, `FirstLoc`), proves all 39 theorems (`th1`–`th39`, 0 canceled), and provides all cluster registrations.
+
+## 81. `FINSEQ_2` — Tuples, Projections and Cartesian Products of Finite Sequences
+
+- **Module:** `MizarCCL/FINSEQ_2.lean` (index 79 in `mizarccl_translation_order.yaml`).
+- **Contents:** 146 theorems (`th1`–`th146`), 7 definitions (`idseq`, `constSeq` `i |-> a`, `isFinSequenceSetOf`, `isTupleOf`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#`, `starMapsTo` `*-->a`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations covering segment min/max arithmetic, finite sequence induction and lambda construction, function-composition and pointwise binary-operation lifting (`F.:(p,q)`, `F[;](a,p)`, `F[:](p,a)`), fixed-length tuple sets (`i-tuples_on D = Funcs(Seg i, D)`), many-sorted products `M#`, and `Shift` inclusion (`th146`).
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `FINSEQ_2`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
