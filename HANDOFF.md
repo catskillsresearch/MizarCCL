@@ -79,7 +79,7 @@ files, and not per-prefix Palomar kits along the way.
   `MizarCCL` (no Mathlib). Root `MizarCCL.lean` imports translated
   articles. First article: `TARSKI` (`MizarCCL/TARSKI.lean`), with
   `HIDDEN` defining `TarskiSet` (Aczel quotient; no `axiom`/`sorry`).
-  Next unused: `FRAENKEL` (sequential). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
+  Next unused: `CARD_1` (sequential). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
   `ORDINAL3`, `FINSET_1` / `FINSUB_1`, `WELLSET1`, and `PARTFUN2` are
   done, as are `MULTOP_1` / `FUNCT_4` / `FUNCT_3` / `SYSREL` /
   `FUNCOP_1`.
@@ -803,3 +803,15 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   in `docs/PALOMAR_EDITORIAL_AUDIT.md`; updated Palomar policy in
   `HANDOFF.md`, `.cursor/rules/handoff-discipline.mdc`, and `README.md`.
   Default during translation: `palomar_preflight.sh --mechanical-only`.
+
+### 2026-12-24 — Module format + FRAENKEL
+
+- Converted all Lean files in the repo to Lean 4 module-system format
+  (`module`, `public import`, `@[expose] public section`) on v4.33.0.
+- `MizarCCL/FRAENKEL.lean`: all 5 labeled theorems (`th1`–`th5`), the
+  unlabeled finite-`Funcs` theorem (`th6`) and registration
+  (`funcs_isFinite`), and all 28 schemes (`sch_Fraenkel59` through
+  `sch_FraenkelFin9`). No definitions or canceled slots in the source.
+- Root `MizarCCL.lean` imports `FRAENKEL`. Full `lake build` green,
+  zero `sorry` in `MizarCCL/`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_1`.

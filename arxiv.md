@@ -851,6 +851,23 @@ Representative axiom checks (`th1`, `FinSubFuncEx`, `def3`, `th16`,
 `th26`, `th30`, `def5`, `th53`, `th59`) are contained in
 `{propext, Classical.choice, Quot.sound}`. Next unused: `FRAENKEL`.
 
+## 39. Function domains and Fraenkel operator (`FRAENKEL`)
+
+Fraenkel set-comprehension inclusion and equality schemes, function
+domain restrictions and extensions in `Funcs(A, B)`, finiteness of
+Fraenkel images and function spaces, and finite-support choice schemes.
+
+| Mizar | Lean | Notes |
+| --- | --- | --- |
+| `FRAENKEL:1`–`5` | `th1`–`th5` | restriction agreement, `Funcs(A,B) ⊆ bool [:A,B:]`, partial-function embedding, extension, domain intersection |
+| `FRAENKEL:6` / registration | `th6` / `funcs_isFinite` | finiteness of `Funcs(A, B)` for finite `A`, `B` |
+| 28 schemes | `sch_Fraenkel59`–`sch_FraenkelFin9` | inclusion/equality, `RelevantArgs`, `FrSet0`–`FrSet2`, `Gen199`–`Gen499`, `FrEqua1`–`FrEqua2`, `FraenkelFin`, `CartFin`, `Finiteness`, `FinIm`, `ImFin`, `FunctChoice`, `FuncsChoice`, `FraenkelFin9` |
+
+**Complete?** Yes. Full `lake build` passes with zero `sorry`.
+Representative axiom checks (`th1`, `th4`, `th6`, `sch_Finiteness`,
+`sch_ImFin`, `sch_FunctChoice`, `sch_FraenkelFin9`) are contained in
+`{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_1`.
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -888,6 +905,7 @@ Representative axiom checks (`th1`, `FinSubFuncEx`, `def3`, `th16`,
 - [`MizarCCL/FINSUB_1.lean`](MizarCCL/FINSUB_1.lean) — Boolean domains
 - [`MizarCCL/PARTFUN2.lean`](MizarCCL/PARTFUN2.lean) — partial functions between domains
 - [`MizarCCL/ORDERS_1.lean`](MizarCCL/ORDERS_1.lean) — partially ordered sets
-- [`MizarCCL/SETWISEO.lean`](MizarCCL/SETWISEO.lean) — semilattice operations on finite subsets
+- [`MizarCCL/SETWISEO.lean`](MizarCCL/SETWISEO.lean)
+- [`MizarCCL/FRAENKEL.lean`](MizarCCL/FRAENKEL.lean) — function domains and Fraenkel operator — semilattice operations on finite subsets
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
