@@ -48,6 +48,7 @@ public import MizarCCL.ARYTM_2
 public import MizarCCL.ARYTM_1
 public import MizarCCL.NUMBERS
 public import MizarCCL.ARYTM_0
+public import MizarCCL.XCMPLX_0
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

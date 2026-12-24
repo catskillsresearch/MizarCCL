@@ -1021,3 +1021,7 @@ Translates `vendor/mml/numbers.miz` (index 46 in `mizarccl_translation_order.yam
 ### 50. `ARYTM_0` (`MizarCCL/ARYTM_0.lean`)
 
 Translates `vendor/mml/arytm_0.miz` (index 47 in `mizarccl_translation_order.yaml`): all 25 theorems (`th1`–`th25`, zero canceled slots), 5 definitions (`def1`–`def5`: real addition `add`, multiplication `mul`, additive inverse `opp`, multiplicative inverse `inv`, and complex constructor `mkComplex` `[*x,y*]`), and 3 lemmas (`lm1`–`lm3`). Establishes the field laws on `NUMBERS.REAL` and the decomposition of `NUMBERS.COMPLEX` into pairs of reals.
+
+### 51. `XCMPLX_0` (`MizarCCL/XCMPLX_0.lean`)
+
+Translates `vendor/mml/xcmplx_0.miz` (index 48 in `mizarccl_translation_order.yaml`): all 9 definitions (`def1`–`def9`: imaginary unit `i`, `isComplex`, `isZero`, `add`, `mul`, `neg`, `inv`, `sub`, `div`), 4 lemmas (`lm1`–`lm4`), and all cluster registrations (0 theorems, zero canceled slots). Constructs complex field arithmetic on `NUMBERS.COMPLEX` and proves its agreement with `ARYTM_0` on `NUMBERS.REAL`.
