@@ -69,6 +69,7 @@ public import MizarCCL.BINOP_2
 public import MizarCCL.XXREAL_1
 public import MizarCCL.CARD_2
 public import MizarCCL.XXREAL_2
+public import MizarCCL.XXREAL_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

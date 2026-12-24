@@ -1011,3 +1011,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/XXREAL_2.lean` and `public import MizarCCL.XXREAL_2` in `MizarCCL.lean`.
 - 96 theorems (`th1`–`th96`, 0 canceled), 12 definitions (`def1`–`def12`: `isMinorant`, `isMajorant`, `sup`, `inf`, `isLeftEnd`, `isRightEnd`, `isBoundedBelow`, `isBoundedAbove`, `isBounded`, `isRealBoundedBelow`, `isRealBoundedAbove`, `isRealBounded`), 1 scheme (`sch_FinInter`), 4 local lemmas (`lm1`–`lm3`, `lm5`), and all cluster registrations (including finite nonempty sets having left/right ends, bounded integer sets having left/right ends, real-bounded integer sets being finite, interval boundedness/sup/inf, and `max`/`min` of finite nonempty sets).
 - `lake build` passes with 0 errors and 0 warnings on `XXREAL_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `XXREAL_3` (index 69)
+- Added `MizarCCL/XXREAL_3.lean` and `public import MizarCCL.XXREAL_3` in `MizarCCL.lean`.
+- 105 theorems (`th1`–`th105`, 0 canceled), 6 definitions (`def1`–`def6`: extended real `≤`, `extAdd`, `extNeg`, `extSub`, `extMul`, `extInv`, plus `extDiv`), 27 local lemmas (`lm1`–`lm27`), and all cluster registrations (non-real positive/negative existence, sign/order/realness closures for `+`, `-`, `*`, `"`, `/`).
+- `lake build` passes with 0 errors and 0 warnings on `XXREAL_3`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

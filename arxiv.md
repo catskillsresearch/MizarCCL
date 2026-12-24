@@ -1104,3 +1104,7 @@ Translates `vendor/mml/card_2.miz` (index 67 of 368). Defines cardinal addition,
 ## 70. `XXREAL_2` — Extended Real Numbers: Bounds, Suprema, Infima, and Intervals (`MizarCCL/XXREAL_2.lean`)
 
 Translates `vendor/mml/xxreal_2.miz` (index 68 of 368). Defines minorants, majorants, supremum, infimum, left/right ends, and boundedness predicates (`def1`–`def12`), proves the finite-intersection scheme `sch_FinInter`, all 4 local lemmas (`lm1`–`lm3`, `lm5`), all cluster registrations (including finite nonempty sets having left/right ends, bounded integer sets having ends and real-bounded integer sets being finite), and all 96 theorems (`th1`–`th96`, 0 canceled).
+
+## 71. `XXREAL_3` — Basic Operations on Extended Real Numbers (`MizarCCL/XXREAL_3.lean`)
+
+Translates `vendor/mml/xxreal_3.miz` (index 69 of 368). Defines extended real addition, negation, subtraction, multiplication, inversion, and division (`def1`–`def6` and `extDiv`), proves all 27 local lemmas (`lm1`–`lm27`), all sign/realness/order cluster registrations, and all 105 theorems (`th1`–`th105`, 0 canceled).
