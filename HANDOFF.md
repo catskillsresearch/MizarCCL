@@ -881,3 +881,20 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Root `MizarCCL.lean` imports `PBOOLE`. Full `lake build` green,
   zero `sorry`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_3`.
+
+### 2026-12-24 — CARD_3
+
+- `MizarCCL/CARD_3.lean`: König's theorem and cardinal arithmetic
+  (`isCardinalYielding`, `Card`, `disjoin`, `Union`, `product`,
+  `pi`, `Sum`, `Product`, `sproduct`, `withCommonDomain`,
+  `DOM`, `productInv`, `isProductLike`, `isCountable`,
+  `isDenumerable`, `proj`, `down`).
+- All 106 noncanceled theorem slots (`th1`–`th72`, `th74`,
+  `th77`–`th109`; slots 73, 75–76 canceled in MML), definitions
+  `def1`–`def16` (+ `down`), lemmas `lm1`, `lm2`, `lmX`,
+  both schemes (`sch_CFLambda`, `sch_FuncSeparation`), and
+  registrations are represented. Includes König's theorem (`th41`)
+  and chain-union cardinality (`th45`–`th46`).
+- Root `MizarCCL.lean` imports `CARD_3`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_6`.

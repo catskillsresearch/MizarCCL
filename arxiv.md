@@ -935,6 +935,22 @@ in module-system format.
 Full `lake build` passes with zero `sorry` and axioms within
 `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_3`.
 
+## 44. König's theorem (`CARD_3`)
+
+`MizarCCL/CARD_3.lean` translates `vendor/mml/card_3.miz` (index 41)
+in module-system format.
+
+| Mizar item | Lean name | Summary |
+| --- | --- | --- |
+| `CARD_3:def 1`–`8` | `isCardinalYielding`, `Card`, `disjoin`, `Union`, `product`, `pi`, `Sum`, `Product` | Cardinal-valued functions, disjoint unions, Cartesian products, projections, cardinal sums and products |
+| `CARD_3:def 9`–`16` | `sproduct`, `withCommonDomain`, `DOM`, `productInv`, `isProductLike`, `isCountable`, `isDenumerable`, `proj`, `down` | Subproducts, inverse products, countability/denumerability, and coordinate projections |
+| `CARD_3:sch 1`–`2` | `sch_CFLambda`, `sch_FuncSeparation` | Cardinal-function lambda and functional separation schemes |
+| `CARD_3:1`–`109` | `th1`–`th72`, `th74`, `th77`–`th109` | All 106 noncanceled theorem slots (slots 73, 75–76 canceled), `lm1`, `lm2`, `lmX`, and registrations, including König's theorem (`th41`) and chain-union cardinality (`th45`–`th46`) |
+
+Full `lake build` passes with zero `sorry` and axioms within
+`{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_6`.
+
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -978,5 +994,6 @@ Full `lake build` passes with zero `sorry` and axioms within
 - [`MizarCCL/FUNCT_5.lean`](MizarCCL/FUNCT_5.lean) — currying and uncurrying
 - [`MizarCCL/CLASSES1.lean`](MizarCCL/CLASSES1.lean) — Tarski's classes and ranks
 - [`MizarCCL/PBOOLE.lean`](MizarCCL/PBOOLE.lean) — many-sorted sets
+- [`MizarCCL/CARD_3.lean`](MizarCCL/CARD_3.lean) — König's theorem
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
