@@ -1045,3 +1045,7 @@ Translates `vendor/mml/xreal_1.miz` (index 52 of 368). Proves all 237 theorems (
 ## 56. `AXIOMS` — Strong arithmetic of real numbers (`MizarCCL/AXIOMS.lean`)
 
 Translates `vendor/mml/axioms.miz` (index 53 of 368). Proves all 4 theorems (`th1`–`th4`, 0 canceled) and all 4 local lemmas (`lm1`–`lm4`): Dedekind completeness of `NUMBERS.REAL` (`th1`), closure of `ORDINAL1.omega` (`NAT`) under complex/real addition (`th2`), induction for subsets of `REAL` containing `0` and closed under `+ 1` (`th3`), and `k = { i ∈ NAT | i < k }` (`th4`).
+
+## 57. `REAL_1` — Basic Properties of Real Numbers (`MizarCCL/REAL_1.lean`)
+
+Translates `vendor/mml/real_1.miz` (index 54 of 368). Covers the mode `Real` (`Element of REAL`), both cluster registrations, all 10 arithmetic redefinitions returning `Real`, and theorem `th1` (`REAL+ = { r ∈ REAL | 0 ≤ r }`, 0 canceled).

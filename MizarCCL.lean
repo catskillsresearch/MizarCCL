@@ -54,6 +54,7 @@ public import MizarCCL.XREAL_0
 public import MizarCCL.XCMPLX_1
 public import MizarCCL.XREAL_1
 public import MizarCCL.AXIOMS
+public import MizarCCL.REAL_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
