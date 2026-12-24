@@ -1092,3 +1092,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/COMSEQ_2.lean` (~1,150 lines), wired into `MizarCCL.lean`.
 - Translated all 31 active theorems (`th1`–`th10`, `th12`, `th14`, `th16`, `th18`, `th20`, `th22`, `th24`, `th26`, `th28`, `th30`, `th32`–`th35`, `th37`–`th39`, `th41`–`th43`, `th45`; 14 canceled in MML), 6 definitions (`conj` / `def1`, redef `def2`, `isBounded` / `def3`, redef `def4`, `isConvergent` / `def5`, `lim` / `def6`), and all cluster registrations.
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `COMSEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### SEQ_2 (index 85) — COMPLETE
+- `MizarCCL/SEQ_2.lean` (~590 lines), wired into `MizarCCL.lean`.
+- Translated all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `SEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.

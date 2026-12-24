@@ -1174,3 +1174,6 @@ Translated `vendor/mml/eqrel_1.miz` into `MizarCCL/EQREL_1.lean`: all 70 numbere
 
 ### 86. `COMSEQ_2` (Convergent Complex Sequences, index 84)
 Translated `vendor/mml/comseq_2.miz` into `MizarCCL/COMSEQ_2.lean`: all 31 active theorems (`th1`–`th10`, `th12`, `th14`, `th16`, `th18`, `th20`, `th22`, `th24`, `th26`, `th28`, `th30`, `th32`–`th35`, `th37`–`th39`, `th41`–`th43`, `th45`; 14 canceled in MML), 6 definitions (`conj` / `def1`, redef `def2`, `isBounded` / `def3`, redef `def4`, `isConvergent` / `def5`, `lim` / `def6`), and all cluster registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 87. `SEQ_2` (Convergent Sequences and the Limits of Sequences, index 85)
+Translated `vendor/mml/seq_2.miz` into `MizarCCL/SEQ_2.lean`: all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
