@@ -63,6 +63,7 @@ public import MizarCCL.MEMBERED
 public import MizarCCL.VALUED_0
 public import MizarCCL.COMPLEX1
 public import MizarCCL.ABSVALUE
+public import MizarCCL.INT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -1080,3 +1080,7 @@ Translates `vendor/mml/complex1.miz` (index 61 of 368). Proves all 80 theorems (
 ## 64. `ABSVALUE` — Some Properties of Functions Modul and Signum (`MizarCCL/ABSVALUE.lean`)
 
 Translates `vendor/mml/absvalue.miz` (index 62 of 368). Proves all 29 theorems (`th1`–`th18`, `th20`–`th30`; 1 canceled slot `th19`), both definitions (`def1` piecewise real absolute value, `def2` signum function `sgn`), and cluster registrations including `sgn x -> integer`.
+
+## 65. `INT_2` — The Divisibility of Integers (`MizarCCL/INT_2.lean`)
+
+Translates `vendor/mml/int_2.miz` (index 63 of 368). Proves all 34 theorems (`th1`–`th34`, 0 canceled), all 4 definitions (`lcm`, `gcd` with Bézout's identity, `are_relative_prime`, `isPrime`), all 9 local lemmas, Euclid's lemma (`th25`), primality of 2 and compositeness of 4 (`th28`–`th29`), and existence of prime divisors (`th31`).
