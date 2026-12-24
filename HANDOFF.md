@@ -991,3 +991,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/NAT_D.lean` and `public import MizarCCL.NAT_D` in `MizarCCL.lean`.
 - 70 theorems (`th1`–`th70`, 0 canceled), 5 redefinitions (`def1`–`def5`: `k div l`, `k mod l`, `k divides l`, `k lcm n`, `k gcd n`) plus `NAT` type redefinitions (including `i -' j`), 2 local lemmas (`lm1`–`lm2`), and 2 schemes (`sch_Euklides`, `sch_INDI`).
 - `lake build` passes with 0 errors and 0 warnings on `NAT_D`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `BINOP_2` (index 65)
+- Added `MizarCCL/BINOP_2.lean` and `public import MizarCCL.BINOP_2` in `MizarCCL.lean`.
+- 10 theorems (`th1`–`th10`, 0 canceled), 24 definitions (`def1`–`def24`: unary/binary arithmetic operations on `COMPLEX`, `REAL`, `RAT`, `INT`, `NAT`), 22 schemes (`sch_FuncDefUniq`, `sch_BinOpDefuniq`, typed `*FuncDefUniq`/`*BinOpDefuniq`/`*Lambda2D`/`*LambdaD`), 12 local lemmas (`lm1`–`lm12`), and commutativity/associativity/`having_a_unity` cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `BINOP_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

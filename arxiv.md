@@ -1088,3 +1088,7 @@ Translates `vendor/mml/int_2.miz` (index 63 of 368). Proves all 34 theorems (`th
 ## 66. `NAT_D` — Divisibility of Natural Numbers (`MizarCCL/NAT_D.lean`)
 
 Translates `vendor/mml/nat_d.miz` (index 64 of 368). Proves all 70 theorems (`th1`–`th70`, 0 canceled), all 5 natural-number redefinitions (`div`, `mod`, `divides`, `lcm`, `gcd`) and `NAT` membership redefinitions (including `-'`), both local lemmas, and both schemes (`sch_Euklides` and `sch_INDI`).
+
+## 67. `BINOP_2` — Binary Operations on Numbers (`MizarCCL/BINOP_2.lean`)
+
+Translates `vendor/mml/binop_2.miz` (index 65 of 368). Proves all 10 theorems (`th1`–`th10`, 0 canceled), all 24 unary/binary operation definitions (`def1`–`def24`), all 22 uniqueness and existence schemes, all 12 unity lemmas (`lm1`–`lm12`), and commutativity, associativity, and `having_a_unity` registrations.
