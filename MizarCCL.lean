@@ -76,6 +76,7 @@ public import MizarCCL.QUIN_1
 public import MizarCCL.REALSET1
 public import MizarCCL.CLASSES2
 public import MizarCCL.ORDINAL4
+public import MizarCCL.FINSEQ_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
