@@ -1025,3 +1025,7 @@ Translates `vendor/mml/arytm_0.miz` (index 47 in `mizarccl_translation_order.yam
 ### 51. `XCMPLX_0` (`MizarCCL/XCMPLX_0.lean`)
 
 Translates `vendor/mml/xcmplx_0.miz` (index 48 in `mizarccl_translation_order.yaml`): all 9 definitions (`def1`–`def9`: imaginary unit `i`, `isComplex`, `isZero`, `add`, `mul`, `neg`, `inv`, `sub`, `div`), 4 lemmas (`lm1`–`lm4`), and all cluster registrations (0 theorems, zero canceled slots). Constructs complex field arithmetic on `NUMBERS.COMPLEX` and proves its agreement with `ARYTM_0` on `NUMBERS.REAL`.
+
+### 52. `XXREAL_0` (`MizarCCL/XXREAL_0.lean`)
+
+Translates `vendor/mml/xxreal_0.miz` (index 49 in `mizarccl_translation_order.yaml`): all 50 theorems (`th1`–`th50`, zero canceled slots), 11 definitions (`def1`–`def11`: `isExtReal`, `posInfty` `+infty`, `negInfty` `-infty`, `ExtREAL` redefinition, order `le`/`lt`, sign attributes `isPositive`/`isNegative`/`isZero`, `min`, `max`, and `IFGT`), 9 lemmas (`lm1`–`lm9`), and all cluster registrations. Establishes the total order and distributive lattice laws on `NUMBERS.ExtREAL`.
