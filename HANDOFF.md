@@ -946,3 +946,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Wired `public import MizarCCL.SQUARE_1` into `MizarCCL.lean`.
 - `lake build` passes with 0 errors and 0 warnings on `SQUARE_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `sch_RealContinuity`, `def2`, `th20`, `th40`, `th59` uses only `[propext, Classical.choice, Quot.sound]`.
 - Next in `mizarccl_translation_order.yaml`: `NAT_1` (index 56).
+
+### `NAT_1` (index 56)
+- Added `MizarCCL/NAT_1.lean` and `public import MizarCCL.NAT_1` in `MizarCCL.lean`.
+- 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`def1`: `min*`, `def2`: mode `sequence of X`, `def3`: shift `s ^\ k`), 1 local lemma (`lm1`), 18 schemes (`sch_Ind`, `sch_NatInd`, `sch_DefbyInd`, `sch_CompInd`, `sch_Min`, `sch_Max`, `sch_Regr`, `sch_Ind1`, `sch_CompInd1`, `sch_Indfrom1`, `sch_LambdaRecEx`, `sch_LambdaRecExD`, `sch_RecUn`, `sch_RecUnD`, `sch_LambdaRecUn`, `sch_LambdaRecUnD`, `sch_MinIndex`, `sch_MinPred`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `NAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

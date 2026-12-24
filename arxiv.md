@@ -1053,3 +1053,6 @@ Translates `vendor/mml/real_1.miz` (index 54 of 368). Covers the mode `Real` (`E
 ## 58. `SQUARE_1` — Some Properties of Real Numbers (`MizarCCL/SQUARE_1.lean`)
 
 Translates `vendor/mml/square_1.miz` (index 55 of 368). Covers scheme `sch_RealContinuity`, definitions `sq` (`def1`) and `sqrt` (`def2`, constructed via Dedekind continuity), all 9 local lemmas (`lm1`–`lm9`), all 59 theorems (`th1`–`th59`, 0 canceled), and all `min`/`max`/`sq`/`sqrt` registrations and redefinitions.
+
+### `NAT_1` (The Fundamental Properties of Natural Numbers, index 56)
+Formalized `vendor/mml/nat_1.miz` in `MizarCCL/NAT_1.lean`: all 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`min*`, `sequence of X`, and sequence shift `s ^\ k`), local lemma `lm1`, all 18 induction, well-ordering, recursion, and descent schemes, and all cluster registrations and redefinitions.
