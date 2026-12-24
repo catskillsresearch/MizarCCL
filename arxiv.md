@@ -1033,3 +1033,7 @@ Translates `vendor/mml/xxreal_0.miz` (index 49 in `mizarccl_translation_order.ya
 ### 53. `XREAL_0` (`MizarCCL/XREAL_0.lean`)
 
 Translates `vendor/mml/xreal_0.miz` (index 50 in `mizarccl_translation_order.yaml`): both definitions (`def1`: `isReal`; `def2`: truncated real difference `subPlus` `r -' s`), lemmas `lm1`–`lm20`, and all real-closure and sign-preservation cluster registrations (0 theorems, zero canceled slots). Establishes ordered-field monotonicity and sign rules on `NUMBERS.REAL`.
+
+## 54. `XCMPLX_1` — Complex Numbers — Basic Theorems (`MizarCCL/XCMPLX_1.lean`)
+
+Translates `vendor/mml/xcmplx_1.miz` (index 51 of 368). Proves all 235 theorems (`th1`–`th235`, 0 canceled) and all 19 lemmas (`lm1`–`lm19`) governing field arithmetic on `NUMBERS.COMPLEX`: associativity, cancellation, distributivity, subtraction and negation identities, division and fraction algebra (common denominators, compound fractions, cross-multiplication), reciprocals, zero-product cancellation, and small-numeral identities (`2`, `3`, `4`, `5` via `CARD_1`).

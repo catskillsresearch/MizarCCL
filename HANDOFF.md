@@ -916,3 +916,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **XXREAL_0** (index 49, `MizarCCL/XXREAL_0.lean`, 914 lines): All 50 theorems (`th1`–`th50`, zero canceled slots), 11 definitions (`def1`–`def11`: `isExtReal`, `posInfty`, `negInfty`, `ExtREAL` redefinition, `le`/`lt`, `isPositive`, `isNegative`, `isZero`, `min`, `max`, `IFGT`), 9 lemmas (`lm1`–`lm9`), and all cluster registrations. Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XREAL_0` (index 50).
 
 - **XREAL_0** (index 50, `MizarCCL/XREAL_0.lean`, 661 lines): Both definitions (`def1`: `isReal`; `def2`: `subPlus` `r -' s`), lemmas `lm1`–`lm20`, and all real-closure and sign-preservation cluster registrations (0 theorems, zero canceled slots). Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XCMPLX_1` (index 51).
+
+### XCMPLX_1 (2026-12-24)
+- Translated `MizarCCL/XCMPLX_1.lean` (index 51 of 368; 51/368 done): all 235 theorems (`th1`–`th235`, 0 canceled) and all 19 lemmas (`lm1`–`lm19`), plus small-numeral helpers (`two`–`five` via `CARD_1`).
+- Wired `public import MizarCCL.XCMPLX_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`, `th71`, `th182`, `th213`, `th235` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `XREAL_1` (index 52).
