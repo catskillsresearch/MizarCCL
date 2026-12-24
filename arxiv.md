@@ -1056,3 +1056,7 @@ Translates `vendor/mml/square_1.miz` (index 55 of 368). Covers scheme `sch_RealC
 
 ### `NAT_1` (The Fundamental Properties of Natural Numbers, index 56)
 Formalized `vendor/mml/nat_1.miz` in `MizarCCL/NAT_1.lean`: all 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`min*`, `sequence of X`, and sequence shift `s ^\ k`), local lemma `lm1`, all 18 induction, well-ordering, recursion, and descent schemes, and all cluster registrations and redefinitions.
+
+## 59. `INT_1` — Integers (`MizarCCL/INT_1.lean`)
+
+Translates `vendor/mml/int_1.miz` (index 57 of 368). Proves all 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), all 10 definitions (`def1`–`def10`: `INT` characterization, `isInteger`, `divides`, `are_congruent_mod`, `floor`, `ceil`, `frac`, `intDiv`, `intMod`), all 8 local lemmas (`lm1`–`lm8`, including the Archimedean property `lm8`), all 8 integer and finite induction/extremum schemes, and all cluster registrations and redefinitions.

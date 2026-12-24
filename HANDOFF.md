@@ -951,3 +951,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/NAT_1.lean` and `public import MizarCCL.NAT_1` in `MizarCCL.lean`.
 - 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`def1`: `min*`, `def2`: mode `sequence of X`, `def3`: shift `s ^\ k`), 1 local lemma (`lm1`), 18 schemes (`sch_Ind`, `sch_NatInd`, `sch_DefbyInd`, `sch_CompInd`, `sch_Min`, `sch_Max`, `sch_Regr`, `sch_Ind1`, `sch_CompInd1`, `sch_Indfrom1`, `sch_LambdaRecEx`, `sch_LambdaRecExD`, `sch_RecUn`, `sch_RecUnD`, `sch_LambdaRecUn`, `sch_LambdaRecUnD`, `sch_MinIndex`, `sch_MinPred`), plus all cluster registrations and redefinitions.
 - `lake build` passes with 0 errors and 0 warnings on `NAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `INT_1` (index 57)
+- Added `MizarCCL/INT_1.lean` and `public import MizarCCL.INT_1` in `MizarCCL.lean`.
+- 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), 10 definitions (`def1`: `INT` characterization; `def2`: `isInteger` / mode `Integer`; `def3`: `divides`; `def4`/`def5`: `are_congruent_mod`; `def6`: `floor`; `def7`: `ceil`; `def8`: `frac`; `def9`: `intDiv`; `def10`: `intMod`), 8 local lemmas (`lm1`–`lm8`), 8 schemes (`sch_SepInt`, `sch_IntIndUp`, `sch_IntIndDown`, `sch_IntIndFull`, `sch_IntMin`, `sch_IntMax`, `sch_FinInd`, `sch_FinInd2`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `INT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
