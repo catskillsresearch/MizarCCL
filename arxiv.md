@@ -1017,3 +1017,7 @@ Translates `vendor/mml/arytm_1.miz` (index 45 in `mizarccl_translation_order.yam
 ### 49. `NUMBERS` (`MizarCCL/NUMBERS.lean`)
 
 Translates `vendor/mml/numbers.miz` (index 46 in `mizarccl_translation_order.yaml`): all 33 theorems (`th1`–`th33`, zero canceled slots), 5 definitions (`def1`–`def5`: `REAL`, `COMPLEX`, `RAT`, `INT`, `ExtREAL`), 15 lemmas (`lm1`–`lm15`), redefinitions, and non-emptiness / infinitude registrations. Establishes the strict inclusion chain `NAT ⊂ INT ⊂ RAT ⊂ REAL ⊂ COMPLEX` (including irrationality of `√2` in `th2`) and `REAL ⊂ ExtREAL`.
+
+### 50. `ARYTM_0` (`MizarCCL/ARYTM_0.lean`)
+
+Translates `vendor/mml/arytm_0.miz` (index 47 in `mizarccl_translation_order.yaml`): all 25 theorems (`th1`–`th25`, zero canceled slots), 5 definitions (`def1`–`def5`: real addition `add`, multiplication `mul`, additive inverse `opp`, multiplicative inverse `inv`, and complex constructor `mkComplex` `[*x,y*]`), and 3 lemmas (`lm1`–`lm3`). Establishes the field laws on `NUMBERS.REAL` and the decomposition of `NUMBERS.COMPLEX` into pairs of reals.
