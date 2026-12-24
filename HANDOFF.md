@@ -986,3 +986,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/INT_2.lean` and `public import MizarCCL.INT_2` in `MizarCCL.lean`.
 - 34 theorems (`th1`–`th34`, 0 canceled), 4 definitions (`def1` `lcm`, `def2` `gcd` with Bézout's identity `gcd_bezout`, `def3` `are_relative_prime`, `def4` `isPrime`), redefinition `abs a -> Element of NAT`, 9 local lemmas (`lm1`–`lm9`), and cluster registrations (`-n -> non natural`, `prime for Nat`, `non zero non prime for Nat`).
 - `lake build` passes with 0 errors and 0 warnings on `INT_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `NAT_D` (index 64)
+- Added `MizarCCL/NAT_D.lean` and `public import MizarCCL.NAT_D` in `MizarCCL.lean`.
+- 70 theorems (`th1`–`th70`, 0 canceled), 5 redefinitions (`def1`–`def5`: `k div l`, `k mod l`, `k divides l`, `k lcm n`, `k gcd n`) plus `NAT` type redefinitions (including `i -' j`), 2 local lemmas (`lm1`–`lm2`), and 2 schemes (`sch_Euklides`, `sch_INDI`).
+- `lake build` passes with 0 errors and 0 warnings on `NAT_D`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
