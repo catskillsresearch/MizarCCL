@@ -1156,3 +1156,9 @@ Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise comple
 - **Module:** `MizarCCL/SEQ_1.lean` (index 80 in `mizarccl_translation_order.yaml`).
 - **Contents:** 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`), covering pointwise ring/field/absolute-value algebra on real sequences built over `VALUED_1`.
 - **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `SEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 83. `COMSEQ_1` — Complex Sequences and Basic Operations on Them
+
+- **Module:** `MizarCCL/COMSEQ_1.lean` (index 81 in `mizarccl_translation_order.yaml`).
+- **Contents:** 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), and 1 registration (`nonZero_complexSequence_exists`), covering pointwise ring/field/modulus algebra on complex sequences built over `VALUED_1` and `SEQ_1`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `COMSEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.

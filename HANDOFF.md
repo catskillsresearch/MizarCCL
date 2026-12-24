@@ -1072,3 +1072,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/SEQ_1.lean` (~840 lines), wired into `MizarCCL.lean`.
 - Coverage: 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`).
 - Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.SEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `COMSEQ_1` (index 81)
+- File: `MizarCCL/COMSEQ_1.lean` (~615 lines), wired into `MizarCCL.lean`.
+- Coverage: 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), 1 registration (`nonZero_complexSequence_exists`).
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.COMSEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
