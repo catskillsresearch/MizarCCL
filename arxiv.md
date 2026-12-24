@@ -1124,3 +1124,7 @@ Translates `vendor/mml/quin_1.miz` (index 72 of 368). Defines the quadratic disc
 ## 75. `REALSET1` — Group and Field Definitions (`MizarCCL/REALSET1.lean`)
 
 Translates `vendor/mml/realset1.miz` (index 73 of 368). Defines binary-operation-preserving subsets (`isPreserv`, `def1`), restricted binary operations `R||A` (`def2`), `is_Bin_Op_Preserv` (`def3`), `isPresv` (`def4`), `F|||A` (`def5`), `isDnT` (`def6`), and `F!(A, x)` (`def7`), proves all 3 cluster registrations, and proves all 8 theorems (`th1`–`th8`, 0 canceled).
+
+## 76. `CLASSES2` — Universal Classes (`MizarCCL/CLASSES2.lean`)
+
+Translates `vendor/mml/classes2.miz` (index 74 of 368). Defines `isUniversal` and `isUniverse` (`def1`), `FinSETS` (`def2`), `SETS` (`def3`), `UniverseClosure` (`def4`), and the transfinite hierarchy `UNIVERSE` (`def5`), proves all 7 local lemmas (`lm1`–`lm7`) and cluster registrations, and proves all 73 theorems (`th1`–`th73`, 0 canceled), including `On W = card W` (`th9`), `Rank (card W) = W` for universal classes (`th31`), `Rank ω` is Tarski and `FinSETS = Rank ω` unconditionally in ZFC (`th62`–`th64`), and `A ∈ B ↔ UNIVERSE A ∈ UNIVERSE B` (`th70`).

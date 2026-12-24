@@ -74,6 +74,7 @@ public import MizarCCL.MEMBER_1
 public import MizarCCL.SUPINF_1
 public import MizarCCL.QUIN_1
 public import MizarCCL.REALSET1
+public import MizarCCL.CLASSES2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

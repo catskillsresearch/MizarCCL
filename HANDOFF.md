@@ -1036,3 +1036,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/REALSET1.lean` and `public import MizarCCL.REALSET1` in `MizarCCL.lean`.
 - 8 theorems (`th1`–`th8`, 0 canceled), 7 definitions (`def1` `isPreserv`, `def2` `restrictBinOp` `R||A`, `def3` `is_Bin_Op_Preserv`, `def4` `isPresv`, `def5` `restrictPresv` `F|||A`, `def6` `isDnT`, `def7` `restrictDnT` `F!(A,x)`), and 3 cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `REALSET1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `CLASSES2` (index 74)
+- Added `MizarCCL/CLASSES2.lean` and `public import MizarCCL.CLASSES2` in `MizarCCL.lean`.
+- 73 theorems (`th1`–`th73`, 0 canceled), 5 definitions (`def1` `isUniversal` + mode `isUniverse`, `def2` `FinSETS`, `def3` `SETS`, `def4` `UniverseClosure`, `def5` `UNIVERSE`), 7 local lemmas (`lm1`–`lm7`), and all cluster registrations.
+- Follows `CLASSES1` axiom-free discipline (`hasTarskiClass` / `hasAllTarskiClasses` passed as explicit hypotheses where Grothendieck's universe axiom is needed; `hasTarskiClass ∅` and `FinSETS = Rank ω` proved unconditionally in ZFC).
+- `lake build` passes with 0 errors and 0 warnings on `CLASSES2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
