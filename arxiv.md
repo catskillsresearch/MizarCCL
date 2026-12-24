@@ -1116,3 +1116,7 @@ Translates `vendor/mml/member_1.miz` (index 70 of 368). Defines all 24 pointwise
 ## 73. `SUPINF_1` — Infimum and Supremum of the Set of Real Numbers (`MizarCCL/SUPINF_1.lean`)
 
 Translates `vendor/mml/supinf_1.miz` (index 71 of 368). Defines `SetMajorant`, `SetMinorant`, `SUP`, and `INF` (`def1`–`def4`) along with `isR_eal` and `isBoolDomain`, proves all 5 cluster registrations, and proves all 9 theorems (`th1`–`th9`, 0 canceled) including `sup X = inf SetMajorant(X)`, `inf X = sup SetMinorant(X)`, `sup (union F) = sup (SUP F)`, and `inf (union F) = inf (INF F)`.
+
+## 74. `QUIN_1` — Quadratic Inequalities (`MizarCCL/QUIN_1.lean`)
+
+Translates `vendor/mml/quin_1.miz` (index 72 of 368). Defines the quadratic discriminant `delta(a, b, c) = b^2 - 4 * a * c` (`def1`) with its complex/real cluster registrations (`delta_isComplex`, `delta_isReal`, `delta_REAL`), and proves all 27 theorems (`th1`–`th27`, 0 canceled): completing the square (`th1`), definite quadratics (`th2`–`th5`), discriminant bounds (`th6`–`th13`), quadratic roots and factorization (`th14`–`th16`, `th20`), and the full sign classification of quadratic inequalities for `delta = 0` and `delta > 0` (`th17`–`th19`, `th21`–`th27`).

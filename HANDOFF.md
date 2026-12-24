@@ -1026,3 +1026,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/SUPINF_1.lean` and `public import MizarCCL.SUPINF_1` in `MizarCCL.lean`.
 - 9 theorems (`th1`–`th9`, 0 canceled), 4 definitions (`def1` `SetMajorant`, `def2` `SetMinorant`, `def3` `SUP`, `def4` `INF`) plus modes `isR_eal` and `isBoolDomain`, and all 5 cluster registrations (non-emptiness of `SetMajorant`, `SetMinorant`, `SUP`, `INF`, and existence of `bool_DOMAIN`).
 - `lake build` passes with 0 errors and 0 warnings on `SUPINF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `QUIN_1` (index 72)
+- Added `MizarCCL/QUIN_1.lean` and `public import MizarCCL.QUIN_1` in `MizarCCL.lean`.
+- 27 theorems (`th1`–`th27`, 0 canceled), 1 definition (`def1` `delta(a, b, c) = b^2 - 4 * a * c`), and 3 cluster registrations / redefinition (`delta_isComplex`, `delta_isReal`, `delta_REAL`).
+- `lake build` passes with 0 errors and 0 warnings on `QUIN_1`; no `sorry`/`admit`/`axiom` anywhere outside `Challenge.lean`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
