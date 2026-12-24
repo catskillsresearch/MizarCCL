@@ -59,6 +59,7 @@ public import MizarCCL.SQUARE_1
 public import MizarCCL.NAT_1
 public import MizarCCL.INT_1
 public import MizarCCL.RAT_1
+public import MizarCCL.MEMBERED
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

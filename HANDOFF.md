@@ -961,3 +961,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/RAT_1.lean` and `public import MizarCCL.RAT_1` in `MizarCCL.lean`.
 - 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), 4 definitions (`def1`: `RAT` characterization; `def2`: `isRational` / mode `Rational`; `def3`: `denominator`; `def4`: `numerator`), 7 local lemmas (`lm1`–`lm7`), plus all cluster registrations (closure of `RAT` under `+`, `-`, `*`, `/`, unary `-`, `"`).
 - `lake build` passes with 0 errors and 0 warnings on `RAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `MEMBERED` (index 59)
+- Added `MizarCCL/MEMBERED.lean` and `public import MizarCCL.MEMBERED` in `MizarCCL.lean`.
+- 37 theorems (`th1`–`th37`, 0 canceled), 7 attribute definitions (`def1`–`def6` for `*-membered` and `isAddClosed`), 18 predicate redefinitions (`def7`–`def12` for `⊆`, plus `=` and `meets`), 6 separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), plus all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `MEMBERED`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

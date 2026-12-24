@@ -1064,3 +1064,7 @@ Translates `vendor/mml/int_1.miz` (index 57 of 368). Proves all 70 theorems (`th
 ## 60. `RAT_1` — Basic Properties of Rational Numbers (`MizarCCL/RAT_1.lean`)
 
 Translates `vendor/mml/rat_1.miz` (index 58 of 368). Proves all 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), all 4 definitions (`def1`–`def4`: `RAT` characterization, `isRational`, `denominator`, `numerator`), all 7 local lemmas (`lm1`–`lm7`), and all field-closure cluster registrations for `RAT`, including density of `RAT` in `REAL` (`th7`) and lowest-terms canonical representation (`th27`–`th45`).
+
+## 61. `MEMBERED` — On the Sets in Which All the Elements Are Numbers (`MizarCCL/MEMBERED.lean`)
+
+Translates `vendor/mml/membered.miz` (index 59 of 368). Proves all 37 theorems (`th1`–`th37`, 0 canceled), all 7 attribute definitions (`isComplexMembered`, `isExtRealMembered`, `isRealMembered`, `isRationalMembered`, `isIntegerMembered`, `isNaturalMembered`, `isAddClosed`), all 18 predicate redefinitions (`⊆`, `=`, `meets`), all 6 typed separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), and all cluster registrations for sets of numbers.
