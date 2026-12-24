@@ -82,6 +82,7 @@ public import MizarCCL.VALUED_1
 public import MizarCCL.FINSEQ_2
 public import MizarCCL.SEQ_1
 public import MizarCCL.COMSEQ_1
+public import MizarCCL.XBOOLEAN
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

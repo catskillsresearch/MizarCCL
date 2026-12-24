@@ -1162,3 +1162,9 @@ Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise comple
 - **Module:** `MizarCCL/COMSEQ_1.lean` (index 81 in `mizarccl_translation_order.yaml`).
 - **Contents:** 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), and 1 registration (`nonZero_complexSequence_exists`), covering pointwise ring/field/modulus algebra on complex sequences built over `VALUED_1` and `SEQ_1`.
 - **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `COMSEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 84. `XBOOLEAN` — On the Arithmetic of Boolean Values
+
+- **Module:** `MizarCCL/XBOOLEAN.lean` (index 82 in `mizarccl_translation_order.yaml`).
+- **Contents:** 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE`, `TRUE`, `isBoolean`, `bnot`, `band`, `bor`, `bimp`, `biff`, `bnand`, `bnor`, `bxor`, `bdiff`), and all cluster registrations for two-valued Boolean arithmetic over `{0, 1}`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `XBOOLEAN`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.

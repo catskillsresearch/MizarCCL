@@ -1077,3 +1077,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/COMSEQ_1.lean` (~615 lines), wired into `MizarCCL.lean`.
 - Coverage: 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), 1 registration (`nonZero_complexSequence_exists`).
 - Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.COMSEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `XBOOLEAN` (index 82)
+- File: `MizarCCL/XBOOLEAN.lean` (~1,080 lines), wired into `MizarCCL.lean`.
+- Coverage: 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE` `def1`, `TRUE` `def2`, `isBoolean` `def3`, `bnot` `def4`, `band` `def5`, `bor` `def6`, `bimp` `def7`, `biff` `def8`, `bnand` `def9`, `bnor` `def10`, `bxor` `def11`, `bdiff` `def12`), and all cluster registrations.
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.XBOOLEAN`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
