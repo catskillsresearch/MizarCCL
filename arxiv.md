@@ -920,6 +920,21 @@ in module-system format.
 Full `lake build` passes with zero `sorry` and axioms within
 `{propext, Classical.choice, Quot.sound}`. Next unused: `PBOOLE`.
 
+## 43. Many-sorted sets (`PBOOLE`)
+
+`MizarCCL/PBOOLE.lean` translates `vendor/mml/pboole.miz` (index 40)
+in module-system format.
+
+| Mizar item | Lean name | Summary |
+| --- | --- | --- |
+| `PBOOLE:def 1`–`11` | `msMem`, `msSub`, `msEmpty`, `msUnion`, `msInter`, `msDiff`, `msOverlaps`, `msMisses`, `msSymDiff`, `msSubMem` | Pointwise Boolean algebra on `ManySortedSet of I` |
+| `PBOOLE:def 12`–`20` | `isManySortedFunction`, `isComponent`, `isElementOf`, `isManySortedFunctionOf`, `msProd`, `msFuncs`, `isManySortedSubset`, `msComp`, `msImage` | Many-sorted functions, products, function spaces, composition, and image |
+| `PBOOLE:sch 1`–`6` | `sch_KuratowskiFunction`, `sch_PSeparation`, `sch_MSSEx`, `sch_MSSLambda`, `sch_LambdaDMS`, `sch_MSSExD` | All 6 many-sorted schemes |
+| `PBOOLE:1`–`146` | `th1`–`th146` | All 146 theorem slots, `lm1`, registrations, and redefinitions |
+
+Full `lake build` passes with zero `sorry` and axioms within
+`{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_3`.
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -962,5 +977,6 @@ Full `lake build` passes with zero `sorry` and axioms within
 - [`MizarCCL/CARD_1.lean`](MizarCCL/CARD_1.lean) — cardinal numbers
 - [`MizarCCL/FUNCT_5.lean`](MizarCCL/FUNCT_5.lean) — currying and uncurrying
 - [`MizarCCL/CLASSES1.lean`](MizarCCL/CLASSES1.lean) — Tarski's classes and ranks
+- [`MizarCCL/PBOOLE.lean`](MizarCCL/PBOOLE.lean) — many-sorted sets
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs

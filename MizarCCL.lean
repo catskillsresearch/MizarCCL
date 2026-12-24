@@ -40,6 +40,7 @@ public import MizarCCL.FRAENKEL
 public import MizarCCL.CARD_1
 public import MizarCCL.FUNCT_5
 public import MizarCCL.CLASSES1
+public import MizarCCL.PBOOLE
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

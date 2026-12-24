@@ -863,3 +863,21 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Root `MizarCCL.lean` imports `CLASSES1`. Full `lake build` green,
   zero `sorry`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `PBOOLE`.
+
+### 2026-12-24 — PBOOLE
+
+- `MizarCCL/PBOOLE.lean`: many-sorted sets (`isManySortedSet`),
+  pointwise membership/inclusion (`msMem`, `msSub`, `msSubMem`),
+  pointwise empty set (`msEmpty`), pointwise Boolean operations
+  (`msUnion`, `msInter`, `msDiff`, `msSymDiff`), `msOverlaps`,
+  `msMisses`, `msMeets`, `isManySortedFunction`, `isComponent`,
+  `isElementOf`, `isManySortedFunctionOf`, `msProd`, `msFuncs`,
+  `isManySortedSubset`, `msComp` (`**`), and `msImage` (`F.:.:A`).
+- All 146 theorem slots (`th1`–`th146`), definitions `def1`–`def20`,
+  lemma `lm1`, all 6 schemes (`sch_KuratowskiFunction`,
+  `sch_PSeparation`, `sch_MSSEx`, `sch_MSSLambda`, `sch_LambdaDMS`,
+  `sch_MSSExD`), registrations, and redefinitions are represented; no
+  canceled slots.
+- Root `MizarCCL.lean` imports `PBOOLE`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_3`.
