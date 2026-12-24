@@ -1052,3 +1052,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/FINSEQ_1.lean` and `public import MizarCCL.FINSEQ_1` in `MizarCCL.lean`.
 - 90 theorems (`th1`–`th90`, 0 canceled), definitions `Seg` (`def1`), `isFinSequenceLike` (`def2`), `isFinSequence`, `len` (`def3`), `isFinSequenceOf` (`def4`), `singletonSeq` `<*x*>` (`def5`/`def8`), `emptySeq` `<*>D` (`def6`), `concat` `p ^ q` (`def7`), `pairSeq` `<*x,y*>` (`def9`), `tripleSeq` `<*x,y,z*>` (`def10`), `finSeqs` `D*` (`def11`), `isFinSubsequenceLike` (`def12`), `isFinSubsequence`, `Sgm` (`def13`), `Seq` (`def14`), `cut` `p | m` (`def15`), `transClosure` `R[*]` (`def16`), `isFinSequenceMembered` (`def18`), 6 schemes (`sch_SeqEx`, `sch_SeqLambda`, `sch_IndSeq`, `sch_SepSeq`, `sch_SeqDEx`, `sch_FinSegRng`), and all cluster registrations.
 - `lake build` passes with 0 errors and 0 warnings on `FINSEQ_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `RECDEF_1` (index 77)
+- Added `MizarCCL/RECDEF_1.lean` and `public import MizarCCL.RECDEF_1` in `MizarCCL.lean`.
+- 0 theorems, 1 lemma (`lm1`), 1 redefinition (`redef_naturalValued_apply`), and all 18 schemes (`sch_RecEx`, `sch_RecExD`, `sch_FinRecEx`, `sch_FinRecExD`, `sch_SeqBinOpEx`, `sch_LambdaSeqBinOpEx`, `sch_FinRecUn`, `sch_FinRecUnD`, `sch_SeqBinOpUn`, `sch_LambdaSeqBinOpUn`, `sch_DefRec`, `sch_LambdaDefRec`, `sch_DefRecD`, `sch_LambdaDefRecD`, `sch_SeqBinOpDef`, `sch_LambdaSeqBinOpDef`, `sch_SeqExD`, `sch_FinRecExD2`).
+- `lake build` passes with 0 errors and 0 warnings on `RECDEF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

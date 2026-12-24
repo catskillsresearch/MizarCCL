@@ -1136,3 +1136,7 @@ Translates `vendor/mml/ordinal4.miz` (index 75 of 368). Defines transfinite sequ
 ## 78. `FINSEQ_1` — Segments of Natural Numbers and Finite Sequences (`MizarCCL/FINSEQ_1.lean`)
 
 Translates `vendor/mml/finseq_1.miz` (index 76 of 368). Defines initial natural-number segments `Seg n` (`def1`), finite sequences `isFinSequence` (`def2`), length `len` (`def3`), typed sequences `isFinSequenceOf` (`def4`), `<*x*>` (`def5`/`def8`), `<*>D` (`def6`), concatenation `p ^ q` (`def7`), `<*x,y*>` (`def9`), `<*x,y,z*>` (`def10`), Kleene star `D*` (`def11`), finite subsequences (`def12`), canonical enumeration `Sgm X` (`def13`) and compaction `Seq p9` (`def14`), prefix restriction `p | m` (`def15`), reflexive-transitive closure `R[*]` (`def16`), and `isFinSequenceMembered` (`def18`), proves all 6 schemes (`sch_SeqEx`, `sch_SeqLambda`, `sch_IndSeq`, `sch_SepSeq`, `sch_SeqDEx`, `sch_FinSegRng`) and all cluster registrations, and proves all 90 theorems (`th1`–`th90`, 0 canceled).
+
+## 79. `RECDEF_1` — Recursive Definitions (`MizarCCL/RECDEF_1.lean`)
+
+Translates `vendor/mml/recdef_1.miz` (index 77 of 368). Provides `lm1`, the natural-valued function redefinition `redef_naturalValued_apply`, and all 18 recursion schemes on `NAT` and finite sequences (`RecEx`, `RecExD`, `FinRecEx`, `FinRecExD`, `SeqBinOpEx`, `LambdaSeqBinOpEx`, `FinRecUn`, `FinRecUnD`, `SeqBinOpUn`, `LambdaSeqBinOpUn`, `DefRec`, `LambdaDefRec`, `DefRecD`, `LambdaDefRecD`, `SeqBinOpDef`, `LambdaSeqBinOpDef`, `SeqExD`, `FinRecExD2`).
