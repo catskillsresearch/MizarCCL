@@ -1001,3 +1001,7 @@ Full `lake build` passes with zero `sorry` and axioms within
 ### 45. `FUNCT_6` (`MizarCCL/FUNCT_6.lean`)
 
 Translates `vendor/mml/funct_6.miz` (index 42 in `mizarccl_translation_order.yaml`): all 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Covers pointwise domains/ranges and intersection of function families, Cartesian products of function families (`prodFun`), Frege's higher-order function combinator (`Frege`), left/right composition maps (`FuncsL`, `FuncsR`), and argument-commutation (`commute`) on curried function spaces.
+
+### 46. `ARYTM_3` (`MizarCCL/ARYTM_3.lean`)
+
+Translates `vendor/mml/arytm_3.miz` (index 43 in `mizarccl_translation_order.yaml`): all 95 theorems (`th1`–`th95`, zero canceled slots), 13 definitions (`def1`–`def13`: `one`, `areRelativePrime`, `divides`, `lcm`, `hcf`, `RED`, `RATplus`, `numerator`, `denominator`, `quotient`, `add`, `mul`, `le` / `lt`), 5 lemmas (`lm1`–`lm5`), scheme `sch_DisNat`, registrations, and redefinitions. Constructs the non-negative rationals `RAT+` on `TarskiSet` from natural ordinals, lowest-terms fractions, addition, multiplication, and order.

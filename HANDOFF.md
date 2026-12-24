@@ -900,3 +900,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_6`.
 
 - **FUNCT_6** (index 42, `MizarCCL/FUNCT_6.lean`, 1,703 lines): All 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Full `lake build` passes with zero warnings and zero `sorry`. Next article: `ARYTM_3` (index 43).
+
+- **ARYTM_3** (index 43, `MizarCCL/ARYTM_3.lean`, 2474 lines): All 95 theorems (`th1`–`th95`, zero canceled slots), 13 definitions (`def1`–`def13`: `one`, `areRelativePrime`, `divides`, `lcm`, `hcf`, `RED`, `RATplus`, `numerator`, `denominator`, `quotient`, `add`, `mul`, `le` / `lt`), 5 lemmas (`lm1`–`lm5`), scheme `sch_DisNat`, registrations, and redefinitions. Full `lake build` passes with zero warnings, zero `sorry`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `ARYTM_2` (index 44).
