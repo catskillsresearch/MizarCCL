@@ -87,6 +87,7 @@ public import MizarCCL.EQREL_1
 public import MizarCCL.COMSEQ_2
 public import MizarCCL.SEQ_2
 public import MizarCCL.FINSEQOP
+public import MizarCCL.FINSEQ_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

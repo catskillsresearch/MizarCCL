@@ -1098,3 +1098,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Translated all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations.
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `SEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
 - `MizarCCL/FINSEQOP.lean` — `FINSEQOP` (index 86): 89 theorems (`th1`–`th89`, 0 canceled), 4 definitions (`isInverseOpWrt` `def1`, `isHavingAnInverseOp` `def2`, `theInverseOpWrt` `def3`, `binComp` `def4`); full `lake build` green (0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`.
+
+### FINSEQ_3 (index 87) — COMPLETE
+- `MizarCCL/FINSEQ_3.lean` (~2,830 lines), wired into `MizarCCL.lean`.
+- Translated all 150 active numbered theorems (`th1`–`th152`, with `th27`–`th28` canceled in MML) and all 4 definitions (`subseqDiff` `p - A` / `def1`, `Del` / `def2`, `ExtendRel` / `def3`, `isRepresentativesFS` / `def4`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `FINSEQ_3`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
