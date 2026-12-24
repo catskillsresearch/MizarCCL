@@ -1057,3 +1057,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/RECDEF_1.lean` and `public import MizarCCL.RECDEF_1` in `MizarCCL.lean`.
 - 0 theorems, 1 lemma (`lm1`), 1 redefinition (`redef_naturalValued_apply`), and all 18 schemes (`sch_RecEx`, `sch_RecExD`, `sch_FinRecEx`, `sch_FinRecExD`, `sch_SeqBinOpEx`, `sch_LambdaSeqBinOpEx`, `sch_FinRecUn`, `sch_FinRecUnD`, `sch_SeqBinOpUn`, `sch_LambdaSeqBinOpUn`, `sch_DefRec`, `sch_LambdaDefRec`, `sch_DefRecD`, `sch_LambdaDefRecD`, `sch_SeqBinOpDef`, `sch_LambdaSeqBinOpDef`, `sch_SeqExD`, `sch_FinRecExD2`).
 - `lake build` passes with 0 errors and 0 warnings on `RECDEF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `VALUED_1` (index 78)
+- Added `MizarCCL/VALUED_1.lean` and `public import MizarCCL.VALUED_1` in `MizarCCL.lean`.
+- 39 theorems (`th1`–`th39`, 0 canceled), all 15 definitions (`fadd` `def1`, `sadd` `def2`, `fsubr` `def3`, `fmul` `def4`, `smul` `def5`, `fneg` `def6`, `finv` `def7`, `fsq` `def8`, `fsub` `def9`, `fdiv` `def10`, `fabs` `def11`, `Shift` `def12`, `LastLoc` `def13`, `CutLastLoc` `def14`, `FirstLoc` `def15`), and all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `VALUED_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

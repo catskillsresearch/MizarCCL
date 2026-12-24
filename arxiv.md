@@ -1140,3 +1140,7 @@ Translates `vendor/mml/finseq_1.miz` (index 76 of 368). Defines initial natural-
 ## 79. `RECDEF_1` — Recursive Definitions (`MizarCCL/RECDEF_1.lean`)
 
 Translates `vendor/mml/recdef_1.miz` (index 77 of 368). Provides `lm1`, the natural-valued function redefinition `redef_naturalValued_apply`, and all 18 recursion schemes on `NAT` and finite sequences (`RecEx`, `RecExD`, `FinRecEx`, `FinRecExD`, `SeqBinOpEx`, `LambdaSeqBinOpEx`, `FinRecUn`, `FinRecUnD`, `SeqBinOpUn`, `LambdaSeqBinOpUn`, `DefRec`, `LambdaDefRec`, `DefRecD`, `LambdaDefRecD`, `SeqBinOpDef`, `LambdaSeqBinOpDef`, `SeqExD`, `FinRecExD2`).
+
+## 80. `VALUED_1` — Properties of Number-Valued Functions (`MizarCCL/VALUED_1.lean`)
+
+Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise complex/real/rational/integer/natural function arithmetic (`fadd`, `sadd`, `fsubr`, `fmul`, `smul`, `fneg`, `finv`, `fsq`, `fsub`, `fdiv`, `fabs`), `Shift(p, k)`, and finite `NAT`-defined function location operators (`LastLoc`, `CutLastLoc`, `FirstLoc`), proves all 39 theorems (`th1`–`th39`, 0 canceled), and provides all cluster registrations.

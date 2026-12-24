@@ -78,6 +78,7 @@ public import MizarCCL.CLASSES2
 public import MizarCCL.ORDINAL4
 public import MizarCCL.FINSEQ_1
 public import MizarCCL.RECDEF_1
+public import MizarCCL.VALUED_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
