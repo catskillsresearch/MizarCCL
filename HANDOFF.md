@@ -1031,3 +1031,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Added `MizarCCL/QUIN_1.lean` and `public import MizarCCL.QUIN_1` in `MizarCCL.lean`.
 - 27 theorems (`th1`–`th27`, 0 canceled), 1 definition (`def1` `delta(a, b, c) = b^2 - 4 * a * c`), and 3 cluster registrations / redefinition (`delta_isComplex`, `delta_isReal`, `delta_REAL`).
 - `lake build` passes with 0 errors and 0 warnings on `QUIN_1`; no `sorry`/`admit`/`axiom` anywhere outside `Challenge.lean`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `REALSET1` (index 73)
+- Added `MizarCCL/REALSET1.lean` and `public import MizarCCL.REALSET1` in `MizarCCL.lean`.
+- 8 theorems (`th1`–`th8`, 0 canceled), 7 definitions (`def1` `isPreserv`, `def2` `restrictBinOp` `R||A`, `def3` `is_Bin_Op_Preserv`, `def4` `isPresv`, `def5` `restrictPresv` `F|||A`, `def6` `isDnT`, `def7` `restrictDnT` `F!(A,x)`), and 3 cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `REALSET1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

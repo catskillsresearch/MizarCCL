@@ -1120,3 +1120,7 @@ Translates `vendor/mml/supinf_1.miz` (index 71 of 368). Defines `SetMajorant`, `
 ## 74. `QUIN_1` — Quadratic Inequalities (`MizarCCL/QUIN_1.lean`)
 
 Translates `vendor/mml/quin_1.miz` (index 72 of 368). Defines the quadratic discriminant `delta(a, b, c) = b^2 - 4 * a * c` (`def1`) with its complex/real cluster registrations (`delta_isComplex`, `delta_isReal`, `delta_REAL`), and proves all 27 theorems (`th1`–`th27`, 0 canceled): completing the square (`th1`), definite quadratics (`th2`–`th5`), discriminant bounds (`th6`–`th13`), quadratic roots and factorization (`th14`–`th16`, `th20`), and the full sign classification of quadratic inequalities for `delta = 0` and `delta > 0` (`th17`–`th19`, `th21`–`th27`).
+
+## 75. `REALSET1` — Group and Field Definitions (`MizarCCL/REALSET1.lean`)
+
+Translates `vendor/mml/realset1.miz` (index 73 of 368). Defines binary-operation-preserving subsets (`isPreserv`, `def1`), restricted binary operations `R||A` (`def2`), `is_Bin_Op_Preserv` (`def3`), `isPresv` (`def4`), `F|||A` (`def5`), `isDnT` (`def6`), and `F!(A, x)` (`def7`), proves all 3 cluster registrations, and proves all 8 theorems (`th1`–`th8`, 0 canceled).
