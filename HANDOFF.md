@@ -79,7 +79,7 @@ files, and not per-prefix Palomar kits along the way.
   `MizarCCL` (no Mathlib). Root `MizarCCL.lean` imports translated
   articles. First article: `TARSKI` (`MizarCCL/TARSKI.lean`), with
   `HIDDEN` defining `TarskiSet` (Aczel quotient; no `axiom`/`sorry`).
-  Next unused: `FUNCT_5` (sequential). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
+  Next unused: `CLASSES1` (sequential; `PARTFUN2` at index 38 is already done). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
   `ORDINAL3`, `FINSET_1` / `FINSUB_1`, `WELLSET1`, and `PARTFUN2` are
   done, as are `MULTOP_1` / `FUNCT_4` / `FUNCT_3` / `SYSREL` /
   `FUNCOP_1`.
@@ -831,3 +831,17 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Root `MizarCCL.lean` imports `CARD_1`. Full `lake build` green,
   zero `sorry`, representative axiom audits within
   `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_5`.
+
+### 2026-12-24 — FUNCT_5
+
+- `MizarCCL/FUNCT_5.lean`: currying and uncurrying (`curry`, `uncurry`,
+  `curry'`, `uncurry'`), scheme `sch_LambdaFS`, function-space
+  equipotence/cardinality (`th57`–`th65`), nullary/unary/binary
+  operations on `1` (`op0`, `op1`, `op2`, `th66`–`th72`).
+- All 66 noncanceled theorem slots (`th1`, `th8`–`th72`; slots 2–7
+  are `canceled 6;`), definitions `def1`–`def6`, scheme `sch_LambdaFS`,
+  and redefinitions are represented.
+- Root `MizarCCL.lean` imports `FUNCT_5`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CLASSES1`
+  (since `PARTFUN2` at index 38 is already done).

@@ -888,6 +888,21 @@ Representative axiom checks (`th1`, `th10`, `th14`, `th21`,
 `th46`, `th62`, `th66`, `sch_CardinalInd`) are contained in
 `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_5`.
 
+## 41. Currying and uncurrying (`FUNCT_5`)
+
+`MizarCCL/FUNCT_5.lean` translates `vendor/mml/funct_5.miz` (index 37)
+in module-system format.
+
+| Mizar item | Lean name | Summary |
+| --- | --- | --- |
+| `FUNCT_5:sch 1` | `sch_LambdaFS` | Function-valued lambda scheme over a domain |
+| `FUNCT_5:def 1`–`4` | `curry`, `uncurry`, `curry'`, `uncurry'` | Currying, uncurrying, and swapped variants |
+| `FUNCT_5:def 5`–`6` | `op0`, `op1`, `op2` | Operations on the one-element set `1` |
+| `FUNCT_5:1`, `8`–`72` | `th1`, `th8`–`th72` | All 66 noncanceled theorem slots (slots 2–7 are `canceled 6;`) |
+
+Full `lake build` passes with zero `sorry` and axioms within
+`{propext, Classical.choice, Quot.sound}`. Next unused: `CLASSES1`.
+
 ## Lean Code
 
 - [`MizarCCL/HIDDEN.lean`](MizarCCL/HIDDEN.lean) — `TarskiSet` and `∈`
@@ -925,8 +940,9 @@ Representative axiom checks (`th1`, `th10`, `th14`, `th21`,
 - [`MizarCCL/FINSUB_1.lean`](MizarCCL/FINSUB_1.lean) — Boolean domains
 - [`MizarCCL/PARTFUN2.lean`](MizarCCL/PARTFUN2.lean) — partial functions between domains
 - [`MizarCCL/ORDERS_1.lean`](MizarCCL/ORDERS_1.lean) — partially ordered sets
-- [`MizarCCL/SETWISEO.lean`](MizarCCL/SETWISEO.lean)
+- [`MizarCCL/SETWISEO.lean`](MizarCCL/SETWISEO.lean) — semilattice operations on finite subsets
 - [`MizarCCL/FRAENKEL.lean`](MizarCCL/FRAENKEL.lean) — function domains and Fraenkel operator
-- [`MizarCCL/CARD_1.lean`](MizarCCL/CARD_1.lean) — cardinal numbers — semilattice operations on finite subsets
+- [`MizarCCL/CARD_1.lean`](MizarCCL/CARD_1.lean) — cardinal numbers
+- [`MizarCCL/FUNCT_5.lean`](MizarCCL/FUNCT_5.lean) — currying and uncurrying
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
