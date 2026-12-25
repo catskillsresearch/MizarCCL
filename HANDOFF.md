@@ -1695,3 +1695,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Source**: `vendor/mml/real_lat.miz` (634 lines).
 - **Coverage**: 6 definitions (`minreal`, `maxreal`, `Real_Lattice`, `maxfuncreal`, `minfuncreal`, `RealFunc_Lattice`), cluster registrations (`Real_Lattice_isDistributiveLattice`, `RealFunc_Lattice_isLattice`), and all **28/28 theorems** (`th1`–`th28`).
 - **Verification**: Full `lake build` green with 0 warnings, `grep` clean for `sorry`/`admit`/`axiom`, `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### CAT_2 (index 177) — `MizarCCL/CAT_2.lean`
+- **Source**: `vendor/mml/cat_2.miz` (2,179 lines).
+- **Coverage**: 12 definitions (`constFunctor`, `Funct`, `isFunctorDomain`, `isSubcategory`, `incl`, `isFullSubcategory`, `fullSubcatMorphs`, `prodCat`, `curriedL`, `curriedR`, `pr1Cat`, `pr2Cat`), functor/category registrations (`constFunctor_isFunctor`, `prodCat_isCategory`, `pr1Cat_isFunctor`, `pr2Cat_isFunctor`, `complex_isFunctor`, `productFunc_isFunctor`), and all **41/41 non-canceled theorems** (`th5`–`th23`, `th25`, `th27`–`th41`, `th44`–`th45`, `th47`–`th48`, `th50`).
+- **Verification**: Full `lake build` green with 0 warnings, `grep` clean for `sorry`/`admit`/`axiom`, `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

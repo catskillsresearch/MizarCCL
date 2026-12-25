@@ -1558,3 +1558,5 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 - **`METRIC_1` (index 175)**: Metric spaces — `MetrStruct`, `dist`, `DiscreteSpace`, `RealSpace`, `Ball`/`cl_Ball`/`Sphere`, pseudo-/semi-/non-symmetric-/ultrametric spaces, `ZeroSpace`, betweenness, and metric segments (1 structure, 32 definitions, 34/34 theorems, 0 warnings).
 
 - **`REAL_LAT` (index 176)**: The lattice of real numbers `Real_Lattice` and the lattice of real-valued functions `RealFunc_Lattice A` as distributive lattices (`D_Lattice`) (6 definitions, 28/28 theorems, 0 warnings).
+
+- **`CAT_2` (index 177)**: Subcategories, full subcategories, product categories `[:C, D:]`, curried bifunctors `S ?- c` / `S -? c'`, bifunctor construction (`th40`–`th41`), projection functors, paired functors `<:T, T':>`, and product functors `[:T, T':]` (12 definitions, 41/41 non-canceled theorems, 0 warnings).
