@@ -1274,3 +1274,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/SCHEME1.lean` (1,042 lines), imported in `MizarCCL.lean`.
 - **Coverage**: 4 theorems (`th1`–`th4`, 0 canceled), 0 definitions, 0 redefinitions, 0 registrations, 22 schemes (`sch1_ExRealSubseq`, `sch2_ExRealSeq2`–`sch5_ExRealSeq5`, `sch6_PartFuncExD2`–`sch18_PartFuncExCS3`, `sch19_ExFuncD3`–`sch22_FuncExCD3`).
 - **Verification**: Full `lake build` green (118 jobs, 0 errors, 0 warnings on `SCHEME1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### ABIAN (index 111)
+- **File**: `MizarCCL/ABIAN.lean` (1,175 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 12 theorems (`th1`–`th12`, 0 canceled), 5 definitions (`isEven`/`isOdd`, `isAFixpointOf`, `withFixpoint`/`withoutFixpoints`, `isCovering`, `eqRel`/`=_f`), 3 redefinitions (`def2`, `iter_isFunctionOf`, `def4`), 21 registration clusters (even/odd arithmetic clusters, covering subset-family, `empty-membered -> trivial`, non-empty function, `bool X -> with_non-empty_element`, `odd -> non zero`), 0 schemes.
+- **Verification**: Full `lake build` green (119 jobs, 0 errors, 0 warnings on `ABIAN`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
