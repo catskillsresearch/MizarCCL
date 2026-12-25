@@ -1284,3 +1284,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/POWER.lean` (1,488 lines), imported in `MizarCCL.lean`.
 - **Coverage**: 64 theorems (`th1`–`th64`, 0 canceled), 4 definitions (`nRoot`, `toPower`, `log`, `number_e`), 4 redefinitions (`Real` coherence), 1 registration (identification `a to_power n = a |^ n`), 0 schemes.
 - **Verification**: Full `lake build` green (120 jobs, 0 errors, 0 warnings on `POWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### SERIES_1 (index 113)
+- **File**: `MizarCCL/SERIES_1.lean` (2,157 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 42 theorems (`th1`–`th42`, 0 canceled), 6 definitions (`PartialSums`, `isSummable`, `Sum`, `isAbsolutelySummable`, `SumN`, `SumNM`), 3 redefinitions (`add_isSequence`, `PartialSums_isRealSequence`, `nat_toPower_mem_NAT`), 3 registrations (`PartialSums_isRealValued`, `nat_toPower_isNatural`, `absolutelySummable_isSummable`), 0 schemes.
+- **Verification**: Full `lake build` green (121 jobs, 0 errors, 0 warnings on `SERIES_1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
