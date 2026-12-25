@@ -1655,3 +1655,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Translated**: 1 structure (`MidStr`), 18 definitions (`mid`, `Example`, `isMidSpLike`, `isMidSp`, `cong`, `bvEq`, `equivClass`, `isVector`, `ID`, `vecAdd`, `vect`, `vecNeg`, `setvect`, `setvectAdd`, `addvect`, `complvect`, `zerovect`, `vectgroup`), and all 56/56 theorems (`th1`–`th56`).
 - **Key results**: Midpoint-algebra axioms and cancellation laws (`th1`–`th9`), congruence relation `@@` on pairs (`th10`–`th18`), bound-vector equivalence `##` (`th19`–`th24`), free vectors `p~` and zero vector `ID(M)` (`th25`–`th34`), atlas `vect(a, b)` (`th35`–`th40`), and the abelian vector group `vectgroup(M)` (`th41`–`th56`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### 170. `FUNCSDOM` (`MizarCCL/FUNCSDOM.lean`, 878 lines)
+- **MML source**: `vendor/mml/funcsdom.miz` (1 structure, 9 definitions + 2 modes, 27 theorems).
+- **Translated**: 1 structure (`AlgebraStr`), 11 definitions (`RealFuncAdd`, `RealFuncMult`, `RealFuncExtMult`, `RealFuncZero`, `RealFuncUnit`, `RealVectSpace`, `RRing`, `isRing`, `RAlgebra`, `isVectorAssociative`, `isAlgebra`), and all 27/27 theorems (`th1`–`th27`), plus `RealVectSpace_isRealLinearSpace` and `RAlgebra_isAlgebra`.
+- **Key results**: Pointwise addition, multiplication, and scalar multiplication on `Funcs(A, REAL)` (`th1`–`th16`), two-point indicator basis and 2-dimensional real linear space existence (`th17`–`th23`), commutative ring `RRing(A)` (`th24`–`th26`), and real commutative algebra `RAlgebra(A)` (`th27`, `RAlgebra_isAlgebra`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

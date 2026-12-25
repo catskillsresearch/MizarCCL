@@ -1543,3 +1543,5 @@ Translates MML `compts_1.miz` (23 theorems `th1`–`th23`, 5 definitions). Forma
 - **`RLSUB_2`** (index 168, `MizarCCL/RLSUB_2.lean`): Operations on subspaces of real linear spaces — sum `W1 + W2`, intersection `W1 / W2`, modular law, direct sums and Zorn-lemma existence of linear complements, unique decomposition `decomp`, and the bounded modular subspace lattice `SubspaceLattice V` (65/65 theorems, 11 definitions).
 
 - **`MIDSP_1`** (index 169, `MizarCCL/MIDSP_1.lean`): Midpoint algebras `MidStr`/`MidSp`, cancellation laws, bound-vector congruence `@@` and `##`, free vectors `p~`, atlas `vect(a, b)`, and the abelian vector group `vectgroup(M)` (1 structure, 18 definitions, 56/56 theorems).
+
+- **`FUNCSDOM`** (index 170, `MizarCCL/FUNCSDOM.lean`): Real function spaces `Funcs(A, REAL)` — pointwise operations, 2-dimensional basis construction, `RealVectSpace(A)`, commutative ring `RRing(A)`, and real algebra `AlgebraStr` / `RAlgebra(A)` (1 structure, 11 definitions, 27/27 theorems).
