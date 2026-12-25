@@ -174,6 +174,7 @@ public import MizarCCL.FUNCSDOM
 public import MizarCCL.VECTSP_2
 public import MizarCCL.FILTER_0
 public import MizarCCL.LATTICE2
+public import MizarCCL.RLVECT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
