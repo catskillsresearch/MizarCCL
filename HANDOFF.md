@@ -1714,3 +1714,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Public definitions (17): `setInv` (`Def1`), `setMul` (`Def2`), `lMul`/`rMul` (`Def4`), `isSubgroup` (`Def5`), `mkSubgroup`, `trivialSubgroup` (`Def7`), `omegaSubgroup` (`Def8`), `carr` (`Def9`), `subMeet` (`Def10`), `setSubMul`/`subSetMul` (`Def12`), `lCoset`/`rCoset` (`Def13`), `LeftCosets` (`Def15`), `RightCosets` (`Def16`), `Index` (`Def17`/`Def18`).
 - Theorems: **156 / 156** (`th1`–`th156`), covering subset inverses and products (`th1`–`th38`), subgroup characterizations and existence (`th39`–`th62`), trivial/full/meet subgroups (`th63`–`th93`), cosets and equipotence (`th94`–`th133`), coset families, index, finite disjoint union cardinality (`th156`), and Lagrange's theorem (`th147`–`th149`, `th150`–`th155`).
 - Verification: `lake build` green (187 jobs, 0 warnings on `GROUP_2`), `grep sorry|admit|axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+### VECTSP_4 (index 180) — Subspaces and Cosets of Subspaces in Vector Spaces
+- **Source**: `vendor/mml/vectsp_4.miz` (1,838 lines; 6 definition blocks, 82 theorems, 0 canceled)
+- **Translation**: `MizarCCL/VECTSP_4.lean` (1,178 lines)
+- **Definitions (8)**: `isRing`, `isLinearlyClosed`, `isSubspace`, `mkSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`
+- **Theorems**: **82/82** (`th1`–`th82`), covering linearly closed subsets, subspace characterization and closure properties, zero/omega subspaces, subspace uniqueness and containment (`th25`–`th39`), cosets of subspaces (`th40`–`th73`), and coset equivalence/partition properties (`th74`–`th82`).
+- **Verification**: Full `lake build` green (0 warnings on `MizarCCL/VECTSP_4.lean`), `grep` clean of `sorry`/`admit`/`axiom`, `#print axioms` spot-checks (`th34`, `th51`, `th57`, `th67`, `th82`) depend only on `[propext, Classical.choice, Quot.sound]`.

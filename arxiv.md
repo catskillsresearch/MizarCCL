@@ -1568,3 +1568,5 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 ### GROUP_2 (Subgroups and Cosets of Subgroups, index 179)
 - Translated `vendor/mml/group_2.miz` into `MizarCCL/GROUP_2.lean` (1,990 lines; 17 definitions; 156/156 theorems `th1`–`th156`).
 - Covers subset products and inverses, subgroup existence and lattice meet `H1 /\ H2`, left/right cosets and their equipotence, coset families `LeftCosets`/`RightCosets`, finite disjoint union cardinality (`th156`), and Lagrange's theorem (`th147`: `card G = card H * Index H`; `th148`: `card H divides card G`; `th149`: index multiplicativity).
+### VECTSP_4 (index 180): Subspaces and Cosets of Subspaces in Vector Spaces
+`MizarCCL/VECTSP_4.lean` (1,178 lines) translates `vendor/mml/vectsp_4.miz` with 8 definitions (`isRing`, `isLinearlyClosed`, `isSubspace`, `mkSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`) and all 82/82 theorems (`th1`–`th82`), establishing the theory of linearly closed subsets, subspaces (including `ZeroSubspace` and `OmegaSubspace`), and cosets of subspaces in vector spaces over fields.
