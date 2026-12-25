@@ -1347,3 +1347,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/LIMFUNC1.lean` (3608 lines)
 - **Coverage**: 115/115 theorems (`th1`–`th115`), 13 definitions, 1 synonym.
 - **Notes**: Complete pure-`TarskiSet` formalization of real halflines, sequences divergent to `±∞`, and limits/divergence of partial real functions at `±∞`, including all ε–M characterizations, algebraic limit laws, monotone divergence on halflines, squeeze theorems, order preservation, and reciprocal laws. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MEASURE1 (Index 132)
+- **Source**: `vendor/mml/measure1.miz` — *The Basic Concepts of Measure Theory*
+- **Translation**: `MizarCCL/MEASURE1.lean` (1328 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 1 scheme (`sch_DomsetFamEx`), 7 definitions/modes/attributes, 1 synonym, 11 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of subset-family De Morgan laws, `Field_Subset` and `SigmaField` closure characterizations, finitely additive `Measure of S`, countable families `N_Sub_set_fam of X`, disjoint-valued `Sep_Sequence of S`, $\sigma$-additive `sigma_Measure of S`, and `measure_zero` sets. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
