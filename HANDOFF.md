@@ -1740,3 +1740,11 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Definitions (9)**: `isRealNormSpaceLike`, `isRealNormSpace`, `isSequenceOf`, `seqAdd`, `seqSub`, `seqSubPt`, `seqSmul`, `isConvergent`, `lim` (plus registration `exists_RealNormSpace`)
 - **Theorems**: **28/28** (`th1`–`th28`), covering norm properties and reverse/generalized triangle inequalities (`th1`–`th11`), constant sequences in 1-sorted structures (`th12`–`th18`), convergence of sequence operations and norms (`th19`–`th23`), and limit algebra (`th24`–`th28`).
 - **Verification**: Full `lake build` green (0 warnings on `MizarCCL/NORMSP_1.lean`), `grep` clean, `#print axioms` clean `[propext, Classical.choice, Quot.sound]`.
+
+
+## VFUNCT_1 (index 184)
+- **File**: `MizarCCL/VFUNCT_1.lean` (1,363 lines)
+- **Definitions (6)**: `fAdd` (`f1 + f2`, Def1), `fSub` (`f1 - f2`, Def2), `fMul` (`f1 (#) f2`, Def3), `fSmul` (`r (#) f`, Def4), `fNeg` (`-f`, Def5), `isBoundedOn` (`f is_bounded_on Y`, Def6).
+- **Registrations (4)**: `fAdd_isTotal`, `fMul_isTotal`, `fSmul_isTotal`, `fNeg_isTotal` (plus partial-function typing lemmas `fAdd_isPartFunc`, `fSub_isPartFunc`, `fMul_isPartFunc`, `fSmul_isPartFunc`, `fNeg_isPartFunc`).
+- **Theorems (57/57)**: `th1`–`th57` (zero-preimages `th1`–`th3`; pointwise algebraic laws and norm identities `th4`–`th26`; domain restrictions `th27`–`th31`; totality and pointwise evaluation `th32`–`th40`; boundedness on subsets `th41`–`th49`; constant restrictions and boundedness `th50`–`th57`).
+- **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

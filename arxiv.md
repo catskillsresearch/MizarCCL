@@ -1576,3 +1576,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 `MizarCCL/NORMSP_0.lean` (227 lines) translates `vendor/mml/normsp_0.miz` with 2 structures (`NStr`, `NZeroStr`), 4 definitions (`norm`, `normFun`, `isDiscerning`, `isReflexive`), and all registrations and redefinition compatibilities for pointwise norms of partial functions and sequences.
 ### NORMSP_1 (index 183): Real Normed Space
 `MizarCCL/NORMSP_1.lean` (1,012 lines) translates `vendor/mml/normsp_1.miz` with 1 structure (`NORMSTR`), 9 definitions (`isRealNormSpaceLike`, `isRealNormSpace`, `isSequenceOf`, `seqAdd`, `seqSub`, `seqSubPt`, `seqSmul`, `isConvergent`, `lim`), `exists_RealNormSpace`, and all 28/28 theorems (`th1`–`th28`) on real normed spaces, sequences, convergence, and limit algebra.
+
+
+### VFUNCT_1 (index 184)
+`MizarCCL/VFUNCT_1.lean` (1,363 lines) formalizes algebra of vector-valued partial functions into real linear and normed spaces: pointwise addition `fAdd`, subtraction `fSub`, scalar-function multiplication `fMul`, scalar multiplication `fSmul`, negation `fNeg`, and boundedness on subsets `isBoundedOn` (6 definitions, 4 totality registrations, and all 57 theorems `th1`–`th57`, covering zero-preimages, algebraic and norm identities, domain restrictions, totality, boundedness, and constancy).
