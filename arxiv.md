@@ -1437,3 +1437,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/QC_LANG3.lean` (849 lines)
 - **Coverage**: 72/72 theorems (`th1`–`th72`), 6 definitions (`Def1`–`Def6`), 7 schemes.
 - **Notes**: Complete pure-`TarskiSet` formalization of structural-recursion uniqueness/evaluation schemes over `QC-WFF(A)`, `variables_in(l, V)`, `still_not-bound_in` and closedness laws (`th1`–`th29`), variable constructors and disjointness (`th30`–`th34`), and `Vars(p, V)`, `Free p`, `Fixed p` equations (`th35`–`th72`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_LANG (Index 147)
+- **Source**: `vendor/mml/cqc_lang.miz` — *A Classical First Order Language*
+- **Translation**: `MizarCCL/CQC_LANG.lean` (828 lines)
+- **Coverage**: 33/33 theorems (`th1`–`th33`), 5 definitions, 9 schemes, registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of classical first-order formulas `CQC-WFF(A)`, substitutions `Subst(l, f)`, `CQC-variable_list`, closure properties (`th4`–`th14`), 9 CQC induction/recursion schemes, substitution `p.x` (`th15`–`th28`), and the `FUNCT_4` addendum (`th29`–`th33`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
