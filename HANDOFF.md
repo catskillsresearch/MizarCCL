@@ -1896,3 +1896,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Matrix transpose `transpose`, row/column extractors `Line`/`Col`, square-matrix algebra (`matricesOver`, `zeroMat`, `oneMat`, `negMat`, `addMat`, `isDiagonal`), and the Abelian group `G_Matrix_over` (`th29`–`th35`, `G_Matrix_over_isAbGroup`).
   - Index-bound characterizations (`th36`–`th39`) and `Values M = Union (rngs M)` with finiteness registration `Values_isFinite` and cardinality bound `card (Values M) ⊆ len M * width M` (`th40`–`th47`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `PCOMPS_1` (index 200) — Paracompact and Metrizable Spaces
+
+- **File**: `MizarCCL/PCOMPS_1.lean` (842 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 1 scheme (`sch_Lambda1top`), all 8 definitions (`isLocallyFinite`, `clf`, `isParacompact`, `Family_open_set`, `TopSpaceMetr`, `isMetricOf`, `SpaceMetr`, `isMetrizable`, plus `oneTopSp` and `meetingSubfamily`), 5 registrations (`paracompact_nonempty_TopSpace_exists`, `th33`, `TopSpaceMetr_nonempty`, `T2_nonempty_TopSpace_exists`, `metrizable_nonempty_TopSpace_exists`), and all 36 theorems (`th1`–`th36`, 0 canceled).
+- **Highlights**:
+  - Locally finite subset families and closure families `clf FX` (`th8`–`th21`): finite families are locally finite (`th10`), finite-union closure `Cl (union FX) = union (clf FX)` (`th16`), preservation of local finiteness under `clf` (`th18`), locally finite union closure `Cl (union FX) = union (clf FX)` (`th20`), and closedness of unions of locally finite closed families (`th21`).
+  - Paracompact topological spaces (`th22`–`th25`): compact implies paracompact (`th22`), point-to-closed-set separation (`th23`), Hausdorff paracompact implies regular (`th24`) and normal (`th25`).
+  - Metric topology `Family_open_set(PM)` and `TopSpaceMetr PM` (`th26`–`th36`): open balls, finite intersections, arbitrary unions, Hausdorffness of `TopSpaceMetr PM` for non-empty `MetrSpace` (`th34`), metric predicate `isMetricOf` characterization (`th35`), `SpaceMetr`, and metrizability.
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

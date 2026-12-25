@@ -1640,3 +1640,7 @@ We formalized Mizar `NATTRA_1` in `MizarCCL/NATTRA_1.lean` (1666 lines: 18 activ
 ### `MATRIX_1` (index 199): Matrices — Abelian Group of Matrices
 
 We formalized Mizar `MATRIX_1` in `MizarCCL/MATRIX_1.lean` (1332 lines: 2 schemes, 16 definitions, 6 registrations, and all 47 theorems `th1`–`th47`). We define tabular finite sequences, `Matrix of D` and `Matrix of m, n, D`, matrix `width`, `Indices`, entry access `entry`, and prove the matrix lambda and existence schemes (`sch_MatrixLambda`, `sch_MatrixEx`). We construct matrix transpose, rows `Line` and columns `Col`, square matrix addition, negation, zero, identity, and diagonal matrices, prove that `n-G_Matrix_over F` forms an Abelian group (`G_Matrix_over_isAbGroup`), and establish `Values M = Union (rngs M)` as a finite set satisfying `card (Values M) ⊆ len M * width M` (`th46`).
+
+### `PCOMPS_1` (index 200): Paracompact and Metrizable Spaces
+
+We formalized Mizar `PCOMPS_1` in `MizarCCL/PCOMPS_1.lean` (842 lines: 1 scheme, 8 definitions, 5 registrations, and all 36 theorems `th1`–`th36`). We define locally finite subset families and the closure family `clf FX`, prove that `clf` preserves local finiteness (`th18`) and commutes with arbitrary unions of locally finite families (`th20`–`th21`), establish that compact spaces are paracompact (`th22`) and that Hausdorff paracompact spaces are regular (`th24`) and normal (`th25`), and construct the metric-induced topology `TopSpaceMetr PM` (`th33`–`th34`) together with `isMetricOf`, `SpaceMetr`, and metrizable spaces (`th35`–`th36`).
