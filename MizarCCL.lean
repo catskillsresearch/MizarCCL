@@ -109,6 +109,7 @@ public import MizarCCL.RFUNCT_2
 public import MizarCCL.PREPOWER
 public import MizarCCL.FINSEQ_5
 public import MizarCCL.REWRITE1
+public import MizarCCL.FUNCT_7
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
