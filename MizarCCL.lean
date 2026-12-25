@@ -135,6 +135,7 @@ public import MizarCCL.LIMFUNC1
 public import MizarCCL.MEASURE1
 public import MizarCCL.MEASURE2
 public import MizarCCL.RFUNCT_3
+public import MizarCCL.NAT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

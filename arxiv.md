@@ -1365,3 +1365,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/RFUNCT_3.lean` (3738 lines)
 - **Coverage**: 84/84 theorems (`th1`–`th84`), 14 definitions, 1 registration.
 - **Notes**: Complete pure-`TarskiSet` formalization of positive/negative parts of reals and partial real functions (`max+`, `max-`), characteristic functions `chi(A, B)`, pointwise sums of finite sequences of partial real functions, convexity on subsets (`th55`–`th62`), decreasing finite rearrangements `FinS(F, X)` with fiberwise equinumerosity (`th63`–`th76`), and finite-domain sums `Sum(F, X)` (`th77`–`th84`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### NAT_2 (Index 135)
+- **Source**: `vendor/mml/nat_2.miz` — *Natural Numbers*
+- **Translation**: `MizarCCL/NAT_2.lean` (755 lines)
+- **Coverage**: 30/30 theorems (`th1`–`th30`), 2 schemes, 1 redefinition, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of natural-number division, remainder, truncated subtraction (`th2`–`th30`), powers of 2, parity via `mod 2` (`th21`–`th23`), trivial/non-trivial naturals (`def1`, `th28`–`th29`), finite recursive existence `NonUniqPiFinRecExD`, and induction from 2 `Indfrom2`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
