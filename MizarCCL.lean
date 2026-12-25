@@ -190,6 +190,7 @@ public import MizarCCL.VECTSP_7
 public import MizarCCL.GROUP_3
 public import MizarCCL.GROUP_4
 public import MizarCCL.GR_CY_1
+public import MizarCCL.REALSET2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -1791,3 +1791,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Additive integer group `INTGroup` (`ℤ`, `th13`, `th15`, `th16`, `th23`) and modular cyclic groups `INTGroupN` (`ℤ/nℤ`, `th14`, `th22`).
   - Cyclic group characterizations (`th17`–`th19`), every subgroup of a cyclic group is cyclic (`th20`), every group of prime order is cyclic (`th21`), and every cyclic group is commutative (`cyclic_isCommutative`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `REALSET2` (index 190) — Properties of Fields
+
+- **File**: `MizarCCL/REALSET2.lean` (904 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 6 definitions (`add_2`, `mult_2`, `dL_Z_2`, `isFieldLike`, `omf`, `revf`), helper `isPreField`, 8 registrations (`dL_Z_2` non-empty/non-degenerated, add-associative/distributive, natural-membered, empty element, `Field`; `Field → Field-like`; `isPreField → Field`; existence of `Field-like` doubleLoopStr), and all 26 theorems (`th1`–`th26`).
+- **Highlights**:
+  - Explicit construction of the 2-element field `dL_Z_2` (`ℤ/2ℤ`) via four-point function overrides `add_2` and `mult_2` on `CARD_1.num2`.
+  - Bidirectional equivalence between Mizar's `Field` (`VECTSP_1.isField`) and `Field-like` (`isFieldLike`, via `REALSET1.isDnT` and `AbGroup` on `NonZero L`).
+  - Multiplicative inverse operator `revf` on `NonZero F` (`Def6`), uniqueness (`th22`), involution (`th23`), closure (`th24`), and additive/multiplicative cancellation (`th25`, `th26`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
