@@ -1371,3 +1371,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/NAT_2.lean` (755 lines)
 - **Coverage**: 30/30 theorems (`th1`–`th30`), 2 schemes, 1 redefinition, 1 registration.
 - **Notes**: Complete pure-`TarskiSet` formalization of natural-number division, remainder, truncated subtraction (`th2`–`th30`), powers of 2, parity via `mod 2` (`th21`–`th23`), trivial/non-trivial naturals (`def1`, `th28`–`th29`), finite recursive existence `NonUniqPiFinRecExD`, and induction from 2 `Indfrom2`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ARROW (Index 136)
+- **Source**: `vendor/mml/arrow.miz` — *Arrow's Impossibility Theorem*
+- **Translation**: `MizarCCL/ARROW.lean` (1116 lines)
+- **Coverage**: 15/15 theorems (`th1`–`th15`), 4 definitions/redefinitions, 4 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of Freek Wiedijk's Mizar encoding of Geanakoplos's proof of Arrow's Impossibility Theorem, covering `LinPreorders A`, `LinOrders A` (connected `Order of A`), extremal-voter construction, dictatorship for weak orders (`th14`), and dictatorship for strict linear orders (`th15`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
