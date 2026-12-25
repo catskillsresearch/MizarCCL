@@ -1192,3 +1192,19 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Subsequence preservation `th22`–`th29` (monotonicity and boundedness) and scalar-multiplication/addition preservation `th30`–`th39`, plus `th40` (`id NAT` is increasing and natural-valued).
   - Discrete step & `FinSequence` theorems `th41`–`th44` (`|r - s| = 1`, `|i - j| + |n - m| = 1`, `1 < n`, `Del(f, n).k`), `FinSequence` constant redefinition `def10`, and discrete intermediate-value / last-occurrence theorems `th45`–`th46`.
 - **Verification**: Full `lake build` succeeded (109 jobs, 0 errors, 0 warnings on `SEQM_3`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th14`, `th22`, `th34`, `th41`, `th44`, `th45`, `th46` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 102. `RFINSEQ` (`MizarCCL/RFINSEQ.lean`, index 102)
+
+- **Source**: `vendor/mml/rfinseq.miz` (2,111 lines, 33 theorems, 7 lemmas, 2 new definitions, 2 redefinitions, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RFINSEQ.lean` (2,314 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Fiberwise equipotence of finite sequences `th1`–`th5` (concatenation, swap, equal length and domain, permutation characterization, restriction to a finite set).
+  - `drop` (`f /^ n`, `def1`) with `th6`–`th8`, and `th9` (fiberwise equipotent real finite sequences have equal `Sum`).
+  - `MIM` (`def2`) with `th10`–`th17`.
+  - Redefinition `def3` of `non-increasing` by consecutive terms, `th18`–`th21`, `lm4`.
+  - `th22` (every finite sequence of REAL is fiberwise equipotent to a non-increasing one), `lm7`, `th23` (uniqueness).
+  - `th24`–`th33` (inverse images under scalar multiplication, one-to-one functions with equal ranges, `f /^ len f = {}`, value swap, drop length, index correspondence, left concatenation, middle-interval correspondence, integer sequences).
+  - `lm1`, `lm2`, `lm5`, `lm6` are induction steps folded into the proofs of `th5` and `th22`.
+- **Verification**: Full `lake build` succeeded (110 jobs, 0 errors, 0 warnings on `RFINSEQ`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th9`, `th22`, `th28`, `th32`, `th33` uses only `[propext, Classical.choice, Quot.sound]`.

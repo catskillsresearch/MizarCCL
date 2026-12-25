@@ -1244,3 +1244,7 @@ Translated `vendor/mml/valued_2.miz` (97 theorems `th1`–`th97`, 48 definitions
 ### 103. `SEQM_3` (`MizarCCL/SEQM_3.lean`, index 101)
 
 Translated `vendor/mml/seqm_3.miz` (46 theorems `th1`–`th46`, 1 definition `isMonotone` / `def5`, 9 redefinitions `def1`–`def4`, `def6`–`def9`, `def10`, 0 schemes) into `MizarCCL/SEQM_3.lean`. Covers monotonicity characterizations for `Real_Sequence`, shift commutation with arithmetic operations, preservation of monotonicity and boundedness under subsequences, scalar multiplication, and addition, `Del` element lookup, and the discrete intermediate-value theorems (`th45`–`th46`). Verified with full `lake build` (109 jobs, 0 errors, 0 warnings on `SEQM_3`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 104. `RFINSEQ` (`MizarCCL/RFINSEQ.lean`, index 102)
+
+Translated `vendor/mml/rfinseq.miz` (33 theorems `th1`–`th33`, lemmas `lm3`, `lm4`, `lm7`, definitions `drop` and `MIM`, 2 redefinitions, 0 schemes) into `MizarCCL/RFINSEQ.lean`. Covers fiberwise equipotence of finite sequences, the drop and `MIM` operations, the consecutive-term characterization of non-increasing real finite sequences, existence and uniqueness of a non-increasing rearrangement (`th22`, `th23`), and the later addenda on inverse images, swaps, and integer sequences. Verified with full `lake build` (110 jobs, 0 errors, 0 warnings on `RFINSEQ`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
