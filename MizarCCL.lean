@@ -159,6 +159,7 @@ public import MizarCCL.ORDERS_2
 public import MizarCCL.GRAPH_1
 public import MizarCCL.CAT_1
 public import MizarCCL.LATTICES
+public import MizarCCL.TOPS_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

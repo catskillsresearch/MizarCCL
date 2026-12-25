@@ -1509,3 +1509,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/LATTICES.lean` (927 lines)
 - **Coverage**: 25/25 active theorems (`th3`–`th27`), `MeetSemiLattStr`/`JoinSemiLattStr`/`LattStr`, 25 definitions, and all cluster registrations.
 - **Notes**: Pure-`TarskiSet` semilattices, lattices, distributive/modular/bounded/complemented/Boolean lattices, median distributivity criterion, De Morgan laws, and initial/final subsets. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### TOPS_1 (Index 159)
+- **Source**: `vendor/mml/tops_1.miz` — *Subsets of Topological Spaces*
+- **Translation**: `MizarCCL/TOPS_1.lean` (1096 lines)
+- **Coverage**: 71/71 theorems (`th1`–`th71`) and 8 definitions (`Def1`–`Def8`).
+- **Notes**: Pure-`TarskiSet` interior, frontier, dense, boundary, nowhere dense, and condensed subsets in topological spaces. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
