@@ -1269,3 +1269,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/FUNCT_7.lean` (3,251 lines), imported in `MizarCCL.lean`.
 - **Coverage**: 139 theorems (`th1`–`th139`, 0 canceled), 14 definitions (`In`/`def1`, `equalOutside`/`def2`, `update`/`def3`, `compose`/`def4`, `applySeq`/`def5`, `firstdom`/`def6`, `lastrng`/`def7`, `isFuncSeqLike`/`def8`, `isFuncSequenceOf`/`def9`, `isFuncSequenceAlong`/`def10`, `iter`/`def11`, `Swap`/`def12`, `followedBy`/`def13`, `followedBy2`/`def14`), 5 redefinitions, 18 registration blocks, 6 schemes (`sch1_Kappa2D`, `sch2_FinMono`, `sch3_CardMono`, `sch4_CardMono9`, `sch5_FuncSeqInd`, `sch6`).
 - **Verification**: Full `lake build` green (117 jobs, 0 errors, 0 warnings on `FUNCT_7`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### SCHEME1 (index 110)
+- **File**: `MizarCCL/SCHEME1.lean` (1,042 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 4 theorems (`th1`–`th4`, 0 canceled), 0 definitions, 0 redefinitions, 0 registrations, 22 schemes (`sch1_ExRealSubseq`, `sch2_ExRealSeq2`–`sch5_ExRealSeq5`, `sch6_PartFuncExD2`–`sch18_PartFuncExCS3`, `sch19_ExFuncD3`–`sch22_FuncExCD3`).
+- **Verification**: Full `lake build` green (118 jobs, 0 errors, 0 warnings on `SCHEME1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
