@@ -1720,3 +1720,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Definitions (8)**: `isRing`, `isLinearlyClosed`, `isSubspace`, `mkSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`
 - **Theorems**: **82/82** (`th1`–`th82`), covering linearly closed subsets, subspace characterization and closure properties, zero/omega subspaces, subspace uniqueness and containment (`th25`–`th39`), cosets of subspaces (`th40`–`th73`), and coset equivalence/partition properties (`th74`–`th82`).
 - **Verification**: Full `lake build` green (0 warnings on `MizarCCL/VECTSP_4.lean`), `grep` clean of `sorry`/`admit`/`axiom`, `#print axioms` spot-checks (`th34`, `th51`, `th57`, `th67`, `th82`) depend only on `[propext, Classical.choice, Quot.sound]`.
+### VECTSP_5 (index 181) — Operations on Subspaces in Vector Space
+- **Source**: `vendor/mml/vectsp_5.miz` (2,201 lines; 8 definition blocks, 1 registration, 62 theorems, 0 canceled)
+- **Translation**: `MizarCCL/VECTSP_5.lean` (1,618 lines)
+- **Definitions (10)**: `sumCarrier`, `subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`, `SubspaceLattice` (plus registration `Subspaces_nonempty` and Zorn's-lemma complement existence `exists_linear_compl` over a field)
+- **Theorems**: **62/62** (`th1`–`th62`), covering subspace sum and meet algebra (`th1`–`th25`), modular inclusions and the modular law (`th26`–`th35`), `Subspaces(M)` (`th36`), direct sums and linear complements (`th37`–`th44`), coset intersection characterization and uniqueness of direct-sum decompositions (`th45`–`th56`), and the bounded modular (and complemented over fields) lattice of subspaces (`th57`–`th62`).
+- **Verification**: Full `lake build` green (0 warnings on `MizarCCL/VECTSP_5.lean`), `grep` clean of `sorry`/`admit`/`axiom`, `#print axioms` spot-checks (`exists_linear_compl`, `th30`, `th46`, `th57`, `th62`) depend only on `[propext, Classical.choice, Quot.sound]`.
