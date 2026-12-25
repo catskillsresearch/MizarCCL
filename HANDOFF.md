@@ -1957,3 +1957,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Category `Ens(V)` for any non-empty set `V` (`Ens_isCategory`, `th22`–`th40`): initial objects (empty set), terminal objects (singletons), monomorphisms iff injective (`th36`), epimorphisms iff surjective (`th37`–`th39`), and full subcategory `Ens(W)` of `Ens(V)` for `W ⊆ V` (`th40`).
   - Covariant, contravariant, and bifunctorial hom-functors `hom?-(V, a)`, `hom-?(V, a)`, and `hom??(V, C)` into `Ens(V)` (`th41`–`th66`), including currying relations `th57`, `th65`, `th66`.
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `BORSUK_1` (index 206) — Retracts and Decompositions
+
+- **File**: `MizarCCL/BORSUK_1.lean` (1875 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 18 definitions (`def1_compat`, `prodTop`, `BaseAppr`, `Pr1`, `Pr2`, `TrivDecomp`, `space`, `Proj`, `TrivExt`, `isUSCDecomposition`, `isClosedSubSpace`, `isDecompositionLike`, `isDecomposition`, `I01`, `zero01`, `one01`, `isRetraction`, `isRetractOf`, `isSDROf`), 11 registrations, and all 43 theorems (`th1`–`th43`, 0 canceled).
+- **Highlights**:
+  - Neighborhood characterization of continuity (`def1_compat`), continuity of compositions, and compactness of singletons (`th1`–`th4`).
+  - Product topological space `[:X, Y:]`, `Base-Appr A`, open projection image functions `Pr1(X, Y)` / `Pr2(X, Y)`, and the Tube Lemma (`th5`–`th25`).
+  - Trivial decomposition `TrivDecomp X`, quotient space `space D`, canonical projection `Proj D`, trivial extension `TrivExt D`, upper semicontinuous decompositions, compacta decompositions `DECOMPOSITION`, and `space D` as a closed subspace of `space (TrivExt D)` (`th26`–`th39`).
+  - Unit interval `I[01]`, endpoints `0[01]` / `1[01]`, retractions, retracts, strong deformation retracts, and Borsuk's quotient retract & SDR theorems (`th40`–`th43`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

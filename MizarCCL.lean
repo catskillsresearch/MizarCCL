@@ -206,6 +206,7 @@ public import MizarCCL.ALI2
 public import MizarCCL.BHSP_1
 public import MizarCCL.BHSP_2
 public import MizarCCL.ENS_1
+public import MizarCCL.BORSUK_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
