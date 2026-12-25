@@ -1389,3 +1389,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CARD_LAR.lean` (1586 lines)
 - **Coverage**: 38/38 theorems (`th1`–`th38`), 11 definitions, 1 redefinition, 6 registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of closed, unbounded, club, and stationary sets, `LBound` and `limpoints`, `< cf M`-completeness of the club filter (`th23`), Mahlo and strongly Mahlo cardinals implying inaccessible and strongly inaccessible (`th26`–`th31`), cardinal unions (`th32`–`th33`), and the theorem that `Rank M` is a Tarski class and Grothendieck `Universe` for every strongly inaccessible cardinal `M` (`th34`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_LANG (Index 139)
+- **Source**: `vendor/mml/zf_lang.miz` — *A Model of ZF Set Theory Language*
+- **Translation**: `MizarCCL/ZF_LANG.lean` (1898 lines)
+- **Coverage**: 89/89 theorems (`th1`–`th89`), 42 definitions, 2 schemes (`sch_ZFInd`, `sch_ZFCompInd`), 5 registrations, 1 redefinition.
+- **Notes**: Complete pure-`TarskiSet` formalization of the Polish-notation ZF first-order language (`VAR`, `WFF`, atomic/boolean/quantifier constructors, unique readability, structural destructors, immediate constituents, subformula ordering, `Subformulae H`, and structural/complete induction schemes). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
