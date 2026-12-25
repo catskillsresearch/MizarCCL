@@ -1632,3 +1632,7 @@ We formalized Mizar `GROUP_5` in `MizarCCL/GROUP_5.lean` (1725 lines: all 10 def
 ### `CAT_3` (index 197): Products and Coproducts in Categories
 
 We formalized Mizar `CAT_3` in `MizarCCL/CAT_3.lean` (1838 lines: 2 schemes, all 18 definitions, and all 86 theorems `th1`–`th86`). We develop indexed families of morphisms (`doms`, `cods`, opposite families, and family compositions `F * f`, `f * F`, `F "*" G`), retractions and coretractions (composition closure, monic/epi/invertible characterizations, functor preservation, and `C opp` duality), terminal and initial unique morphisms `term` and `init`, indexed and binary categorical products (`th41`–`th61`), and indexed and binary coproducts (`th62`–`th86`) established via duality with `OPPCAT_1.oppCat` (`th71`, `th78`).
+
+### `NATTRA_1` (index 198): Natural Transformations and Discrete Categories
+
+We formalized Mizar `NATTRA_1` in `MizarCCL/NATTRA_1.lean` (1666 lines: 18 active definitions, 2 registrations, and all 47 active theorems `th1`, `th2`, `th4`–`th48`). We establish product-function and binary-operation restriction theorems (`th1`–`th2`), subcategory restriction and construction criteria (`th4`–`th10`), transformations, natural transformations, vertical composition, and natural equivalences with inverses (`th18`–`th31`), construct the full functor category `Functors(A, B)` on `NatTrans(A, B)` (`th32`–`th36`), and develop discrete categories and the identity subcategory `IdCat(C)` including `IdCat([:A, B:]) = [:IdCat(A), IdCat(B):]` (`th37`–`th48`).

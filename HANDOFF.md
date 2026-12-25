@@ -1874,3 +1874,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Families of projections, indexed products `c is_a_product_wrt F`, and binary products `c is_a_product_wrt p1, p2` (`th41`–`th61`): uniqueness up to isomorphism, retraction criteria, empty/singleton/terminal products, and product-with-terminal absorption.
   - Families of injections, indexed coproducts, and binary coproducts (`th62`–`th86`), proved cleanly via full product/coproduct duality with `OPPCAT_1.oppCat` (`th71`, `th78`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `NATTRA_1` (index 198) — Natural Transformations. Discrete Categories
+
+- **File**: `MizarCCL/NATTRA_1.lean` (1666 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 18 active definitions (`Def2`–`Def19`; `Def1` canceled: `isTransformableTo`, `isTransformation`, `idTrans`, `transApp`, `compTrans`, `isNaturallyTransformableTo`, `isNaturalTransformation`, `isInvertibleTrans`, `areNaturallyEquivalent`, `invTrans`, `isNaturalEquivalence`, `isNatTransDomain`, `NatTrans`, `Functors`, `isDiscrete`, `idMorphs`, `IdCat`, plus `isNaturality`), 2 registrations (`discrete_category_exists`, `discrete_subcategory_exists`), and all 47 active theorems (`th1`, `th2`, `th4`–`th48`; `th3` canceled).
+- **Highlights**:
+  - Product-function and binary-operation restriction identities (`th1`–`th2`), `1Cat(o, m)` and general subcategory restriction/construction criteria (`th4`–`th10`), and functor morphism/identity identities (`th11`–`th17`).
+  - Transformations, natural transformations, vertical composition `compTrans`, and natural equivalences with pointwise inverses `invTrans` (`th18`–`th31`).
+  - Full functor category `Functors(A, B)` with `NatTrans(A, B)`, `Functors_isCategory`, `Functors_idM`, and composition/domain laws (`th32`–`th36`).
+  - Discrete categories (cardinality-1 endomorphism characterization `th38`, closure under subcategories, products, and functor categories `th39`–`th44`) and the discrete identity subcategory `IdCat(C)` (`th45`–`th48`, including `IdCat([:A, B:]) = [:IdCat(A), IdCat(B):]`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
