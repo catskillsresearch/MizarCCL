@@ -1748,3 +1748,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Registrations (4)**: `fAdd_isTotal`, `fMul_isTotal`, `fSmul_isTotal`, `fNeg_isTotal` (plus partial-function typing lemmas `fAdd_isPartFunc`, `fSub_isPartFunc`, `fMul_isPartFunc`, `fSmul_isPartFunc`, `fNeg_isPartFunc`).
 - **Theorems (57/57)**: `th1`–`th57` (zero-preimages `th1`–`th3`; pointwise algebraic laws and norm identities `th4`–`th26`; domain restrictions `th27`–`th31`; totality and pointwise evaluation `th32`–`th40`; boundedness on subsets `th41`–`th49`; constant restrictions and boundedness `th50`–`th57`).
 - **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+
+## VECTSP_6 (index 185)
+- **File**: `MizarCCL/VECTSP_6.lean` (1,532 lines)
+- **Definitions (11)**: `isLinearCombination` (Def1), `Carrier` (Def2), `ZeroLC` (Def3), `isLinearCombinationOf` (Def4), `lcApply` (`f (#) F`, Def5), `SumLC` (`Sum(L)`, Def6), `lc_ext` (Def7 redef), `lcAdd` (`L1 + L2`, Def8), `lcSmul` (`a * L`, Def9), `lcNeg` (`-L`, Def10), `lcSub` (`L1 - L2`, Def11).
+- **Theorems (49/49)**: `th1`–`th49` (carrier, zero linear combination, and `Linear_Combination of A` `th1`–`th7`; `f (#) F` on empty/singleton/pair/triple/concatenation `th8`–`th13`; linear closure characterization `th14`, `Sum(L)` on empty/singleton/pair `th15`–`th21`; algebra of `L1 + L2`, `a * L`, `-L`, `L1 - L2` `th22`–`th43`; linearity of `Sum` `th44`–`th47`; field sign lemmas `th48`–`th49`).
+- **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

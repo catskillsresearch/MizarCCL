@@ -1580,3 +1580,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 
 ### VFUNCT_1 (index 184)
 `MizarCCL/VFUNCT_1.lean` (1,363 lines) formalizes algebra of vector-valued partial functions into real linear and normed spaces: pointwise addition `fAdd`, subtraction `fSub`, scalar-function multiplication `fMul`, scalar multiplication `fSmul`, negation `fNeg`, and boundedness on subsets `isBoundedOn` (6 definitions, 4 totality registrations, and all 57 theorems `th1`–`th57`, covering zero-preimages, algebraic and norm identities, domain restrictions, totality, boundedness, and constancy).
+
+
+### VECTSP_6 (index 185)
+`MizarCCL/VECTSP_6.lean` (1,532 lines) formalizes linear combinations in vector spaces over arbitrary fields `GF`: `isLinearCombination`, finite support `Carrier`, `ZeroLC`, `isLinearCombinationOf`, FinSequence scaling `lcApply`, finite-support sum `SumLC` (characterized via one-to-one enumerations using `RLVECT_2.Sum_eq_setwiseFold` and `SETWOP_2`), and pointwise operations `lcAdd`, `lcSmul`, `lcNeg`, `lcSub` (11 definitions and all 49 theorems `th1`–`th49`).
