@@ -1947,3 +1947,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Real-valued norm sequences `||.seq.||` and distance sequences `dist(seq, x)` (`th20`–`th39`, `lm1`): continuity of the norm and distance under all linear operations, proved via `SEQ_2.def6`/`def7` and `BHSP_1.th33`.
   - Open balls `Ball(x, r)`, closed balls `cl_Ball(x, r)`, and spheres `Sphere(x, r)` (`th40`–`th56`): translation invariance, radius monotonicity, diameter bound `2 * r`, inclusions, and `Ball(x, r) ∪ Sphere(x, r) = cl_Ball(x, r)` (`th56`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `ENS_1` (index 205) — Category Ens
+
+- **File**: `MizarCCL/ENS_1.lean` (1677 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 26 active definitions (`FuncsV`, `MapsV`, `mapDom`, `mapCod`, `idMap`, `compMap`, `MapsAB`, `mapIsSurjective`, `fDom`, `fCod`, `fComp`, `Ens`, `objOf`, `elemOf`, `morOf`, `mapOf`, `HomSet`, `homLeft`, `homRight`, `homCov`, `homContra`, `homBi`, `homBifunctor`, `homCovF`, `homContraF`, `homBifunctorF`; `def12` canceled), 5 registrations, and all 65 active theorems (`th1`–`th20`, `th22`–`th66`; `th21` canceled).
+- **Highlights**:
+  - Mapping algebra `Funcs(V)`, `Maps(V)`, `Maps(A, B)`, `id$ A`, and composition `m2 * m1` (`th1`–`th20`).
+  - Category `Ens(V)` for any non-empty set `V` (`Ens_isCategory`, `th22`–`th40`): initial objects (empty set), terminal objects (singletons), monomorphisms iff injective (`th36`), epimorphisms iff surjective (`th37`–`th39`), and full subcategory `Ens(W)` of `Ens(V)` for `W ⊆ V` (`th40`).
+  - Covariant, contravariant, and bifunctorial hom-functors `hom?-(V, a)`, `hom-?(V, a)`, and `hom??(V, C)` into `Ens(V)` (`th41`–`th66`), including currying relations `th57`, `th65`, `th66`.
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

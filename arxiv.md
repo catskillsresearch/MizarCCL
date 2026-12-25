@@ -1660,3 +1660,7 @@ We formalized Mizar `BHSP_1` in `MizarCCL/BHSP_1.lean` (1223 lines: 1 structure 
 ### `BHSP_2` (index 204): Introduction to Banach and Hilbert Spaces - Part II
 
 We formalized Mizar `BHSP_2` in `MizarCCL/BHSP_2.lean` (987 lines: all 7 definitions, 1 lemma `lm1`, and all 56 theorems `th1`–`th56`). We define sequence convergence and limits in real unitary spaces, prove uniqueness and linearity of limits (`th1`–`th19`), construct the real-valued norm and distance sequences `normSeq` and `distSeq` and establish continuity of the norm and metric under sequence operations (`th20`–`th39`), and develop open balls, closed balls, and spheres including translation invariance and `Ball(x, r) ∪ Sphere(x, r) = cl_Ball(x, r)` (`th40`–`th56`).
+
+### `ENS_1` (index 205): Category Ens
+
+We formalized Mizar `ENS_1` in `MizarCCL/ENS_1.lean` (1677 lines: all 26 active definitions, 5 registrations, and all 65 active theorems `th1`–`th20`, `th22`–`th66`; `def12` and `th21` canceled). We define `Funcs(V)`, `Maps(V)`, `Maps(A, B)`, identity mappings, and mapping composition (`th1`–`th20`), construct the category `Ens(V)` of sets and mappings for any non-empty set `V` (`th22`–`th40`), characterize its initial objects (empty set), terminal objects (singletons), monomorphisms (injective maps), epimorphisms (surjective maps), and full subcategories, and develop the covariant, contravariant, and bifunctorial hom-functors `hom?-(V, a)`, `hom-?(V, a)`, and `hom??(V, C)` together with their object actions and currying identities (`th41`–`th66`).
