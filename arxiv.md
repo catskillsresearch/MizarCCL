@@ -1359,3 +1359,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/MEASURE2.lean` (998 lines)
 - **Coverage**: 23/23 theorems (`th1`–`th23`), 3 definitions, 2 redefinitions, 3 registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of countable measurable families `N_Measure_fam of S`, cumulative-union and disjointified set sequences, countable subadditivity (`th11`), countable unions and meets of null sets (`th14`–`th16`), monotone measurable families, and continuity of $\sigma$-measures from below (`th23`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### RFUNCT_3 (Index 134)
+- **Source**: `vendor/mml/rfunct_3.miz` — *Properties of Partial Functions from a Domain to the Set of Real Numbers*
+- **Translation**: `MizarCCL/RFUNCT_3.lean` (3738 lines)
+- **Coverage**: 84/84 theorems (`th1`–`th84`), 14 definitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of positive/negative parts of reals and partial real functions (`max+`, `max-`), characteristic functions `chi(A, B)`, pointwise sums of finite sequences of partial real functions, convexity on subsets (`th55`–`th62`), decreasing finite rearrangements `FinS(F, X)` with fiberwise equinumerosity (`th63`–`th76`), and finite-domain sums `Sum(F, X)` (`th77`–`th84`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
