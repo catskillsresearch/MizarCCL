@@ -101,6 +101,7 @@ public import MizarCCL.CARD_4
 public import MizarCCL.CARD_5
 public import MizarCCL.TREES_2
 public import MizarCCL.VALUED_2
+public import MizarCCL.SEQM_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

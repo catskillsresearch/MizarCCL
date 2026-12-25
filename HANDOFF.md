@@ -1178,3 +1178,17 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - 16 lifted function-of-functions operations (`def27`–`def48`): unary `fneg2` (`[-]`), `fnegArg` (`{-}`), `finv2` (`["]`), `fabs2` (`|. .|`); scalar-lifted `fsadd2` (`[+]`), `fssub2` (`[-]`), `fsmul2` (`[#]`), `fsdiv2` (`[/]`); function-lifted `ffadd2` (`[+]`), `ffsub2` (`[-]`), `ffmul2` (`[#]`), `ffdiv2` (`[/]`); and binary lifted `f2add` (`[+]`), `f2sub` (`[-]`), `f2mul` (`[#]`), `f2div` (`[/]`), plus `VALUED_2:redef` (`def39`-`def48` range-typing).
   - All 53 lifted-operation algebraic theorems `th45`–`th97` (associativity, commutativity, distributivity, negation, inversion, and absolute-value laws for lifted scalar/function/binary operations).
 - **Verification**: Full `lake build` succeeded (108 jobs, 0 errors, 0 warnings on `VALUED_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th9`, `th33`, `th44`, `th58`, `th73`, `th87`, `th97` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 101. `SEQM_3` (`MizarCCL/SEQM_3.lean`, index 101)
+
+- **Source**: `vendor/mml/seqm_3.miz` (1,739 lines, 46 theorems, 1 new definition, 9 redefinitions, 0 schemes).
+- **Lean file**: `MizarCCL/SEQM_3.lean` (~1,490 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Redefinitions `def1`–`def4` of `increasing`, `decreasing`, `non-decreasing`, `non-increasing` for `NAT`-defined `REAL`-valued functions, and attribute `isMonotone` (`def5`).
+  - All monotone sequence characterizations `th1`–`th12` (pairwise `n < m` / `n ≤ m`, offset `n + 1 + k` / `n + k`, comparison with `seq.0`), cluster registration `constant_isNonDecreasing_and_NonIncreasing`, `th13` (`sequence of NAT` characterization), and step-1 redefinitions `def6`–`def9`.
+  - `th14` (`n ≤ Nseq.n` for increasing `NAT`-sequences) and shift commutation `th15`–`th21` (`+`, unary `-`, binary `-`, `"`, `(#)`, `/"`, `r (#)`).
+  - Subsequence preservation `th22`–`th29` (monotonicity and boundedness) and scalar-multiplication/addition preservation `th30`–`th39`, plus `th40` (`id NAT` is increasing and natural-valued).
+  - Discrete step & `FinSequence` theorems `th41`–`th44` (`|r - s| = 1`, `|i - j| + |n - m| = 1`, `1 < n`, `Del(f, n).k`), `FinSequence` constant redefinition `def10`, and discrete intermediate-value / last-occurrence theorems `th45`–`th46`.
+- **Verification**: Full `lake build` succeeded (109 jobs, 0 errors, 0 warnings on `SEQM_3`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th14`, `th22`, `th34`, `th41`, `th44`, `th45`, `th46` uses only `[propext, Classical.choice, Quot.sound]`.
