@@ -1592,3 +1592,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 
 ### GROUP_3 (index 187)
 `MizarCCL/GROUP_3.lean` (2,055 lines) formalizes the classes of conjugation and normal subgroups in arbitrary groups: the set of strict subgroups `Subgroups G`, element/subset/subgroup conjugation (`a |^ b`, `A |^ g`, `A |^ B`, `H |^ a`), conjugacy equivalence relations and conjugacy classes for elements, subsets, and subgroups, normal subgroups (including the index-2 normality theorem `th128`), and normalizers with orbit-stabilizer index formulas (`th130`, `th135`, `th136`) (15 definitions, 3 registrations, and all 139 theorems `th1`–`th139`).
+
+
+### GROUP_4 (index 188)
+`MizarCCL/GROUP_4.lean` (1971 lines) formalizes the lattice of subgroups of a group: finite sequence products `Product F`, pointwise integer-power sequences `F |^ I`, generated subgroups `gr A` (with explicit word characterization `th28`), maximal subgroups and the Frattini subgroup `Phi(G)` (including the Zorn's-lemma characterization `Phi(G) = {a ∈ G : a is non-generating}` `th41`/`th42`), subgroup products `H1 * H2` and joins `H1 "\/" H2`, and the bounded subgroup lattice `lattice G` with `Bottom = (1).G` and `Top = (Omega).G` (2 schemes, 12 definitions, 1 registration, and all 73 theorems `th1`–`th73`).

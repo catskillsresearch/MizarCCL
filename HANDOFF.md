@@ -1771,3 +1771,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Registrations (3)**: `Subgroups_nonempty`, `exists_normalSubgroup`, `conClassSub_nonempty`.
 - **Theorems (139/139)**: `th1`–`th139` (subgroup set `Subgroups G` `th1`–`th12`; element conjugation `a |^ b` including natural/integer power compatibility `th13`–`th32`; subset conjugation `A |^ g` and `A |^ B` `th33`–`th57`; subgroup conjugation `H |^ a` and index invariance `th58`–`th73`; conjugacy classes of elements, subsets, and subgroups `th74`–`th113`; normal subgroups, coset characterizations, index-2 normality `th128`, and normalizers with orbit-stabilizer cardinality `card (con_class A) = Index (Normalizer A)` and `card (con_class H) = Index (Normalizer H)` `th114`–`th139`).
 - **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+
+## GROUP_4 (index 188)
+- **File**: `MizarCCL/GROUP_4.lean` (1971 lines)
+- **Schemes (2)**: `sch_MeetSbgEx`, `sch_SubgrSep`.
+- **Definitions (12)**: `intCoerce` (`@i`, Def1), `Product` (Def2), `powSeq` (`F |^ I`, Def3), `gr` (Def4), `isGenerating` (Def5), `isMaximal` (Def6), `Phi` (Frattini subgroup, Def7), `subProd` (`H1 * H2`, Def8), `subJoin` (`H1 "\/" H2`, Def9), `SubJoin` (Def10), `SubMeet` (Def11), `lattice` (Def12).
+- **Registrations (1)**: `lattice_isBounded` (`lattice G` is a lower- and upper-bounded lattice).
+- **Theorems (73/73)**: `th1`–`th73` (subgroup powers `th1`–`th4`; `Product F` concatenation, constant sequences, unit deletion, reverse-inverse `th14`, commutative permutations/pointwise products `th15`–`th17`, subgroup closure `th18`; `F |^ I` `th19`–`th27`; generated subgroup `gr A` word characterization `th28` and lattice properties `th29`–`th35`; generating elements, maximal subgroups, Frattini subgroup `Phi(G)` = non-generating elements via Zorn's Lemma `th36`–`th42`; subgroup products `H1 * H2` `th43`–`th48`; subgroup joins `H1 "\/" H2` `th49`–`th68`; `lattice G` with `Bottom = (1).G` and `Top = (Omega).G` `th69`–`th73`).
+- **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

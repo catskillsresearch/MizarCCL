@@ -188,6 +188,7 @@ public import MizarCCL.VFUNCT_1
 public import MizarCCL.VECTSP_6
 public import MizarCCL.VECTSP_7
 public import MizarCCL.GROUP_3
+public import MizarCCL.GROUP_4
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
