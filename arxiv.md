@@ -1443,3 +1443,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CQC_LANG.lean` (828 lines)
 - **Coverage**: 33/33 theorems (`th1`–`th33`), 5 definitions, 9 schemes, registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of classical first-order formulas `CQC-WFF(A)`, substitutions `Subst(l, f)`, `CQC-variable_list`, closure properties (`th4`–`th14`), 9 CQC induction/recursion schemes, substitution `p.x` (`th15`–`th28`), and the `FUNCT_4` addendum (`th29`–`th33`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_THE1 (Index 148)
+- **Source**: `vendor/mml/cqc_the1.miz` — *A First-Order Predicate Calculus. Axiomatics, the Consequence Operation and a Concept of Proof*
+- **Translation**: `MizarCCL/CQC_THE1.lean` (1475 lines)
+- **Coverage**: 68/68 theorems (`th1`–`th68`), 9 definitions, redefinition & registrations.
+- **Notes**: Pure-`TarskiSet` formalization of Hilbert-style first-order predicate calculus: theories, consequence operator `Cn(X)`, finite proof sequences over `CQC-WFF(Al) × {0..9}`, proof completeness (`th36`), compactness (`th37`), tautologies `TAUT(Al)`, entailment `X |- s`, and validity. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
