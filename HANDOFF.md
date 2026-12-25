@@ -1339,3 +1339,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Source: `vendor/mml/pre_circ.miz` ("Preliminaries to Circuits, I")
 - Coverage: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
 - Notes: Pure `TarskiSet` proofs in module-system format; finite-image Fraenkel scheme, many-sorted set/function commutation and override lemmas, finite tree subtree/replacement cardinality identities, and infinite subsets of `NAT` (`th23`). Full `lake build` green (130 jobs); `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## FINSEQ_6 (index 123)
+- File: `MizarCCL/FINSEQ_6.lean` (3196 lines)
+- Source: `vendor/mml/finseq_6.miz` ("Circular Finite Sequences")
+- Coverage: 126/126 theorems (`th1`–`th126`, 0 canceled), 3 definitions (`isCircular`, `Rotate`, `mid`), 1 redefinition (`mid_isFinSequenceOf`), 6 cluster registrations, 0 schemes.
+- Notes: Pure `TarskiSet` proofs in module-system format; finite-sequence prefix/suffix/cut/drop/reversal identities, circularity (`isCircular`), cyclic rotation (`Rotate`), and sub-sequence slicing (`mid`). Full `lake build` green (131 jobs, 0 errors, 0 warnings on `FINSEQ_6`); zero `sorry`/`admit`/`axiom`; `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

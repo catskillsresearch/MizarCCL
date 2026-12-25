@@ -123,6 +123,7 @@ public import MizarCCL.TREES_4
 public import MizarCCL.CARD_FIL
 public import MizarCCL.BINARITH
 public import MizarCCL.PRE_CIRC
+public import MizarCCL.FINSEQ_6
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

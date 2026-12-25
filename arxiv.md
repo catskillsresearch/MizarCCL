@@ -1297,3 +1297,8 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **File**: `MizarCCL/PRE_CIRC.lean` (1138 lines)
 - **Coverage**: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
 - **Summary**: Preliminaries to circuits: finite-image Fraenkel scheme, piecewise many-sorted set construction, recursive sequence existence/uniqueness, many-sorted product and commutation lemmas, finite tree subtree/replacement equipotence and cardinality identities (`th9`–`th22`), and non-finiteness of unbounded subsets of `NAT` (`th23`).
+
+### FINSEQ_6 (index 123)
+- **File**: `MizarCCL/FINSEQ_6.lean` (3196 lines)
+- **Coverage**: 126/126 theorems (`th1`–`th126`, 0 canceled), 3 definitions (`isCircular`, `Rotate`, `mid`), 1 redefinition (`mid_isFinSequenceOf`), 6 cluster registrations, 0 schemes.
+- **Summary**: Circular finite sequences: concatenation, reversal, `cutBefore`/`cutAfter`/`drop` identities (`th1`–`th88`), circularity and cyclic rotation `Rotate` with invariance and commutation properties (`th89`–`th106`), and forward/reversed slice operator `mid` with length, indexing, range, and reversal identities (`th107`–`th126`).
