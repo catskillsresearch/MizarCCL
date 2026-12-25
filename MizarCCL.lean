@@ -125,6 +125,7 @@ public import MizarCCL.BINARITH
 public import MizarCCL.PRE_CIRC
 public import MizarCCL.FINSEQ_6
 public import MizarCCL.MBOOLEAN
+public import MizarCCL.WSIERP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

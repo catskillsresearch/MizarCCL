@@ -1307,3 +1307,8 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **File**: `MizarCCL/MBOOLEAN.lean` (625 lines)
 - **Coverage**: 36/36 theorems (`th1`–`th36`, 0 canceled), 2 definitions (`msBool`, `msUnion`), 2 cluster registrations (`msBool_isNonEmpty`, `msUnion_msEmpty_isEmptyYielding`), 0 schemes.
 - **Summary**: Pointwise power set (`msBool`) and pointwise union (`msUnion`) of many-sorted sets: characterization (`th1`, `th20`), constant-family and Boolean-operation identities (`th2`–`th19`, `th21`–`th31`), union bounds and disjointness (`th32`–`th35`), and union closure of finite-yielding chains (`th36`).
+
+### WSIERP_1 (index 125)
+- **File**: `MizarCCL/WSIERP_1.lean` (2,128 lines)
+- **Coverage**: 42/42 theorems (`th1`–`th42`, 0 canceled), 6 redefinitions, 2 cluster registrations, 0 schemes.
+- **Summary**: Elementary number theory culminating in the Chinese Remainder Theorem and Thue's theorem: integer/rational power and coprimality lemmas (`th1`–`th19`), deletion sum/product formulas on finite sequences (`th20`–`th21`, `th40`), rational lowest-terms and integer `n`-th root criteria (`th22`–`th25`), coprime factorization and linear Diophantine equations (`th26`–`th35`), the Chinese Remainder Theorem (`th36`–`th37`), Thue's theorem (`th38`), and floor/LCM identities (`th39`, `th41`–`th42`).
