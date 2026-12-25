@@ -1312,3 +1312,8 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **File**: `MizarCCL/WSIERP_1.lean` (2,128 lines)
 - **Coverage**: 42/42 theorems (`th1`–`th42`, 0 canceled), 6 redefinitions, 2 cluster registrations, 0 schemes.
 - **Summary**: Elementary number theory culminating in the Chinese Remainder Theorem and Thue's theorem: integer/rational power and coprimality lemmas (`th1`–`th19`), deletion sum/product formulas on finite sequences (`th20`–`th21`, `th40`), rational lowest-terms and integer `n`-th root criteria (`th22`–`th25`), coprime factorization and linear Diophantine equations (`th26`–`th35`), the Chinese Remainder Theorem (`th36`–`th37`), Thue's theorem (`th38`), and floor/LCM identities (`th39`, `th41`–`th42`).
+
+### PZFMISC1 (index 126)
+- **File**: `MizarCCL/PZFMISC1.lean` (940 lines)
+- **Coverage**: 80/80 theorems (`th1`–`th80`, 0 canceled), 3 definitions (`msSingleton`, `msPair`, `is_transformable_to`), 2 cluster registrations, 0 schemes.
+- **Summary**: Pointwise singleton `{A}` and unordered pair `{A, B}` on many-sorted sets, many-sorted lifts of singleton/pair/Boolean/union/Cartesian-product identities (`th1`–`th80`), and the reflexive transformability predicate `is_transformable_to`.
