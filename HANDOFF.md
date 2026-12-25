@@ -1885,3 +1885,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Full functor category `Functors(A, B)` with `NatTrans(A, B)`, `Functors_isCategory`, `Functors_idM`, and composition/domain laws (`th32`–`th36`).
   - Discrete categories (cardinality-1 endomorphism characterization `th38`, closure under subcategories, products, and functor categories `th39`–`th44`) and the discrete identity subcategory `IdCat(C)` (`th45`–`th48`, including `IdCat([:A, B:]) = [:IdCat(A), IdCat(B):]`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `MATRIX_1` (index 199) — Matrices: Abelian Group of Matrices
+
+- **File**: `MizarCCL/MATRIX_1.lean` (1332 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 2 schemes (`sch_MatrixLambda`, `sch_MatrixEx`), all 16 definitions (`isTabular`, `isMatrix`, `isMatrixOf`, `width`, `Indices`, `entry`, `transpose`, `Line`, `Col`, `matricesOver`, `zeroMat`, `oneMat`, `negMat`, `addMat`, `isDiagonal`, `G_Matrix_over`, `Values`), 6 registrations (`tabular_exists`, `matrix_exists`, `nonempty_matrix_exists`, `matricesOver_nonempty`, `diagonal_matrix_exists`, `Values_isFinite`), and all 47 theorems (`th1`–`th47`, 0 canceled).
+- **Highlights**:
+  - Tabular finite sequences and `Matrix of m, n, D` constructors for empty, constant, 1×1, 1×2, 2×1, and 2×2 matrices (`th1`–`th19`).
+  - Matrix `width`, `Indices`, entry accessor `entry`, matrix extensionality (`th20`–`th28`), and lambda/existence construction schemes (`sch_MatrixLambda`, `sch_MatrixEx`).
+  - Matrix transpose `transpose`, row/column extractors `Line`/`Col`, square-matrix algebra (`matricesOver`, `zeroMat`, `oneMat`, `negMat`, `addMat`, `isDiagonal`), and the Abelian group `G_Matrix_over` (`th29`–`th35`, `G_Matrix_over_isAbGroup`).
+  - Index-bound characterizations (`th36`–`th39`) and `Values M = Union (rngs M)` with finiteness registration `Values_isFinite` and cardinality bound `card (Values M) ⊆ len M * width M` (`th40`–`th47`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
