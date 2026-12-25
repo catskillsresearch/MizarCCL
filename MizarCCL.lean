@@ -201,6 +201,7 @@ public import MizarCCL.CAT_3
 public import MizarCCL.NATTRA_1
 public import MizarCCL.MATRIX_1
 public import MizarCCL.PCOMPS_1
+public import MizarCCL.MIDSP_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -1906,3 +1906,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Paracompact topological spaces (`th22`–`th25`): compact implies paracompact (`th22`), point-to-closed-set separation (`th23`), Hausdorff paracompact implies regular (`th24`) and normal (`th25`).
   - Metric topology `Family_open_set(PM)` and `TopSpaceMetr PM` (`th26`–`th36`): open balls, finite intersections, arbitrary unions, Hausdorffness of `TopSpaceMetr PM` for non-empty `MetrSpace` (`th34`), metric predicate `isMetricOf` characterization (`th35`), `SpaceMetr`, and metrizability.
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `MIDSP_2` (index 201) — Atlas of Midpoint Algebra
+
+- **File**: `MizarCCL/MIDSP_2.lean` (817 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 15 definitions (`Double`, `isAssociating`, `isAtlasOf`, `atlasPoint`, `isMidpointOperator`, `Half`, `vector`, `vectFn`, `midOp`, `MidSpOf`, `AtlasStr`, `isAtlasLike`, `atlasVal`, `atlasPt`, `atlasZero`), 8 registrations (`vectgroup_isAbGroup`, `midpointOperator_isFanoian`, `midpointOperator_AbGroup_exists`, `vectgroup_isMidpointOperator`, `vectFn_isAssociating`, `MidSpOf_isMidSp`, `atlas_exists`), and all 33 active theorems (`th1`–`th23`, `th25`–`th34`; `th24` canceled in MML).
+- **Highlights**:
+  - Group atlases `isAtlasOf w S G`, associating atlases, and midpoint-operator (uniquely 2-divisible) Abelian groups with `Double` and `Half` (`th1`–`th18`).
+  - Proof that any associating atlas over a Fanoian Abelian group induces a midpoint space (`th19`–`th20`), and conversely `vectgroup(M)` is a `midpoint_operator` Abelian group with associating atlas `vectFn M` (`th21`–`th23`).
+  - Construction of the induced midpoint operation `midOp` (`@(w)`) and `MidSpOf` (`MidSp.w`), the full representation theorem `M is MidSp ↔ ∃ G w, w is_atlas_of M, G ∧ w is associating` (`th25`–`th27`), and the `AtlasStr`/`ATLAS` API (`th28`–`th34`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

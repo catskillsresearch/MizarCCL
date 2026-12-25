@@ -1644,3 +1644,7 @@ We formalized Mizar `MATRIX_1` in `MizarCCL/MATRIX_1.lean` (1332 lines: 2 scheme
 ### `PCOMPS_1` (index 200): Paracompact and Metrizable Spaces
 
 We formalized Mizar `PCOMPS_1` in `MizarCCL/PCOMPS_1.lean` (842 lines: 1 scheme, 8 definitions, 5 registrations, and all 36 theorems `th1`–`th36`). We define locally finite subset families and the closure family `clf FX`, prove that `clf` preserves local finiteness (`th18`) and commutes with arbitrary unions of locally finite families (`th20`–`th21`), establish that compact spaces are paracompact (`th22`) and that Hausdorff paracompact spaces are regular (`th24`) and normal (`th25`), and construct the metric-induced topology `TopSpaceMetr PM` (`th33`–`th34`) together with `isMetricOf`, `SpaceMetr`, and metrizable spaces (`th35`–`th36`).
+
+### `MIDSP_2` (index 201): Atlas of Midpoint Algebra
+
+We formalized Mizar `MIDSP_2` in `MizarCCL/MIDSP_2.lean` (817 lines: 15 definitions, 8 registrations, and all 33 active theorems `th1`–`th23`, `th25`–`th34`; `th24` canceled). We define `Double`, `Half`, `midpoint_operator` (uniquely 2-divisible) Abelian groups, group atlases `isAtlasOf`, and associating atlases, establish that `vectgroup(M)` is a `midpoint_operator` Abelian group with associating atlas `vectFn M` (`th21`–`th23`), construct the induced midpoint space `MidSpOf` from any atlas (`th25`–`th26`), prove the representation theorem characterizing midpoint spaces by associating atlases (`th27`), and develop the `AtlasStr`/`ATLAS` interface (`th28`–`th34`).
