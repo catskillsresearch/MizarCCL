@@ -114,6 +114,7 @@ public import MizarCCL.SCHEME1
 public import MizarCCL.ABIAN
 public import MizarCCL.POWER
 public import MizarCCL.SERIES_1
+public import MizarCCL.COMSEQ_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
