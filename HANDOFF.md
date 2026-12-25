@@ -1726,3 +1726,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Definitions (10)**: `sumCarrier`, `subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`, `SubspaceLattice` (plus registration `Subspaces_nonempty` and Zorn's-lemma complement existence `exists_linear_compl` over a field)
 - **Theorems**: **62/62** (`th1`–`th62`), covering subspace sum and meet algebra (`th1`–`th25`), modular inclusions and the modular law (`th26`–`th35`), `Subspaces(M)` (`th36`), direct sums and linear complements (`th37`–`th44`), coset intersection characterization and uniqueness of direct-sum decompositions (`th45`–`th56`), and the bounded modular (and complemented over fields) lattice of subspaces (`th57`–`th62`).
 - **Verification**: Full `lake build` green (0 warnings on `MizarCCL/VECTSP_5.lean`), `grep` clean of `sorry`/`admit`/`axiom`, `#print axioms` spot-checks (`exists_linear_compl`, `th30`, `th46`, `th57`, `th62`) depend only on `[propext, Classical.choice, Quot.sound]`.
+### NORMSP_0 (index 182) — Preliminaries to Normed Spaces
+- **Source**: `vendor/mml/normsp_0.miz` (222 lines; 2 structures, 6 definition blocks, 5 registrations, 0 standalone theorems)
+- **Translation**: `MizarCCL/NORMSP_0.lean` (227 lines)
+- **Structures (2)**: `NStr`, `NZeroStr`
+- **Definitions (4)**: `norm` (`||.x.||`), `normFun` (`||.f.||`), `isDiscerning`, `isReflexive`
+- **Registrations & redefinition compatibilities**: `exists_nonempty_NStr`, `normFun_realValued`, `normFun_isPartFunc`, `normFun_partFunc_iff`, `normFun_isRealSequence`, `normFun_realSequence_iff`, `exists_nonempty_NZeroStr`, `exists_reflexive_discerning_NZeroStr`, `norm_zero_eq_zero`
+- **Verification**: Full `lake build` green (0 warnings on `MizarCCL/NORMSP_0.lean`), `grep` clean, `#print axioms` clean `[propext, Classical.choice, Quot.sound]`.
