@@ -162,6 +162,7 @@ public import MizarCCL.LATTICES
 public import MizarCCL.TOPS_1
 public import MizarCCL.CONNSP_1
 public import MizarCCL.TOPS_2
+public import MizarCCL.RLVECT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
