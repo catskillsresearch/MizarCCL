@@ -115,6 +115,7 @@ public import MizarCCL.ABIAN
 public import MizarCCL.POWER
 public import MizarCCL.SERIES_1
 public import MizarCCL.COMSEQ_3
+public import MizarCCL.SUPINF_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
