@@ -1201,3 +1201,10 @@ Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines):
 - **Theorems (89 active, 2 canceled)**: `th1`–`th76`, `th78`, `th80`–`th91` (`th77` and `th79` canceled in MML), covering single-value preimages, first-occurrence indexing, prefix/suffix splitting around a value, finite bijection and pigeonhole theorems, `/.` accessors, 4- and 5-tuples, and equivalence-class / partition cardinality comparisons.
 - **Schemes (2)**: `sch_Sch1`, `sch_PiLambdaD`.
 - **Verification**: Full `lake build` green (99 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 94. `FINSOP_1` (Binary Operations Applied to Finite Sequences, index 92)
+
+- **File**: `MizarCCL/FINSOP_1.lean` (1,383 lines)
+- **Definitions (1) & Redefinitions (2)**: `foldOp` (`g "**" F`, `def1`), `override_isFunctionOf`, `findom_mem_Fin`.
+- **Theorems (21, 0 canceled)**: `th1`–`th21`, covering step-function witness existence and uniqueness (`th1`–`th2`), equivalence with `SETWISEO.setwiseFold` (`th3`), append/prepend/concatenation folding (`th4`–`th6`), permutation and injective range invariance (`th7`–`th8`), pointwise operation distribution (`th9`), empty/singleton/pair/constant/length-1/length-2 folds (`th10`–`th16`, `th20`–`th21`), and left/right distributivity and composition (`th17`–`th19`).
+- **Verification**: Full `lake build` green (100 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
