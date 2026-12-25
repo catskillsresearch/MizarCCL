@@ -1449,3 +1449,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CQC_THE1.lean` (1475 lines)
 - **Coverage**: 68/68 theorems (`th1`–`th68`), 9 definitions, redefinition & registrations.
 - **Notes**: Pure-`TarskiSet` formalization of Hilbert-style first-order predicate calculus: theories, consequence operator `Cn(X)`, finite proof sequences over `CQC-WFF(Al) × {0..9}`, proof completeness (`th36`), compactness (`th37`), tautologies `TAUT(Al)`, entailment `X |- s`, and validity. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### VALUAT_1 (Index 149)
+- **Source**: `vendor/mml/valuat_1.miz` — *Interpretation and Satisfiability in the First Order Logic*
+- **Translation**: `MizarCCL/VALUAT_1.lean` (1076 lines)
+- **Coverage**: 47/47 theorems (`th1`–`th47`), 8 definitions, redefinitions & registrations.
+- **Notes**: Pure-`TarskiSet` formalization of first-order Tarskian semantics: valuations, `FOR_ALL(x, p)`, interpretations, recursive truth function `Valid(p, J)`, satisfiability `J, v |= p`, coincidence (`th27`), substitution valuation (`th30`–`th31`), and soundness of all CQC axioms and rules (`th32`–`th47`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
