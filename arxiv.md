@@ -1491,3 +1491,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ORDERS_2.lean` (1012 lines)
 - **Coverage**: 56/56 theorems (`th1`–`th56`), `RelStr`, 13 definitions (`Def1`–`Def13`).
 - **Notes**: Pure-`TarskiSet` formalization of posets, chains, cones, initial segments, `f`-chains, linear-order restrictions, and the Kuratowski–Zorn Lemma (`th55`–`th56`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### GRAPH_1 (Index 156)
+- **Source**: `vendor/mml/graph_1.miz` — *Graphs*
+- **Translation**: `MizarCCL/GRAPH_1.lean` (924 lines)
+- **Coverage**: 34/34 theorems (`th1`–`th34`), `MultiGraphStruct`, 25 definitions (`Def1`–`Def25`), and scheme `GraphSeparation`.
+- **Notes**: Pure-`TarskiSet` multigraphs: `dom`/`cod`, tolerant graph union, chains/paths/cycles, subgraphs, vertex/edge counts and degrees, and subgraph powerset `bool G`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
