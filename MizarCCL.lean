@@ -151,6 +151,7 @@ public import MizarCCL.CQC_LANG
 public import MizarCCL.CQC_THE1
 public import MizarCCL.VALUAT_1
 public import MizarCCL.ZF_FUND1
+public import MizarCCL.CQC_SIM1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

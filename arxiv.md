@@ -1461,3 +1461,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZF_FUND1.lean` (1702 lines)
 - **Coverage**: 37/37 theorems (`th1`–`th37`), 12 definitions, registrations.
 - **Notes**: Pure-`TarskiSet` formalization of Mostowski's fundamental operations A1–A7, variable coding `decode : ω ≃ VAR`, finite function-space closure (`th2`–`th17`), and the main theorem `Diagram(H, E) ∈ X` for all ZF-formulas `H` (`th18`–`th22`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_SIM1 (Index 151)
+- **Source**: `vendor/mml/cqc_sim1.miz` — *Similarity of Formulae*
+- **Translation**: `MizarCCL/CQC_SIM1.lean` (1638 lines)
+- **Coverage**: 46/46 theorems (`th1`–`th46`), 14 definitions, 6 schemes, 3 redefinitions & registration.
+- **Notes**: Pure-`TarskiSet` formalization of alpha-equivalence (similarity) of CQC formulas: `NBI(p)`, `index(p)`, quantifier count `QuantNbr(p)`, variable separation `Separate(p, t)` and `SepVar(p)`, structural similarity `are_similar`, recursive separation `SepFunc`, and the characterization `p, q are_similar ↔ SepVar(p) = SepVar(q)` (`th44`–`th46`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
