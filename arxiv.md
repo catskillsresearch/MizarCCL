@@ -1425,3 +1425,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/QC_LANG1.lean` (1615 lines)
 - **Coverage**: 31/31 theorems (`th1`–`th31`), 41 definitions (`Def1`–`Def41`), 3 schemes (`sch_QCInd`, `sch_QCInd2`, `sch_QCFuncEx`), registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of the parametrized first-order language over `QC-alphabet A`: variables, predicate symbols, `QC-WFF(A)`, prefix-free unique readability (`th9`–`th13`), structural destructors (`th14`–`th16`), structural induction/recursion schemes, `still_not-bound_in`, and the well-ordering on `QC-symbols(A)` (`th19`–`th31`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### QC_LANG2 (Index 145)
+- **Source**: `vendor/mml/qc_lang2.miz` — *Connectives and Subformulae of the First Order Language*
+- **Translation**: `MizarCCL/QC_LANG2.lean` (1198 lines)
+- **Coverage**: 98/98 theorems (`th1`–`th98`), 22 definitions (`Def1`–`Def22`).
+- **Notes**: Complete pure-`TarskiSet` formalization of derived connectives (`FALSUM`, `=>`, `'or'`, `<=>`, `Ex`, 2- and 3-variable quantifiers), derived-formula destructors, immediate constituents, subformula and proper-subformula partial order, and `Subformulae H` equations. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
