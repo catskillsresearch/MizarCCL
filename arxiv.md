@@ -1292,3 +1292,8 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **`CARD_FIL` (index 120, `MizarCCL/CARD_FIL.lean`)**: 41 theorems (`th1`–`th41`, 0 canceled), 18 definitions (filters, ideals, duals, `N`-completeness, uniform/principal/ultrafilters, `ExtendFilter`, `Filters`, Fréchet filter/ideal, `GCH`, inaccessible/strong-limit/strongly-inaccessible/measurable cardinals, `predecessor`, `isInfMatrix`, `isUlamMatrixOf`), 1 redefinition, 7 registrations, 1 scheme (`sch_ElemProp`). Includes the Ultrafilter Lemma (`th17`), Ulam matrix construction (`th34`), and Ulam's Theorem that every measurable cardinal is strongly inaccessible (`th38`–`th41`).
 
 - **`BINARITH` (index 121, `MizarCCL/BINARITH.lean`)**: 22 theorems (`th1`–`th22`, 0 canceled), 7 definitions (`notTuple`, `carry`, `Binary`, `Absval`, `addTuple`, `addOvfl`, `areSummable`), 4 redefinitions, 0 schemes. Formalizes `n`-bit binary arithmetic on `BOOLEAN` tuples and proves correctness of binary addition with overflow (`th21`–`th22`).
+
+### PRE_CIRC (index 122)
+- **File**: `MizarCCL/PRE_CIRC.lean` (1138 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
+- **Summary**: Preliminaries to circuits: finite-image Fraenkel scheme, piecewise many-sorted set construction, recursive sequence existence/uniqueness, many-sorted product and commutation lemmas, finite tree subtree/replacement equipotence and cardinality identities (`th9`–`th22`), and non-finiteness of unbounded subsets of `NAT` (`th23`).

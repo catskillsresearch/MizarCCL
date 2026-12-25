@@ -1333,3 +1333,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Coverage**: 22 theorems (`th1`–`th22`, 0 canceled), 7 definitions (`notTuple`, `carry`, `Binary`, `Absval`, `addTuple`, `addOvfl`, `areSummable`), 4 redefinitions (`bor_mem_BOOLEAN`, `bxor_mem_BOOLEAN`, `concat_isTupleOf`, `singletonSeq_isTupleOf`), 0 schemes.
 - **Key highlights**: Tuple-extension indexing (`th1`–`th2`), Boolean algebra identities (`th3`–`th13`), 1-bit Boolean tuples and `Absval` (`th14`–`th16`), inductive recurrences for `carry`, `addOvfl`, `addTuple`, and `Absval` (`th17`–`th20`), full correctness of `n`-bit binary addition with overflow bit `Absval(z1 + z2) + IFEQ(add_ovfl(z1, z2), FALSE, 0, 2^n) = Absval(z1) + Absval(z2)` (`th21`), and exact additivity for summable tuples (`th22`).
 - **Verification**: Full `lake build` green (129 jobs, 0 errors, 0 warnings on `BINARITH`), zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## PRE_CIRC (index 122)
+- File: `MizarCCL/PRE_CIRC.lean` (1138 lines)
+- Source: `vendor/mml/pre_circ.miz` ("Preliminaries to Circuits, I")
+- Coverage: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
+- Notes: Pure `TarskiSet` proofs in module-system format; finite-image Fraenkel scheme, many-sorted set/function commutation and override lemmas, finite tree subtree/replacement cardinality identities, and infinite subsets of `NAT` (`th23`). Full `lake build` green (130 jobs); `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
