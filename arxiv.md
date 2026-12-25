@@ -1219,3 +1219,7 @@ Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines):
 ### 96. `RFUNCT_1` — Partial Functions from a Domain to the Set of Real Numbers (index 94)
 - **Module**: `MizarCCL/RFUNCT_1.lean` (1,927 lines).
 - **Contents**: 2 definitions (partial quotient `pdiv` / `f1 / f2` and partial reciprocal `pinv` / `f^` with zero-preimage excision `dom f \ f"{0}`), 5 partial-function redefinitions (`COMPLEX`, `REAL`, and characteristic function `chi(X, C)`), and all 94 theorems (`th1`–`th94`) covering zero preimages, algebraic ring/division/reciprocal identities, restriction compatibility, totality, characteristic function algebra, boundedness (above, below, two-sided), and constant functions.
+
+### 97. `RVSUM_1` — The Sum and Product of Finite Sequences of Real Numbers (index 95)
+- **Module**: `MizarCCL/RVSUM_1.lean` (2,339 lines).
+- **Contents**: 6 definitions (`sqrreal`, `rmultreal`, `Sum`, `Product`, inner product `dot` / `|(x, y)|`, and `areOrthogonal`), 19 redefinitions (real finite-sequence and `i`-tuple typing and `FUNCOP_1`/`FUNCT_1` operator equivalences), and all 145 theorems (`th1`–`th145`) covering pointwise real-sequence algebra, `Sum` and `Product` linearity/monotonicity/positivity, the Cauchy-Schwarz inequality (`th92`), inner-product bilinearity and orthogonality (`th114`–`th136`), and concatenation/subsequence identities (`th137`–`th145`).

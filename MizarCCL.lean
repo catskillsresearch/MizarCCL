@@ -95,6 +95,7 @@ public import MizarCCL.FINSEQ_4
 public import MizarCCL.FINSOP_1
 public import MizarCCL.SETWOP_2
 public import MizarCCL.RFUNCT_1
+public import MizarCCL.RVSUM_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -1135,3 +1135,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/RFUNCT_1.lean` (1,927 lines), wired into `MizarCCL.lean`.
 - **Translated**: 94 theorems (`th1`–`th94`, 0 canceled), 2 definitions (`pdiv` / `def1`, `pinv` / `def2`), 5 redefinitions (`pdiv_isPartFunc_COMPLEX`, `pdiv_isPartFunc_REAL`, `pinv_isPartFunc_COMPLEX`, `pinv_isPartFunc_REAL`, `chi_isPartFunc_REAL`).
 - **Verification**: Full `lake build` green (102 jobs, 0 errors, 0 warnings on `RFUNCT_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### `RVSUM_1` (index 95)
+- **File**: `MizarCCL/RVSUM_1.lean` (2,339 lines), wired into `MizarCCL.lean`.
+- **Translated**: 145 theorems (`th1`–`th145`, 0 canceled), 6 definitions (`sqrreal` / `def2`, `rmultreal` / `def3`, `Sum` / `def10`, `Product` / `def13`, `dot` / `def16`, `areOrthogonal` / `def17`), and 19 redefinitions (pointwise `fadd`/`fneg`/`fsub`/`smul`/`fsq`/`fmul` on real finite sequences and `i`-tuples, plus `diffreal` and `FUNCOP_1`/`FUNCT_1` equivalences).
+- **Verification**: Full `lake build` green (103 jobs, 0 errors, 0 warnings on `RVSUM_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
