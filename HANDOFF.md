@@ -1304,3 +1304,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Source**: `vendor/mml/trees_a.miz` (Grzegorz Bancerek, 1,147 lines).
 - **Coverage**: 16 theorems (`th1`–`th16`, 0 canceled), 3 definitions (`tree` / `def1` + `tree_isTree`, `decTree` / `def2`, `def3` `DecoratedTree of D` coherence), 1 redefinition (`singleton_isAntiChainOfPrefixes`), 1 registration (`exists_nonempty_AntiChainOfPrefixes`), 0 schemes.
 - **Verification**: Full `lake build` green (124 jobs, 0 errors, 0 warnings on `TREES_A`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `tree_isTree`, `th7`, `th8`, `th9`, `def2`, `th14`, `th16`, `def3` (only `[propext, Classical.choice, Quot.sound]`).
+
+### PRE_FF (index 117) — `MizarCCL/PRE_FF.lean`
+- **Source**: `vendor/mml/pre_ff.miz` (Grzegorz Bancerek & Piotr Rudnicki, 655 lines).
+- **Coverage**: 20 theorems (`th1`–`th20`, 0 canceled), 2 definitions (`Fib` / `def1`, `Fusc` / `def2`), 1 redefinition (`funcNatStar_apply_isFinSeq`), 0 registrations, 0 schemes.
+- **Verification**: Full `lake build` green (125 jobs, 0 errors, 0 warnings on `PRE_FF`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `th5`, `th6`, `th11`, `th13`, `th14`, `th15`, `th19`, `th20` (only `[propext, Classical.choice, Quot.sound]`).
