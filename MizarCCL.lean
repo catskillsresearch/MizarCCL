@@ -98,6 +98,7 @@ public import MizarCCL.RFUNCT_1
 public import MizarCCL.RVSUM_1
 public import MizarCCL.NEWTON
 public import MizarCCL.CARD_4
+public import MizarCCL.CARD_5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
