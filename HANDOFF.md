@@ -1700,3 +1700,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Source**: `vendor/mml/cat_2.miz` (2,179 lines).
 - **Coverage**: 12 definitions (`constFunctor`, `Funct`, `isFunctorDomain`, `isSubcategory`, `incl`, `isFullSubcategory`, `fullSubcatMorphs`, `prodCat`, `curriedL`, `curriedR`, `pr1Cat`, `pr2Cat`), functor/category registrations (`constFunctor_isFunctor`, `prodCat_isCategory`, `pr1Cat_isFunctor`, `pr2Cat_isFunctor`, `complex_isFunctor`, `productFunc_isFunctor`), and all **41/41 non-canceled theorems** (`th5`–`th23`, `th25`, `th27`–`th41`, `th44`–`th45`, `th47`–`th48`, `th50`).
 - **Verification**: Full `lake build` green with 0 warnings, `grep` clean for `sorry`/`admit`/`axiom`, `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+## RLVECT_3 (index 178) — Completed
+- File: `MizarCCL/RLVECT_3.lean` (1,169 lines)
+- Source: `vendor/mml/rlvect_3.miz` (1,974 lines; Wojciech A. Trybulec)
+- Public definitions (4): `isLinearlyIndependent` (`Def1`), `linCarrier`, `Lin` (`Def2`), `isBasis` (`Def3`), plus subspace registration `Lin_isSubspace`
+- Theorems: **34 / 34** (`th1`–`th34`), including linearity of `SumLC` (`th1`–`th4`), linear independence characterizations (`th5`–`th13`), linear span `Lin(A)` properties (`th14`–`th23`), Zorn's-lemma basis extension `th24` and basis extraction `th25` via `ORDERS_1.th67`, basis corollaries `th26`–`th27`, and auxiliary theorems `th28`–`th34`.
+- Verification: `lake build` green (186 jobs, 0 warnings on `RLVECT_3`), `grep sorry|admit|axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
