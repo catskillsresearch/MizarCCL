@@ -1613,3 +1613,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/RLVECT_1.lean` (module format, wired into `MizarCCL.lean`)
 - **Coverage**: Structure `RLSStruct`, 13 definitions (`VECTOR`, `smul`, `isAbelian`, `isAddAssociative`, `isRightZeroed`, `isVectorDistributive`, `isScalarDistributive`, `isScalarAssociative`, `isScalarUnital`, `TrivialRLSStruct`, `isRealLinearSpace`, `Sum`, `isZeroed`), and all 83/83 theorems (`th1`–`th83`) from `vendor/mml/rlvect_1.miz`.
 - **Verification**: Full `lake build` green (170/170 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### RLSUB_1 (index 163)
+
+- **File**: `MizarCCL/RLSUB_1.lean` (module format, wired into `MizarCCL.lean`)
+- **Coverage**: 6 definitions (`isLinearlyClosed`, `isSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`, plus `mkSubspace`) and all 82/82 theorems (`th1`–`th82`) from `vendor/mml/rlsub_1.miz`.
+- **Verification**: Full `lake build` green (171/171 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
