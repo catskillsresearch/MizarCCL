@@ -1588,3 +1588,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 
 ### VECTSP_7 (index 186)
 `MizarCCL/VECTSP_7.lean` (835 lines) formalizes linear independence, linear spans `Lin(A)`, and bases of vector spaces over arbitrary fields `GF` (3 definitions, 2 registrations, and all 20 theorems `th1`–`th20`, including Zorn's lemma proofs of basis extension `th17`/`th19` and basis extraction `th18`/`th20` via `ORDERS_1.th67`).
+
+
+### GROUP_3 (index 187)
+`MizarCCL/GROUP_3.lean` (2,055 lines) formalizes the classes of conjugation and normal subgroups in arbitrary groups: the set of strict subgroups `Subgroups G`, element/subset/subgroup conjugation (`a |^ b`, `A |^ g`, `A |^ B`, `H |^ a`), conjugacy equivalence relations and conjugacy classes for elements, subsets, and subgroups, normal subgroups (including the index-2 normality theorem `th128`), and normalizers with orbit-stabilizer index formulas (`th130`, `th135`, `th136`) (15 definitions, 3 registrations, and all 139 theorems `th1`–`th139`).

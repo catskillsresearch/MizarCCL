@@ -1763,3 +1763,11 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Registrations (2)**: `empty_isLinearlyIndependent`, `exists_finite_linearlyIndependent`.
 - **Theorems (20/20)**: `th1`–`th20` (linear independence of subsets, non-membership of `0.V`, singletons and pairs `th1`–`th6`; linear span `Lin(A)`, membership, `Lin(∅) = (0).V`, subspace spans, monotonicity, `Lin(A ∪ B) = Lin(A) + Lin(B)`, `Lin(A ∩ B) ⊆ Lin(A) ∩ Lin(B)` `th7`–`th16`; Zorn's lemma basis extension `th17`, `th19` and basis extraction `th18`, `th20`).
 - **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+
+## GROUP_3 (index 187)
+- **File**: `MizarCCL/GROUP_3.lean` (2,055 lines)
+- **Definitions (15)**: `Subgroups` (Def1), `conj` (`a |^ b`, Def2), `setConjElem` (`A |^ g`, Def3), `setConjSet` (`A |^ B`, Def4), `subConj` (`H |^ a`, Def5), `areConjElem` (Def6), `conClassElem` (Def7), `areConjSet` (Def8), `conClassSet` (Def9), `areConjSub` (Def11), `conClassSub` (Def12), `isNormal` (Def13), `NormalizerSet` (Def14), `NormalizerSub` (Def15), plus `encodeSubgroup` (Def1 carrier encoding).
+- **Registrations (3)**: `Subgroups_nonempty`, `exists_normalSubgroup`, `conClassSub_nonempty`.
+- **Theorems (139/139)**: `th1`–`th139` (subgroup set `Subgroups G` `th1`–`th12`; element conjugation `a |^ b` including natural/integer power compatibility `th13`–`th32`; subset conjugation `A |^ g` and `A |^ B` `th33`–`th57`; subgroup conjugation `H |^ a` and index invariance `th58`–`th73`; conjugacy classes of elements, subsets, and subgroups `th74`–`th113`; normal subgroups, coset characterizations, index-2 normality `th128`, and normalizers with orbit-stabilizer cardinality `card (con_class A) = Index (Normalizer A)` and `card (con_class H) = Index (Normalizer H)` `th114`–`th139`).
+- **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
