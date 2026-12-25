@@ -1690,3 +1690,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Source**: `vendor/mml/metric_1.miz` (1,219 lines).
 - **Coverage**: `MetrStruct` structure + 32 definitions (`dist`, `Empty2ToZero`, `isFnReflexive`/`Discerning`/`Symmetric`/`Triangle`, `isReflexive`/`Discerning`/`Symmetric`/`Triangle`, `isMetrSpace`, `trivialMetrSpace`, `discrete_dist`, `DiscreteSpace`, `real_dist`, `RealSpace`, `Ball`, `cl_Ball`, `Sphere`, `isFnStrongDiscerning`, `isStrongDiscerning`, `isUltra`, `isPseudoMetricSpace`, `isSemiMetricSpace`, `isNonSymmetricMetricSpace`, `isUltraMetricSpace`, `Set_to_zero`, `ZeroSpace`, `isBetween`, `open_dist_Segment`, `close_dist_Segment`), all cluster registrations, and all **34/34 theorems** (`th1`–`th34`).
 - **Verification**: Full `lake build` green with 0 warnings, `grep` clean for `sorry`/`admit`/`axiom`, `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### REAL_LAT (index 176) — `MizarCCL/REAL_LAT.lean`
+- **Source**: `vendor/mml/real_lat.miz` (634 lines).
+- **Coverage**: 6 definitions (`minreal`, `maxreal`, `Real_Lattice`, `maxfuncreal`, `minfuncreal`, `RealFunc_Lattice`), cluster registrations (`Real_Lattice_isDistributiveLattice`, `RealFunc_Lattice_isLattice`), and all **28/28 theorems** (`th1`–`th28`).
+- **Verification**: Full `lake build` green with 0 warnings, `grep` clean for `sorry`/`admit`/`axiom`, `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

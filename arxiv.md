@@ -1556,3 +1556,5 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 - **`RLVECT_2` (index 174)**: Linear combinations in real linear spaces — `SumSet`, `Carrier`, `ZeroLC`, `SumLC`, algebraic operations on linear combinations, the space `LC_RLSpace(V)` and its subspace `LC_RLSpace(A)`, and FinSequence sums in `VectSpStr` over a ring `R` (20 definitions, 71/71 theorems, 0 warnings).
 
 - **`METRIC_1` (index 175)**: Metric spaces — `MetrStruct`, `dist`, `DiscreteSpace`, `RealSpace`, `Ball`/`cl_Ball`/`Sphere`, pseudo-/semi-/non-symmetric-/ultrametric spaces, `ZeroSpace`, betweenness, and metric segments (1 structure, 32 definitions, 34/34 theorems, 0 warnings).
+
+- **`REAL_LAT` (index 176)**: The lattice of real numbers `Real_Lattice` and the lattice of real-valued functions `RealFunc_Lattice A` as distributive lattices (`D_Lattice`) (6 definitions, 28/28 theorems, 0 warnings).
