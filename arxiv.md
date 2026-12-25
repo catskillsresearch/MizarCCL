@@ -1584,3 +1584,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 
 ### VECTSP_6 (index 185)
 `MizarCCL/VECTSP_6.lean` (1,532 lines) formalizes linear combinations in vector spaces over arbitrary fields `GF`: `isLinearCombination`, finite support `Carrier`, `ZeroLC`, `isLinearCombinationOf`, FinSequence scaling `lcApply`, finite-support sum `SumLC` (characterized via one-to-one enumerations using `RLVECT_2.Sum_eq_setwiseFold` and `SETWOP_2`), and pointwise operations `lcAdd`, `lcSmul`, `lcNeg`, `lcSub` (11 definitions and all 49 theorems `th1`–`th49`).
+
+
+### VECTSP_7 (index 186)
+`MizarCCL/VECTSP_7.lean` (835 lines) formalizes linear independence, linear spans `Lin(A)`, and bases of vector spaces over arbitrary fields `GF` (3 definitions, 2 registrations, and all 20 theorems `th1`–`th20`, including Zorn's lemma proofs of basis extension `th17`/`th19` and basis extraction `th18`/`th20` via `ORDERS_1.th67`).

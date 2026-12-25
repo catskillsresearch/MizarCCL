@@ -1755,3 +1755,11 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Definitions (11)**: `isLinearCombination` (Def1), `Carrier` (Def2), `ZeroLC` (Def3), `isLinearCombinationOf` (Def4), `lcApply` (`f (#) F`, Def5), `SumLC` (`Sum(L)`, Def6), `lc_ext` (Def7 redef), `lcAdd` (`L1 + L2`, Def8), `lcSmul` (`a * L`, Def9), `lcNeg` (`-L`, Def10), `lcSub` (`L1 - L2`, Def11).
 - **Theorems (49/49)**: `th1`–`th49` (carrier, zero linear combination, and `Linear_Combination of A` `th1`–`th7`; `f (#) F` on empty/singleton/pair/triple/concatenation `th8`–`th13`; linear closure characterization `th14`, `Sum(L)` on empty/singleton/pair `th15`–`th21`; algebra of `L1 + L2`, `a * L`, `-L`, `L1 - L2` `th22`–`th43`; linearity of `Sum` `th44`–`th47`; field sign lemmas `th48`–`th49`).
 - **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+
+## VECTSP_7 (index 186)
+- **File**: `MizarCCL/VECTSP_7.lean` (835 lines)
+- **Definitions (3)**: `isLinearlyIndependent` (Def1), `Lin` (Def2), `isBasis` (Def3, with existence `exists_basis`).
+- **Registrations (2)**: `empty_isLinearlyIndependent`, `exists_finite_linearlyIndependent`.
+- **Theorems (20/20)**: `th1`–`th20` (linear independence of subsets, non-membership of `0.V`, singletons and pairs `th1`–`th6`; linear span `Lin(A)`, membership, `Lin(∅) = (0).V`, subspace spans, monotonicity, `Lin(A ∪ B) = Lin(A) + Lin(B)`, `Lin(A ∩ B) ⊆ Lin(A) ∩ Lin(B)` `th7`–`th16`; Zorn's lemma basis extension `th17`, `th19` and basis extraction `th18`, `th20`).
+- **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
