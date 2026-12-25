@@ -1842,3 +1842,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Product of binary operations `|:f1, f2:|`, Cartesian product lattices `[:L1, L2:]`, order relation `LattRel L`, lattice isomorphism `areIsomorphic`, preservation/reflection of modularity, distributivity, bounds, complements, Boolean and implicative structure, duality, and symmetry `[:L1, L2:] ≅ [:L2, L1:]` (`th21`–`th49`).
   - Boolean/implicative equivalence laws (`th50`–`th60`) and the direct decomposition theorem `B ≅ [:B // <.a.), latt <.a.):]` (`th61`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `NAT_LAT` (index 195) — The Lattice of Natural Numbers and Its Sublattice
+
+- **File**: `MizarCCL/NAT_LAT.lean` (549 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 13 definitions (`hcflat`, `lcmlat`, `Nat_Lattice`, `zero_NN`, `one_NN`, `NATPLUS`, `isNatPlus`, `toNatPlus`, `hcflatplus`, `lcmlatplus`, `NatPlus_Lattice`, `toNatPlusLat`, `isSubLattice`), 5 registrations (`Nat_Lattice_isLattice`, `Nat_Lattice_isLowerBounded`, `NATPLUS_nonempty`, `NatPlus_Lattice_isLattice`, `SubLattice_exists`), and all 16 theorems (`th1`–`th16`).
+- **Highlights**:
+  - Divisibility lattice `Nat_Lattice = LattStr(# NAT, lcmlat, hcflat #)` with `Bottom = 0_NN = 1`, full lattice and lower-bounded registrations, and all commutativity/associativity/absorption identities (`th1`–`th12`).
+  - Positive natural numbers `NATPLUS`, sublattice `NatPlus_Lattice = LattStr(# NATPLUS, lcmlatplus, hcflatplus #)`, general `isSubLattice` mode (`Def12`), reflexivity (`th15`), and `NatPlus_Lattice is SubLattice of Nat_Lattice` (`th16`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

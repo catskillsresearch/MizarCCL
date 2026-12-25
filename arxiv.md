@@ -1620,3 +1620,7 @@ We formalized Mizar `OPPCAT_1` in `MizarCCL/OPPCAT_1.lean` (1124 lines: 13 defin
 ### `FILTER_1` (index 194): Quotient Lattices and Filters
 
 We formalized Mizar `FILTER_1` in `MizarCCL/FILTER_1.lean` (2308 lines: 6 schemes, 9 definitions, 3 registrations, and all 61 theorems `th1`–`th61`). We develop quotient unary and binary operations `u // R` and `b // R` on equivalence classes, construct quotient implicative and Boolean lattices `I // FI`, establish Cartesian product lattices `[:L1, L2:]` and lattice order isomorphisms via `LattRel L`, prove all Boolean and implicative equivalence identities (`th50`–`th60`), and prove the Boolean lattice direct decomposition theorem `B ≅ [:B // <.a.), latt <.a.):]` (`th61`).
+
+### `NAT_LAT` (index 195): The Lattice of Natural Numbers and Its Sublattice
+
+We formalized Mizar `NAT_LAT` in `MizarCCL/NAT_LAT.lean` (549 lines: 13 definitions, 5 registrations, and all 16 theorems `th1`–`th16`). We construct the divisibility lattice `Nat_Lattice` on `ℕ` with join `lcm` and meet `gcd` (lower-bounded by `0_NN = 1`), define the positive-integer sublattice `NatPlus_Lattice` on `NATPLUS = {n ∈ ℕ : 0 < n}`, formalize the general `SubLattice` mode via `REALSET1.restrictBinOp`, and prove `NatPlus_Lattice is SubLattice of Nat_Lattice` (`th16`).

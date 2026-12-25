@@ -195,6 +195,7 @@ public import MizarCCL.CONNSP_2
 public import MizarCCL.METRIC_3
 public import MizarCCL.OPPCAT_1
 public import MizarCCL.FILTER_1
+public import MizarCCL.NAT_LAT
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
