@@ -1401,3 +1401,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZF_MODEL.lean` (1190 lines)
 - **Coverage**: 23/23 theorems (`th1`–`th23`), 12 definitions, 4 schemes, 2 redefinitions, 1 registration.
 - **Notes**: Complete pure-`TarskiSet` formalization of structural recursion schemes over `WFF`, free variables `Free H`, valuation spaces `VAL D`, satisfaction sets `St(H, E)`, Tarski satisfaction `D, f |= H` and validity `E |= H`, the ZF axioms, and `isBeingAModelOfZF`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZFMODEL1 (Index 141)
+- **Source**: `vendor/mml/zfmodel1.miz` — *Properties of ZF Models*
+- **Translation**: `MizarCCL/ZFMODEL1.lean` (1195 lines)
+- **Coverage**: 18/18 theorems (`th1`–`th18`), 4 definitions (`defFunc'`, `defFunc`, `isDefinableIn`, `isParametricallyDefinableIn`).
+- **Notes**: Complete pure-`TarskiSet` formalization of ZF-axiom characterizations in epsilon-transitive sets (extensionality, pairs, unions, infinity, power sets, replacement), the coincidence lemma (`th13`), definable and parametrically definable functions, and necessary/sufficient conditions for `isBeingAModelOfZF` (`th17`–`th18`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
