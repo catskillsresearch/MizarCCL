@@ -1329,3 +1329,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/MSSUBFAM.lean` (1151 lines)
 - **Coverage**: 53/53 theorems (`th1`–`th53`), 1 scheme (`sch_MSFExFunc`), 7 definitions, 23 cluster registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of `Intersect` on subset families, `ManySortedFunction` `doms`/`rngs` and choice scheme `MSFExFunc`, finite-yielding many-sorted sets (`th18`–`th30`), `MSSubsetFamily of M`, componentwise `meet SF` (`th31`–`th53`), and closure/bound attributes. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PROB_1 (Index 129)
+- **Source**: `vendor/mml/prob_1.miz` — *$\sigma$-Fields and Probability*
+- **Translation**: `MizarCCL/PROB_1.lean` (921 lines)
+- **Coverage**: 41/41 theorems (`th1`–`th41`), 17 definitions/modes, 10 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of fields of subsets, countable set sequences (`Union`, `Complement`, `Intersection`), $\sigma$-fields, events, $\sigma$-additive probability measures (with Dirac existence proof via `th1` and `th28`), probability inequalities (`th30`–`th39`), generated $\sigma$-fields `sigma(X)`, halflines, and `Borel_Sets`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
