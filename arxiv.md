@@ -1503,3 +1503,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CAT_1.lean` (1508 lines)
 - **Coverage**: 85/85 active theorems (`th1`–`th90`), `CatStr`, 22 definitions, and all cluster registrations.
 - **Notes**: Pure-`TarskiSet` categories and functors: `1Cat(o,m)`, Hom-sets, monics/epis/invertibles, initial/terminal/isomorphic objects, functors, `Obj(T)`, full/faithful/isomorphic functors, and `hom(T,c,c')`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### LATTICES (Index 158)
+- **Source**: `vendor/mml/lattices.miz` — *Introduction to Lattice Theory*
+- **Translation**: `MizarCCL/LATTICES.lean` (927 lines)
+- **Coverage**: 25/25 active theorems (`th3`–`th27`), `MeetSemiLattStr`/`JoinSemiLattStr`/`LattStr`, 25 definitions, and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` semilattices, lattices, distributive/modular/bounded/complemented/Boolean lattices, median distributivity criterion, De Morgan laws, and initial/final subsets. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
