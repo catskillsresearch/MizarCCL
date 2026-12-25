@@ -1968,3 +1968,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Trivial decomposition `TrivDecomp X`, quotient space `space D`, canonical projection `Proj D`, trivial extension `TrivExt D`, upper semicontinuous decompositions, compacta decompositions `DECOMPOSITION`, and `space D` as a closed subspace of `space (TrivExt D)` (`th26`–`th39`).
   - Unit interval `I[01]`, endpoints `0[01]` / `1[01]`, retractions, retracts, strong deformation retracts, and Borsuk's quotient retract & SDR theorems (`th40`–`th43`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### TBSP_1 — Totally Bounded Metric Spaces (Index 207)
+- **File**: `MizarCCL/TBSP_1.lean` (1356 lines)
+- **Coverage**: 8 definitions (`isTotallyBounded`, `isConvergent`, `lim`, `isCauchy`, `isComplete`, `isBoundedSpace`, `isBoundedSubset`, `diameter`), 9 registrations (convergent sequences are Cauchy, `DiscreteSpace` is bounded, empty/ball/finite subsets are bounded, finite non-empty subset existence, `isBoundedSpace ↔ isBoundedSubset`), and all 26 theorems (`th1`–`th26`).
+- **Highlights**:
+  - Real powers for `0 < L < 1`: monotonicity, positivity/boundedness, and Bernoulli-inequality convergence to 0 (`th1`–`th3`).
+  - Sequences in metric spaces, convergence, uniqueness of limits, Cauchy sequences, and completeness (`th4`–`th6`).
+  - Banach Fixed Point Theorem for complete metric spaces (`th7`), compactness of `TopSpaceMetr` implies completeness (`th8`) and total boundedness (`th9`).
+  - Bounded metric spaces and subsets, balls, finite unions, totally bounded implies bounded (`th10`–`th19`), diameter of bounded subsets, and boundedness of Cauchy sequence ranges (`th20`–`th26`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
