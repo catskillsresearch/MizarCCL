@@ -1862,3 +1862,15 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Commutator sets and commutator subgroups `[.A, B.]`, `[.H1, H2.]`, and the derived subgroup `G'` (`Def4`–`Def9`, `th47`–`th76`), including normality (`th68`), symmetry (`th69`), bilinearity over joins of normal subgroups (`th70`–`th71`), and the index-2 inclusion `G' ⊆ H` (`th76`).
   - Center `center G` (`Def10`, `th77`–`th82`): normality (`th78`), normality of every subgroup of `center G` (`th79`), commutativity (`th80`), conjugacy-class singleton characterization (`th81`), and `G commutative ↔ center G = G` (`th82`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `CAT_3` (index 197) — Products and Coproducts in Categories
+
+- **File**: `MizarCCL/CAT_3.lean` (1838 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 2 schemes (`sch_LambdaIdx`, `sch_FuncIdxcorrectness`), all 18 definitions (`doms`, `cods`, `famOpp`, `oppFam`, `famCompR`, `famCompL`, `famComp`, `isRetraction`, `isCoretraction`, `functorMor`, `termMor`, `initMor`, `isProjectionsFamily`, `isProductWrt`, `isProduct2`, `isInjectionsFamily`, `isCoproductWrt`, `isCoproduct2`), and all 86 theorems (`th1`–`th86`, 0 canceled).
+- **Highlights**:
+  - Indexed families of morphisms in a category: `doms`/`cods`, opposite families `F opp` / `opp F`, and left/right/pointwise family composition `F * f`, `f * F`, `F "*" G` (`th1`–`th20`).
+  - Retractions and coretractions (`th21`–`th34`): closure under composition, monic/epi/invertible criteria, functor preservation, and duality with `C opp`.
+  - Unique morphisms to terminal objects (`term C a b`) and from initial objects (`init C a b`) (`th35`–`th40`).
+  - Families of projections, indexed products `c is_a_product_wrt F`, and binary products `c is_a_product_wrt p1, p2` (`th41`–`th61`): uniqueness up to isomorphism, retraction criteria, empty/singleton/terminal products, and product-with-terminal absorption.
+  - Families of injections, indexed coproducts, and binary coproducts (`th62`–`th86`), proved cleanly via full product/coproduct duality with `OPPCAT_1.oppCat` (`th71`, `th78`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

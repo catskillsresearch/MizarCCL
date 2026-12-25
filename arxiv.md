@@ -1628,3 +1628,7 @@ We formalized Mizar `NAT_LAT` in `MizarCCL/NAT_LAT.lean` (549 lines: 13 definiti
 ### `GROUP_5` (index 196): Commutator and Center of a Group
 
 We formalized Mizar `GROUP_5` in `MizarCCL/GROUP_5.lean` (1725 lines: all 10 definitions and all 82 theorems `th1`–`th82`). Key results include entrywise sequence conjugation (`th14`–`th15`), binary and triple commutator identities culminating in the Hall–Witt identity (`th46`), normality and join-bilinearity of commutator subgroups `[.N1, N2.]` (`th68`–`th71`), the derived subgroup `G'` and its inclusion in every index-2 subgroup (`th76`), and the center `center G` with its conjugacy-class characterization (`th77`–`th82`).
+
+### `CAT_3` (index 197): Products and Coproducts in Categories
+
+We formalized Mizar `CAT_3` in `MizarCCL/CAT_3.lean` (1838 lines: 2 schemes, all 18 definitions, and all 86 theorems `th1`–`th86`). We develop indexed families of morphisms (`doms`, `cods`, opposite families, and family compositions `F * f`, `f * F`, `F "*" G`), retractions and coretractions (composition closure, monic/epi/invertible characterizations, functor preservation, and `C opp` duality), terminal and initial unique morphisms `term` and `init`, indexed and binary categorical products (`th41`–`th61`), and indexed and binary coproducts (`th62`–`th86`) established via duality with `OPPCAT_1.oppCat` (`th71`, `th78`).
