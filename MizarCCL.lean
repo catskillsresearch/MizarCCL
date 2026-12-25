@@ -121,6 +121,7 @@ public import MizarCCL.PRE_FF
 public import MizarCCL.TREES_3
 public import MizarCCL.TREES_4
 public import MizarCCL.CARD_FIL
+public import MizarCCL.BINARITH
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
