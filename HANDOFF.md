@@ -1801,3 +1801,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Bidirectional equivalence between Mizar's `Field` (`VECTSP_1.isField`) and `Field-like` (`isFieldLike`, via `REALSET1.isDnT` and `AbGroup` on `NonZero L`).
   - Multiplicative inverse operator `revf` on `NonZero F` (`Def6`), uniqueness (`th22`), involution (`th23`), closure (`th24`), and additive/multiplicative cancellation (`th25`, `th26`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `CONNSP_2` (index 191) — Locally Connected Spaces
+
+- **File**: `MizarCCL/CONNSP_2.lean` (761 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 7 definitions (`isNeighborhoodOfPoint`, `isNeighborhoodOfSet`, `isLocallyConnectedIn`, `isLocallyConnected`, `isSubsetLocallyConnectedIn`, `isSubsetLocallyConnected`, `qComponentOf`, plus helper `clopenFamily`) and all 29 theorems (`th1`–`th29`).
+- **Highlights**:
+  - Point and set neighborhoods (`Def1`–`Def2`, `th1`–`th10`, `th27`–`th29`), including subspace neighborhood transfer in open subspaces (`th9`–`th10`) and the neighborhood characterization of closure (`th27`).
+  - Local connectedness at a point and globally (`Def3`–`Def6`, `th13`–`th19`), culminating in the characterization that `X` is locally connected iff every component of every open subset is open (`th18`) and the connected open extension lemma (`th19`).
+  - Normality characterization (`th20`) and separation of disjoint closed connected subsets by disjoint open connected subsets in locally connected normal spaces (`th21`).
+  - Quasi-components `qComponentOf` as the intersection of all clopen sets containing `x` (`th22`, `Def7`, `th23`–`th26`), proving `qComponentOf X x` is closed (`th25`) and `ComponentOf X x ⊆ qComponentOf X x` (`th26`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
