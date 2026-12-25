@@ -1419,3 +1419,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZF_REFLE.lean` (1118 lines)
 - **Coverage**: 21/21 theorems (`th1`–`th21`), 4 schemes, 4 definitions, 3 redefinitions, 2 registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of Grothendieck universes as ZF models (`th1`–`th6`), ordinal-sequence recursion/induction schemes over universes, `NAT, VAR are_equipotent` (`th17`), the **Reflection Theorem** (`th20`), and `Rank M is being_a_model_of_ZF` for every uncountable strongly inaccessible cardinal `M` (`th21`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### QC_LANG1 (Index 144)
+- **Source**: `vendor/mml/qc_lang1.miz` — *A First Order Language*
+- **Translation**: `MizarCCL/QC_LANG1.lean` (1615 lines)
+- **Coverage**: 31/31 theorems (`th1`–`th31`), 41 definitions (`Def1`–`Def41`), 3 schemes (`sch_QCInd`, `sch_QCInd2`, `sch_QCFuncEx`), registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of the parametrized first-order language over `QC-alphabet A`: variables, predicate symbols, `QC-WFF(A)`, prefix-free unique readability (`th9`–`th13`), structural destructors (`th14`–`th16`), structural induction/recursion schemes, `still_not-bound_in`, and the well-ordering on `QC-symbols(A)` (`th19`–`th31`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
