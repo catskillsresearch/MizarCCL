@@ -1601,3 +1601,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`: `areSeparated`, `isConnectedSpace`, `isConnected`, `areJoined`, `isComponent`, `isComponentOf`, `ComponentOf`).
 - **Notes**: Complete pure-`TarskiSet` theory of connectedness: separated subsets (`th1`–`th9`), connected spaces and continuous images (`th10`–`th14`), connected subsets, closures, unions of connected families (`th15`–`th27`), joined points (`th28`–`th31`), and connected components `ComponentOf x` and component covers (`th32`–`th46`).
 - **Verification**: Full `lake build` green (168/168 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th4`, `th9`, `th14`, `th17`, `th20`, `th22`, `th24`, `th25`, `th28`, `th37`, `th40`, `th43` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### TOPS_2 (index 161)
+
+- **File**: `MizarCCL/TOPS_2.lean` (module format, wired into `MizarCCL.lean`)
+- **Coverage**: All 65/65 theorems (`th1`–`th65`) and 5 definitions (`isOpenFamily`, `isClosedFamily`, `restrictFamily`, `invFun`, `isHomeomorphism`, plus `preimageFamily`) from `vendor/mml/tops_2.miz`.
+- **Verification**: Full `lake build` green (169/169 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

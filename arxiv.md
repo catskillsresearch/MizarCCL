@@ -1521,3 +1521,5 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CONNSP_1.lean` (1231 lines)
 - **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`).
 - **Notes**: Pure-`TarskiSet` separated sets, connected spaces and subsets, continuous surjective preservation, joined points, and connected components. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+- **TOPS_2** (index 161, `MizarCCL/TOPS_2.lean`): Families of open and closed subsets, finite meets/unions, restrictions of families to subspaces, continuous maps (characterizations via open/closed sets, closure, interior, composition, restriction, pasting/subspace preservation), inverse maps, and homeomorphisms (symmetry, composition, closure/interior/connectedness preservation). 65/65 theorems, 5 definitions; zero `sorry`/`admit`/`axiom`, zero linter warnings.
