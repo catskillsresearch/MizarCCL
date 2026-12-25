@@ -1208,3 +1208,10 @@ Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines):
 - **Definitions (1) & Redefinitions (2)**: `foldOp` (`g "**" F`, `def1`), `override_isFunctionOf`, `findom_mem_Fin`.
 - **Theorems (21, 0 canceled)**: `th1`–`th21`, covering step-function witness existence and uniqueness (`th1`–`th2`), equivalence with `SETWISEO.setwiseFold` (`th3`), append/prepend/concatenation folding (`th4`–`th6`), permutation and injective range invariance (`th7`–`th8`), pointwise operation distribution (`th9`), empty/singleton/pair/constant/length-1/length-2 folds (`th10`–`th16`, `th20`–`th21`), and left/right distributivity and composition (`th17`–`th19`).
 - **Verification**: Full `lake build` green (100 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 95. `SETWOP_2` (Semigroup Operations on Finite Subsets, index 93)
+
+- **File**: `MizarCCL/SETWOP_2.lean` (1,784 lines)
+- **Definitions (1) & Redefinitions (2)**: `padSeq` (`[#](p, d)`, `def1`), `finSeg_mem_Fin`, `def2`.
+- **Theorems (41, 0 canceled)**: `th1`–`th41`, covering disjoint-union folding without idempotency (`th1`–`th4`), bijective reindexing and restriction invariance (`th5`–`th8`), interchange, distributivity, homomorphism, and inverse-operation laws for `setwiseFold` (`th9`–`th19`), padding `[#](p, d)` (`th20`–`th24`), and constant-sequence, homomorphism, interchange, and distributivity laws for `FINSOP_1.foldOp` on finite sequences and `i`-tuples (`th25`–`th41`).
+- **Verification**: Full `lake build` green (101 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
