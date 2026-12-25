@@ -1812,3 +1812,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Normality characterization (`th20`) and separation of disjoint closed connected subsets by disjoint open connected subsets in locally connected normal spaces (`th21`).
   - Quasi-components `qComponentOf` as the intersection of all clopen sets containing `x` (`th22`, `Def7`, `th23`–`th26`), proving `qComponentOf X x` is closed (`th25`) and `ComponentOf X x ⊆ qComponentOf X x` (`th26`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `METRIC_3` (index 192) — Cartesian Products of Metric Spaces
+
+- **File**: `MizarCCL/METRIC_3.lean` (1723 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 3 schemes (`sch_LambdaMCART`, `sch_LambdaMCART1`, `sch_LambdaMCART2`), 23 definitions (`dist_cart2`, `dist2`, `MetrSpaceCart2`, `dist_cart3`, `MetrSpaceCart3`, `dist3`, `dist_cart4`, `MetrSpaceCart4`, `dist4`, `dist_cart2S`, `dist2S`, `MetrSpaceCart2S`, `dist_cart3S`, `dist3S`, `MetrSpaceCart3S`, `taxi_dist2`, `RealSpaceCart2`, `Eukl_dist2`, `EuklSpace2`, `taxi_dist3`, `RealSpaceCart3`, `Eukl_dist3`, `EuklSpace3`), 9 `MetrSpace` registrations, and all 30 theorems (`th1`–`th30`).
+- **Highlights**:
+  - Multi-argument Cartesian lambda schemes (`sch_LambdaMCART`, `sch_LambdaMCART1`, `sch_LambdaMCART2`) for pairs, triples, and quadruples.
+  - L1 (Manhattan/taxicab) product metrics on 2-, 3-, and 4-fold Cartesian products (`th1`–`th9`) and Euclidean (L2) product metrics on 2- and 3-fold Cartesian products (`th10`–`th18`), including full proofs of the 2D Minkowski inequality (`th12`), the 3D cross-term inequality (`th16`), and the 3D Cauchy–Schwarz inequality (`th17`).
+  - Concrete taxicab and Euclidean metric spaces on `ℝ²` and `ℝ³` (`RealSpaceCart2`, `EuklSpace2`, `RealSpaceCart3`, `EuklSpace3`, `th19`–`th30`) instantiated cleanly as specializations of the general product constructions over `METRIC_1.RealSpace`.
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
