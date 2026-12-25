@@ -1407,3 +1407,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZFMODEL1.lean` (1195 lines)
 - **Coverage**: 18/18 theorems (`th1`–`th18`), 4 definitions (`defFunc'`, `defFunc`, `isDefinableIn`, `isParametricallyDefinableIn`).
 - **Notes**: Complete pure-`TarskiSet` formalization of ZF-axiom characterizations in epsilon-transitive sets (extensionality, pairs, unions, infinity, power sets, replacement), the coincidence lemma (`th13`), definable and parametrically definable functions, and necessary/sufficient conditions for `isBeingAModelOfZF` (`th17`–`th18`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_LANG1 (Index 142)
+- **Source**: `vendor/mml/zf_lang1.miz` — *Replacing of Variables in Formulas of ZF Theory*
+- **Translation**: `MizarCCL/ZF_LANG1.lean` (2486 lines)
+- **Coverage**: 187/187 theorems (`th1`–`th187`), 3 definitions (`castCodomain`, `variablesIn`, `substVar`), 1 scheme (`sch_ZFInduction`), 3 redefinitions, 1 registration (`Free_isFinite`).
+- **Notes**: Complete pure-`TarskiSet` formalization of ZF formula destructors and classification (`th1`–`th39`), subformula and `Free H` equations (`th40`–`th70`), valuation updates, propositional tautologies, and first-order quantifier laws (`th71`–`th134`), `variables_in H` (`th135`–`th151`), and variable replacement `H/(x, y)` preserving well-formedness, formula kinds, and destructors (`th152`–`th187`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
