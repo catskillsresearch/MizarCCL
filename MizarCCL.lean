@@ -143,6 +143,7 @@ public import MizarCCL.ZF_LANG
 public import MizarCCL.ZF_MODEL
 public import MizarCCL.ZFMODEL1
 public import MizarCCL.ZF_LANG1
+public import MizarCCL.ZF_REFLE
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

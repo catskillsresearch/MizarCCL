@@ -1413,3 +1413,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZF_LANG1.lean` (2486 lines)
 - **Coverage**: 187/187 theorems (`th1`–`th187`), 3 definitions (`castCodomain`, `variablesIn`, `substVar`), 1 scheme (`sch_ZFInduction`), 3 redefinitions, 1 registration (`Free_isFinite`).
 - **Notes**: Complete pure-`TarskiSet` formalization of ZF formula destructors and classification (`th1`–`th39`), subformula and `Free H` equations (`th40`–`th70`), valuation updates, propositional tautologies, and first-order quantifier laws (`th71`–`th134`), `variables_in H` (`th135`–`th151`), and variable replacement `H/(x, y)` preserving well-formedness, formula kinds, and destructors (`th152`–`th187`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_REFLE (Index 143)
+- **Source**: `vendor/mml/zf_refle.miz` — *The Reflection Theorem*
+- **Translation**: `MizarCCL/ZF_REFLE.lean` (1118 lines)
+- **Coverage**: 21/21 theorems (`th1`–`th21`), 4 schemes, 4 definitions, 3 redefinitions, 2 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of Grothendieck universes as ZF models (`th1`–`th6`), ordinal-sequence recursion/induction schemes over universes, `NAT, VAR are_equipotent` (`th17`), the **Reflection Theorem** (`th20`), and `Rank M is being_a_model_of_ZF` for every uncountable strongly inaccessible cardinal `M` (`th21`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
