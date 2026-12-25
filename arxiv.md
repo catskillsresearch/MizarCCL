@@ -1497,3 +1497,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/GRAPH_1.lean` (924 lines)
 - **Coverage**: 34/34 theorems (`th1`–`th34`), `MultiGraphStruct`, 25 definitions (`Def1`–`Def25`), and scheme `GraphSeparation`.
 - **Notes**: Pure-`TarskiSet` multigraphs: `dom`/`cod`, tolerant graph union, chains/paths/cycles, subgraphs, vertex/edge counts and degrees, and subgraph powerset `bool G`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### CAT_1 (Index 157)
+- **Source**: `vendor/mml/cat_1.miz` — *Introduction to Categories and Functors*
+- **Translation**: `MizarCCL/CAT_1.lean` (1508 lines)
+- **Coverage**: 85/85 active theorems (`th1`–`th90`), `CatStr`, 22 definitions, and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` categories and functors: `1Cat(o,m)`, Hom-sets, monics/epis/invertibles, initial/terminal/isomorphic objects, functors, `Obj(T)`, full/faithful/isomorphic functors, and `hom(T,c,c')`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
