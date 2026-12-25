@@ -1317,3 +1317,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **File**: `MizarCCL/PZFMISC1.lean` (940 lines)
 - **Coverage**: 80/80 theorems (`th1`–`th80`, 0 canceled), 3 definitions (`msSingleton`, `msPair`, `is_transformable_to`), 2 cluster registrations, 0 schemes.
 - **Summary**: Pointwise singleton `{A}` and unordered pair `{A, B}` on many-sorted sets, many-sorted lifts of singleton/pair/Boolean/union/Cartesian-product identities (`th1`–`th80`), and the reflexive transformability predicate `is_transformable_to`.
+
+### TREES_9 (Index 127)
+- **Source**: `vendor/mml/trees_9.miz` — *On finite-branching trees and decorated trees*
+- **Translation**: `MizarCCL/TREES_9.lean` (2014 lines)
+- **Coverage**: 52/52 theorems (`th1`–`th52`), 13 definitions (`def1`–`def13`), 14 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of finite-branching trees and decorated trees, ordered successor sequences (`nodeSucc`, `dtreeSucc`), tree-formation decomposition (`roots`, `subtrees`), level finiteness and König-style branch extension (`th43`–`th51`), and stabilization of weakly decreasing sequences in `NAT` (`th52`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
