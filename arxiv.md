@@ -1473,3 +1473,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/STRUCT_0.lean` (724 lines)
 - **Coverage**: 4/4 theorems (`th1`–`th4`), 5 base structures (`OneSorted`, `ZeroStr`, `OneStr`, `ZeroOneStr`, `TwoSorted`), 21 definitions, and all cluster registrations.
 - **Notes**: Root of Mizar's algebraic and topological structure hierarchy in pure `TarskiSet`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### ALGSTR_0 (Index 153)
+- **Source**: `vendor/mml/algstr_0.miz` — *Basic Algebraic Structures*
+- **Translation**: `MizarCCL/ALGSTR_0.lean` (526 lines)
+- **Coverage**: 6 algebraic structures (`AddMagma`, `AddLoopStr`, `MultMagma`, `MultLoopStr`, `MultLoopStr0`, `DoubleLoopStr`), 42 definitions (`Def1`–`Def42`), and all cluster registrations.
+- **Notes**: Core algebraic hierarchy extending `STRUCT_0` with binary operations, inverses (`-x`, `/x`, `x"`), cancelability, complementability, invertibility, and trivial 1-element models. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
