@@ -1661,3 +1661,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Translated**: 1 structure (`AlgebraStr`), 11 definitions (`RealFuncAdd`, `RealFuncMult`, `RealFuncExtMult`, `RealFuncZero`, `RealFuncUnit`, `RealVectSpace`, `RRing`, `isRing`, `RAlgebra`, `isVectorAssociative`, `isAlgebra`), and all 27/27 theorems (`th1`–`th27`), plus `RealVectSpace_isRealLinearSpace` and `RAlgebra_isAlgebra`.
 - **Key results**: Pointwise addition, multiplication, and scalar multiplication on `Funcs(A, REAL)` (`th1`–`th16`), two-point indicator basis and 2-dimensional real linear space existence (`th17`–`th23`), commutative ring `RRing(A)` (`th24`–`th26`), and real commutative algebra `RAlgebra(A)` (`th27`, `RAlgebra_isAlgebra`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### 171. `VECTSP_2` (`MizarCCL/VECTSP_2.lean`, 1,007 lines)
+- **MML source**: `vendor/mml/vectsp_2.miz` (2 structures, 15 definitions/modes, 37 theorems).
+- **Translated**: 2 structures (`RightModStr`, `BiModStr`), 15 definitions (`isDomRingLike`, `isComRing`, `isDomRing`, `isSkewField`, `div`, `rmul`, `AbGr`, `LeftModule`, `RightModule`, `BiModule`, `isLeftMod`, `isRightModLike`, `isRightMod`, `isBiModLike`, `isBiMod`), and all 37/37 theorems (`th1`–`th37`).
+- **Key results**: Integral domains `domRing` and skew-fields `Skew-Field` with division `x / y` and inverse arithmetic (`th1`–`th22`), left/right/bi-module constructions `LeftModule R`, `RightModule R`, `BiModule(R1, R2)` (`th23`–`th27`), and `MOD_1` ring and module cancellation/negation laws (`th28`–`th37`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
