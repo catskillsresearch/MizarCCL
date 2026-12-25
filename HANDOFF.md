@@ -1208,3 +1208,18 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - `th24`–`th33` (inverse images under scalar multiplication, one-to-one functions with equal ranges, `f /^ len f = {}`, value swap, drop length, index correspondence, left concatenation, middle-interval correspondence, integer sequences).
   - `lm1`, `lm2`, `lm5`, `lm6` are induction steps folded into the proofs of `th5` and `th22`.
 - **Verification**: Full `lake build` succeeded (110 jobs, 0 errors, 0 warnings on `RFINSEQ`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th9`, `th22`, `th28`, `th32`, `th33` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 103. `SEQ_4` (`MizarCCL/SEQ_4.lean`, index 103)
+
+- **Source**: `vendor/mml/seq_4.miz` (3,996 lines, 143 active theorems + 1 canceled (`SEQ_4:63`), 21 definitions, 1 redefinition (`min_mem_NAT`), 0 schemes).
+- **Lean file**: `MizarCCL/SEQ_4.lean` (3,514 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Real set bounds `upperBound` / `lowerBound` (`def1`–`def2`), `th1`–`th12`, and epsilon-approximation helpers (`sup_approx`, `inf_approx`).
+  - Shift limits and constant/monotone/subsequence convergence `th13`–`th38` (including `nondec_boundedAbove_convergent`, `noninc_boundedBelow_convergent`, `monotone_bounded_convergent`).
+  - Monotone subsequence theorem (`th39`, via `RECDEF_1.sch_RecExD` and `NAT_1.sch_Min`), Bolzano–Weierstrass (`th40`), Cauchy completeness criterion (`th41`), and sequence/sup-inf relations (`th42`–`th48`).
+  - Complex `n`-tuple space `COMPLEXn` (`def10`), `zeroC` (`def11`), pointwise complex vector operations `addcomplex`/`compcomplex`/`diffcomplex`/`multcomplex`/`cmultcomplex`/`abscomplex` (`def4`–`def9`), and vector-space identities (`th49`–`th88`, with `SEQ_4:63` recorded as canceled).
+  - Euclidean norm `cnorm` (`def12`), Cauchy–Schwarz and triangle inequalities (`th89`–`th105`), point-to-set and set-to-set distances `distPointSet`/`distSetSet` (`def13`–`def14`), open/closed sets `isOpen`/`isClosed`/`ComplexOpenSets` (`def15`–`def20`), and metric/topological properties (`th106`–`th132`).
+  - Finite real-subset extrema (`th133`), `FinSequence` index/concatenation properties (`th134`–`th136`), increasing `FinSequence of REAL` existence/uniqueness (`th137`–`th141`), `Incr` (`def21`), union bounds (`th142`–`th143`), and `upper_bound` domination (`th144`).
+- **Verification**: Full `lake build` succeeded (111 jobs, 0 errors, 0 warnings on `SEQ_4`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th39`, `th40`, `th41`, `th98`, `th133`, `th140`, `th141`, `th144` uses only `[propext, Classical.choice, Quot.sound]`.
