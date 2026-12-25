@@ -1223,3 +1223,7 @@ Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines):
 ### 97. `RVSUM_1` — The Sum and Product of Finite Sequences of Real Numbers (index 95)
 - **Module**: `MizarCCL/RVSUM_1.lean` (2,339 lines).
 - **Contents**: 6 definitions (`sqrreal`, `rmultreal`, `Sum`, `Product`, inner product `dot` / `|(x, y)|`, and `areOrthogonal`), 19 redefinitions (real finite-sequence and `i`-tuple typing and `FUNCOP_1`/`FUNCT_1` operator equivalences), and all 145 theorems (`th1`–`th145`) covering pointwise real-sequence algebra, `Sum` and `Product` linearity/monotonicity/positivity, the Cauchy-Schwarz inequality (`th92`), inner-product bilinearity and orthogonality (`th114`–`th136`), and concatenation/subsequence identities (`th137`–`th145`).
+
+### 98. `NEWTON` — Factorial and Newton Coefficients (index 96)
+- **Module**: `MizarCCL/NEWTON.lean` (1,907 lines).
+- **Contents**: 8 definitions (`pow` / `x |^ n`, `fact` / `n!`, `choose` / `n choose k`, `inPower` / `(a, b) In_Power n`, `newtonCoeff` / `Newton_Coeff n`, `SetPrimes`, `SetPrimenumber`, `primenumber`), 1 mode (`isPrimeNat`), 5 redefinitions, 1 scheme (`sch_Euklides9`), and all 89 theorems (`th1`–`th89`) covering exponentiation, factorials, Pascal's identity (`th22`), hockey-stick identity (`th26`), the binomial theorem (`th30`), `lcm`/`gcd` lattice identities (`th43`–`th62`), Bézout's identity (`th67`), Euclid's infinitude of primes (`th72`, `th79`), Euclid's lemma (`th80`), and unique 2-adic factorization (`th88`).

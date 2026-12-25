@@ -1140,3 +1140,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/RVSUM_1.lean` (2,339 lines), wired into `MizarCCL.lean`.
 - **Translated**: 145 theorems (`th1`–`th145`, 0 canceled), 6 definitions (`sqrreal` / `def2`, `rmultreal` / `def3`, `Sum` / `def10`, `Product` / `def13`, `dot` / `def16`, `areOrthogonal` / `def17`), and 19 redefinitions (pointwise `fadd`/`fneg`/`fsub`/`smul`/`fsq`/`fmul` on real finite sequences and `i`-tuples, plus `diffreal` and `FUNCOP_1`/`FUNCT_1` equivalences).
 - **Verification**: Full `lake build` green (103 jobs, 0 errors, 0 warnings on `RVSUM_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### `NEWTON` (index 96)
+- **File**: `MizarCCL/NEWTON.lean` (1,907 lines), wired into `MizarCCL.lean`.
+- **Translated**: 89 theorems (`th1`–`th89`, 0 canceled), 8 definitions (`pow` / `def1`, `fact` / `def2`, `choose` / `def3`, `inPower` / `def4`, `newtonCoeff` / `def5`, `SetPrimes` / `def6`, `SetPrimenumber` / `def7`, `primenumber` / `def8`), 1 mode (`isPrimeNat`), 5 redefinitions, and 1 scheme (`sch_Euklides9`).
+- **Verification**: Full `lake build` green (104 jobs, 0 errors, 0 warnings on `NEWTON`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
