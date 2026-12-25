@@ -1302,3 +1302,8 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **File**: `MizarCCL/FINSEQ_6.lean` (3196 lines)
 - **Coverage**: 126/126 theorems (`th1`–`th126`, 0 canceled), 3 definitions (`isCircular`, `Rotate`, `mid`), 1 redefinition (`mid_isFinSequenceOf`), 6 cluster registrations, 0 schemes.
 - **Summary**: Circular finite sequences: concatenation, reversal, `cutBefore`/`cutAfter`/`drop` identities (`th1`–`th88`), circularity and cyclic rotation `Rotate` with invariance and commutation properties (`th89`–`th106`), and forward/reversed slice operator `mid` with length, indexing, range, and reversal identities (`th107`–`th126`).
+
+### MBOOLEAN (index 124)
+- **File**: `MizarCCL/MBOOLEAN.lean` (625 lines)
+- **Coverage**: 36/36 theorems (`th1`–`th36`, 0 canceled), 2 definitions (`msBool`, `msUnion`), 2 cluster registrations (`msBool_isNonEmpty`, `msUnion_msEmpty_isEmptyYielding`), 0 schemes.
+- **Summary**: Pointwise power set (`msBool`) and pointwise union (`msUnion`) of many-sorted sets: characterization (`th1`, `th20`), constant-family and Boolean-operation identities (`th2`–`th19`, `th21`–`th31`), union bounds and disjointness (`th32`–`th35`), and union closure of finite-yielding chains (`th36`).
