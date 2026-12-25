@@ -1851,3 +1851,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Divisibility lattice `Nat_Lattice = LattStr(# NAT, lcmlat, hcflat #)` with `Bottom = 0_NN = 1`, full lattice and lower-bounded registrations, and all commutativity/associativity/absorption identities (`th1`–`th12`).
   - Positive natural numbers `NATPLUS`, sublattice `NatPlus_Lattice = LattStr(# NATPLUS, lcmlatplus, hcflatplus #)`, general `isSubLattice` mode (`Def12`), reflexivity (`th15`), and `NatPlus_Lattice is SubLattice of Nat_Lattice` (`th16`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `GROUP_5` (index 196) — Commutator and Center of a Group
+
+- **File**: `MizarCCL/GROUP_5.lean` (1725 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 10 definitions (`conjSeq` / `F |^ a`, `comm` / `[.a, b.]`, `comm3` / `[.a, b, c.]`, `commutatorsSet`, `commutatorsSub`, `commutators`, `commSubSet`, `commSub`, `derivedSubgroup` / `G'`, `center`) and all 82 theorems (`th1`–`th82`, 0 canceled).
+- **Highlights**:
+  - Entrywise sequence conjugation `F |^ a` (`Def1`, `th9`–`th15`), including `Product (F |^ a) = (Product F) |^ a` (`th14`) and `(F |^ a) |^ I = (F |^ I) |^ a` (`th15`).
+  - Binary and triple commutator algebra (`Def2`–`Def3`, `th16`–`th46`), culminating in a clean telescoping proof of the Hall–Witt identity (`th46`).
+  - Commutator sets and commutator subgroups `[.A, B.]`, `[.H1, H2.]`, and the derived subgroup `G'` (`Def4`–`Def9`, `th47`–`th76`), including normality (`th68`), symmetry (`th69`), bilinearity over joins of normal subgroups (`th70`–`th71`), and the index-2 inclusion `G' ⊆ H` (`th76`).
+  - Center `center G` (`Def10`, `th77`–`th82`): normality (`th78`), normality of every subgroup of `center G` (`th79`), commutativity (`th80`), conjugacy-class singleton characterization (`th81`), and `G commutative ↔ center G = G` (`th82`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

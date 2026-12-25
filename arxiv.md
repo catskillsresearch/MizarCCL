@@ -1624,3 +1624,7 @@ We formalized Mizar `FILTER_1` in `MizarCCL/FILTER_1.lean` (2308 lines: 6 scheme
 ### `NAT_LAT` (index 195): The Lattice of Natural Numbers and Its Sublattice
 
 We formalized Mizar `NAT_LAT` in `MizarCCL/NAT_LAT.lean` (549 lines: 13 definitions, 5 registrations, and all 16 theorems `th1`–`th16`). We construct the divisibility lattice `Nat_Lattice` on `ℕ` with join `lcm` and meet `gcd` (lower-bounded by `0_NN = 1`), define the positive-integer sublattice `NatPlus_Lattice` on `NATPLUS = {n ∈ ℕ : 0 < n}`, formalize the general `SubLattice` mode via `REALSET1.restrictBinOp`, and prove `NatPlus_Lattice is SubLattice of Nat_Lattice` (`th16`).
+
+### `GROUP_5` (index 196): Commutator and Center of a Group
+
+We formalized Mizar `GROUP_5` in `MizarCCL/GROUP_5.lean` (1725 lines: all 10 definitions and all 82 theorems `th1`–`th82`). Key results include entrywise sequence conjugation (`th14`–`th15`), binary and triple commutator identities culminating in the Hall–Witt identity (`th46`), normality and join-bilinearity of commutator subgroups `[.N1, N2.]` (`th68`–`th71`), the derived subgroup `G'` and its inclusion in every index-2 subgroup (`th76`), and the center `center G` with its conjugacy-class characterization (`th77`–`th82`).
