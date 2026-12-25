@@ -1223,3 +1223,16 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Euclidean norm `cnorm` (`def12`), Cauchy–Schwarz and triangle inequalities (`th89`–`th105`), point-to-set and set-to-set distances `distPointSet`/`distSetSet` (`def13`–`def14`), open/closed sets `isOpen`/`isClosed`/`ComplexOpenSets` (`def15`–`def20`), and metric/topological properties (`th106`–`th132`).
   - Finite real-subset extrema (`th133`), `FinSequence` index/concatenation properties (`th134`–`th136`), increasing `FinSequence of REAL` existence/uniqueness (`th137`–`th141`), `Incr` (`def21`), union bounds (`th142`–`th143`), and `upper_bound` domination (`th144`).
 - **Verification**: Full `lake build` succeeded (111 jobs, 0 errors, 0 warnings on `SEQ_4`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th39`, `th40`, `th41`, `th98`, `th133`, `th140`, `th141`, `th144` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 104. `RCOMP_1` (`MizarCCL/RCOMP_1.lean`, index 104)
+
+- **Source**: `vendor/mml/rcomp_1.miz` (1,330 lines, 23 theorems, 4 definitions, 4 redefinitions, 4 registrations, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RCOMP_1.lean` (1,138 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Real-subset interval redefinitions (`closedInt_subset_REAL`, `openInt_subset_REAL`, `halfOpenR_subset_REAL`, `halfOpenL_subset_REAL`) and absolute-value interval characterizations (`th1`–`th3`).
+  - Sequential definitions `isCompact` (`def3`), `isClosed` (`def4`), `isOpen` (`def5`), and `isNeighbourhood` (`def6`), plus cluster registrations (`openInt_isOpen`, `compact_isClosed`, `exists_open_subset_REAL`, `neighbourhood_isOpen`).
+  - Closed/compact/open interval properties (`th4`–`th7`), compact implies closed (`th8`), Heine–Borel equivalence (`th9`–`th11`), extrema attainment in closed/compact sets (`th12`–`th14`), and interval characterization of compact interval-convex sets (`th15`).
+  - Neighbourhood properties and open-set characterization (`th16`–`th20`), non-attainment of extrema in open sets (`th21`–`th22`), and interval characterization of open bounded interval-convex sets (`th23`).
+- **Verification**: Full `lake build` succeeded (112 jobs, 0 errors, 0 warnings on `RCOMP_1`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th6`, `th10`, `th11`, `th12`, `th15`, `th18`, `th23` uses only `[propext, Classical.choice, Quot.sound]`.
