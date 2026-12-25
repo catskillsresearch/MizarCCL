@@ -90,6 +90,7 @@ public import MizarCCL.FINSEQOP
 public import MizarCCL.FINSEQ_3
 public import MizarCCL.MARGREL1
 public import MizarCCL.TOLER_1
+public import MizarCCL.TREES_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

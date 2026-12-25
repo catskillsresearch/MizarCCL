@@ -1113,3 +1113,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/TOLER_1.lean` (~580 lines), wired into `MizarCCL.lean`.
 - Translated all 40 numbered theorems (`th1`–`th40`, 0 canceled), all 4 definitions (`isTolSet` / `def1`, `isTolClassLike` / `def2`, `TolSets` / `def3`, `TolClasses` / `def4`), modes/synonyms (`isTolClass`, `neighbourhood`), 1 scheme (`sch_ToleranceEx`), and cluster registrations.
 - Verification: full `lake build` exits 0 (0 errors, 0 warnings on `TOLER_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### TREES_1 (index 90) — COMPLETE
+- `MizarCCL/TREES_1.lean` (~1,440 lines), wired into `MizarCCL.lean`.
+- Translated all 56 numbered theorems (`th1`–`th56`, 0 canceled) and all 14 definitions (`def1`–`def14`: prefix characterization, `ProperPrefixes`, `isTreeLike`, `isTree`, `elementaryTree`, `Leaves`, `subtree` `T|p`, `isLeaf`, `isSubtree`, `withReplacement`, `isAntiChainOfPrefixesLike`, `isAntiChainOfPrefixesOf`, `height`, `width`, `TrivialInfiniteTree`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `TREES_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
