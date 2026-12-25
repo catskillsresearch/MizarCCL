@@ -612,7 +612,7 @@ theorem th11 {X S M : TarskiSet.{u}}
     (hS : PROB_1.isFieldSubset X S) (_hM : isMeasure S M) :
     (∅ : TarskiSet.{u}) ∈ S ∧ X ∈ S ∧
       ∀ A B, A ∈ S → B ∈ S → (X \ A) ∈ S ∧ (A ∪ B) ∈ S ∧ (A ∩ B) ∈ S :=
-  ⟨PROB_1.th4 hS, PROB_1.th5 hS, fun A B hA hB =>
+  ⟨PROB_1.th4 hS, PROB_1.th5 hS, fun A _B hA hB =>
     ⟨(def1 hS.1).mp hS.2.2.1 A hA, PROB_1.th3 hS hA hB, redef_cap_elem hS hA hB⟩⟩
 
 -- ============================================================================

@@ -54,7 +54,7 @@ private theorem singleton_ne_empty (x : TarskiSet.{u}) :
 noncomputable def tildeVal (f x : TarskiSet.{u}) : TarskiSet.{u} :=
   let v := FUNCT_1.apply f x
   have := Classical.propDecidable (XTUPLE_0.isPair v)
-  if h : XTUPLE_0.isPair v then
+  if _h : XTUPLE_0.isPair v then
     TARSKI.pair (XTUPLE_0.snd v) (XTUPLE_0.fst v)
   else v
 
@@ -295,7 +295,7 @@ theorem th4 (A : TarskiSet.{u}) :
 
 /-- `FUNCOP_1:5` (`Th5`) -/
 theorem th5 {f g A : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g) :
+    (_hg : FUNCT_1.isFunction g) :
     RELAT_1.restrict (FUNCT_3.complex f g) A =
       FUNCT_3.complex (RELAT_1.restrict f A) g := by
   have hdom : RELAT_1.dom (RELAT_1.restrict (FUNCT_3.complex f g) A) =
@@ -617,7 +617,7 @@ theorem th17 {h A x : TarskiSet.{u}} (hf : FUNCT_1.isFunction h)
     ((congrArg (FUNCT_1.apply h) (th7 hzA)).trans (th7 hzA).symm)
 
 /-- Unlabeled `FUNCOP_1` (`Th18`) -/
-theorem th18 {h A x : TarskiSet.{u}} (hf : FUNCT_1.isFunction h)
+theorem th18 {h A x : TarskiSet.{u}} (_hf : FUNCT_1.isFunction h)
     (hA : A ≠ (∅ : TarskiSet.{u})) (hx : x ∈ RELAT_1.dom h) :
     RELAT_1.dom (RELAT_1.comp (mapsTo A x) h) ≠ (∅ : TarskiSet.{u}) := by
   obtain ⟨y, hy⟩ := exists_mem_of_ne hA
@@ -695,8 +695,8 @@ theorem applied_isFunction {F f g : TarskiSet.{u}}
 
 /-- `FUNCOP_1:lm 1` -/
 theorem lm1 {F f g x : TarskiSet.{u}}
-    (hF : FUNCT_1.isFunctionLike F) (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g)
+    (hF : FUNCT_1.isFunctionLike F) (_hf : FUNCT_1.isFunction f)
+    (_hg : FUNCT_1.isFunction g)
     (hx : x ∈ RELAT_1.dom (RELAT_1.comp (FUNCT_3.complex f g) F)) :
     FUNCT_1.apply (RELAT_1.comp (FUNCT_3.complex f g) F) x =
       BINOP_1.apply2 F (FUNCT_1.apply f x) (FUNCT_1.apply g x) := by
@@ -734,7 +734,7 @@ theorem th22 {F f g x : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
   lm1 hF.2 hf hg hx
 
 /-- `FUNCOP_1:23` (`Th23`) -/
-theorem th23 {F f g h A : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
+theorem th23 {F f g h A : TarskiSet.{u}} (_hF : FUNCT_1.isFunction F)
     (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g)
     (hh : FUNCT_1.isFunction h)
     (heq : RELAT_1.restrict f A = RELAT_1.restrict g A) :
@@ -756,7 +756,7 @@ theorem th23 {F f g h A : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
     (h2.trans (h3.trans h4))).trans h5)
 
 /-- `FUNCOP_1:24` (`Th24`) -/
-theorem th24 {F f g h A : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
+theorem th24 {F f g h A : TarskiSet.{u}} (_hF : FUNCT_1.isFunction F)
     (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g)
     (hh : FUNCT_1.isFunction h)
     (heq : RELAT_1.restrict f A = RELAT_1.restrict g A) :
@@ -778,7 +778,7 @@ theorem th24 {F f g h A : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
     (h2.trans (h3.trans h4))).trans h5)
 
 /-- `FUNCOP_1:25` (`Th25`) -/
-theorem th25 {F f g h : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
+theorem th25 {F f g h : TarskiSet.{u}} (_hF : FUNCT_1.isFunction F)
     (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g)
     (hh : FUNCT_1.isFunction h) :
     RELAT_1.comp h (applied F f g) =
@@ -1032,7 +1032,7 @@ theorem applied_isFunctionOf {X Z F f g : TarskiSet.{u}}
 
 /-- `FUNCOP_1:37` (`Th37`) -/
 theorem th37 {X Y F f g z : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (hX : X ≠ (∅ : TarskiSet.{u})) (_hY : Y ≠ (∅ : TarskiSet.{u}))
     (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X) (hg : FUNCT_2.isFunctionOf g Y X)
     (hz : z ∈ Y) :
@@ -1059,7 +1059,7 @@ theorem th38 {X Y F f g h : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th39`) -/
 theorem th39 {X Y F f g : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X)
     (hg : FUNCT_2.isFunctionOf g X X) :
     RELAT_1.comp f (applied F (RELAT_1.id X) g) =
@@ -1073,7 +1073,7 @@ theorem th39 {X Y F f g : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th40`) -/
 theorem th40 {X Y F f g : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X)
     (hg : FUNCT_2.isFunctionOf g X X) :
     RELAT_1.comp f (applied F g (RELAT_1.id X)) =
@@ -1087,7 +1087,7 @@ theorem th40 {X Y F f g : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th41`) -/
 theorem th41 {X Y F f : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X) :
     RELAT_1.comp f (applied F (RELAT_1.id X) (RELAT_1.id X)) =
       applied F f f := by
@@ -1181,7 +1181,7 @@ theorem appliedRight_isFunctionOf {X Z F f x : TarskiSet.{u}}
 
 /-- `FUNCOP_1:48` (`Th48`) -/
 theorem th48 {X Y F f x y : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (hX : X ≠ (∅ : TarskiSet.{u})) (_hY : Y ≠ (∅ : TarskiSet.{u}))
     (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X) (hx : SUBSET_1.isElement x X)
     (hy : y ∈ Y) :
@@ -1208,8 +1208,8 @@ theorem th49 {X Y F f g x : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th50`) -/
 theorem th50 {X Y F f x : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
-    (hf : FUNCT_2.isFunctionOf f Y X) (hx : SUBSET_1.isElement x X) :
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
+    (hf : FUNCT_2.isFunctionOf f Y X) (_hx : SUBSET_1.isElement x X) :
     RELAT_1.comp f (appliedRight F (RELAT_1.id X) x) =
       appliedRight F f x := by
   have h1 := th29 (FUNCT_2.functionOf_isFunction hF) (FUNCT_1.id_isFunction X)
@@ -1249,7 +1249,7 @@ theorem appliedLeft_isFunctionOf {X Z F g x : TarskiSet.{u}}
 
 /-- `FUNCOP_1:53` (`Th53`) -/
 theorem th53 {X Y F f x y : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (hX : X ≠ (∅ : TarskiSet.{u})) (_hY : Y ≠ (∅ : TarskiSet.{u}))
     (hF : BINOP_1.isBinOp F X)
     (hf : FUNCT_2.isFunctionOf f Y X) (hx : SUBSET_1.isElement x X)
     (hy : y ∈ Y) :
@@ -1276,8 +1276,8 @@ theorem th54 {X Y F f g x : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th55`) -/
 theorem th55 {X Y F f x : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
-    (hf : FUNCT_2.isFunctionOf f Y X) (hx : SUBSET_1.isElement x X) :
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F X)
+    (hf : FUNCT_2.isFunctionOf f Y X) (_hx : SUBSET_1.isElement x X) :
     RELAT_1.comp f (appliedLeft F x (RELAT_1.id X)) =
       appliedLeft F x f := by
   have h1 := th34 (FUNCT_2.functionOf_isFunction hF) (FUNCT_1.id_isFunction X)
@@ -1300,7 +1300,7 @@ theorem th56 {X F x : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th57`) -/
 theorem th57 {X Y Z f x : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
     (hZ : Z ≠ (∅ : TarskiSet.{u}))
     (hf : FUNCT_2.isFunctionOf f X (ZFMISC_1.product Y Z))
     (hx : x ∈ X) :
@@ -1334,7 +1334,7 @@ theorem rng_isRelationOf_product {X Y Z f : TarskiSet.{u}}
 
 /-- Redefine: `f~` is `Function of X, [:Z,Y:]`. -/
 theorem tilde_isFunctionOf_product {X Y Z f : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
     (hZ : Z ≠ (∅ : TarskiSet.{u}))
     (hf : FUNCT_2.isFunctionOf f X (ZFMISC_1.product Y Z)) :
     FUNCT_2.isFunctionOf (tilde f) X (ZFMISC_1.product Z Y) := by
@@ -1382,7 +1382,7 @@ theorem tilde_isFunctionOf_product {X Y Z f : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCOP_1` (`Th58`) — `rng(f~) = (rng f)~`. -/
 theorem th58 {X Y Z f : TarskiSet.{u}}
-    (hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (hY : Y ≠ (∅ : TarskiSet.{u}))
     (hZ : Z ≠ (∅ : TarskiSet.{u}))
     (hf : FUNCT_2.isFunctionOf f X (ZFMISC_1.product Y Z)) :
     RELAT_1.rng (tilde f) = RELAT_1.converse (RELAT_1.rng f) := by
@@ -1679,7 +1679,7 @@ theorem th68 {X Y F f y : TarskiSet.{u}}
   exact h1.trans (hidem (FUNCT_1.apply f y) hx)
 
 /-- Unlabeled `FUNCOP_1` (`Th69`) -/
-theorem th69 {F f g : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
+theorem th69 {F f g : TarskiSet.{u}} (_hF : FUNCT_1.isFunction F)
     (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g)
     (hsub : ZFMISC_1.product (RELAT_1.rng f) (RELAT_1.rng g) ⊆ RELAT_1.dom F) :
     RELAT_1.dom (applied F f g) = RELAT_1.dom f ∩ RELAT_1.dom g := by
@@ -1721,7 +1721,7 @@ theorem exists_FunctionYielding :
 
 /-- Registration: `B.j` is a Function when `B` is Function-yielding. -/
 theorem apply_FunctionYielding_isFunction {B j : TarskiSet.{u}}
-    (hB : FUNCT_1.isFunction B) (hY : isFunctionYielding B) :
+    (_hB : FUNCT_1.isFunction B) (hY : isFunctionYielding B) :
     FUNCT_1.isFunction (FUNCT_1.apply B j) := by
   have := Classical.propDecidable (j ∈ RELAT_1.dom B)
   by_cases hj : j ∈ RELAT_1.dom B

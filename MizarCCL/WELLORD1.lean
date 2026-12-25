@@ -306,7 +306,7 @@ theorem th12 {R X x : TarskiSet.{u}}
 theorem th13 (R X : TarskiSet.{u}) :
     RELAT_1.field (restrict2 R X) ⊆ RELAT_1.field R ∧
       RELAT_1.field (restrict2 R X) ⊆ X :=
-  ⟨fun x hx => (th12 hx).1, fun x hx => (th12 hx).2⟩
+  ⟨fun _x hx => (th12 hx).1, fun _x hx => (th12 hx).2⟩
 
 /-- `WELLORD1:14` (`Th14`) -/
 theorem th14 (R X a : TarskiSet.{u}) :
@@ -336,7 +336,7 @@ theorem th16 {R : TarskiSet.{u}} (h : RELAT_2.isConnected R)
 theorem th17 {R : TarskiSet.{u}} (h : RELAT_2.isTransitive R)
     (Y : TarskiSet.{u}) : RELAT_2.isTransitive (restrict2 R Y) :=
   (lm2 (restrict2 R Y)).mpr fun a b c hab hbc =>
-    let ⟨hpab, haY, hbY⟩ := (restrict2_iff R Y a b).mp hab
+    let ⟨hpab, haY, _hbY⟩ := (restrict2_iff R Y a b).mp hab
     let ⟨hpbc, _, hcY⟩ := (restrict2_iff R Y b c).mp hbc
     (restrict2_iff R Y a c).mpr
       ⟨(lm2 R).mp h a b c hpab hpbc, haY, hcY⟩

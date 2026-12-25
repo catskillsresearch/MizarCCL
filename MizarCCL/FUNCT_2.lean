@@ -1124,7 +1124,7 @@ theorem sch_FuncExD (C D : TarskiSet.{u})
 
 /-- `FUNCT_2:sch LambdaD` -/
 theorem sch_LambdaD (C D : TarskiSet.{u})
-    (hC : C ≠ (∅ : TarskiSet.{u})) (hD : D ≠ (∅ : TarskiSet.{u}))
+    (_hC : C ≠ (∅ : TarskiSet.{u})) (_hD : D ≠ (∅ : TarskiSet.{u}))
     (F : TarskiSet.{u} → TarskiSet.{u})
     (hF : ∀ x, x ∈ C → F x ∈ D) :
     ∃ f, isFunctionOf f C D ∧
@@ -1584,7 +1584,7 @@ theorem th92 {A B f : TarskiSet.{u}} (hf : f ∈ Funcs A B) :
 
 /-- `FUNCT_2:sch FunctRealEx` -/
 theorem sch_FunctRealEx (X Y : TarskiSet.{u})
-    (hX : X ≠ (∅ : TarskiSet.{u})) (_hY : Y ≠ (∅ : TarskiSet.{u}))
+    (_hX : X ≠ (∅ : TarskiSet.{u})) (_hY : Y ≠ (∅ : TarskiSet.{u}))
     (F : TarskiSet.{u} → TarskiSet.{u})
     (hF : ∀ x, x ∈ X → F x ∈ Y) :
     ∃ f, isFunctionOf f X Y ∧
@@ -1602,7 +1602,7 @@ theorem sch_KappaMD (X Y : TarskiSet.{u})
 
 /-- `FUNCT_2:def 5` — `pr1` of a product-valued Function of. -/
 theorem def5 {A B C f : TarskiSet.{u}}
-    (hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
+    (_hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
     (hC : C ≠ (∅ : TarskiSet.{u}))
     (hf : isFunctionOf f A (ZFMISC_1.product B C)) :
     isFunctionOf (MCART_1.pr1 f) A B ∧
@@ -1632,7 +1632,7 @@ theorem def5 {A B C f : TarskiSet.{u}}
 
 /-- `FUNCT_2:def 6` — `pr2` of a product-valued Function of. -/
 theorem def6 {A B C f : TarskiSet.{u}}
-    (hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
+    (_hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
     (hC : C ≠ (∅ : TarskiSet.{u}))
     (hf : isFunctionOf f A (ZFMISC_1.product B C)) :
     isFunctionOf (MCART_1.pr2 f) A C ∧
@@ -1714,7 +1714,7 @@ theorem th94 {X A : TarskiSet.{u}} (hA : A ⊆ X) :
 
 /-- Unlabeled `FUNCT_2` (`L1816`) — image/preimage Galois. -/
 theorem th95 {A B f A0 B0 : TarskiSet.{u}}
-    (hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
+    (_hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
     (hf : isFunctionOf f A B) (hA0 : A0 ⊆ A) (_hB0 : B0 ⊆ B) :
     RELAT_1.image f A0 ⊆ B0 ↔ A0 ⊆ RELAT_1.invimage f B0 := by
   constructor
@@ -1727,8 +1727,8 @@ theorem th95 {A B f A0 B0 : TarskiSet.{u}}
 
 /-- Unlabeled `FUNCT_2` (`L1839`) — restriction equals agreeing Function of. -/
 theorem th96 {A B A0 f f0 : TarskiSet.{u}}
-    (hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
-    (hA0 : A0 ≠ (∅ : TarskiSet.{u})) (hA0sub : A0 ⊆ A)
+    (_hA : A ≠ (∅ : TarskiSet.{u})) (hB : B ≠ (∅ : TarskiSet.{u}))
+    (_hA0 : A0 ≠ (∅ : TarskiSet.{u})) (hA0sub : A0 ⊆ A)
     (hf : isFunctionOf f A B) (hf0 : isFunctionOf f0 A0 B)
     (hv : ∀ c, c ∈ A → c ∈ A0 → FUNCT_1.apply f c = FUNCT_1.apply f0 c) :
     RELAT_1.restrict f A0 = f0 := by
@@ -2316,7 +2316,7 @@ theorem th120 {A1 A2 B1 B2 f g : TarskiSet.{u}}
 /-- Registration: `Funcs(A,B)` is functional. -/
 theorem Funcs_isFunctional (A B : TarskiSet.{u}) :
     FUNCT_1.isFunctional (Funcs A B) :=
-  fun x hx => (th92 hx).1
+  fun _x hx => (th92 hx).1
 
 /-! ## Function domains (`FUNCT_2:def 12`) -/
 
@@ -2348,7 +2348,7 @@ theorem th121 {P Q f : TarskiSet.{u}} (hf : isFunctionOf f P Q) :
 theorem th122 (P B : TarskiSet.{u})
     (hne : Funcs P B ≠ (∅ : TarskiSet.{u})) :
     isFunctionDomain (Funcs P B) P B :=
-  ⟨hne, fun f hf => th66 hf⟩
+  ⟨hne, fun _f hf => th66 hf⟩
 
 /-- Registration: `id I` is total as an `I`-defined Function. -/
 theorem id_isTotal (I : TarskiSet.{u}) :

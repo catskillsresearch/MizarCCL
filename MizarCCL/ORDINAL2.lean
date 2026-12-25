@@ -240,7 +240,7 @@ theorem th14 {A X : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) (hAX : A ∈ X) :
   exact SETFAM_1.th3 hOn
 
 /-- `ORDINAL2:15` (unlabeled). -/
-theorem th15 {X D : TarskiSet.{u}} (hD : ORDINAL1.isOrdinal D)
+theorem th15 {X D : TarskiSet.{u}} (_hD : ORDINAL1.isOrdinal D)
     (hne : ORDINAL1.On X ≠ (∅ : TarskiSet.{u}))
     (h : ∀ A, ORDINAL1.isOrdinal A → A ∈ X → D ⊆ A) :
     D ⊆ inf X := by
@@ -433,7 +433,7 @@ theorem th25 {fi A : TarskiSet.{u}} (hfi : isOrdinalSequence fi)
 
 /-- Apply of Ordinal-Sequence at an ordinal (registration). -/
 theorem apply_ordinal_sequence {fi a : TarskiSet.{u}}
-    (hfi : isOrdinalSequence fi) (ha : ORDINAL1.isOrdinal a) :
+    (hfi : isOrdinalSequence fi) (_ha : ORDINAL1.isOrdinal a) :
     ORDINAL1.isOrdinal (FUNCT_1.apply fi a) := by
   by_cases hd : a ∈ RELAT_1.dom fi
   · exact th25 hfi hd
@@ -1439,7 +1439,7 @@ theorem add_exists (A B : TarskiSet.{u})
   (sch_OSDef hB hA
     (fun _ y => ORDINAL1.succ y)
     (fun _ L => sequenceSup L)
-    (fun _ y _ hy => ORDINAL1.th17 hy)
+    (fun _ _y _ hy => ORDINAL1.th17 hy)
     (fun _ L _ _ => sequenceSup_isOrdinal L)).1
 
 /-- `ORDINAL2:def 14` — ordinal addition `A +^ B`.  Outside the Mizar
@@ -1727,7 +1727,7 @@ theorem th34 {A B C : TarskiSet.{u}}
 /-! ## Ordinal multiplication -/
 
 theorem mul_exists (A B : TarskiSet.{u})
-    (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
+    (hA : ORDINAL1.isOrdinal A) (_hB : ORDINAL1.isOrdinal B) :
     ∃ x, ORDINAL1.isOrdinal x ∧
       OSRecWitness A x (∅ : TarskiSet.{u})
         (fun _ y => ordinalAdd y B)
@@ -2084,7 +2084,7 @@ theorem th42 {A B C : TarskiSet.{u}}
 /-! ## Ordinal exponentiation -/
 
 theorem exp_exists (A B : TarskiSet.{u})
-    (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
+    (_hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B) :
     ∃ x, ORDINAL1.isOrdinal x ∧
       OSRecWitness B x FUNCT_3.one
         (fun _ y => ordinalMul A y)
@@ -2362,7 +2362,7 @@ theorem th49 {psi : TarskiSet.{u}} (hpsi : isOrdinalSequence psi) :
   exact th19 (th48 hpsi he) he
 
 /-- `ORDINAL2:50` (unlabeled). -/
-theorem th50 {A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A)
+theorem th50 {A : TarskiSet.{u}} (_hA : ORDINAL1.isOrdinal A)
     (h : isCofinalWith A (∅ : TarskiSet.{u})) :
     A = (∅ : TarskiSet.{u}) := by
   obtain ⟨psi, hpsi, hd, _hr, _hi, hsup⟩ := h
@@ -2492,6 +2492,6 @@ theorem sch_LambdaRecUn {A F G : TarskiSet.{u}}
   sch_RecUn (fun n x y => y = H n x)
     hF hdF hF0 (fun n hn => hFs n hn)
     hG hdG hG0 (fun n hn => hGs n hn)
-    (fun _ _ y1 y2 _ h1 h2 => h1.trans h2.symm)
+    (fun _ _ _y1 _y2 _ h1 h2 => h1.trans h2.symm)
 
 end ORDINAL2

@@ -817,7 +817,7 @@ theorem th42 {f X Y : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
     (hX : X ⊆ RELAT_1.dom f) (hY : RELAT_1.rng f ⊆ Y) :
     isTotal (clip f X Y) X :=
   (XBOOLE_0.def10 (X := RELAT_1.dom (clip f X Y)) (Y := X)).mpr
-    ⟨fun x hx => ((th24 hf).mp hx).2.1, fun x hx =>
+    ⟨fun _x hx => ((th24 hf).mp hx).2.1, fun x hx =>
       (th24 hf).mpr ⟨hX x hx, hx, hY _ (FUNCT_1.th3 hf.2 (hX x hx))⟩⟩
 
 /-- Unlabeled `PARTFUN1` (`L924`). -/
@@ -840,7 +840,7 @@ theorem th44 {f X Y : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
     (hX : X ⊆ RELAT_1.dom f) (hY : RELAT_1.image f X ⊆ Y) :
     isTotal (clip f X Y) X :=
   (XBOOLE_0.def10 (X := RELAT_1.dom (clip f X Y)) (Y := X)).mpr
-    ⟨fun x hx => ((th24 hf).mp hx).2.1, fun x hx =>
+    ⟨fun _x hx => ((th24 hf).mp hx).2.1, fun x hx =>
       (th24 hf).mpr ⟨hX x hx, hx,
         hY _ ((FUNCT_1.def6 hf.2).mpr ⟨x, hX x hx, hx, rfl⟩)⟩⟩
 
@@ -972,7 +972,7 @@ theorem tolerates_symm {f g : TarskiSet.{u}} (h : tolerates f g) :
 theorem th51 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
     (hg : FUNCT_1.isFunction g) :
     tolerates f g ↔ ∃ h, FUNCT_1.isFunction h ∧ f ∪ g = h :=
-  ⟨fun ht => th1 hf hg ht, fun ⟨h, hh, heq⟩ => fun x hx => th2 hf hg hh heq hx⟩
+  ⟨fun ht => th1 hf hg ht, fun ⟨_h, hh, heq⟩ => fun _x hx => th2 hf hg hh heq hx⟩
 
 /-- `PARTFUN1:52` (`Th52`) -/
 theorem th52 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
@@ -1033,7 +1033,7 @@ theorem th57 {f g h : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
 
 /-- Unlabeled `PARTFUN1` (`L1157`). -/
 theorem th58 {f g h X Y : TarskiSet.{u}} (_hf : isPartFunc f X Y)
-    (hg : isPartFunc g X Y) (hh : FUNCT_1.isFunction h)
+    (hg : isPartFunc g X Y) (_hh : FUNCT_1.isFunction h)
     (ht : tolerates f h) (hsub : g ⊆ f) : tolerates g h := by
   intro x hx
   have ⟨hxg, hxh⟩ :=
@@ -1094,7 +1094,7 @@ theorem th66 {f g X Y : TarskiSet.{u}} (hf : isPartFunc f X Y)
 
 /-- `PARTFUN1:67` (`Th67`) -/
 theorem th67 {f g h X Y : TarskiSet.{u}} (hf : isPartFunc f X Y)
-    (hg : isPartFunc g X Y) (_hh : isPartFunc h X Y)
+    (_hg : isPartFunc g X Y) (_hh : isPartFunc h X Y)
     (hfh : tolerates f h) (hgh : tolerates g h) (hth : isTotal h X) :
     tolerates f g := by
   intro x hx
@@ -1420,7 +1420,7 @@ theorem nonempty_partFunc {X Y : TarskiSet.{u}}
 theorem PFuncs_isFunctional (X Y : TarskiSet.{u}) :
     FUNCT_1.isFunctional (PFuncs X Y) :=
   fun x hx =>
-    let ⟨f, hf, heq, _, _⟩ := (def3 X Y x).mp hx
+    let ⟨_f, hf, heq, _, _⟩ := (def3 X Y x).mp hx
     Eq.subst (motive := FUNCT_1.isFunction) heq.symm hf
 
 /-- Unlabeled `PARTFUN1` (`L1718`). -/

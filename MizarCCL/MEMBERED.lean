@@ -589,7 +589,7 @@ theorem sch_NMSeparation (P : TarskiSet.{u} → Prop) :
 
 /-- Cluster registration: every `Element of NAT` is natural-membered (as a von Neumann ordinal). -/
 theorem elem_NAT_isNaturalMembered {n : TarskiSet.{u}} (hn : n ∈ NUMBERS.NAT) :
-    isNaturalMembered n := fun x hx =>
+    isNaturalMembered n := fun _x hx =>
   ORDINAL1.th10 (ORDINAL1.def11.1.1) hx hn
 
 /-- `MEMBERED:37`: Dedekind completeness for nonempty real-membered sets `X, Y`. -/

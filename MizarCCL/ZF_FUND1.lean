@@ -477,7 +477,7 @@ theorem th14 {X A fs y : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
 theorem th8 {X fs : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
     (hfs_fin : FINSET_1.isFinite fs) (hfs_om : fs ⊆ ORDINAL1.omega) :
     FUNCT_2.Funcs fs ORDINAL1.omega ⊆ X :=
-  fun y hy => th14 hne hX hfs_fin hfs_om (th7 hne hX) hy
+  fun _y hy => th14 hne hX hfs_fin hfs_om (th7 hne hX) hy
 
 /-- `ZF_FUND1:12` (`Th12`) — `{{[n, x]} ∪ y : x ∈ a ∧ y ∈ b} ∈ X`. -/
 theorem th12 {X n a b : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
@@ -594,7 +594,7 @@ theorem th10 {X fs a b : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
 
 /-- `ZF_FUND1:11` (`Th11`) — Projection of a relation subset of `Funcs(fs, a)` onto `fs \ {n}`. -/
 theorem th11 {X fs n a b : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
-    (hfs_fin : FINSET_1.isFinite fs) (hfs_om : fs ⊆ ORDINAL1.omega)
+    (_hfs_fin : FINSET_1.isFinite fs) (hfs_om : fs ⊆ ORDINAL1.omega)
     (hn : n ∈ fs) (ha : a ∈ X) (hb : b ∈ X) (hbsub : b ⊆ FUNCT_2.Funcs fs a) :
     AXIOMS.sep (FUNCT_2.Funcs (fs \ TARSKI.singleton n) a)
       (fun x => ∃ u, TARSKI.singleton (TARSKI.pair n u) ∪ x ∈ b) ∈ X := by
@@ -1327,7 +1327,7 @@ theorem th19 {X E H : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
 -- Helper for Th20: extending a subset of `Funcs(A, E)` to `Funcs(A ∪ B, E)` preserves membership in `X`.
 private theorem extend_diagram_mem {X E A B D : TarskiSet.{u}} (hne : X ≠ ∅) (hX : closedWrtA1A7 X)
     (hEX : E ∈ X)
-    (hA_om : A ⊆ ORDINAL1.omega)
+    (_hA_om : A ⊆ ORDINAL1.omega)
     (hB_fin : FINSET_1.isFinite B) (hB_om : B ⊆ ORDINAL1.omega)
     (hD : D ∈ X) (hDsub : D ⊆ FUNCT_2.Funcs A E) :
     AXIOMS.sep (FUNCT_2.Funcs (A ∪ B) E) (fun p => RELAT_1.restrict p A ∈ D) ∈ X := by

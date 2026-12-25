@@ -997,7 +997,7 @@ private theorem lm5 {R X : TarskiSet.{u}}
     exact (RELAT_1.th15 (a := y) (b := y) (R := WELLORD1.restrict2 R X)
       ((WELLORD1.restrict2_iff R X y y).mpr ⟨hpR, hy, hy⟩)).1
 
-private theorem lm15 {R X : TarskiSet.{u}} (hR : RELAT_1.isRelation R) :
+private theorem lm15 {R X : TarskiSet.{u}} (_hR : RELAT_1.isRelation R) :
     RELAT_1.converse (WELLORD1.restrict2 R X) =
       WELLORD1.restrict2 (RELAT_1.converse R) X := by
   refine RELAT_1.rel_eq (RELAT_1.converse_isRelation (WELLORD1.restrict2 R X))
@@ -1220,7 +1220,7 @@ private theorem gChoicePred_unique (D f : TarskiSet.{u})
     · exact h0.2.trans h0'.2.symm
 
 private theorem gChoicePred_exists (D f : TarskiSet.{u}) (x : TarskiSet.{u})
-    (hx : x ∈ ZFMISC_1.bool D) : ∃ y, gChoicePred D f x y := by
+    (_hx : x ∈ ZFMISC_1.bool D) : ∃ y, gChoicePred D f x y := by
   by_cases h0 : x = (∅ : TarskiSet.{u})
   · exact ⟨D, Or.inr ⟨h0, rfl⟩⟩
   · exact ⟨FUNCT_1.apply f x, Or.inl ⟨h0, rfl⟩⟩
@@ -1245,7 +1245,7 @@ private theorem ON_L_isTSequence {L A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal 
   ⟨hf, Eq.subst (motive := ORDINAL1.isOrdinal) hdom.symm hA⟩
 
 private theorem ON_restrict_values {R g D L A B : TarskiSet.{u}}
-    (hdom : RELAT_1.dom L = A)
+    (_hdom : RELAT_1.dom L = A)
     (hrec : ∀ C L1, C ∈ A → L1 = RELAT_1.restrict L C →
       FUNCT_1.apply L C = chainH R g D L1)
     (hB : B ∈ A) :
@@ -1953,7 +1953,7 @@ theorem th69 {R X : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
 /-! ## Zorn schemes (`ORDERS_1:sch ZornMax`, `ZornMin`) -/
 
 /-- `ORDERS_1:sch ZornMax`. -/
-theorem sch_ZornMax (A : TarskiSet.{u}) (hAne : A ≠ (∅ : TarskiSet.{u}))
+theorem sch_ZornMax (A : TarskiSet.{u}) (_hAne : A ≠ (∅ : TarskiSet.{u}))
     (P : TarskiSet.{u} → TarskiSet.{u} → Prop)
     (hrefl : ∀ x, x ∈ A → P x x)
     (hanti : ∀ x y, x ∈ A → y ∈ A → P x y → P y x → x = y)

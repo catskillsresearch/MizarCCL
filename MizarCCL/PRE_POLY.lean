@@ -277,7 +277,7 @@ private theorem concatBinOp_assoc (D : TarskiSet.{u}) :
 noncomputable def FlattenSeq (D F : TarskiSet.{u}) : TarskiSet.{u} :=
   FINSOP_1.foldOp (FINSEQ_1.finSeqs D) (concatBinOp D) F
 
-theorem def1 {D F : TarskiSet.{u}} (hF : FINSEQ_1.isFinSequenceOf (FINSEQ_1.finSeqs D) F) :
+theorem def1 {D F : TarskiSet.{u}} (_hF : FINSEQ_1.isFinSequenceOf (FINSEQ_1.finSeqs D) F) :
     ∃ g : TarskiSet.{u}, BINOP_1.isBinOp g (FINSEQ_1.finSeqs D) ∧
       (∀ p q, p ∈ FINSEQ_1.finSeqs D → q ∈ FINSEQ_1.finSeqs D →
         FUNCT_1.apply g (TARSKI.pair p q) = FINSEQ_1.concat p q) ∧
@@ -579,7 +579,7 @@ theorem th8 {A B : TarskiSet.{u}} (hA : FINSET_1.isFinite A) (hB : FINSET_1.isFi
 /-! ## `SgmX (R, A)` (`Def2`, `Th9`–`Th11`) -/
 
 private theorem linear_max_exists {X A R : TarskiSet.{u}}
-    (hAX : A ⊆ X) (hAfin : FINSET_1.isFinite A) (hAne : A ≠ ∅)
+    (_hAX : A ⊆ X) (hAfin : FINSET_1.isFinite A) (hAne : A ≠ ∅)
     (hLin : ORDERS_1.linearlyOrders R A) :
     ∃ m, m ∈ A ∧ ∀ a, a ∈ A → TARSKI.pair a m ∈ R := by
   have hAll : ∀ B, B ⊆ A → FINSET_1.isFinite B → B ≠ ∅ →
@@ -1563,7 +1563,7 @@ private theorem nat_sub_sub {a b c : TarskiSet.{u}} (ha : isNatural a) (hb : isN
     exact (XCMPLX_1.th36 (natC ha) (natC hb) (natC hc)).symm
 
 /-- `PRE_POLY:31` — `((dom f --> v) ** f)` is a `FinSequence of Y*`. -/
-theorem th31 {X Y f v : TarskiSet.{u}} (hX : X ≠ ∅) (hY : Y ≠ ∅)
+theorem th31 {X Y f v : TarskiSet.{u}} (_hX : X ≠ ∅) (hY : Y ≠ ∅)
     (hf : FINSEQ_1.isFinSequenceOf (FINSEQ_1.finSeqs X) f)
     (hv : FUNCT_2.isFunctionOf v X Y) :
     FINSEQ_1.isFinSequenceOf (FINSEQ_1.finSeqs Y) (PBOOLE.msComp (FUNCOP_1.mapsTo (RELAT_1.dom f) v) f) := by
@@ -1800,7 +1800,7 @@ private theorem apply_outside_dom {f x : TarskiSet.{u}} (hx : x ∉ RELAT_1.dom 
     satisfying `(b1 + b2).x = b1.x + b2.x` for all `x`. -/
 theorem def5 {X b1 b2 : TarskiSet.{u}}
     (hb1 : PBOOLE.isManySortedSet X b1) (hb2 : PBOOLE.isManySortedSet X b2)
-    (hc1 : VALUED_0.isComplexValued b1) (hc2 : VALUED_0.isComplexValued b2) :
+    (_hc1 : VALUED_0.isComplexValued b1) (_hc2 : VALUED_0.isComplexValued b2) :
     PBOOLE.isManySortedSet X (VALUED_1.fadd b1 b2) ∧
     ∀ x, FUNCT_1.apply (VALUED_1.fadd b1 b2) x = FUNCT_1.apply b1 x +ᶜ FUNCT_1.apply b2 x := by
   have hdom : RELAT_1.dom (VALUED_1.fadd b1 b2) = X := by
@@ -1839,7 +1839,7 @@ theorem th33 {X b b1 b2 : TarskiSet.{u}}
 
 /-- `PRE_POLY:34` — extensionality for `b1 -' b2` on natural-valued `ManySortedSet of X`. -/
 theorem th34 {X b b1 b2 : TarskiSet.{u}}
-    (hb : PBOOLE.isManySortedSet X b) (hb1 : PBOOLE.isManySortedSet X b1) (hb2 : PBOOLE.isManySortedSet X b2)
+    (hb : PBOOLE.isManySortedSet X b) (_hb1 : PBOOLE.isManySortedSet X b1) (_hb2 : PBOOLE.isManySortedSet X b2)
     (hval : ∀ x, x ∈ X → FUNCT_1.apply b x = FUNCT_1.apply b1 x -' FUNCT_1.apply b2 x) :
     b = bagSub X b1 b2 := by
   refine FUNCT_1.th2 hb.1 (msLam_fun X _) (hb.2.trans (msLam_dom X _).symm) fun x hx => ?_
@@ -2045,7 +2045,7 @@ theorem th38 {X b1 b2 : TarskiSet.{u}}
 /-- `PRE_POLY:39` — `support (b1 -' b2) ⊆ support b1` for natural-valued `ManySortedSet of X`. -/
 theorem th39 {X b1 b2 : TarskiSet.{u}}
     (hb1 : PBOOLE.isManySortedSet X b1) (hb2 : PBOOLE.isManySortedSet X b2)
-    (hn1 : VALUED_0.isNaturalValued b1) (hn2 : VALUED_0.isNaturalValued b2) :
+    (_hn1 : VALUED_0.isNaturalValued b1) (hn2 : VALUED_0.isNaturalValued b2) :
     support (bagSub X b1 b2) ⊆ support b1 := by
   have ⟨_, happ⟩ := def6 hb1 hb2
   intro x hx
@@ -2108,7 +2108,7 @@ theorem def9 (p q : TarskiSet.{u}) :
       ∀ l, ORDINAL1.isOrdinal l → l ∈ k → FUNCT_1.apply p l = FUNCT_1.apply q l := Iff.rfl
 
 /-- Asymmetry of `bagLt` (`PRE_POLY:def 9` asymmetry). -/
-theorem bagLt_asymm {n p q : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n)
+theorem bagLt_asymm {n p q : TarskiSet.{u}} (_hn : ORDINAL1.isOrdinal n)
     (hp : isBag n p) (hq : isBag n q) (hpq : bagLt p q) : ¬ bagLt q p := by
   rintro ⟨k2, hk2, hlt2, heq2⟩
   obtain ⟨k1, hk1, hlt1, heq1⟩ := hpq
@@ -2118,7 +2118,7 @@ theorem bagLt_asymm {n p q : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n)
   · have := heq1 k2 hk2 h21; exact hlt2.2 this.symm
 
 /-- `PRE_POLY:41` — transitivity of `bagLt`. -/
-theorem th41 {n p q r : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n)
+theorem th41 {n p q r : TarskiSet.{u}} (_hn : ORDINAL1.isOrdinal n)
     (hp : isBag n p) (hq : isBag n q) (hr : isBag n r)
     (hpq : bagLt p q) (hqr : bagLt q r) : bagLt p r := by
   obtain ⟨k1, hk1, hlt1, heq1⟩ := hpq
@@ -2235,7 +2235,7 @@ theorem th49 {n d b : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n)
     · exact Or.inr heq.symm
 
 /-- `PRE_POLY:50` — `b = b1 + b2 → b1 divides b`. -/
-theorem th50 {n b b1 b2 : TarskiSet.{u}} (hb : isBag n b) (hb1 : isBag n b1) (hb2 : isBag n b2)
+theorem th50 {n b b1 b2 : TarskiSet.{u}} (_hb : isBag n b) (hb1 : isBag n b1) (hb2 : isBag n b2)
     (heq : b = VALUED_1.fadd b1 b2) : bagDivides b1 b := by
   have hc1 : VALUED_0.isComplexValued b1 := fun y hy => XCMPLX_0.real_isComplex (natR ((ORDINAL1.def12 _).mpr (hb1.2.1 y hy)))
   have hc2 : VALUED_0.isComplexValued b2 := fun y hy => XCMPLX_0.real_isComplex (natR ((ORDINAL1.def12 _).mpr (hb2.2.1 y hy)))
@@ -3226,7 +3226,7 @@ theorem th71 {n b : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n) (hb : isBag n b) 
 
 /-- `PRE_POLY:72` — `1 < i ∧ i < len decomp b ∧ (decomp b)/.i = <*b1, b2*> → b1 ≠ EmptyBag n ∧ b2 ≠ EmptyBag n`. -/
 theorem th72 {n i b b1 b2 : TarskiSet.{u}} (hn : ORDINAL1.isOrdinal n) (hi : isNatural i)
-    (hb : isBag n b) (hb1 : isBag n b1) (hb2 : isBag n b2)
+    (hb : isBag n b) (hb1 : isBag n b1) (_hb2 : isBag n b2)
     (h1i : FUNCT_3.one <ᵉ i) (hilen : i <ᵉ FINSEQ_1.len (decomp n b))
     (heq : PARTFUN1.apply_at (decomp n b) i = FINSEQ_1.pairSeq b1 b2) :
     b1 ≠ EmptyBag n ∧ b2 ≠ EmptyBag n := by

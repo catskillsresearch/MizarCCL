@@ -908,14 +908,14 @@ theorem th22 {D f G : TarskiSet.{u}} (hD : D ≠ ∅)
       def4 hG hsm]
 
 /-- RFUNCT_3:23 (Th23): Sum(<*G1, G2*>) = G1 + G2. -/
-theorem th23 {D G1 G2 : TarskiSet.{u}} (hD : D ≠ ∅)
+theorem th23 {D G1 G2 : TarskiSet.{u}} (_hD : D ≠ ∅)
     (h1 : G1 ∈ PARTFUN1.PFuncs D NUMBERS.REAL) (h2 : G2 ∈ PARTFUN1.PFuncs D NUMBERS.REAL) :
     SumPFunc D (FINSEQ_1.pairSeq G1 G2) = VALUED_1.fadd G1 G2 := by
   unfold SumPFunc
   rw [FINSOP_1.th12 (pfuncs_ne_empty D NUMBERS.REAL) (addpfunc_isBinOp D) h1 h2, def4 h1 h2]
 
 /-- RFUNCT_3:24: Sum(<*G1, G2, G3*>) = G1 + G2 + G3. -/
-theorem th24 {D G1 G2 G3 : TarskiSet.{u}} (hD : D ≠ ∅)
+theorem th24 {D G1 G2 G3 : TarskiSet.{u}} (_hD : D ≠ ∅)
     (h1 : G1 ∈ PARTFUN1.PFuncs D NUMBERS.REAL)
     (h2 : G2 ∈ PARTFUN1.PFuncs D NUMBERS.REAL)
     (h3 : G3 ∈ PARTFUN1.PFuncs D NUMBERS.REAL) :

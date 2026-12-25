@@ -167,7 +167,7 @@ private theorem one_isOrdinal :
     (ORDINAL1.th17 ORDINAL1.empty_isOrdinal)
 
 /-- `ORDINAL3:14` (`Th14`). -/
-theorem th14 {A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A)
+theorem th14 {A : TarskiSet.{u}} (_hA : ORDINAL1.isOrdinal A)
     (h : A ∈ (FUNCT_3.one : TarskiSet.{u})) :
     A = (∅ : TarskiSet.{u}) := by
   have hs : A ∈ ORDINAL1.succ (∅ : TarskiSet.{u}) :=
@@ -289,7 +289,7 @@ theorem th24 {A B : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A)
 
 /-- `ORDINAL3:25` (unlabeled). -/
 theorem th25 {A B C : TarskiSet.{u}}
-    (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
+    (_hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
     (hC : ORDINAL1.isOrdinal C) (h : A ∈ B) :
     A ∈ B +ᵒ C ∧ A ∈ C +ᵒ B :=
   ⟨(th24 hB hC).1 A h, (th24 hC hB).2 A h⟩
@@ -532,7 +532,7 @@ theorem th31 {A B : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A)
 
 /-- `ORDINAL3:32` (unlabeled). -/
 theorem th32 {A B C : TarskiSet.{u}}
-    (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
+    (_hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
     (hC : ORDINAL1.isOrdinal C) (hAB : A ∈ B) (hne : C ≠ (∅ : TarskiSet.{u})) :
     A ∈ B *ᵒ C ∧ A ∈ C *ᵒ B := by
   have h0C := th8 hC hne
@@ -703,7 +703,7 @@ theorem th39 {C fi psi : TarskiSet.{u}}
 /-! ## Limits and distributivity -/
 
 private theorem mul_limit_member {A B C : TarskiSet.{u}}
-    (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
+    (_hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
     (hC : ORDINAL1.isOrdinal C) (hlim : ORDINAL1.isLimitOrdinal B)
     (h : A ∈ B *ᵒ C) :
     ∃ D, ORDINAL1.isOrdinal D ∧ D ∈ B ∧ A ∈ D *ᵒ C := by
@@ -840,7 +840,7 @@ theorem th43 {C fi : TarskiSet.{u}} (hC : ORDINAL1.isOrdinal C)
 /-- `ORDINAL3:44` (`Th44`). -/
 theorem th44 {fi C : TarskiSet.{u}}
     (hfi : ORDINAL2.isOrdinalSequence fi) (hC : ORDINAL1.isOrdinal C)
-    (hdom0 : (∅ : TarskiSet.{u}) ≠ RELAT_1.dom fi)
+    (_hdom0 : (∅ : TarskiSet.{u}) ≠ RELAT_1.dom fi)
     (hne : C ≠ (∅ : TarskiSet.{u}))
     (hlim : ORDINAL1.isLimitOrdinal (ORDINAL2.sequenceSup fi)) :
     ORDINAL2.sequenceSup (mulRightSequence fi C) =

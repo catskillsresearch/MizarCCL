@@ -122,7 +122,7 @@ theorem th3 {R X Y : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
   exact hinter ▸ th1 (R := R) (X := X) (Y := Y) hR
 
 /-- `SYSREL:4` -/
-theorem th4 {R X Y : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
+theorem th4 {R X Y : TarskiSet.{u}} (_hR : RELAT_1.isRelation R)
     (h : R ⊆ ZFMISC_1.product X Y) :
     RELAT_1.converse R ⊆ ZFMISC_1.product Y X :=
   RELAT_1.rel_subset (RELAT_1.converse_isRelation R) fun z t hp =>
@@ -492,7 +492,7 @@ theorem th17 {R : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
       exact heq ▸ heqz ▸ hz
 
 /-- `SYSREL:18` -/
-theorem th18 {R X : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
+theorem th18 {R X : TarskiSet.{u}} (_hR : RELAT_1.isRelation R)
     (h : RELAT_1.id X ⊆ R ∪ RELAT_1.converse R) :
     RELAT_1.id X ⊆ R ∧ RELAT_1.id X ⊆ RELAT_1.converse R := by
   have hxx : ∀ x, x ∈ X → TARSKI.pair x x ∈ R ∧
@@ -511,7 +511,7 @@ theorem th18 {R X : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
     RELAT_1.th47 (fun x hx => (hxx x hx).2)⟩
 
 /-- `SYSREL:19` -/
-theorem th19 {R X : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
+theorem th19 {R X : TarskiSet.{u}} (_hR : RELAT_1.isRelation R)
     (h : RELAT_1.id X ⊆ R) : RELAT_1.id X ⊆ RELAT_1.converse R :=
   RELAT_1.th47 fun x hx =>
     (RELAT_1.def7 R x x).mpr
@@ -727,7 +727,7 @@ theorem CL_eq (R : TarskiSet.{u}) :
   rfl
 
 /-- `SYSREL:25` (`Th25`) -/
-theorem th25 {R x y : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
+theorem th25 {R x y : TarskiSet.{u}} (_hR : RELAT_1.isRelation R)
     (h : TARSKI.pair x y ∈ CL R) :
     x ∈ RELAT_1.dom (CL R) ∧ x = y := by
   have ⟨_, hid⟩ :=
@@ -736,7 +736,7 @@ theorem th25 {R x y : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
   exact ⟨RELAT_1.pair_mem_dom h, heq⟩
 
 /-- `SYSREL:26` (`Th26`) -/
-theorem th26 {R : TarskiSet.{u}} (hR : RELAT_1.isRelation R) :
+theorem th26 {R : TarskiSet.{u}} (_hR : RELAT_1.isRelation R) :
     RELAT_1.dom (CL R) = RELAT_1.rng (CL R) := by
   apply eq_of_mem
   intro u
@@ -1190,7 +1190,7 @@ theorem th38 {R S : TarskiSet.{u}} :
       _ = (∅ : TarskiSet.{u}) := RELAT_1.th39.1
 
 /-- `SYSREL:39` (`Th39`) -/
-theorem th39 {R S : TarskiSet.{u}} (hR : RELAT_1.isRelation R)
+theorem th39 {R S : TarskiSet.{u}} (_hR : RELAT_1.isRelation R)
     (hS : RELAT_1.isRelation S) :
     (RELAT_1.comp S R = S →
       RELAT_1.comp R (R \ RELAT_1.id (RELAT_1.dom R)) =

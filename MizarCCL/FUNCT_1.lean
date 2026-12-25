@@ -206,7 +206,7 @@ theorem sch_FuncEx (A : TarskiSet.{u})
 theorem sch_Lambda (A : TarskiSet.{u}) (F : TarskiSet.{u} → TarskiSet.{u}) :
     ∃ f, isFunction f ∧ dom f = A ∧ ∀ x, x ∈ A → apply f x = F x :=
   sch_FuncEx A (fun x y => y = F x)
-    (fun _ y1 y2 _ h1 h2 => h1.trans h2.symm)
+    (fun _ _y1 _y2 _ h1 h2 => h1.trans h2.symm)
     (fun x _ => ⟨F x, rfl⟩)
 
 theorem id_isFunctionLike (X : TarskiSet.{u}) : isFunctionLike (RELAT_1.id X) :=
@@ -656,24 +656,24 @@ theorem th29 {f g : TarskiSet.{u}} (hf : isFunctionLike f)
 theorem th36 {f : TarskiSet.{u}} (_hf : isFunction f) (h1 : isOneToOne f) :
     dom (comp f (inv f)) = dom f ∧ rng (comp f (inv f)) = dom f :=
   ⟨RELAT_1.th27 (P := inv f) (R := f)
-      (fun z hz => (th33 h1).1 ▸ hz),
+      (fun _z hz => (th33 h1).1 ▸ hz),
     (RELAT_1.th28 (P := inv f) (R := f)
-        (fun z hz => (th33 h1).1.symm ▸ hz)).trans (th33 h1).2.symm⟩
+        (fun _z hz => (th33 h1).1.symm ▸ hz)).trans (th33 h1).2.symm⟩
 
 /-- `FUNCT_1:37` (`Th37`) -/
 theorem th37 {f : TarskiSet.{u}} (_hf : isFunction f) (h1 : isOneToOne f) :
     dom (comp (inv f) f) = rng f ∧ rng (comp (inv f) f) = rng f :=
   ⟨(RELAT_1.th27 (P := f) (R := inv f)
-        (fun z hz => (th33 h1).2.symm ▸ hz)).trans (th33 h1).1.symm,
+        (fun _z hz => (th33 h1).2.symm ▸ hz)).trans (th33 h1).1.symm,
     (RELAT_1.th28 (P := f) (R := inv f)
-        (fun z hz => (th33 h1).2 ▸ hz)).trans rfl⟩
+        (fun _z hz => (th33 h1).2 ▸ hz)).trans rfl⟩
 
 /-- `FUNCT_1:lm 1` -/
 theorem lm1 {g1 g2 f X : TarskiSet.{u}}
     (hg1 : isFunction g1) (hg2 : isFunction g2) (_hf : isFunction f)
     (hr : rng g2 = X) (h1 : comp g2 f = RELAT_1.id (dom g1))
     (h2 : comp f g1 = RELAT_1.id X) : g1 = g2 :=
-  RELAT_1.th56 hg1.1 hg2.1 (fun z hz => hr ▸ hz) h1 h2
+  RELAT_1.th56 hg1.1 hg2.1 (fun _z hz => hr ▸ hz) h1 h2
 
 /-- `FUNCT_1:38` -/
 theorem th38 {f g : TarskiSet.{u}} (hf : isFunction f) (hg : isFunction g)
@@ -689,7 +689,7 @@ theorem th38 {f g : TarskiSet.{u}} (hf : isFunction f) (hg : isFunction g)
 /-- `FUNCT_1:40` (`Th40`) -/
 theorem th40 {f : TarskiSet.{u}} (hf : isFunction f) (h1 : isOneToOne f) :
     isOneToOne (inv f) :=
-  fun y1 y2 hy1 hy2 heq =>
+  fun _y1 _y2 hy1 hy2 heq =>
     ((th35 hf h1 ((th33 h1).1.symm ▸ hy1)).1.symm.trans
       (congrArg (apply f) heq)).trans
       (th35 hf h1 ((th33 h1).1.symm ▸ hy2)).1
@@ -725,7 +725,7 @@ theorem th45 : inv (RELAT_1.id X) = RELAT_1.id X :=
   RELAT_1.th46
 
 theorem id_isOneToOne (X : TarskiSet.{u}) : isOneToOne (RELAT_1.id X) :=
-  fun x1 x2 hx1 hx2 heq =>
+  fun _x1 _x2 hx1 hx2 heq =>
     (id_apply ((id_dom X) ▸ hx1)).symm.trans
       (heq.trans (id_apply ((id_dom X) ▸ hx2)))
 
@@ -864,7 +864,7 @@ theorem th55 {f Y x : TarskiSet.{u}} (hf : isFunction f)
 /-- `FUNCT_1:56` -/
 theorem th56 {f Y : TarskiSet.{u}} (hf : isFunction f) :
     dom (restrictRng Y f) ⊆ dom f :=
-  fun x hx => ((th54 hf).mp hx).1
+  fun _x hx => ((th54 hf).mp hx).1
 
 /-- `FUNCT_1:57` -/
 theorem th57 (h : X ⊆ Y) :
@@ -967,7 +967,7 @@ theorem th60 {f x1 x2 : TarskiSet.{u}} (hf : isFunctionLike f)
 /-- `FUNCT_1:61` -/
 theorem th61 {f X Y : TarskiSet.{u}} (hf : isFunction f) :
     image (restrictRng Y f) X ⊆ image f X :=
-  fun y hy =>
+  fun _y hy =>
     let ⟨x, hd, hx, heq⟩ := (def6 (restrictRng_isFunctionLike hf.2)).mp hy
     (def6 hf.2).mpr ⟨x, ((th54 hf).mp hd).1, hx, heq.trans (th55 hf hd)⟩
 
@@ -1092,7 +1092,7 @@ theorem th67 {f X Y : TarskiSet.{u}} (hf : isFunction f) :
 theorem def7 {f Y x : TarskiSet.{u}} (hf : isFunctionLike f) :
     x ∈ invimage f Y ↔ x ∈ dom f ∧ apply f x ∈ Y :=
   (def14 f Y x).trans
-    ⟨fun ⟨y, hp, hy⟩ => ⟨pair_mem_dom hp, apply_of_mem hf hp ▸ hy⟩,
+    ⟨fun ⟨_y, hp, hy⟩ => ⟨pair_mem_dom hp, apply_of_mem hf hp ▸ hy⟩,
       fun ⟨hd, hY⟩ => ⟨apply f x, apply_spec hd, hY⟩⟩
 
 /-- `FUNCT_1:68` (`Th68`) -/
@@ -1209,8 +1209,8 @@ theorem th74 {f : TarskiSet.{u}} (hf : isFunctionLike f) :
 /-- `FUNCT_1:75` (`Th75`) -/
 theorem th75 {f Y : TarskiSet.{u}} (hf : isFunctionLike f) :
     image f (invimage f Y) ⊆ Y :=
-  fun y hy =>
-    let ⟨x, _, hx, heq⟩ := (def6 hf).mp hy
+  fun _y hy =>
+    let ⟨_x, _, hx, heq⟩ := (def6 hf).mp hy
     heq ▸ ((def7 hf).mp hx).2
 
 /-- `FUNCT_1:76` (`Th76`) -/
@@ -1332,7 +1332,7 @@ theorem th86 {f g h Y : TarskiSet.{u}} (hf : isFunction f)
     (hg : isFunction g) (hh : isFunction h)
     (hY : Y = rng f) (hdg : dom g = Y) (hdh : dom h = Y)
     (hcomp : comp f g = comp f h) : g = h :=
-  th2 hg hh (hdg.trans hdh.symm) fun y hy =>
+  th2 hg hh (hdg.trans hdh.symm) fun _y hy =>
     let ⟨x, hx, heq⟩ := (def3 hf.2).mp (hY ▸ (hdg ▸ hy))
     (heq ▸ (th13 hf.2 hg.2 hx)).symm.trans
       ((congrArg (fun s => apply s x) hcomp).trans (heq ▸ th13 hf.2 hh.2 hx))
@@ -1350,7 +1350,7 @@ theorem th88 {f Y1 Y2 : TarskiSet.{u}} (hf : isFunctionLike f)
     (hinv : invimage f Y1 ⊆ invimage f Y2) (hY : Y1 ⊆ rng f) :
     Y1 ⊆ Y2 :=
   fun y hy =>
-    let ⟨x, hx, heq⟩ := (def3 hf).mp (hY y hy)
+    let ⟨_x, hx, heq⟩ := (def3 hf).mp (hY y hy)
     heq ▸ ((def7 hf).mp (hinv _ ((def7 hf).mpr ⟨hx, heq ▸ hy⟩))).2
 
 /-- `FUNCT_1:89` -/
@@ -1449,7 +1449,7 @@ theorem def10 {f : TarskiSet.{u}} :
   Iff.rfl
 
 /-- `FUNCT_1:93` -/
-theorem th93 {f A B : TarskiSet.{u}} (hf : isFunctionLike f)
+theorem th93 {f A B : TarskiSet.{u}} (_hf : isFunctionLike f)
     (hA : A ⊆ dom f) (himg : image f A ⊆ B) :
     A ⊆ invimage f B :=
   XBOOLE_1.th1 (th76 hA) (RELAT_1.th143 (R := f) himg)
@@ -1674,7 +1674,7 @@ theorem th104 (f : TarskiSet.{u}) :
   fun x hx => ((XBOOLE_0.empty_iff x).mp (RELAT_1.th38.1 ▸ hx)).elim
 
 /-- `FUNCT_1:105` (`Th105`) -/
-theorem th105 {f g : TarskiSet.{u}} (hf : isFunctionLike f)
+theorem th105 {f g : TarskiSet.{u}} (_hf : isFunctionLike f)
     (hcomp : isCompatible g f) : dom g ⊆ dom f :=
   fun x hx =>
     Classical.byContradiction fun hnd =>

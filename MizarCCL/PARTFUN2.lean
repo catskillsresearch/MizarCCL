@@ -58,9 +58,9 @@ private theorem comp_isPartFunc {C D E f s : TarskiSet.{u}}
     (hf : PARTFUN1.isPartFunc f C D) (hs : PARTFUN1.isPartFunc s D E) :
     PARTFUN1.isPartFunc (RELAT_1.comp f s) C E :=
   PARTFUN1.partFunc_of (FUNCT_1.comp_isFunction hf.1 hs.1)
-    (fun x hx => mem_dom_of_part hf ((FUNCT_1.th11 hf.1.2).mp hx).1)
-    (fun y hy =>
-      let ⟨x, hx, heq⟩ :=
+    (fun _x hx => mem_dom_of_part hf ((FUNCT_1.th11 hf.1.2).mp hx).1)
+    (fun _y hy =>
+      let ⟨_x, hx, heq⟩ :=
         (FUNCT_1.def3 (FUNCT_1.comp_isFunction hf.1 hs.1).2).mp hy
       let hv := FUNCT_1.th12 hf.1.2 hs.1.2 hx
       Eq.subst (motive := fun z => z ∈ E) (heq.trans hv).symm
@@ -219,7 +219,7 @@ theorem th9 {C D f : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
   fun x y hx hy heq => h x y hx hy heq
 
 /-- Unlabeled `PARTFUN2:10` -/
-theorem th10 {C D f x y : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
+theorem th10 {C D f x y : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
     (h1 : FUNCT_1.isOneToOne f)
     (hx : x ∈ RELAT_1.dom f) (hy : y ∈ RELAT_1.dom f)
     (heq : PARTFUN1.apply_at f x = PARTFUN1.apply_at f y) : x = y :=
@@ -388,8 +388,8 @@ theorem th27 {C D f : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
   FUNCT_2.th71 hf hCD
 
 /-- Unlabeled `PARTFUN2:28` -/
-theorem th28 {C D f g : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
-    (hg : PARTFUN1.isPartFunc g C D) :
+theorem th28 {C D f g : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
+    (_hg : PARTFUN1.isPartFunc g C D) :
     PARTFUN1.tolerates f g ↔
       ∀ c, c ∈ RELAT_1.dom f ∩ RELAT_1.dom g →
         PARTFUN1.apply_at f c = PARTFUN1.apply_at g c :=
@@ -486,7 +486,7 @@ theorem sch_UnPartFuncD (C D : TarskiSet.{u})
       (hdf.trans hdg.symm) hc)).symm
 
 /-- `PARTFUN2:29` (`Th29`) -/
-theorem th29 {C D SC d c : TarskiSet.{u}} (hSC : SC ⊆ C) (hd : d ∈ D)
+theorem th29 {C D SC d c : TarskiSet.{u}} (_hSC : SC ⊆ C) (_hd : d ∈ D)
     (hc : c ∈ SC) :
     PARTFUN1.apply_at (FUNCOP_1.mapsTo SC d) c = d := by
   have hdom : RELAT_1.dom (FUNCOP_1.mapsTo SC d) = SC :=
@@ -497,20 +497,20 @@ theorem th29 {C D SC d c : TarskiSet.{u}} (hSC : SC ⊆ C) (hd : d ∈ D)
 
 /-- Unlabeled `PARTFUN2:30` -/
 theorem th30 {C D f d : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
-    (hd : d ∈ D)
+    (_hd : d ∈ D)
     (hv : ∀ c, c ∈ RELAT_1.dom f → PARTFUN1.apply_at f c = d) :
     f = FUNCOP_1.mapsTo (RELAT_1.dom f) d :=
   FUNCOP_1.th11 hf.1 (fun x hx => hv x hx)
 
 /-- Unlabeled `PARTFUN2:31` -/
 theorem th31 {C D E f SE c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
-    (hSE : SE ⊆ E) (hc : c ∈ RELAT_1.dom f) :
+    (_hSE : SE ⊆ E) (hc : c ∈ RELAT_1.dom f) :
     RELAT_1.comp (FUNCOP_1.mapsTo SE c) f =
       FUNCOP_1.mapsTo SE (PARTFUN1.apply_at f c) :=
   FUNCOP_1.th17 hf.1 hc
 
 /-- Unlabeled `PARTFUN2:32` -/
-theorem th32 {C SC : TarskiSet.{u}} (hSC : SC ⊆ C) :
+theorem th32 {C SC : TarskiSet.{u}} (_hSC : SC ⊆ C) :
     PARTFUN1.isTotal (RELAT_1.id SC) C ↔ SC = C := by
   constructor
   · intro ht
@@ -813,7 +813,7 @@ theorem th49 {C D f c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
 /-- Unlabeled `PARTFUN2:50` -/
 theorem th50 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
     (hg : PARTFUN1.isPartFunc g C D)
-    (hf1 : PARTFUN1.isPartFunc f1 C D)
+    (_hf1 : PARTFUN1.isPartFunc f1 C D)
     (heq : f1 = f ∩ g) (hc : c ∈ RELAT_1.dom f1) :
     PARTFUN1.apply_at f1 c = PARTFUN1.apply_at f c ∧
       PARTFUN1.apply_at f1 c = PARTFUN1.apply_at g c := by
@@ -836,7 +836,7 @@ theorem th50 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
 
 /-- Unlabeled `PARTFUN2:51` -/
 theorem th51 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
-    (hg : PARTFUN1.isPartFunc g C D)
+    (_hg : PARTFUN1.isPartFunc g C D)
     (hf1 : PARTFUN1.isPartFunc f1 C D)
     (hc : c ∈ RELAT_1.dom f) (heq : f1 = f ∪ g) :
     PARTFUN1.apply_at f1 c = PARTFUN1.apply_at f c :=
@@ -844,7 +844,7 @@ theorem th51 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
     (heq.trans (XBOOLE_0.union_comm f g))
 
 /-- Unlabeled `PARTFUN2:52` -/
-theorem th52 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
+theorem th52 {C D f g f1 c : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
     (hg : PARTFUN1.isPartFunc g C D)
     (hf1 : PARTFUN1.isPartFunc f1 C D)
     (hc : c ∈ RELAT_1.dom g) (heq : f1 = f ∪ g) :
@@ -861,14 +861,14 @@ theorem th53 {C D f g f1 c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
   GRFUNC_1.th16 hf1.1.2 hf.1.2 hg.1.2 hc heq
 
 /-- Unlabeled `PARTFUN2:54` -/
-theorem th54 {C D f SC c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
+theorem th54 {C D f SC c : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
     (_hSC : SC ⊆ C) :
     (c ∈ RELAT_1.dom f ∧ c ∈ SC) ↔
       TARSKI.pair c (PARTFUN1.apply_at f c) ∈ RELAT_1.restrict f SC :=
   GRFUNC_1.th22
 
 /-- Unlabeled `PARTFUN2:55` -/
-theorem th55 {C D f SD c : TarskiSet.{u}} (hf : PARTFUN1.isPartFunc f C D)
+theorem th55 {C D f SD c : TarskiSet.{u}} (_hf : PARTFUN1.isPartFunc f C D)
     (_hSD : SD ⊆ D) :
     (c ∈ RELAT_1.dom f ∧ PARTFUN1.apply_at f c ∈ SD) ↔
       TARSKI.pair c (PARTFUN1.apply_at f c) ∈ RELAT_1.restrictRng SD f :=

@@ -643,8 +643,8 @@ theorem th33 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
 
 
 /-- `FUNCT_4:34` (`Th34`) -/
-theorem th34 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g) :
+theorem th34 {f g : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f)
+    (_hg : FUNCT_1.isFunction g) :
     PARTFUN1.tolerates f g ↔ override f g = override g f := by
   constructor
   · intro ht
@@ -2222,7 +2222,7 @@ theorem th93 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
   reg_override_idem hf hg
 
 /-- `FUNCT_4:94` — `(f+*g)|D = h|D → (h+*g)|D = (f+*g)|D`. -/
-theorem th94 {f g h D : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
+theorem th94 {f g h D : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f)
     (_hg : FUNCT_1.isFunction g) (hh : FUNCT_1.isFunction h)
     (heq : RELAT_1.restrict (override f g) D = RELAT_1.restrict h D) :
     RELAT_1.restrict (override h g) D = RELAT_1.restrict (override f g) D := by
@@ -2375,7 +2375,7 @@ theorem rangeUpdate_isFunction {f : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f)
   override_isFunction _ _
 
 /-- `FUNCT_4:99` (`Th99`) — `dom(f+~(x,y)) = dom f`. -/
-theorem th99 {f x y : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) :
+theorem th99 {f x y : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f) :
     RELAT_1.dom (rangeUpdate f x y) = RELAT_1.dom f :=
   (override_dom f (RELAT_1.comp f (FUNCOP_1.dotArrow x y))).trans
     ((XBOOLE_0.union_comm (RELAT_1.dom f)
@@ -2839,7 +2839,7 @@ theorem pairMapsTo_isXdefined {A a b x y : TarskiSet.{u}}
     (fun heq => Eq.subst (motive := fun s => s ∈ A) heq.symm hb)
 
 /-- `FUNCT_4:115` — `dom g misses dom h → f+*g+*h+*g = f+*g+*h`. -/
-theorem th115 {f g h : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
+theorem th115 {f g h : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f)
     (hg : FUNCT_1.isFunction g) (hh : FUNCT_1.isFunction h)
     (hmiss : XBOOLE_0.misses (RELAT_1.dom g) (RELAT_1.dom h)) :
     override (override (override f g) h) g =
@@ -2935,7 +2935,7 @@ theorem th120 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
 /-- `FUNCT_4:121` — override commutes with difference from a
 domain-disjoint function. -/
 theorem th121 {f g h : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g) (hh : FUNCT_1.isFunction h)
+    (hg : FUNCT_1.isFunction g) (_hh : FUNCT_1.isFunction h)
     (hmiss : XBOOLE_0.misses (RELAT_1.dom g) (RELAT_1.dom h)) :
     override (f \ g) h = override f h \ g := by
   have hfd : FUNCT_1.isFunction (f \ g) := GRFUNC_1.diff_isFunction hf
@@ -3071,7 +3071,7 @@ theorem th122 {f1 f2 g1 g2 : TarskiSet.{u}}
 
 /-- `FUNCT_4:123` (`Th123`) — `f ⊆ g → f+*h ⊆ g+*h`. -/
 theorem th123 {f g h : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g) (hh : FUNCT_1.isFunction h)
+    (hg : FUNCT_1.isFunction g) (_hh : FUNCT_1.isFunction h)
     (hsub : f ⊆ g) : override f h ⊆ override g h := by
   refine (GRFUNC_1.th2 (override_isFunction f h) (override_isFunction g h)).mpr
     ⟨?_, ?_⟩
@@ -3111,9 +3111,9 @@ theorem dotArrow_isTrivial (x y : TarskiSet.{u}) :
     (ZFMISC_1.singleton_trivial (TARSKI.pair x y))
 
 /-- `FUNCT_4:125` — tolerates triangle → override tolerates. -/
-theorem th125 {f g h : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
-    (hg : FUNCT_1.isFunction g) (hh : FUNCT_1.isFunction h)
-    (hfg : PARTFUN1.tolerates f g) (hgh : PARTFUN1.tolerates g h)
+theorem th125 {f g h : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f)
+    (_hg : FUNCT_1.isFunction g) (_hh : FUNCT_1.isFunction h)
+    (_hfg : PARTFUN1.tolerates f g) (hgh : PARTFUN1.tolerates g h)
     (hhf : PARTFUN1.tolerates h f) :
     PARTFUN1.tolerates (override f g) h := by
   intro x hx
