@@ -1619,3 +1619,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/RLSUB_1.lean` (module format, wired into `MizarCCL.lean`)
 - **Coverage**: 6 definitions (`isLinearlyClosed`, `isSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`, plus `mkSubspace`) and all 82/82 theorems (`th1`–`th82`) from `vendor/mml/rlsub_1.miz`.
 - **Verification**: Full `lake build` green (171/171 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### 164. GROUP_1 (`MizarCCL/GROUP_1.lean`)
+- **MML source**: `vendor/mml/group_1.miz` (51 theorems, 13 definitions)
+- **Definitions**: `isGroupLike` (`Def1`), `isUnital` (`Def2`), `isAssociative` (`Def3`), `oneG` (`Def4`), `invG` (`Def5`), `inverseOp` (`Def6`), `power` (`Def7`), `pow` (`Def8`), `isPeriodic` (`Def9`), `isBeingOfOrder` (`Def10`), `ord` (`Def11`), `isCommutative` (`Def12`), `isGroup` (group predicate), `realAddGroup` (`multMagma (# REAL, addreal #)`).
+- **Theorems**: `th1`–`th51` (51/51): group-like and associative axioms, `realAddGroup` as an associative group-like magma, uniqueness of identity and inverses, cancellation laws, equation solving, inverse of identity and products, double inverse, commutativity with inverses, unity and inverse operator characterization wrt `SETWISEO` and `FINSEQOP`, integer powers (`h |^ i`) with exponent laws (`h |^ (i+j)`, `h |^ (i*j)`, `(h |^ i)" = h" |^ i = h |^ (-i)`), periodic elements and finite order (`ord h`), divisibility criterion `h |^ n = 1_G ↔ ord h ∣ n`, finite groups are periodic, and commutative group laws (`(a*b)" = a"*b"`, `(a*b)|^i = a|^i * b|^i`, commutativity of powers).
+- **Verification**: `lake build` green (0 warnings), no `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
