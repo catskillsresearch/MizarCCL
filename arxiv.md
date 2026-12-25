@@ -1479,3 +1479,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ALGSTR_0.lean` (526 lines)
 - **Coverage**: 6 algebraic structures (`AddMagma`, `AddLoopStr`, `MultMagma`, `MultLoopStr`, `MultLoopStr0`, `DoubleLoopStr`), 42 definitions (`Def1`–`Def42`), and all cluster registrations.
 - **Notes**: Core algebraic hierarchy extending `STRUCT_0` with binary operations, inverses (`-x`, `/x`, `x"`), cancelability, complementability, invertibility, and trivial 1-element models. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### PRE_TOPC (Index 154)
+- **Source**: `vendor/mml/pre_topc.miz` — *Topological Spaces and Continuous Functions*
+- **Translation**: `MizarCCL/PRE_TOPC.lean` (905 lines)
+- **Coverage**: 36/36 theorems (`th1`–`th36`), `TopStruct`, 14 definitions (`Def1`–`Def14`), and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` general topology: open/closed sets, subspaces `T|P`, continuity, Kuratowski closure `Cl A`, and separation axioms `T_0`–`T_4`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.

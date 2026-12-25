@@ -154,6 +154,7 @@ public import MizarCCL.ZF_FUND1
 public import MizarCCL.CQC_SIM1
 public import MizarCCL.STRUCT_0
 public import MizarCCL.ALGSTR_0
+public import MizarCCL.PRE_TOPC
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
