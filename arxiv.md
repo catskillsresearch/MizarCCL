@@ -1455,3 +1455,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/VALUAT_1.lean` (1076 lines)
 - **Coverage**: 47/47 theorems (`th1`–`th47`), 8 definitions, redefinitions & registrations.
 - **Notes**: Pure-`TarskiSet` formalization of first-order Tarskian semantics: valuations, `FOR_ALL(x, p)`, interpretations, recursive truth function `Valid(p, J)`, satisfiability `J, v |= p`, coincidence (`th27`), substitution valuation (`th30`–`th31`), and soundness of all CQC axioms and rules (`th32`–`th47`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_FUND1 (Index 150)
+- **Source**: `vendor/mml/zf_fund1.miz` — *Mostowski's Fundamental Operations - Part I*
+- **Translation**: `MizarCCL/ZF_FUND1.lean` (1702 lines)
+- **Coverage**: 37/37 theorems (`th1`–`th37`), 12 definitions, registrations.
+- **Notes**: Pure-`TarskiSet` formalization of Mostowski's fundamental operations A1–A7, variable coding `decode : ω ≃ VAR`, finite function-space closure (`th2`–`th17`), and the main theorem `Diagram(H, E) ∈ X` for all ZF-formulas `H` (`th18`–`th22`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
