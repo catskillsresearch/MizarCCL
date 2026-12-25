@@ -165,6 +165,7 @@ public import MizarCCL.TOPS_2
 public import MizarCCL.RLVECT_1
 public import MizarCCL.RLSUB_1
 public import MizarCCL.GROUP_1
+public import MizarCCL.VECTSP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
