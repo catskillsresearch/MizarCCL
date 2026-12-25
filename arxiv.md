@@ -1335,3 +1335,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/PROB_1.lean` (921 lines)
 - **Coverage**: 41/41 theorems (`th1`–`th41`), 17 definitions/modes, 10 cluster registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of fields of subsets, countable set sequences (`Union`, `Complement`, `Intersection`), $\sigma$-fields, events, $\sigma$-additive probability measures (with Dirac existence proof via `th1` and `th28`), probability inequalities (`th30`–`th39`), generated $\sigma$-fields `sigma(X)`, halflines, and `Borel_Sets`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PROB_2 (Index 130)
+- **Source**: `vendor/mml/prob_2.miz` — *Probability. Independence of Events and Conditional Probability*
+- **Translation**: `MizarCCL/PROB_2.lean` (1168 lines)
+- **Coverage**: 39/39 theorems (`th1`–`th39`), 6 definitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of event-sequence monotonicity, equivalent non-descending/Union characterization of probability (`th10`), 3-event inclusion-exclusion (`th11`), pairwise and triple independence (`th19`–`th28`), conditional probability `P.|.B` (`condProb_isProbability`), law of total probability (`th31`–`th32`), and Bayes' theorem (`th36`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

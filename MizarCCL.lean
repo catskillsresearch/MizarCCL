@@ -130,6 +130,7 @@ public import MizarCCL.PZFMISC1
 public import MizarCCL.TREES_9
 public import MizarCCL.MSSUBFAM
 public import MizarCCL.PROB_1
+public import MizarCCL.PROB_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
