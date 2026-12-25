@@ -1667,3 +1667,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Translated**: 2 structures (`RightModStr`, `BiModStr`), 15 definitions (`isDomRingLike`, `isComRing`, `isDomRing`, `isSkewField`, `div`, `rmul`, `AbGr`, `LeftModule`, `RightModule`, `BiModule`, `isLeftMod`, `isRightModLike`, `isRightMod`, `isBiModLike`, `isBiMod`), and all 37/37 theorems (`th1`–`th37`).
 - **Key results**: Integral domains `domRing` and skew-fields `Skew-Field` with division `x / y` and inverse arithmetic (`th1`–`th22`), left/right/bi-module constructions `LeftModule R`, `RightModule R`, `BiModule(R1, R2)` (`th23`–`th27`), and `MOD_1` ring and module cancellation/negation laws (`th28`–`th37`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### 172. `FILTER_0` (`MizarCCL/FILTER_0.lean`, 1,678 lines)
+- **MML source**: `vendor/mml/filter_0.miz` (12 definitions + 2 modes, 74 theorems).
+- **Translated**: 14 definitions (`isFilter`, `topFilter`, `principalFilter`, `isUltrafilter`, `filterGen`, `isPrime`, `isImplicative`, `isILattice`, `impl`, `setMeet`, `latt`, `iffOp`, `equivalenceWrt`, `areEquivWrt`), and all 74/74 theorems (`th1`–`th74`).
+- **Key results**: Lattice order monotonicity (`th1`–`th7`), filters, principal filters, Zorn's-lemma ultrafilter extension via `ORDERS_1.th65`, and generated filters `<.D.)` (`th8`–`th26`), implicative (Heyting) lattices `p => q`, deduction theorem `th40`, Boolean ultrafilter characterization and Stone separation `th47` (`th27`–`th47`), filter sublattice `latt F` preserving modularity/distributivity/implicativity/Boolean structure (`th48`–`th60`), bi-implication congruence `equivalence_wrt F` (`th61`–`th72`), and inf/sup characterizations (`th73`–`th74`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

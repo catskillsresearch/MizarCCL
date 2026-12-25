@@ -1547,3 +1547,5 @@ Translates MML `compts_1.miz` (23 theorems `th1`–`th23`, 5 definitions). Forma
 - **`FUNCSDOM`** (index 170, `MizarCCL/FUNCSDOM.lean`): Real function spaces `Funcs(A, REAL)` — pointwise operations, 2-dimensional basis construction, `RealVectSpace(A)`, commutative ring `RRing(A)`, and real algebra `AlgebraStr` / `RAlgebra(A)` (1 structure, 11 definitions, 27/27 theorems).
 
 - **`VECTSP_2`** (index 171, `MizarCCL/VECTSP_2.lean`): Integral domains `domRing`, skew-fields `Skew-Field`, division arithmetic, `RightModStr` and `BiModStr`, left/right/bi-module constructions over rings, and `MOD_1` module arithmetic (2 structures, 15 definitions, 37/37 theorems).
+
+- **`FILTER_0`** (index 172, `MizarCCL/FILTER_0.lean`): Filters, principal filters, Zorn-lemma ultrafilters, implicative (Heyting) lattices `p => q`, deduction theorem, Stone separation, filter sublattices `latt F`, and filter congruences `equivalence_wrt F` (14 definitions, 74/74 theorems).

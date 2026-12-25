@@ -172,6 +172,7 @@ public import MizarCCL.RLSUB_2
 public import MizarCCL.MIDSP_1
 public import MizarCCL.FUNCSDOM
 public import MizarCCL.VECTSP_2
+public import MizarCCL.FILTER_0
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
