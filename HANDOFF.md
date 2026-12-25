@@ -1254,3 +1254,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/PREPOWER.lean` (2,619 lines), imported in `MizarCCL.lean`.
 - **Coverage**: 100 theorems (`th1`–`th100`, 0 canceled), 7 active definitions/modes (`GeoSeq`/`def1`, `nRoot`/`def2`, `powZ`/`def3`, `powQ`/`def4`, `isRationalSequence`, `powQSeq`/`def6`, `powR`/`def7`, with canceled `PREPOWER:def 5` recorded as a comment), 4 redefinitions (`nRoot_isReal`, `powZ_isReal`, `powQ_isReal`, `powR_isReal`), 4 registrations (`abs_int_isNatural`, `powZ_isReal`, `powQ_isReal`, `exists_rational_sequence`), 0 schemes.
 - **Verification**: Full `lake build` green (114 jobs, 0 errors, 0 warnings on `PREPOWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### FINSEQ_5 (index 107)
+- **File**: `MizarCCL/FINSEQ_5.lean` (1,482 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 84 theorems (`th1`–`th84`, 0 canceled), 4 definitions (`cutBefore`/`def1`, `cutAfter`/`def2`, `Rev`/`def3`, `Ins`/`def4`), 1 redefinition (`rev_isFinSequenceOf`), 11 registrations (`empty_isOneToOne`, `cutBefore_isFinSequenceOf`, `cutAfter_isFinSequenceOf`, `rev_isFinSequence`, `rev_isFinSequenceOf`, `rev_isOneToOne`, `rev_empty`, `rev_nonempty`, `ins_isFinSequence`, `ins_isFinSequenceOf`, `ins_nonempty`), 0 schemes.
+- **Verification**: Full `lake build` green (115 jobs, 0 errors, 0 warnings on `FINSEQ_5`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).

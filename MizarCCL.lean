@@ -107,6 +107,7 @@ public import MizarCCL.SEQ_4
 public import MizarCCL.RCOMP_1
 public import MizarCCL.RFUNCT_2
 public import MizarCCL.PREPOWER
+public import MizarCCL.FINSEQ_5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
