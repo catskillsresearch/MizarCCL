@@ -1323,3 +1323,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/TREES_9.lean` (2014 lines)
 - **Coverage**: 52/52 theorems (`th1`–`th52`), 13 definitions (`def1`–`def13`), 14 cluster registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of finite-branching trees and decorated trees, ordered successor sequences (`nodeSucc`, `dtreeSucc`), tree-formation decomposition (`roots`, `subtrees`), level finiteness and König-style branch extension (`th43`–`th51`), and stabilization of weakly decreasing sequences in `NAT` (`th52`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MSSUBFAM (Index 128)
+- **Source**: `vendor/mml/mssubfam.miz` — *Certain Facts about Families of Subsets of Many Sorted Sets*
+- **Translation**: `MizarCCL/MSSUBFAM.lean` (1151 lines)
+- **Coverage**: 53/53 theorems (`th1`–`th53`), 1 scheme (`sch_MSFExFunc`), 7 definitions, 23 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of `Intersect` on subset families, `ManySortedFunction` `doms`/`rngs` and choice scheme `MSFExFunc`, finite-yielding many-sorted sets (`th18`–`th30`), `MSSubsetFamily of M`, componentwise `meet SF` (`th31`–`th53`), and closure/bound attributes. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

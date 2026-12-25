@@ -128,6 +128,7 @@ public import MizarCCL.MBOOLEAN
 public import MizarCCL.WSIERP_1
 public import MizarCCL.PZFMISC1
 public import MizarCCL.TREES_9
+public import MizarCCL.MSSUBFAM
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
