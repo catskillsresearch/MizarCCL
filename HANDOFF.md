@@ -1236,3 +1236,16 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Closed/compact/open interval properties (`th4`–`th7`), compact implies closed (`th8`), Heine–Borel equivalence (`th9`–`th11`), extrema attainment in closed/compact sets (`th12`–`th14`), and interval characterization of compact interval-convex sets (`th15`).
   - Neighbourhood properties and open-set characterization (`th16`–`th20`), non-attainment of extrema in open sets (`th21`–`th22`), and interval characterization of open bounded interval-convex sets (`th23`).
 - **Verification**: Full `lake build` succeeded (112 jobs, 0 errors, 0 warnings on `RCOMP_1`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th6`, `th10`, `th11`, `th12`, `th15`, `th18`, `th23` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 105. `RFUNCT_2` (`MizarCCL/RFUNCT_2.lean`, index 105)
+
+- **Source**: `vendor/mml/rfunct_2.miz` (1,925 lines, 52 theorems, 1 definition (`isMonotone`), 4 redefinitions (`def1`–`def4`), 10 registrations, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RFUNCT_2.lean` (1,278 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Sequence difference characterization (`th1`), subsequence composition with arithmetic operations (`th2`–`th6`), and non-positive limit (`th7`).
+  - Composition `h /* seq` (`FUNCT_2.composeAlong`) with `PartFunc` arithmetic, negation, absolute value, partial reciprocal `pinv`, totality, and domain restrictions (`th8`–`th16`).
+  - Restriction of one-to-one functions and inverse of restriction `(h | X)" = (h") | (h.:X)` (`restrict_isOneToOne`, `th17`), plus constant-function criteria via `upperBound = lowerBound` (`th18`–`th19`).
+  - Monotonicity redefinitions (`def1`–`def4`), `isMonotone` (`def5`), restriction characterizations (`th20`–`th25`), cluster registrations, disjoint/intersection/subset monotonicity (`th26`–`th31`), scalar multiplication and sum monotonicity (`th32`–`th42`), singleton restrictions, identity, negation, and injectivity/inverse monotonicity on closed intervals `[.p, g.]` (`th43`–`th52`).
+- **Verification**: Full `lake build` succeeded (113 jobs, 0 errors, 0 warnings on `RFUNCT_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th2`, `th8`, `th17`, `th18`, `th27`, `th37`, `th50`, `th52` uses only `[propext, Classical.choice, Quot.sound]`.
