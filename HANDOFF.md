@@ -1649,3 +1649,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Translated**: All 65/65 theorems (`th1`–`th65`), all 8 Mizar definitions (`subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`) plus `sumCarrier`, `subspaceOf`, and `SubspaceLattice` (11 defs total).
 - **Key results**: Sum `W1 + W2` and intersection `W1 / W2` of real linear subspaces (`th1`–`th32`, including modular law `th29`), subspace family `Subspaces(V)` (`th33`–`th37`), direct sums and linear complements including Zorn's-lemma existence of linear complements via `ORDERS_1.th67` (`th38`–`th44`), unique direct-sum decomposition `decomp` (`th45`–`th53`), and the bounded modular lattice `SubspaceLattice V` with bottom `ZeroSubspace V` and top `V` (`th54`–`th65`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### 169. `MIDSP_1` (`MizarCCL/MIDSP_1.lean`, 853 lines)
+- **MML source**: `vendor/mml/midsp_1.miz` (1 structure, 17 definitions + 1 mode, 56 theorems).
+- **Translated**: 1 structure (`MidStr`), 18 definitions (`mid`, `Example`, `isMidSpLike`, `isMidSp`, `cong`, `bvEq`, `equivClass`, `isVector`, `ID`, `vecAdd`, `vect`, `vecNeg`, `setvect`, `setvectAdd`, `addvect`, `complvect`, `zerovect`, `vectgroup`), and all 56/56 theorems (`th1`–`th56`).
+- **Key results**: Midpoint-algebra axioms and cancellation laws (`th1`–`th9`), congruence relation `@@` on pairs (`th10`–`th18`), bound-vector equivalence `##` (`th19`–`th24`), free vectors `p~` and zero vector `ID(M)` (`th25`–`th34`), atlas `vect(a, b)` (`th35`–`th40`), and the abelian vector group `vectgroup(M)` (`th41`–`th56`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).

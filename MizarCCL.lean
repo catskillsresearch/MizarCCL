@@ -169,6 +169,7 @@ public import MizarCCL.VECTSP_1
 public import MizarCCL.ALGSTR_1
 public import MizarCCL.COMPTS_1
 public import MizarCCL.RLSUB_2
+public import MizarCCL.MIDSP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
