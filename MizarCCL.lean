@@ -193,6 +193,7 @@ public import MizarCCL.GR_CY_1
 public import MizarCCL.REALSET2
 public import MizarCCL.CONNSP_2
 public import MizarCCL.METRIC_3
+public import MizarCCL.OPPCAT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

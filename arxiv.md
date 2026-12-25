@@ -1612,3 +1612,7 @@ We formalized Mizar `CONNSP_2` in `MizarCCL/CONNSP_2.lean` (761 lines: 7 definit
 ### `METRIC_3` (index 192): Cartesian Products of Metric Spaces
 
 We formalized Mizar `METRIC_3` in `MizarCCL/METRIC_3.lean` (1723 lines: 3 schemes, 23 definitions, 9 `MetrSpace` registrations, and all 30 theorems `th1`–`th30`). We establish the 2-, 3-, and 4-tuple Cartesian lambda schemes (`sch_LambdaMCART`, `sch_LambdaMCART1`, `sch_LambdaMCART2`), construct the L1 product metric spaces on 2-, 3-, and 4-fold products (`MetrSpaceCart2`, `MetrSpaceCart3`, `MetrSpaceCart4`, `th1`–`th9`) and Euclidean L2 product metric spaces on 2- and 3-fold products (`MetrSpaceCart2S`, `MetrSpaceCart3S`, `th10`–`th18`) via full proofs of the 2D Minkowski inequality (`th12`) and the 3D Cauchy–Schwarz inequality (`th16`–`th17`), and instantiate the concrete taxicab and Euclidean spaces on `ℝ²` and `ℝ³` (`RealSpaceCart2`, `EuklSpace2`, `RealSpaceCart3`, `EuklSpace3`, `th19`–`th30`).
+
+### `OPPCAT_1` (index 193): Opposite Categories and Contravariant Functors
+
+We formalized Mizar `OPPCAT_1` in `MizarCCL/OPPCAT_1.lean` (1124 lines: 13 definitions, 1 registration, and all 70 active theorems `th2`–`th13`, `th15`–`th72`). We construct the opposite category `C opp` using domain-swapped composition `FUNCT_4.swapDom`, register it as a category, prove the standard categorical dualities (`monic`/`epi`, `invertible`, `initial`/`terminal`), define contravariant functors and the functor-reversing operators `/*S`, `*'S`, `S*'`, `id* C`, and `*id C`, and verify all functoriality and object-map laws.

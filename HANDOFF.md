@@ -1822,3 +1822,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - L1 (Manhattan/taxicab) product metrics on 2-, 3-, and 4-fold Cartesian products (`th1`–`th9`) and Euclidean (L2) product metrics on 2- and 3-fold Cartesian products (`th10`–`th18`), including full proofs of the 2D Minkowski inequality (`th12`), the 3D cross-term inequality (`th16`), and the 3D Cauchy–Schwarz inequality (`th17`).
   - Concrete taxicab and Euclidean metric spaces on `ℝ²` and `ℝ³` (`RealSpaceCart2`, `EuklSpace2`, `RealSpaceCart3`, `EuklSpace3`, `th19`–`th30`) instantiated cleanly as specializations of the general product constructions over `METRIC_1.RealSpace`.
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `OPPCAT_1` (index 193) — Opposite Categories and Contravariant Functors
+
+- **File**: `MizarCCL/OPPCAT_1.lean` (1124 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 13 definitions (`oppCat`, `objOpp`, `oppObj`, `morOpp`, `oppMor`, `homMorOpp`, `oppHomMor`, `slashStar`, `isContravariantFunctor`, `starLeft`, `starRight`, `idStar`, `starId`), 1 registration (`oppCat_isCategory`), and all 70 active theorems (`th2`–`th13`, `th15`–`th72`, skipping Mizar-canceled `th1` and `th14`).
+- **Highlights**:
+  - Opposite category `oppCat C` built via `FUNCT_4.swapDom C.Comp` with full `isCategory` registration, duality of `Hom`-sets, composition, identities, `monic`/`epi`, `invertible`, and `initial`/`terminal` objects (`th2`–`th26`).
+  - Contravariant functors `isContravariantFunctor` (`Def9`), conversion operators `/*S`, `*'S`, `S*'` (`Def8`, `Def10`–`Def11`), compositions of covariant/contravariant functors (`th35`, `th59`–`th60`), and canonical contravariant identity functors `id* C` and `*id C` (`Def12`, `th65`–`th72`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
