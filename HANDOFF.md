@@ -1937,3 +1937,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Induced metric `dist X x y = ||.x - y.||` with symmetry, triangle inequality, translation invariance, and subadditivity (`th34`–`th43`).
   - Vector-valued sequence algebra (`seqAddPt`, `fNeg`, `seqAdd`, `seqSub`, `seqSmul`, constancy preservation, and real-linear-space identities `th44`–`th63`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `BHSP_2` (index 204) — Introduction to Banach and Hilbert Spaces - Part II
+
+- **File**: `MizarCCL/BHSP_2.lean` (987 lines; imported in `MizarCCL.lean`)
+- **Coverage**: All 7 definitions (`isConvergent`, `lim`, `normSeq`, `distSeq`, `Ball`, `cl_Ball`, `Sphere`), 1 lemma (`lm1`), and all 56 theorems (`th1`–`th56`, 0 canceled).
+- **Highlights**:
+  - Convergence and limit uniqueness/algebra in a `RealUnitarySpace` (`lim_unique`, `th1`–`th19`): constant sequences, eventual equality, sums, differences, scalar multiples, negations, point shifts, and norm characterization.
+  - Real-valued norm sequences `||.seq.||` and distance sequences `dist(seq, x)` (`th20`–`th39`, `lm1`): continuity of the norm and distance under all linear operations, proved via `SEQ_2.def6`/`def7` and `BHSP_1.th33`.
+  - Open balls `Ball(x, r)`, closed balls `cl_Ball(x, r)`, and spheres `Sphere(x, r)` (`th40`–`th56`): translation invariance, radius monotonicity, diameter bound `2 * r`, inclusions, and `Ball(x, r) ∪ Sphere(x, r) = cl_Ball(x, r)` (`th56`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
