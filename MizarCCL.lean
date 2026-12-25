@@ -167,6 +167,7 @@ public import MizarCCL.RLSUB_1
 public import MizarCCL.GROUP_1
 public import MizarCCL.VECTSP_1
 public import MizarCCL.ALGSTR_1
+public import MizarCCL.COMPTS_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
