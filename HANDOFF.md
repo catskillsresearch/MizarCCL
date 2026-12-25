@@ -1780,3 +1780,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Registrations (1)**: `lattice_isBounded` (`lattice G` is a lower- and upper-bounded lattice).
 - **Theorems (73/73)**: `th1`–`th73` (subgroup powers `th1`–`th4`; `Product F` concatenation, constant sequences, unit deletion, reverse-inverse `th14`, commutative permutations/pointwise products `th15`–`th17`, subgroup closure `th18`; `F |^ I` `th19`–`th27`; generated subgroup `gr A` word characterization `th28` and lattice properties `th29`–`th35`; generating elements, maximal subgroups, Frattini subgroup `Phi(G)` = non-generating elements via Zorn's Lemma `th36`–`th42`; subgroup products `H1 * H2` `th43`–`th48`; subgroup joins `H1 "\/" H2` `th49`–`th68`; `lattice G` with `Bottom = (1).G` and `Top = (Omega).G` `th69`–`th73`).
 - **Verification**: Full `lake build` green (0 linter warnings), `grep sorry/admit/axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### `GR_CY_1` (index 189) — Cyclic Groups
+
+- **File**: `MizarCCL/GR_CY_1.lean` (1,028 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 6 definitions (`SumInt`, `INTGroup`, `addintN`, `INTGroupN`, `intToGroup`, `isCyclic`), 6 registrations (`INTGroup_isGroup`, `INTGroupN_isGroup`, `trivial_isCyclic`, `cyclic_isCommutative`, `INTGroup_isCyclic`, `INTGroupN_isCyclic`), and all 23 theorems (`th1`–`th23`).
+- **Highlights**:
+  - Integer-sequence summation `SumInt` via `FINSOP_1.foldOp NUMBERS.INT BINOP_2.addint`, proving `Product (((len I) |-> a) |^ I) = a |^ (SumInt I)` (`th4`) and characterizing `gr {a}` as `{a |^ j : j ∈ ℤ}` (`th5`).
+  - Finite-group element order theory: every element has finite order (`th6`), `ord a = card (gr {a})` (`th7`), `ord a | card G` (`th8`), `a |^ (card G) = 1_G` (`th9`), `(a |^ n)" = a |^ (card G - (n mod card G))` (`th10`), prime-order groups have only trivial and full subgroups (`th12`).
+  - Additive integer group `INTGroup` (`ℤ`, `th13`, `th15`, `th16`, `th23`) and modular cyclic groups `INTGroupN` (`ℤ/nℤ`, `th14`, `th22`).
+  - Cyclic group characterizations (`th17`–`th19`), every subgroup of a cyclic group is cyclic (`th20`), every group of prime order is cyclic (`th21`), and every cyclic group is commutative (`cyclic_isCommutative`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
