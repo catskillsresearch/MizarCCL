@@ -1383,3 +1383,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/PRE_POLY.lean` (3579 lines)
 - **Coverage**: 75/75 theorems (`th1`–`th75`), 17 definitions + `isBag` mode, 2 schemes, redefinitions and registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of `FlattenSeq`, `SgmX`, `FinSequence-yielding` pointwise concatenation `F ^^ G`, `support` and `finite-support` functions, bags `Bags X` and `EmptyBag X`, lexicographic linear order `BagOrder n`, bag divisibility, `NatMinor f` cardinality via `multnat $$ (support f, addnat[:](f, 1))` (`th63`), `divisors b`, `decomp b`, and the associativity permutation theorem for `decomp` (`th74`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CARD_LAR (Index 138)
+- **Source**: `vendor/mml/card_lar.miz` — *Mahlo and inaccessible cardinals*
+- **Translation**: `MizarCCL/CARD_LAR.lean` (1586 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 11 definitions, 1 redefinition, 6 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of closed, unbounded, club, and stationary sets, `LBound` and `limpoints`, `< cf M`-completeness of the club filter (`th23`), Mahlo and strongly Mahlo cardinals implying inaccessible and strongly inaccessible (`th26`–`th31`), cardinal unions (`th32`–`th33`), and the theorem that `Rank M` is a Tarski class and Grothendieck `Universe` for every strongly inaccessible cardinal `M` (`th34`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

@@ -138,6 +138,7 @@ public import MizarCCL.RFUNCT_3
 public import MizarCCL.NAT_2
 public import MizarCCL.ARROW
 public import MizarCCL.PRE_POLY
+public import MizarCCL.CARD_LAR
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
