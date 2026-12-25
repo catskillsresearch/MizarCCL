@@ -1163,3 +1163,18 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Coverage**: 40 theorems (`th1`–`th40`, 0 canceled), 12 definitions (`isFiniteOrder`, `isChain`, `isLevel`, `succ`, `level`, `isBranchLike`/`isBranch`, `isDecoratedTreeLike`/`isDecoratedTree`/`isDecoratedTreeOf`, `Leaves`, `subtree`, `withReplacement`, `branchdeg`), 3 redefinitions (`def1`, `apply_mem_D`, `Leaves_subset`), and 10 schemes (`sch_TreeStructInd`, `sch_FraenkelCard`, `sch_FraenkelFinCard`, `sch_FuncExOfMinNat`, `sch_InfiniteChain`, `sch_DTreeEx`, `sch_DTreeLambda`, `sch_DTreeStructEx`, `sch_DTreeStructFinEx`, `sch_DTreeStructEx_pred`).
 - **Highlights**: Prefix comparability and tree structural induction (`th1`–`th8`, `sch_TreeStructInd`), replacement commutativity (`th8`), levels and successor antichains (`th9`–`th18`), chain-to-branch extension via Kuratowski–Zorn (`ORDERS_1.th65`, `th28`), König's Lemma for finitely-branching and finite-order trees (`th29`–`th30`), decorated trees, subtrees, replacements, and `c=`-linear unions (`th31`–`th36`), structural decorated-tree existence schemes via path-trace recursion (`sch_DTreeStructEx_pred`, `sch_DTreeStructEx`, `sch_DTreeStructFinEx`), and Addenda (`branchdeg`, `th37`–`th40`).
 - **Verification**: Full `lake build` green (107 jobs, 0 errors, 0 warnings on `TREES_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` standard (`[propext, Classical.choice, Quot.sound]`).
+
+---
+
+## 100. `VALUED_2` (`MizarCCL/VALUED_2.lean`, index 100)
+
+- **Source**: `vendor/mml/valued_2.miz` (5,811 lines, 97 theorems, 48 core definitions, 1 explicit function-valued redefinition, 0 schemes).
+- **Lean file**: `MizarCCL/VALUED_2.lean` (~1,580 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Domain family `DOMS` (`def1`) and 6 `*-functions-membered` attributes (`def2`–`def7`, complex / ext-real / real / rational / integer / natural functions-membered).
+  - 12 function spaces `COMPLEX_PFuncs`/`COMPLEX_Funcs`, `ExtREAL_PFuncs`/`ExtREAL_Funcs`, `REAL_PFuncs`/`REAL_Funcs`, `RAT_PFuncs`/`RAT_Funcs`, `INT_PFuncs`/`INT_Funcs`, `NAT_PFuncs`/`NAT_Funcs` (`def8`–`def19`).
+  - 6 `*-functions-valued` relation attributes (`def20`–`def25`).
+  - Complex-valued function scalar division `fdivc` `f (/) c` (`def26`, `fdivc_apply`), together with all 34 first-level complex-function algebraic identities `th1`–`th44` (addition/subtraction/negation/multiplication/division with scalars and functions, `|c (#) g| = |c| (#) |g|`, `|g (/) c| = |g| (/) |c|`, `(c1 * c2) (#) g`, distributivity, and scalar-quotient identities).
+  - 16 lifted function-of-functions operations (`def27`–`def48`): unary `fneg2` (`[-]`), `fnegArg` (`{-}`), `finv2` (`["]`), `fabs2` (`|. .|`); scalar-lifted `fsadd2` (`[+]`), `fssub2` (`[-]`), `fsmul2` (`[#]`), `fsdiv2` (`[/]`); function-lifted `ffadd2` (`[+]`), `ffsub2` (`[-]`), `ffmul2` (`[#]`), `ffdiv2` (`[/]`); and binary lifted `f2add` (`[+]`), `f2sub` (`[-]`), `f2mul` (`[#]`), `f2div` (`[/]`), plus `VALUED_2:redef` (`def39`-`def48` range-typing).
+  - All 53 lifted-operation algebraic theorems `th45`–`th97` (associativity, commutativity, distributivity, negation, inversion, and absolute-value laws for lifted scalar/function/binary operations).
+- **Verification**: Full `lake build` succeeded (108 jobs, 0 errors, 0 warnings on `VALUED_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th9`, `th33`, `th44`, `th58`, `th73`, `th87`, `th97` uses only `[propext, Classical.choice, Quot.sound]`.
