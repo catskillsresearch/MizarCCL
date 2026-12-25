@@ -1616,3 +1616,7 @@ We formalized Mizar `METRIC_3` in `MizarCCL/METRIC_3.lean` (1723 lines: 3 scheme
 ### `OPPCAT_1` (index 193): Opposite Categories and Contravariant Functors
 
 We formalized Mizar `OPPCAT_1` in `MizarCCL/OPPCAT_1.lean` (1124 lines: 13 definitions, 1 registration, and all 70 active theorems `th2`–`th13`, `th15`–`th72`). We construct the opposite category `C opp` using domain-swapped composition `FUNCT_4.swapDom`, register it as a category, prove the standard categorical dualities (`monic`/`epi`, `invertible`, `initial`/`terminal`), define contravariant functors and the functor-reversing operators `/*S`, `*'S`, `S*'`, `id* C`, and `*id C`, and verify all functoriality and object-map laws.
+
+### `FILTER_1` (index 194): Quotient Lattices and Filters
+
+We formalized Mizar `FILTER_1` in `MizarCCL/FILTER_1.lean` (2308 lines: 6 schemes, 9 definitions, 3 registrations, and all 61 theorems `th1`–`th61`). We develop quotient unary and binary operations `u // R` and `b // R` on equivalence classes, construct quotient implicative and Boolean lattices `I // FI`, establish Cartesian product lattices `[:L1, L2:]` and lattice order isomorphisms via `LattRel L`, prove all Boolean and implicative equivalence identities (`th50`–`th60`), and prove the Boolean lattice direct decomposition theorem `B ≅ [:B // <.a.), latt <.a.):]` (`th61`).

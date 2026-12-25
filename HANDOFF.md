@@ -1831,3 +1831,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Opposite category `oppCat C` built via `FUNCT_4.swapDom C.Comp` with full `isCategory` registration, duality of `Hom`-sets, composition, identities, `monic`/`epi`, `invertible`, and `initial`/`terminal` objects (`th2`–`th26`).
   - Contravariant functors `isContravariantFunctor` (`Def9`), conversion operators `/*S`, `*'S`, `S*'` (`Def8`, `Def10`–`Def11`), compositions of covariant/contravariant functors (`th35`, `th59`–`th60`), and canonical contravariant identity functors `id* C` and `*id C` (`Def12`, `th65`–`th72`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `FILTER_1` (index 194) — Quotient Lattices and Filters
+
+- **File**: `MizarCCL/FILTER_1.lean` (2308 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 6 schemes (`sch_SchAux1`–`sch_SchAux3`, `sch_AuxCart1`–`sch_AuxCart3`), 9 definitions (`isUnOpRespecting`, `isBinOpRespecting`, `quotientUnOp`, `quotientBinOp`, `quotientLattice`, `quotientElem`, `prodLattice`, `LattRel`, `areIsomorphic`), 3 registrations (`quotientLattice_isImplicative`, `prodLattice_nonempty`, `prodLattice_isLattice`), and all 61 theorems (`th1`–`th61`).
+- **Highlights**:
+  - Equivalence-respecting unary/binary operations and quotient operations `u // R`, `b // R` preserving commutativity, associativity, unities, distributivity, and absorption (`th3`–`th12`).
+  - Quotient implicative and Boolean lattices `I // FI` (`Def5`–`Def6`, `th13`–`th20`, `quotientLattice_isImplicative`).
+  - Product of binary operations `|:f1, f2:|`, Cartesian product lattices `[:L1, L2:]`, order relation `LattRel L`, lattice isomorphism `areIsomorphic`, preservation/reflection of modularity, distributivity, bounds, complements, Boolean and implicative structure, duality, and symmetry `[:L1, L2:] ≅ [:L2, L1:]` (`th21`–`th49`).
+  - Boolean/implicative equivalence laws (`th50`–`th60`) and the direct decomposition theorem `B ≅ [:B // <.a.), latt <.a.):]` (`th61`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
