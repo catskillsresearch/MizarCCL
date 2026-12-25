@@ -1467,3 +1467,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/CQC_SIM1.lean` (1638 lines)
 - **Coverage**: 46/46 theorems (`th1`–`th46`), 14 definitions, 6 schemes, 3 redefinitions & registration.
 - **Notes**: Pure-`TarskiSet` formalization of alpha-equivalence (similarity) of CQC formulas: `NBI(p)`, `index(p)`, quantifier count `QuantNbr(p)`, variable separation `Separate(p, t)` and `SepVar(p)`, structural similarity `are_similar`, recursive separation `SepFunc`, and the characterization `p, q are_similar ↔ SepVar(p) = SepVar(q)` (`th44`–`th46`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### STRUCT_0 (Index 152)
+- **Source**: `vendor/mml/struct_0.miz` — *Preliminaries to Structures*
+- **Translation**: `MizarCCL/STRUCT_0.lean` (724 lines)
+- **Coverage**: 4/4 theorems (`th1`–`th4`), 5 base structures (`OneSorted`, `ZeroStr`, `OneStr`, `ZeroOneStr`, `TwoSorted`), 21 definitions, and all cluster registrations.
+- **Notes**: Root of Mizar's algebraic and topological structure hierarchy in pure `TarskiSet`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
