@@ -183,6 +183,7 @@ public import MizarCCL.GROUP_2
 public import MizarCCL.VECTSP_4
 public import MizarCCL.VECTSP_5
 public import MizarCCL.NORMSP_0
+public import MizarCCL.NORMSP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -1733,3 +1733,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Definitions (4)**: `norm` (`||.x.||`), `normFun` (`||.f.||`), `isDiscerning`, `isReflexive`
 - **Registrations & redefinition compatibilities**: `exists_nonempty_NStr`, `normFun_realValued`, `normFun_isPartFunc`, `normFun_partFunc_iff`, `normFun_isRealSequence`, `normFun_realSequence_iff`, `exists_nonempty_NZeroStr`, `exists_reflexive_discerning_NZeroStr`, `norm_zero_eq_zero`
 - **Verification**: Full `lake build` green (0 warnings on `MizarCCL/NORMSP_0.lean`), `grep` clean, `#print axioms` clean `[propext, Classical.choice, Quot.sound]`.
+### NORMSP_1 (index 183) — Real Normed Space
+- **Source**: `vendor/mml/normsp_1.miz` (1,073 lines; 1 structure, 8 definition blocks, 3 registrations, 28 theorems, 0 canceled)
+- **Translation**: `MizarCCL/NORMSP_1.lean` (1,012 lines)
+- **Structures (1)**: `NORMSTR` (extending `RLVECT_1.RLSStruct` and `NORMSP_0.NZeroStr`)
+- **Definitions (9)**: `isRealNormSpaceLike`, `isRealNormSpace`, `isSequenceOf`, `seqAdd`, `seqSub`, `seqSubPt`, `seqSmul`, `isConvergent`, `lim` (plus registration `exists_RealNormSpace`)
+- **Theorems**: **28/28** (`th1`–`th28`), covering norm properties and reverse/generalized triangle inequalities (`th1`–`th11`), constant sequences in 1-sorted structures (`th12`–`th18`), convergence of sequence operations and norms (`th19`–`th23`), and limit algebra (`th24`–`th28`).
+- **Verification**: Full `lake build` green (0 warnings on `MizarCCL/NORMSP_1.lean`), `grep` clean, `#print axioms` clean `[propext, Classical.choice, Quot.sound]`.
