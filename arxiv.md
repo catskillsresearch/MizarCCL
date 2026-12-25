@@ -1395,3 +1395,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ZF_LANG.lean` (1898 lines)
 - **Coverage**: 89/89 theorems (`th1`–`th89`), 42 definitions, 2 schemes (`sch_ZFInd`, `sch_ZFCompInd`), 5 registrations, 1 redefinition.
 - **Notes**: Complete pure-`TarskiSet` formalization of the Polish-notation ZF first-order language (`VAR`, `WFF`, atomic/boolean/quantifier constructors, unique readability, structural destructors, immediate constituents, subformula ordering, `Subformulae H`, and structural/complete induction schemes). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_MODEL (Index 140)
+- **Source**: `vendor/mml/zf_model.miz` — *Models and Satisfiability. Defining by Structural Induction and Free Variables in ZF-formulae*
+- **Translation**: `MizarCCL/ZF_MODEL.lean` (1190 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 12 definitions, 4 schemes, 2 redefinitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of structural recursion schemes over `WFF`, free variables `Free H`, valuation spaces `VAL D`, satisfaction sets `St(H, E)`, Tarski satisfaction `D, f |= H` and validity `E |= H`, the ZF axioms, and `isBeingAModelOfZF`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

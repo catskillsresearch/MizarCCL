@@ -140,6 +140,7 @@ public import MizarCCL.ARROW
 public import MizarCCL.PRE_POLY
 public import MizarCCL.CARD_LAR
 public import MizarCCL.ZF_LANG
+public import MizarCCL.ZF_MODEL
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
