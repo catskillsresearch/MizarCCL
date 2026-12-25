@@ -1485,3 +1485,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/PRE_TOPC.lean` (905 lines)
 - **Coverage**: 36/36 theorems (`th1`–`th36`), `TopStruct`, 14 definitions (`Def1`–`Def14`), and all cluster registrations.
 - **Notes**: Pure-`TarskiSet` general topology: open/closed sets, subspaces `T|P`, continuity, Kuratowski closure `Cl A`, and separation axioms `T_0`–`T_4`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### ORDERS_2 (Index 155)
+- **Source**: `vendor/mml/orders_2.miz` — *Kuratowski - Zorn Lemma*
+- **Translation**: `MizarCCL/ORDERS_2.lean` (1012 lines)
+- **Coverage**: 56/56 theorems (`th1`–`th56`), `RelStr`, 13 definitions (`Def1`–`Def13`).
+- **Notes**: Pure-`TarskiSet` formalization of posets, chains, cones, initial segments, `f`-chains, linear-order restrictions, and the Kuratowski–Zorn Lemma (`th55`–`th56`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.

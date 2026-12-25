@@ -155,6 +155,7 @@ public import MizarCCL.CQC_SIM1
 public import MizarCCL.STRUCT_0
 public import MizarCCL.ALGSTR_0
 public import MizarCCL.PRE_TOPC
+public import MizarCCL.ORDERS_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
