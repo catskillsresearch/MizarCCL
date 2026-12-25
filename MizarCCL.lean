@@ -112,6 +112,7 @@ public import MizarCCL.REWRITE1
 public import MizarCCL.FUNCT_7
 public import MizarCCL.SCHEME1
 public import MizarCCL.ABIAN
+public import MizarCCL.POWER
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

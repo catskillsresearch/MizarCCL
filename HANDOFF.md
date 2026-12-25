@@ -1279,3 +1279,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/ABIAN.lean` (1,175 lines), imported in `MizarCCL.lean`.
 - **Coverage**: 12 theorems (`th1`–`th12`, 0 canceled), 5 definitions (`isEven`/`isOdd`, `isAFixpointOf`, `withFixpoint`/`withoutFixpoints`, `isCovering`, `eqRel`/`=_f`), 3 redefinitions (`def2`, `iter_isFunctionOf`, `def4`), 21 registration clusters (even/odd arithmetic clusters, covering subset-family, `empty-membered -> trivial`, non-empty function, `bool X -> with_non-empty_element`, `odd -> non zero`), 0 schemes.
 - **Verification**: Full `lake build` green (119 jobs, 0 errors, 0 warnings on `ABIAN`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### POWER (index 112)
+- **File**: `MizarCCL/POWER.lean` (1,488 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 64 theorems (`th1`–`th64`, 0 canceled), 4 definitions (`nRoot`, `toPower`, `log`, `number_e`), 4 redefinitions (`Real` coherence), 1 registration (identification `a to_power n = a |^ n`), 0 schemes.
+- **Verification**: Full `lake build` green (120 jobs, 0 errors, 0 warnings on `POWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
