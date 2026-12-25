@@ -78,10 +78,10 @@ theorem equiv_symm {x y : PreSet.{u}} (h : Equiv x y) : Equiv y x := by
     cases y with
     | mk β B =>
       exact ⟨fun b =>
-        let ⟨a, ha⟩ := h.2 b
+        Exists.elim (h.2 b) fun a ha =>
         ⟨a, ih a ha⟩,
         fun a =>
-        let ⟨b, hb⟩ := h.1 a
+        Exists.elim (h.1 a) fun b hb =>
         ⟨b, ih a hb⟩⟩
 
 theorem equiv_trans {x y z : PreSet.{u}} (hxy : Equiv x y) (hyz : Equiv y z) :
@@ -93,12 +93,12 @@ theorem equiv_trans {x y z : PreSet.{u}} (hxy : Equiv x y) (hyz : Equiv y z) :
       cases z with
       | mk γ C =>
         exact ⟨fun a =>
-          let ⟨b, hab⟩ := hxy.1 a
-          let ⟨c, hbc⟩ := hyz.1 b
+          Exists.elim (hxy.1 a) fun b hab =>
+          Exists.elim (hyz.1 b) fun c hbc =>
           ⟨c, ih a hab hbc⟩,
           fun c =>
-          let ⟨b, hcb⟩ := hyz.2 c
-          let ⟨a, hba⟩ := hxy.2 b
+          Exists.elim (hyz.2 c) fun b hcb =>
+          Exists.elim (hxy.2 b) fun a hba =>
           ⟨a, ih a hba hcb⟩⟩
 
 theorem equiv_iff {α : Type u} {A : α → PreSet.{u}} {β : Type u}
@@ -134,8 +134,8 @@ theorem mem_congr_left {x x' y : PreSet.{u}} (hx : Equiv x x') (h : Mem x y) :
     Mem x' y := by
   cases y with
   | mk α A =>
-    let ⟨a, ha⟩ := h
-    exact ⟨a, equiv_trans (equiv_symm hx) ha⟩
+    exact Exists.elim h fun a ha =>
+      ⟨a, equiv_trans (equiv_symm hx) ha⟩
 
 theorem mem_congr_right {x y y' : PreSet.{u}} (hy : Equiv y y') (h : Mem x y) :
     Mem x y' := by
@@ -143,9 +143,9 @@ theorem mem_congr_right {x y y' : PreSet.{u}} (hy : Equiv y y') (h : Mem x y) :
   | mk α A =>
     cases y' with
     | mk β B =>
-      let ⟨a, ha⟩ := h
-      let ⟨b, hb⟩ := hy.1 a
-      exact ⟨b, equiv_trans ha hb⟩
+      exact Exists.elim h fun a ha =>
+        Exists.elim (hy.1 a) fun b hb =>
+        ⟨b, equiv_trans ha hb⟩
 
 theorem mem_congr {x x' y y' : PreSet.{u}}
     (hx : Equiv x x') (hy : Equiv y y') (h : Mem x y) : Mem x' y' :=
@@ -215,8 +215,10 @@ def mem (x y : TarskiSet.{u}) : Prop :=
 
 theorem mem_pre (p q : PreSet.{u}) : mem (mk p) (mk q) ↔ PreSet.Mem p q := by
   constructor
-  · intro ⟨p', q', hp, hq, hmem⟩
-    exact PreSet.mem_congr (exact hp) (exact hq) hmem
+  · intro h
+    exact Exists.elim h fun p' hp' =>
+      Exists.elim hp' fun q' hq' =>
+        PreSet.mem_congr (exact hq'.1) (exact hq'.2.1) hq'.2.2
   · intro h
     exact ⟨p, q, rfl, rfl, h⟩
 
@@ -397,14 +399,14 @@ end FUNCT_2
 
 namespace RELAT_1
 
-def comp (f g : TarskiSet.{u}) : TarskiSet.{u} :=
+def comp (P R : TarskiSet.{u}) : TarskiSet.{u} :=
   sorry
 
 end RELAT_1
 
 namespace FINSUB_1
 
-noncomputable def Fin (X : TarskiSet.{u}) : TarskiSet.{u} :=
+noncomputable def Fin (A : TarskiSet.{u}) : TarskiSet.{u} :=
   sorry
 
 end FINSUB_1
@@ -413,7 +415,7 @@ namespace SETWISEO
 
 noncomputable def FinUnion {X A B f : TarskiSet.{u}}
     (_hX : X ≠ (∅ : TarskiSet.{u}))
-    (_hB : B ∈ FINSUB_1.Fin X)
+    (hB : B ∈ FINSUB_1.Fin X)
     (_hf : FUNCT_2.isFunctionOf f X (FINSUB_1.Fin A)) : TarskiSet.{u} :=
   sorry
 
