@@ -118,6 +118,7 @@ public import MizarCCL.COMSEQ_3
 public import MizarCCL.SUPINF_2
 public import MizarCCL.TREES_A
 public import MizarCCL.PRE_FF
+public import MizarCCL.TREES_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

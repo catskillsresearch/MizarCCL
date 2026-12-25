@@ -1309,3 +1309,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Source**: `vendor/mml/pre_ff.miz` (Grzegorz Bancerek & Piotr Rudnicki, 655 lines).
 - **Coverage**: 20 theorems (`th1`–`th20`, 0 canceled), 2 definitions (`Fib` / `def1`, `Fusc` / `def2`), 1 redefinition (`funcNatStar_apply_isFinSeq`), 0 registrations, 0 schemes.
 - **Verification**: Full `lake build` green (125 jobs, 0 errors, 0 warnings on `PRE_FF`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `th5`, `th6`, `th11`, `th13`, `th14`, `th15`, `th19`, `th20` (only `[propext, Classical.choice, Quot.sound]`).
+
+### TREES_3 (index 118) — `MizarCCL/TREES_3.lean`
+- **Source**: `vendor/mml/trees_3.miz` (Grzegorz Bancerek, 2,926 lines).
+- **Coverage**: 81 theorems (`th1`–`th81`, 0 canceled), 18 definitions (`Trees` / `def1`, `FinTrees` / `def2`, `isConstitutedTrees`/`FinTrees`/`DTrees` / `def3`–`def5`, `isDTreeSet` / `def6`, `TreesOf` / `def7`, `FinTreesOf` / `def8`, `isTreeYielding`/`FinTreeYielding`/`DTreeYielding` / `def9`–`def11`, `isDecoratedTree2`/`isDTreeSet2`, `proj1Tree`/`proj2Tree` / `def12`–`def13`, `isTSubstitution` / `def14`, `isTSubstitutionN`, `treeSeq` / `def15`, `hatTree` / `def16`, `treePair` / `def17`, `roots` / `def18`), 6 redefinitions, cluster registrations, 0 schemes.
+- **Verification**: Full `lake build` green (126 jobs, 0 errors, 0 warnings on `TREES_3`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `def1`, `def8`, `th37`, `th40`, `th49`, `th55`, `th57`, `treeSeq_isFinite`, `th79`, `th81`, `def18` (only `[propext, Classical.choice, Quot.sound]`).
