@@ -1130,3 +1130,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `MizarCCL/SETWOP_2.lean` (1,784 lines), wired into `MizarCCL.lean`.
 - Translated all 41 numbered theorems (`th1`–`th41`, 0 canceled), 1 definition (`padSeq` / `[#](p, d)` / `def1`), and 2 redefinitions (`finSeg_mem_Fin`, `def2`), covering finite-subset folding laws (`th1`–`th4`), bijective reindexing and restriction invariance (`th5`–`th8`), interchange/distributivity/homomorphism/inverse laws for `SETWISEO.setwiseFold` (`th9`–`th19`), `[#](p, d)` padding properties (`th20`–`th24`), and constant-tuple, homomorphism, interchange, and distributivity laws for `FINSOP_1.foldOp` on sequences and `i`-tuples (`th25`–`th41`).
 - Verification: full `lake build` exits 0 (101 jobs, 0 errors, 0 warnings on `SETWOP_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### `RFUNCT_1` (index 94)
+- **File**: `MizarCCL/RFUNCT_1.lean` (1,927 lines), wired into `MizarCCL.lean`.
+- **Translated**: 94 theorems (`th1`–`th94`, 0 canceled), 2 definitions (`pdiv` / `def1`, `pinv` / `def2`), 5 redefinitions (`pdiv_isPartFunc_COMPLEX`, `pdiv_isPartFunc_REAL`, `pinv_isPartFunc_COMPLEX`, `pinv_isPartFunc_REAL`, `chi_isPartFunc_REAL`).
+- **Verification**: Full `lake build` green (102 jobs, 0 errors, 0 warnings on `RFUNCT_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.

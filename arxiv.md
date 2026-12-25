@@ -1215,3 +1215,7 @@ Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines):
 - **Definitions (1) & Redefinitions (2)**: `padSeq` (`[#](p, d)`, `def1`), `finSeg_mem_Fin`, `def2`.
 - **Theorems (41, 0 canceled)**: `th1`–`th41`, covering disjoint-union folding without idempotency (`th1`–`th4`), bijective reindexing and restriction invariance (`th5`–`th8`), interchange, distributivity, homomorphism, and inverse-operation laws for `setwiseFold` (`th9`–`th19`), padding `[#](p, d)` (`th20`–`th24`), and constant-sequence, homomorphism, interchange, and distributivity laws for `FINSOP_1.foldOp` on finite sequences and `i`-tuples (`th25`–`th41`).
 - **Verification**: Full `lake build` green (101 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 96. `RFUNCT_1` — Partial Functions from a Domain to the Set of Real Numbers (index 94)
+- **Module**: `MizarCCL/RFUNCT_1.lean` (1,927 lines).
+- **Contents**: 2 definitions (partial quotient `pdiv` / `f1 / f2` and partial reciprocal `pinv` / `f^` with zero-preimage excision `dom f \ f"{0}`), 5 partial-function redefinitions (`COMPLEX`, `REAL`, and characteristic function `chi(X, C)`), and all 94 theorems (`th1`–`th94`) covering zero preimages, algebraic ring/division/reciprocal identities, restriction compatibility, totality, characteristic function algebra, boundedness (above, below, two-sided), and constant functions.
