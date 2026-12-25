@@ -1515,3 +1515,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/TOPS_1.lean` (1096 lines)
 - **Coverage**: 71/71 theorems (`th1`–`th71`) and 8 definitions (`Def1`–`Def8`).
 - **Notes**: Pure-`TarskiSet` interior, frontier, dense, boundary, nowhere dense, and condensed subsets in topological spaces. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### CONNSP_1 (Index 160)
+- **Source**: `vendor/mml/connsp_1.miz` — *Connected Spaces*
+- **Translation**: `MizarCCL/CONNSP_1.lean` (1231 lines)
+- **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`).
+- **Notes**: Pure-`TarskiSet` separated sets, connected spaces and subsets, continuous surjective preservation, joined points, and connected components. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.

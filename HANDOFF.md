@@ -1594,3 +1594,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Coverage**: 71/71 theorems (`th1`–`th71`) and 8 definitions (`Def1`–`Def8`: `Int`, `Fr`, `isDense`, `isBoundary`, `isNowhereDense`, `isCondensed`, `isClosedCondensed`, `isOpenCondensed`).
 - **Notes**: Complete pure-`TarskiSet` general topology of subsets: closure/open/closed laws (`th1`–`th14`), interior and Kuratowski closure-interior identity (`th15`–`th27`), frontier algebra and `Fr Fr Fr K = Fr Fr K` (`th28`–`th43`), dense/boundary/nowhere-dense subsets (`th44`–`th60`), and condensed/closed-condensed/open-condensed subsets (`th61`–`th71`).
 - **Verification**: Full `lake build` green (167/167 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th13`, `th22`, `th26`, `th36`, `th41`, `th45`, `th51`, `th58`, `th66`, `th68`, `th71` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CONNSP_1 (Index 160) — `MizarCCL/CONNSP_1.lean`
+- **Source**: `vendor/mml/connsp_1.miz` (1629 lines) — *Connected Spaces*
+- **Translation**: `MizarCCL/CONNSP_1.lean` (1231 lines), wired into `MizarCCL.lean`
+- **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`: `areSeparated`, `isConnectedSpace`, `isConnected`, `areJoined`, `isComponent`, `isComponentOf`, `ComponentOf`).
+- **Notes**: Complete pure-`TarskiSet` theory of connectedness: separated subsets (`th1`–`th9`), connected spaces and continuous images (`th10`–`th14`), connected subsets, closures, unions of connected families (`th15`–`th27`), joined points (`th28`–`th31`), and connected components `ComponentOf x` and component covers (`th32`–`th46`).
+- **Verification**: Full `lake build` green (168/168 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th4`, `th9`, `th14`, `th17`, `th20`, `th22`, `th24`, `th25`, `th28`, `th37`, `th40`, `th43` shows only `[propext, Classical.choice, Quot.sound]`.
