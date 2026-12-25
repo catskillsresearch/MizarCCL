@@ -1193,3 +1193,11 @@ Translated `vendor/mml/toler_1.miz` into `MizarCCL/TOLER_1.lean` (~580 lines): a
 
 ### 92. `TREES_1` (Introduction to Trees, index 90)
 Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines): all 56 numbered theorems (`th1`–`th56`, 0 canceled) and all 14 definitions (`def1`–`def14`), covering prefixes and `ProperPrefixes` (`th1`–`th18`), `Tree-like` sets, `Tree` closure under union/intersection, `elementary_tree`, `Leaves`, subtrees `T|p`, and tree replacement `T with-replacement (p, T1)` (`th19`–`th33`), equipotence `card (ProperPrefixes p) = len p` (`th34`–`th35`), prefix antichains, finite-tree `height` and `width` (`th36`–`th55`), and `TrivialInfiniteTree` equipotent to `NAT` (`th56`). Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 93. `FINSEQ_4` (index 91)
+
+- **File**: `MizarCCL/FINSEQ_4.lean` (1,947 lines)
+- **Definitions (8)**: `isOneToOneAt` (`def1`), `justOnceValues` (`def2`), `invAt` (`def3`), `indexOf` (`def4`), `prefixBefore` (`def5`), `suffixAfter` (`def6`), `quadSeq` (`def7`), `quintSeq` (`def8`).
+- **Theorems (89 active, 2 canceled)**: `th1`–`th76`, `th78`, `th80`–`th91` (`th77` and `th79` canceled in MML), covering single-value preimages, first-occurrence indexing, prefix/suffix splitting around a value, finite bijection and pigeonhole theorems, `/.` accessors, 4- and 5-tuples, and equivalence-class / partition cardinality comparisons.
+- **Schemes (2)**: `sch_Sch1`, `sch_PiLambdaD`.
+- **Verification**: Full `lake build` green (99 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
