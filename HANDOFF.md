@@ -1145,3 +1145,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/NEWTON.lean` (1,907 lines), wired into `MizarCCL.lean`.
 - **Translated**: 89 theorems (`th1`–`th89`, 0 canceled), 8 definitions (`pow` / `def1`, `fact` / `def2`, `choose` / `def3`, `inPower` / `def4`, `newtonCoeff` / `def5`, `SetPrimes` / `def6`, `SetPrimenumber` / `def7`, `primenumber` / `def8`), 1 mode (`isPrimeNat`), 5 redefinitions, and 1 scheme (`sch_Euklides9`).
 - **Verification**: Full `lake build` green (104 jobs, 0 errors, 0 warnings on `NEWTON`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### 97. `CARD_4` — Countable Sets and Hessenberg's Theorem (`vendor/mml/card_4.miz`)
+- **Module**: `MizarCCL/CARD_4.lean` (1256 lines), imported by `MizarCCL.lean`.
+- **Coverage**: 24 theorems (`th1`–`th24`, 0 canceled), 0 definitions/redefinitions, 3 schemes (`sch_FraenCoun1`, `sch_FraenCoun2`, `sch_FraenCoun3`).
+- **Highlights**: Countability of finite sets, `omega`, binary products, `n`-tuples, countable unions of countable sets (`th11`), `D*` for countable `D` (`th13`), and Fraenkel-style countable comprehension schemes; Cantor pairing injectivity `th4` (`2*n + (n+m)*(n+m+1)`, proved via `NAT_1` without division) giving `NAT × NAT ≈ NAT` (`th5`) and `omega * omega = omega` (`th6`); full Zorn's-lemma (`ORDERS_1.th65`) proof of Hessenberg's theorem `M * M = M` for every infinite cardinal `M` (`th15`), plus cardinal multiplication absorption/strict monotonicity (`th16`–`th22`) and `card (n-tuples_on D) = card D = card (D*)` for infinite `D` (`th23`–`th24`).
+- **Verification**: Full `lake build` green (105 jobs, 0 errors, 0 warnings on `CARD_4`), 0 `sorry`/`admit`/`axiom`, `#print axioms` standard (`[propext, Classical.choice, Quot.sound]`).
