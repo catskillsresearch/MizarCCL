@@ -1549,3 +1549,6 @@ Translates MML `compts_1.miz` (23 theorems `th1`–`th23`, 5 definitions). Forma
 - **`VECTSP_2`** (index 171, `MizarCCL/VECTSP_2.lean`): Integral domains `domRing`, skew-fields `Skew-Field`, division arithmetic, `RightModStr` and `BiModStr`, left/right/bi-module constructions over rings, and `MOD_1` module arithmetic (2 structures, 15 definitions, 37/37 theorems).
 
 - **`FILTER_0`** (index 172, `MizarCCL/FILTER_0.lean`): Filters, principal filters, Zorn-lemma ultrafilters, implicative (Heyting) lattices `p => q`, deduction theorem, Stone separation, filter sublattices `latt F`, and filter congruences `equivalence_wrt F` (14 definitions, 74/74 theorems).
+
+### `LATTICE2` (Index 173)
+Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 7 definitions, 68 theorems `th1`–`th68`, 5 cluster registrations). Covers function restriction/override lemmas, algebraic absorption characterization of lattices, the dual lattice `L.:` and its involution, finite joins `FinJoin` and finite meets `FinMeet` via `SETWISEO.setwiseFold`, unity laws for `0_Lattice`/`1_Lattice`, distributivity over `FinJoin` in `D0_Lattice`, Heyting lattice (`H_Lattice`) characterization, and finite lattice boundedness/Heyting registrations. Full `lake build` green with zero warnings and standard axioms only.
