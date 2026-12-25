@@ -1925,3 +1925,15 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Contraction mappings `isContraction M f` on non-empty metric spaces (`Def1`) with existence registration via constant maps and Lipschitz constant `1/2` (`contraction_exists`).
   - Banach Fixed Point Theorem for compact metric spaces (`th1`): every contraction `f` on a non-empty `MetrSpace M` with compact `TopSpaceMetr M` has a unique fixed point `c ∈ M`, proved via the centered family of closed sets `B_k = {x ∈ M | dist(x, f(x)) ≤ dist(x₀, f(x₀)) · L^k}`, `COMPTS_1.th4`, Bernoulli's inequality, and `SEQ_4.th3`.
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+### `BHSP_1` (index 203) — Real Unitary Space. Preliminary Concepts
+
+- **File**: `MizarCCL/BHSP_1.lean` (1223 lines; imported in `MizarCCL.lean`)
+- **Coverage**: 1 structure (`UNITSTR`), all 7 definitions (`inner`, `isRealUnitarySpaceLike`, `isRealUnitarySpace`, `areOrthogonal`, `norm`, `dist`, `seqAddPt`, plus `trivialUNITSTR`), 2 registrations (`UNITSTR_nonempty_exists`, `RealUnitarySpace_exists`), and all 63 theorems (`th1`–`th63`, 0 canceled).
+- **Highlights**:
+  - Inner product space structure `UNITSTR` extending `RLVECT_1.RLSStruct`, bilinearity/symmetry/negation/subtraction identities (`th1`–`th18`), and the Cauchy–Schwarz inequality `abs (x .|. y) ≤ sqrt (x .|. x) * sqrt (y .|. y)` (`th19`).
+  - Orthogonality `areOrthogonal` and the Pythagorean theorems (`th20`–`th25`).
+  - Induced norm `norm X x = sqrt (x .|. x)` with positive-definiteness, absolute homogeneity, triangle inequality, and reverse triangle inequality (`th26`–`th33`).
+  - Induced metric `dist X x y = ||.x - y.||` with symmetry, triangle inequality, translation invariance, and subadditivity (`th34`–`th43`).
+  - Vector-valued sequence algebra (`seqAddPt`, `fNeg`, `seqAdd`, `seqSub`, `seqSmul`, constancy preservation, and real-linear-space identities `th44`–`th63`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.

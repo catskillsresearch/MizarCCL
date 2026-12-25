@@ -203,6 +203,7 @@ public import MizarCCL.MATRIX_1
 public import MizarCCL.PCOMPS_1
 public import MizarCCL.MIDSP_2
 public import MizarCCL.ALI2
+public import MizarCCL.BHSP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

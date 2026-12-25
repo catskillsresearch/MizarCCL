@@ -1652,3 +1652,7 @@ We formalized Mizar `MIDSP_2` in `MizarCCL/MIDSP_2.lean` (817 lines: 15 definiti
 ### `ALI2` (index 202): Fix Point Theorem for Compact Spaces
 
 We formalized Mizar `ALI2` in `MizarCCL/ALI2.lean` (676 lines: 1 definition, 1 mode, 1 registration, and Theorem 1). We define contractions `isContraction M f` on non-empty metric spaces, register their existence via constant functions with Lipschitz constant `1/2`, and prove the Banach Fixed Point Theorem for compact metric spaces (`th1`): any contraction on a non-empty metric space `M` whose induced metric topology `TopSpaceMetr M` is compact has a unique fixed point, established via a centered nested family of closed sublevel sets of `x ↦ dist(x, f(x))`, `COMPTS_1.th4`, Bernoulli's inequality, and the Archimedean property (`SEQ_4.th3`).
+
+### `BHSP_1` (index 203): Real Unitary Space. Preliminary Concepts
+
+We formalized Mizar `BHSP_1` in `MizarCCL/BHSP_1.lean` (1223 lines: 1 structure `UNITSTR`, 7 definitions, 2 registrations, and all 63 theorems `th1`–`th63`). We define real unitary spaces extending `RLVECT_1.RLSStruct` with a symmetric positive-definite bilinear scalar product `inner X x y`, prove inner-product algebra and the Cauchy–Schwarz inequality (`th19`), develop orthogonality and the Pythagorean theorems (`th20`–`th25`), construct the induced norm `norm` and metric `dist` satisfying the triangle and reverse triangle inequalities (`th26`–`th43`), and establish all 20 vector-sequence algebraic identities (`th44`–`th63`).
