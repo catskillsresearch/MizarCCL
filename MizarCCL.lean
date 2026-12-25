@@ -133,6 +133,7 @@ public import MizarCCL.PROB_1
 public import MizarCCL.PROB_2
 public import MizarCCL.LIMFUNC1
 public import MizarCCL.MEASURE1
+public import MizarCCL.MEASURE2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

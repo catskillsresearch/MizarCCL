@@ -1353,3 +1353,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/MEASURE1.lean` (1328 lines)
 - **Coverage**: 38/38 theorems (`th1`–`th38`), 1 scheme (`sch_DomsetFamEx`), 7 definitions/modes/attributes, 1 synonym, 11 registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of subset-family De Morgan laws, `Field_Subset` and `SigmaField` closure characterizations, finitely additive `Measure of S`, countable families `N_Sub_set_fam of X`, disjoint-valued `Sep_Sequence of S`, $\sigma$-additive `sigma_Measure of S`, and `measure_zero` sets. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MEASURE2 (Index 133)
+- **Source**: `vendor/mml/measure2.miz` — *Some Properties of the Measure*
+- **Translation**: `MizarCCL/MEASURE2.lean` (998 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 3 definitions, 2 redefinitions, 3 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of countable measurable families `N_Measure_fam of S`, cumulative-union and disjointified set sequences, countable subadditivity (`th11`), countable unions and meets of null sets (`th14`–`th16`), monotone measurable families, and continuity of $\sigma$-measures from below (`th23`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
