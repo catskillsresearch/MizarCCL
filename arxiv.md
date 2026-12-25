@@ -1341,3 +1341,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/PROB_2.lean` (1168 lines)
 - **Coverage**: 39/39 theorems (`th1`–`th39`), 6 definitions, 1 registration.
 - **Notes**: Complete pure-`TarskiSet` formalization of event-sequence monotonicity, equivalent non-descending/Union characterization of probability (`th10`), 3-event inclusion-exclusion (`th11`), pairwise and triple independence (`th19`–`th28`), conditional probability `P.|.B` (`condProb_isProbability`), law of total probability (`th31`–`th32`), and Bayes' theorem (`th36`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### LIMFUNC1 (Index 131)
+- **Source**: `vendor/mml/limfunc1.miz` — *The Limit of a Real Function at Infinity. Halflines. Real Sequence Divergent to Infinity*
+- **Translation**: `MizarCCL/LIMFUNC1.lean` (3608 lines)
+- **Coverage**: 115/115 theorems (`th1`–`th115`), 13 definitions, 1 synonym.
+- **Notes**: Complete pure-`TarskiSet` formalization of real halflines, sequences divergent to `±∞`, and limits/divergence of partial real functions at `±∞`, including all ε–M characterizations, algebraic limit laws, monotone divergence on halflines, squeeze theorems, order preservation, and reciprocal laws. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

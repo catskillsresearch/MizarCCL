@@ -131,6 +131,7 @@ public import MizarCCL.TREES_9
 public import MizarCCL.MSSUBFAM
 public import MizarCCL.PROB_1
 public import MizarCCL.PROB_2
+public import MizarCCL.LIMFUNC1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
