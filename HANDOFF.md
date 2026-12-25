@@ -1249,3 +1249,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Restriction of one-to-one functions and inverse of restriction `(h | X)" = (h") | (h.:X)` (`restrict_isOneToOne`, `th17`), plus constant-function criteria via `upperBound = lowerBound` (`th18`–`th19`).
   - Monotonicity redefinitions (`def1`–`def4`), `isMonotone` (`def5`), restriction characterizations (`th20`–`th25`), cluster registrations, disjoint/intersection/subset monotonicity (`th26`–`th31`), scalar multiplication and sum monotonicity (`th32`–`th42`), singleton restrictions, identity, negation, and injectivity/inverse monotonicity on closed intervals `[.p, g.]` (`th43`–`th52`).
 - **Verification**: Full `lake build` succeeded (113 jobs, 0 errors, 0 warnings on `RFUNCT_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th2`, `th8`, `th17`, `th18`, `th27`, `th37`, `th50`, `th52` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### PREPOWER (index 106)
+- **File**: `MizarCCL/PREPOWER.lean` (2,619 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 100 theorems (`th1`–`th100`, 0 canceled), 7 active definitions/modes (`GeoSeq`/`def1`, `nRoot`/`def2`, `powZ`/`def3`, `powQ`/`def4`, `isRationalSequence`, `powQSeq`/`def6`, `powR`/`def7`, with canceled `PREPOWER:def 5` recorded as a comment), 4 redefinitions (`nRoot_isReal`, `powZ_isReal`, `powQ_isReal`, `powR_isReal`), 4 registrations (`abs_int_isNatural`, `powZ_isReal`, `powQ_isReal`, `exists_rational_sequence`), 0 schemes.
+- **Verification**: Full `lake build` green (114 jobs, 0 errors, 0 warnings on `PREPOWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
