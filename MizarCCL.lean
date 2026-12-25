@@ -179,6 +179,7 @@ public import MizarCCL.METRIC_1
 public import MizarCCL.REAL_LAT
 public import MizarCCL.CAT_2
 public import MizarCCL.RLVECT_3
+public import MizarCCL.GROUP_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

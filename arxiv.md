@@ -1564,3 +1564,7 @@ Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 
 ### RLVECT_3 (Basis of Real Linear Space, index 178)
 - Translated `vendor/mml/rlvect_3.miz` into `MizarCCL/RLVECT_3.lean` (1,169 lines; 4 definitions: `isLinearlyIndependent`, `linCarrier`, `Lin`, `isBasis`; 34/34 theorems `th1`–`th34`).
 - Proved linearity of `SumLC` (`th1`–`th4`) via `RLVECT_2.SumLC_eq_fold_superset` and finite induction (`FINSET_1.sch_Finite`), linear independence and span algebra (`th5`–`th23`), basis extension (`th24`) and basis extraction (`th25`) via Zorn's lemma (`ORDERS_1.th67`), and all auxiliary theorems (`th28`–`th34`).
+
+### GROUP_2 (Subgroups and Cosets of Subgroups, index 179)
+- Translated `vendor/mml/group_2.miz` into `MizarCCL/GROUP_2.lean` (1,990 lines; 17 definitions; 156/156 theorems `th1`–`th156`).
+- Covers subset products and inverses, subgroup existence and lattice meet `H1 /\ H2`, left/right cosets and their equipotence, coset families `LeftCosets`/`RightCosets`, finite disjoint union cardinality (`th156`), and Lagrange's theorem (`th147`: `card G = card H * Index H`; `th148`: `card H divides card G`; `th149`: index multiplicativity).

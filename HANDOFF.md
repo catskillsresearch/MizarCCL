@@ -1707,3 +1707,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Public definitions (4): `isLinearlyIndependent` (`Def1`), `linCarrier`, `Lin` (`Def2`), `isBasis` (`Def3`), plus subspace registration `Lin_isSubspace`
 - Theorems: **34 / 34** (`th1`–`th34`), including linearity of `SumLC` (`th1`–`th4`), linear independence characterizations (`th5`–`th13`), linear span `Lin(A)` properties (`th14`–`th23`), Zorn's-lemma basis extension `th24` and basis extraction `th25` via `ORDERS_1.th67`, basis corollaries `th26`–`th27`, and auxiliary theorems `th28`–`th34`.
 - Verification: `lake build` green (186 jobs, 0 warnings on `RLVECT_3`), `grep sorry|admit|axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## GROUP_2 (index 179) — Completed
+- File: `MizarCCL/GROUP_2.lean` (1,990 lines)
+- Source: `vendor/mml/group_2.miz` (3,124 lines; Wojciech A. Trybulec)
+- Public definitions (17): `setInv` (`Def1`), `setMul` (`Def2`), `lMul`/`rMul` (`Def4`), `isSubgroup` (`Def5`), `mkSubgroup`, `trivialSubgroup` (`Def7`), `omegaSubgroup` (`Def8`), `carr` (`Def9`), `subMeet` (`Def10`), `setSubMul`/`subSetMul` (`Def12`), `lCoset`/`rCoset` (`Def13`), `LeftCosets` (`Def15`), `RightCosets` (`Def16`), `Index` (`Def17`/`Def18`).
+- Theorems: **156 / 156** (`th1`–`th156`), covering subset inverses and products (`th1`–`th38`), subgroup characterizations and existence (`th39`–`th62`), trivial/full/meet subgroups (`th63`–`th93`), cosets and equipotence (`th94`–`th133`), coset families, index, finite disjoint union cardinality (`th156`), and Lagrange's theorem (`th147`–`th149`, `th150`–`th155`).
+- Verification: `lake build` green (187 jobs, 0 warnings on `GROUP_2`), `grep sorry|admit|axiom` clean, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
