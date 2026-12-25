@@ -1377,3 +1377,9 @@ Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `
 - **Translation**: `MizarCCL/ARROW.lean` (1116 lines)
 - **Coverage**: 15/15 theorems (`th1`–`th15`), 4 definitions/redefinitions, 4 registrations.
 - **Notes**: Complete pure-`TarskiSet` formalization of Freek Wiedijk's Mizar encoding of Geanakoplos's proof of Arrow's Impossibility Theorem, covering `LinPreorders A`, `LinOrders A` (connected `Order of A`), extremal-voter construction, dictatorship for weak orders (`th14`), and dictatorship for strict linear orders (`th15`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PRE_POLY (Index 137)
+- **Source**: `vendor/mml/pre_poly.miz` — *Preliminaries to Polynomials*
+- **Translation**: `MizarCCL/PRE_POLY.lean` (3579 lines)
+- **Coverage**: 75/75 theorems (`th1`–`th75`), 17 definitions + `isBag` mode, 2 schemes, redefinitions and registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of `FlattenSeq`, `SgmX`, `FinSequence-yielding` pointwise concatenation `F ^^ G`, `support` and `finite-support` functions, bags `Bags X` and `EmptyBag X`, lexicographic linear order `BagOrder n`, bag divisibility, `NatMinor f` cardinality via `multnat $$ (support f, addnat[:](f, 1))` (`th63`), `divisors b`, `decomp b`, and the associativity permutation theorem for `decomp` (`th74`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.

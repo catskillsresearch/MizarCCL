@@ -137,6 +137,7 @@ public import MizarCCL.MEASURE2
 public import MizarCCL.RFUNCT_3
 public import MizarCCL.NAT_2
 public import MizarCCL.ARROW
+public import MizarCCL.PRE_POLY
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
