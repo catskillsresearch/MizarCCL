@@ -2263,3 +2263,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/TOPMETR.lean` (928 lines)
 - Coverage: All definitions (`metrSub`/Def1 metric SubSpace, `metrRestrict`/Def2 `M|A`, `ClosedIntervalMSpace`/Def3, `isBallFamily`/Def4, `isCompactMetr`/Def5, `R1`, `ClosedIntervalTSpace`, `isRealMemberedStruct`/Def8), all 24 theorems (`th1`–`th24`, 0 canceled), `lm1`, and registrations (metric subspace existence, `R^1`/`I[01]`/`RealSpace` real-membered, `I[01]` subspace of `R^1`, subspaces of real-membered spaces).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### HEINE (252/368)
+- Source: `vendor/mml/heine.miz` (The Heine-Borel Theorem)
+- File: `MizarCCL/HEINE.lean` (567 lines)
+- Coverage: Def1 (`powerSeq`, `k to_power seq`), all 4 theorems (`th1`–`th4`, 0 canceled): distance in subspaces of RealSpace, `n ≤ seq.n` for increasing natural-valued sequences, divergence of `2 to_power seq` to +∞, and compactness of `Closed-Interval-TSpace(a,b)`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

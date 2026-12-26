@@ -1796,3 +1796,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/topmetr.miz` (Agata Darmochwał and Yatsuka Nakamura)
 - **Lean module:** `MizarCCL/TOPMETR.lean` (928 lines)
 - **Summary:** Translates metric subspaces and restrictions `M|A`, closed-interval metric and topological spaces, ball families, compactness of metric spaces via finite ball-family subcovers, the real line `R^1` and `Closed-Interval-TSpace(a,b)` with `Closed-Interval-TSpace(0,1) = I[01]`, continuity of affine maps of `R^1`, subspace relations between restricted topologies and nested closed intervals, and the real-membered attribute, covering all definitions and all 24 theorems (`th1`–`th24`).
+
+### `HEINE` (252/368) — The Heine-Borel Theorem
+- **Source:** `vendor/mml/heine.miz`
+- **Lean module:** `MizarCCL/HEINE.lean` (567 lines)
+- **Summary:** Translates the distance formula in subspaces of RealSpace, the lower bound `n ≤ seq.n` for increasing natural-valued real sequences, the sequence `k to_power seq` and divergence of `2 to_power seq` to +∞, and the Heine-Borel theorem that every closed interval space `Closed-Interval-TSpace(a,b)` is compact, proved from the supremum of the finitely coverable initial segments.
