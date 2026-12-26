@@ -1899,3 +1899,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **RSSPACE** (288/368): `MizarCCL/RSSPACE.lean` (1040 lines; 13 definitions, 42 theorems) — Real Linear Space of Real Sequences (`Linear_Space_of_RealSequences`, `the_set_of_l2RealSequences`, `l_scalar`, `l2_Space`).
 
 - **EUCLID** (289/368): `MizarCCL/EUCLID.lean` (1234 lines; 7 definitions, 80 theorems) — The Euclidean Space (`REAL n`, Euclidean norm `|.f.|`, `Pitag_dist`, `Euclid n`, `TOP-REAL n`, plane `TOP-REAL 2`, metric subspaces).
+
+- **TOPMETR2** (290/368): `MizarCCL/TOPMETR2.lean` (689 lines; 0 definitions, 3 theorems) — Union of two functions and gluing two homeomorphisms on `I[01]`.

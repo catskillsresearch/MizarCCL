@@ -290,6 +290,7 @@ public import MizarCCL.YELLOW13
 public import MizarCCL.RLTOPSP1
 public import MizarCCL.RSSPACE
 public import MizarCCL.EUCLID
+public import MizarCCL.TOPMETR2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
