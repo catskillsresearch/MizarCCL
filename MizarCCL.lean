@@ -267,6 +267,7 @@ public import MizarCCL.ALG_1
 public import MizarCCL.WAYBEL_4
 public import MizarCCL.WAYBEL_6
 public import MizarCCL.WAYBEL_7
+public import MizarCCL.WAYBEL_8
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
