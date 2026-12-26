@@ -2002,3 +2002,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Group isomorphisms (symmetry, transitivity, cardinality, finiteness, triviality, commutativity) and the First (`th78`–`th79`), Third (`th80`), and Second (`th81`) Isomorphism Theorems.
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
 
+
+
+### MATRIX_2 — Some Properties of Some Special Matrices (Index 210)
+- **File**: `MizarCCL/MATRIX_2.lean` (1013 lines)
+- **Coverage**: 14 definitions (`constMat`, `mat2x2`, `isUpperTriangular`, `isLowerTriangular`, `DelCol`, `DelLine`, `Deleting`, `isPermutational`, `permLen`, `Permutations`, `permMult`, `Group_of_Perm`, `isBeingTransposition`, `isEven`, `signedElem`, `FinOmega`), 6 registrations (`constMat_isMatrixOf`, `mat2x2_isMatrixOf`, `diagonal_isUpperTriangular`, `diagonal_isLowerTriangular`, `DelLine_isMatrix`, `Deleting_isMatrix`, `Permutations_nonempty`, `Permutations_isPermutational`, `Group_of_Perm_isGroup`, `FinOmega_mem_Fin`), and all 26 theorems (`th1`–`th26`, 0 canceled).
+- **Highlights**:
+  - Constant `n × m` matrices `(n, m) --> a`, 2×2 matrices `(a, b)][(c, d)`, and 1×1 matrices `<*<*a*>*>` (`th1`–`th6`).
+  - General matrix row/column/transpose identities: `M.k = Line(M, k)`, transpose injectivity, dimensions, involution `(M@)@ = M`, `Line(M, i) = Col(M@, i)`, and `Line(M@, j) = Col(M, j)` (`th7`–`th16`).
+  - Upper/lower triangular matrices, `DelCol`, `DelLine`, and `Deleting`.
+  - Permutational sets, `permLen`, `Permutations n`, the symmetric group `Group_of_Perm n` with `idseq n = 1_(Group_of_Perm n)` (`th17`–`th24`), transpositions, even permutations (`th25`), signed elements `-(x, p)`, `FinOmega`, and finiteness of `Permutations n` (`th26`).
+

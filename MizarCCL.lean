@@ -210,6 +210,7 @@ public import MizarCCL.BORSUK_1
 public import MizarCCL.TBSP_1
 public import MizarCCL.GRCAT_1
 public import MizarCCL.GROUP_6
+public import MizarCCL.MATRIX_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -225,3 +226,4 @@ See `doc/COPYING.*`.
 Root import of the 1–1 Lean translation. Modules follow
 `mizarccl_translation_order.yaml`, least-dependent first.
 -/
+
