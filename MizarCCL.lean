@@ -278,6 +278,7 @@ public import MizarCCL.MSAFREE
 public import MizarCCL.MSUALG_4
 public import MizarCCL.MSAFREE1
 public import MizarCCL.MSAFREE2
+public import MizarCCL.MSUALG_5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
