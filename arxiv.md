@@ -1913,3 +1913,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 
 - **GOBOARD1** (295/368): `MizarCCL/GOBOARD1.lean` (2,580 lines; 9 definitions, 37 theorems, 2 lemmas, 2 cluster registrations) — Introduction to Go-boards, Part I (`X_axis`, `Y_axis`, `Go-board`, `DelCol(G, i)`, `is_sequence_on`, row/column crossing theorems `th26`–`th37`).
 
+
+- **GOBOARD2** (296/368): `MizarCCL/GOBOARD2.lean` (1,943 lines; 2 definitions, 18 theorems, 4 cluster registrations) — Introduction to Go-boards, Part II (`GoB(v1, v2)`, `GoB(f)`, `s.n.c.` criteria `th1`–`th8`, special-sequence refinement onto a Go-board `th11`–`th12`, and extremal row/column properties `th13`–`th18`).
