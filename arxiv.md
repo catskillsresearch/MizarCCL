@@ -1838,3 +1838,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### WAYBEL_9 — Topological Semilattices (index 268/368)
 - `MizarCCL/WAYBEL_9.lean` (1,312 lines): formalizes `TopRelStr`, `isTopLattice`, net truncation (`truncateNet`), cluster points of nets (`isAClusterPointOfNet`), `limInf`, all 9 definitions, `lm1`–`lm8`, and all 41 theorems (`th1`–`th41`), culminating in the completeness, boundedness, and meet-continuity of compact Hausdorff topological semilattices with continuous left-meet translations (`th37`–`th41`).
+
+### WAYBEL11 — The Scott Topology (index 269/368)
+- `MizarCCL/WAYBEL11.lean` (1,409 lines): formalizes Scott-open/closed subsets, `property(S)`, `limInf`, `isSLimitOf`, `ScottConvergence`, `sigma`, `ScottConvergence_isTopological`, and all 48 theorems (`th1`–`th48`), including Remark 1.4, Lemma 1.2, Proposition 1.6 corollary, Lemma 1.7 (`(ITERATED_LIMITS)` implies continuity), Theorem 1.8 (`T` continuous iff `Convergence T = Scott-Convergence T`), and Proposition 1.10 (bases of `wayabove` sets and interior formulas).
