@@ -998,4 +998,721 @@ Full `lake build` passes with zero `sorry` and axioms within
 - [`Challenge.lean`](Challenge.lean) — Palomar statements
 - [`Solution.lean`](Solution.lean) — re-export of the proofs
 
+### 45. `FUNCT_6` (`MizarCCL/FUNCT_6.lean`)
+
+Translates `vendor/mml/funct_6.miz` (index 42 in `mizarccl_translation_order.yaml`): all 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Covers pointwise domains/ranges and intersection of function families, Cartesian products of function families (`prodFun`), Frege's higher-order function combinator (`Frege`), left/right composition maps (`FuncsL`, `FuncsR`), and argument-commutation (`commute`) on curried function spaces.
+
+### 46. `ARYTM_3` (`MizarCCL/ARYTM_3.lean`)
+
+Translates `vendor/mml/arytm_3.miz` (index 43 in `mizarccl_translation_order.yaml`): all 95 theorems (`th1`–`th95`, zero canceled slots), 13 definitions (`def1`–`def13`: `one`, `areRelativePrime`, `divides`, `lcm`, `hcf`, `RED`, `RATplus`, `numerator`, `denominator`, `quotient`, `add`, `mul`, `le` / `lt`), 5 lemmas (`lm1`–`lm5`), scheme `sch_DisNat`, registrations, and redefinitions. Constructs the non-negative rationals `RAT+` on `TarskiSet` from natural ordinals, lowest-terms fractions, addition, multiplication, and order.
+
+### 47. `ARYTM_2` (`MizarCCL/ARYTM_2.lean`)
+
+Translates `vendor/mml/arytm_2.miz` (index 44 in `mizarccl_translation_order.yaml`): all 21 theorems (`th1`–`th21`, zero canceled slots), 9 definitions (`def1`–`def9`: `DEDEKIND_CUTS`, `REALplus`, `DEDEKIND_CUT`, `GLUED`, `le` / `lt`, `cutAdd`, `cutMul`, `add`, `mul`), 47 lemmas (`lm1`–`lm47`), and registrations. Constructs the non-negative reals `REAL+` via Dedekind cuts of `RAT+`, proving Dedekind completeness (`th8`), subtraction (`th9`), cancellation (`th11`), distributivity (`th13`), and reciprocals (`th14`).
+
+### 48. `ARYTM_1` (`MizarCCL/ARYTM_1.lean`)
+
+Translates `vendor/mml/arytm_1.miz` (index 45 in `mizarccl_translation_order.yaml`): all 28 theorems (`th1`–`th28`, zero canceled slots), 2 definitions (`def1`–`def2`: truncated subtraction `subPlus` `x -' y` and signed subtraction `sub` `x - y`), and 14 lemmas (`lm1`–`lm14`) on `REAL+`.
+
+### 49. `NUMBERS` (`MizarCCL/NUMBERS.lean`)
+
+Translates `vendor/mml/numbers.miz` (index 46 in `mizarccl_translation_order.yaml`): all 33 theorems (`th1`–`th33`, zero canceled slots), 5 definitions (`def1`–`def5`: `REAL`, `COMPLEX`, `RAT`, `INT`, `ExtREAL`), 15 lemmas (`lm1`–`lm15`), redefinitions, and non-emptiness / infinitude registrations. Establishes the strict inclusion chain `NAT ⊂ INT ⊂ RAT ⊂ REAL ⊂ COMPLEX` (including irrationality of `√2` in `th2`) and `REAL ⊂ ExtREAL`.
+
+### 50. `ARYTM_0` (`MizarCCL/ARYTM_0.lean`)
+
+Translates `vendor/mml/arytm_0.miz` (index 47 in `mizarccl_translation_order.yaml`): all 25 theorems (`th1`–`th25`, zero canceled slots), 5 definitions (`def1`–`def5`: real addition `add`, multiplication `mul`, additive inverse `opp`, multiplicative inverse `inv`, and complex constructor `mkComplex` `[*x,y*]`), and 3 lemmas (`lm1`–`lm3`). Establishes the field laws on `NUMBERS.REAL` and the decomposition of `NUMBERS.COMPLEX` into pairs of reals.
+
+### 51. `XCMPLX_0` (`MizarCCL/XCMPLX_0.lean`)
+
+Translates `vendor/mml/xcmplx_0.miz` (index 48 in `mizarccl_translation_order.yaml`): all 9 definitions (`def1`–`def9`: imaginary unit `i`, `isComplex`, `isZero`, `add`, `mul`, `neg`, `inv`, `sub`, `div`), 4 lemmas (`lm1`–`lm4`), and all cluster registrations (0 theorems, zero canceled slots). Constructs complex field arithmetic on `NUMBERS.COMPLEX` and proves its agreement with `ARYTM_0` on `NUMBERS.REAL`.
+
+### 52. `XXREAL_0` (`MizarCCL/XXREAL_0.lean`)
+
+Translates `vendor/mml/xxreal_0.miz` (index 49 in `mizarccl_translation_order.yaml`): all 50 theorems (`th1`–`th50`, zero canceled slots), 11 definitions (`def1`–`def11`: `isExtReal`, `posInfty` `+infty`, `negInfty` `-infty`, `ExtREAL` redefinition, order `le`/`lt`, sign attributes `isPositive`/`isNegative`/`isZero`, `min`, `max`, and `IFGT`), 9 lemmas (`lm1`–`lm9`), and all cluster registrations. Establishes the total order and distributive lattice laws on `NUMBERS.ExtREAL`.
+
+### 53. `XREAL_0` (`MizarCCL/XREAL_0.lean`)
+
+Translates `vendor/mml/xreal_0.miz` (index 50 in `mizarccl_translation_order.yaml`): both definitions (`def1`: `isReal`; `def2`: truncated real difference `subPlus` `r -' s`), lemmas `lm1`–`lm20`, and all real-closure and sign-preservation cluster registrations (0 theorems, zero canceled slots). Establishes ordered-field monotonicity and sign rules on `NUMBERS.REAL`.
+
+## 54. `XCMPLX_1` — Complex Numbers — Basic Theorems (`MizarCCL/XCMPLX_1.lean`)
+
+Translates `vendor/mml/xcmplx_1.miz` (index 51 of 368). Proves all 235 theorems (`th1`–`th235`, 0 canceled) and all 19 lemmas (`lm1`–`lm19`) governing field arithmetic on `NUMBERS.COMPLEX`: associativity, cancellation, distributivity, subtraction and negation identities, division and fraction algebra (common denominators, compound fractions, cross-multiplication), reciprocals, zero-product cancellation, and small-numeral identities (`2`, `3`, `4`, `5` via `CARD_1`).
+
+## 55. `XREAL_1` — Real Numbers — Basic Theorems (`MizarCCL/XREAL_1.lean`)
+
+Translates `vendor/mml/xreal_1.miz` (index 52 of 368). Proves all 237 theorems (`th1`–`th237`, 0 canceled), all 38 local lemmas (`lm1`–`lm38`), and the `Element of REAL -> ext-real` cluster registration, establishing the ordered-field inequality calculus on `NUMBERS.REAL`, density and limit-bound theorems on `NUMBERS.ExtREAL` (`th227`–`th229`), and identities/inequalities for truncated real difference `-'` (`th232`–`th237`).
+
+## 56. `AXIOMS` — Strong arithmetic of real numbers (`MizarCCL/AXIOMS.lean`)
+
+Translates `vendor/mml/axioms.miz` (index 53 of 368). Proves all 4 theorems (`th1`–`th4`, 0 canceled) and all 4 local lemmas (`lm1`–`lm4`): Dedekind completeness of `NUMBERS.REAL` (`th1`), closure of `ORDINAL1.omega` (`NAT`) under complex/real addition (`th2`), induction for subsets of `REAL` containing `0` and closed under `+ 1` (`th3`), and `k = { i ∈ NAT | i < k }` (`th4`).
+
+## 57. `REAL_1` — Basic Properties of Real Numbers (`MizarCCL/REAL_1.lean`)
+
+Translates `vendor/mml/real_1.miz` (index 54 of 368). Covers the mode `Real` (`Element of REAL`), both cluster registrations, all 10 arithmetic redefinitions returning `Real`, and theorem `th1` (`REAL+ = { r ∈ REAL | 0 ≤ r }`, 0 canceled).
+
+## 58. `SQUARE_1` — Some Properties of Real Numbers (`MizarCCL/SQUARE_1.lean`)
+
+Translates `vendor/mml/square_1.miz` (index 55 of 368). Covers scheme `sch_RealContinuity`, definitions `sq` (`def1`) and `sqrt` (`def2`, constructed via Dedekind continuity), all 9 local lemmas (`lm1`–`lm9`), all 59 theorems (`th1`–`th59`, 0 canceled), and all `min`/`max`/`sq`/`sqrt` registrations and redefinitions.
+
+### `NAT_1` (The Fundamental Properties of Natural Numbers, index 56)
+Formalized `vendor/mml/nat_1.miz` in `MizarCCL/NAT_1.lean`: all 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`min*`, `sequence of X`, and sequence shift `s ^\ k`), local lemma `lm1`, all 18 induction, well-ordering, recursion, and descent schemes, and all cluster registrations and redefinitions.
+
+## 59. `INT_1` — Integers (`MizarCCL/INT_1.lean`)
+
+Translates `vendor/mml/int_1.miz` (index 57 of 368). Proves all 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), all 10 definitions (`def1`–`def10`: `INT` characterization, `isInteger`, `divides`, `are_congruent_mod`, `floor`, `ceil`, `frac`, `intDiv`, `intMod`), all 8 local lemmas (`lm1`–`lm8`, including the Archimedean property `lm8`), all 8 integer and finite induction/extremum schemes, and all cluster registrations and redefinitions.
+
+## 60. `RAT_1` — Basic Properties of Rational Numbers (`MizarCCL/RAT_1.lean`)
+
+Translates `vendor/mml/rat_1.miz` (index 58 of 368). Proves all 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), all 4 definitions (`def1`–`def4`: `RAT` characterization, `isRational`, `denominator`, `numerator`), all 7 local lemmas (`lm1`–`lm7`), and all field-closure cluster registrations for `RAT`, including density of `RAT` in `REAL` (`th7`) and lowest-terms canonical representation (`th27`–`th45`).
+
+## 61. `MEMBERED` — On the Sets in Which All the Elements Are Numbers (`MizarCCL/MEMBERED.lean`)
+
+Translates `vendor/mml/membered.miz` (index 59 of 368). Proves all 37 theorems (`th1`–`th37`, 0 canceled), all 7 attribute definitions (`isComplexMembered`, `isExtRealMembered`, `isRealMembered`, `isRationalMembered`, `isIntegerMembered`, `isNaturalMembered`, `isAddClosed`), all 18 predicate redefinitions (`⊆`, `=`, `meets`), all 6 typed separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), and all cluster registrations for sets of numbers.
+
+## 62. `VALUED_0` — Number-Valued Functions (`MizarCCL/VALUED_0.lean`)
+
+Translates `vendor/mml/valued_0.miz` (index 60 of 368). Proves all 32 theorems (`th1`–`th32`, 0 canceled), all 18 definitions and redefinitions (`def1`–`def12` for number-valued relations and functions, `def13`–`def16` for monotonicity attributes, `def17` for subsequences, and `def18` for zeroed functions), local lemma `lm1`, and all cluster registrations.
+
+## 63. `COMPLEX1` — The Complex Numbers (`MizarCCL/COMPLEX1.lean`)
+
+Translates `vendor/mml/complex1.miz` (index 61 of 368). Proves all 80 theorems (`th1`–`th80`, 0 canceled), all 12 definitions and redefinitions (`Re`, `Im`, `one_r`, algebraic coordinate formulas, complex conjugate `conj`, modulus `cabs` / `abs`), all 26 local lemmas, and all cluster registrations including the triangle inequality and reverse triangle inequality.
+
+## 64. `ABSVALUE` — Some Properties of Functions Modul and Signum (`MizarCCL/ABSVALUE.lean`)
+
+Translates `vendor/mml/absvalue.miz` (index 62 of 368). Proves all 29 theorems (`th1`–`th18`, `th20`–`th30`; 1 canceled slot `th19`), both definitions (`def1` piecewise real absolute value, `def2` signum function `sgn`), and cluster registrations including `sgn x -> integer`.
+
+## 65. `INT_2` — The Divisibility of Integers (`MizarCCL/INT_2.lean`)
+
+Translates `vendor/mml/int_2.miz` (index 63 of 368). Proves all 34 theorems (`th1`–`th34`, 0 canceled), all 4 definitions (`lcm`, `gcd` with Bézout's identity, `are_relative_prime`, `isPrime`), all 9 local lemmas, Euclid's lemma (`th25`), primality of 2 and compositeness of 4 (`th28`–`th29`), and existence of prime divisors (`th31`).
+
+## 66. `NAT_D` — Divisibility of Natural Numbers (`MizarCCL/NAT_D.lean`)
+
+Translates `vendor/mml/nat_d.miz` (index 64 of 368). Proves all 70 theorems (`th1`–`th70`, 0 canceled), all 5 natural-number redefinitions (`div`, `mod`, `divides`, `lcm`, `gcd`) and `NAT` membership redefinitions (including `-'`), both local lemmas, and both schemes (`sch_Euklides` and `sch_INDI`).
+
+## 67. `BINOP_2` — Binary Operations on Numbers (`MizarCCL/BINOP_2.lean`)
+
+Translates `vendor/mml/binop_2.miz` (index 65 of 368). Proves all 10 theorems (`th1`–`th10`, 0 canceled), all 24 unary/binary operation definitions (`def1`–`def24`), all 22 uniqueness and existence schemes, all 12 unity lemmas (`lm1`–`lm12`), and commutativity, associativity, and `having_a_unity` registrations.
+
+## 68. `XXREAL_1` — Intervals (`MizarCCL/XXREAL_1.lean`)
+
+Translates `vendor/mml/xxreal_1.miz` (index 66 of 368). Proves the extended-real Dedekind completeness scheme `sch_Conti`, defines the four interval constructors (`def1`–`def4`), proves all cluster registrations (`ext-real-membered`, `real-membered`, `empty`, `non empty`), and proves all 428 theorems (`th1`–`th428`, 0 canceled).
+
+## 69. `CARD_2` — Cardinal Numbers and Finite Sets (`MizarCCL/CARD_2.lean`)
+
+Translates `vendor/mml/card_2.miz` (index 67 of 368). Defines cardinal addition, multiplication, and exponentiation (`def1`–`def3`), proves both finite-set extremality schemes (`sch_FinRegularity`, `sch_MaxFinSetElem`), proves all 10 local lemmas (`lm1`–`lm10`) and all 4 cluster registrations (including infinite cardinals being limit ordinals and finiteness of `Union f` and `product f`), and proves all 101 theorems (`th1`–`th101`, 0 canceled) covering finite and transfinite cardinal arithmetic, finite-set cardinality bounds, countability, and the infinite pigeonhole principle.
+
+## 70. `XXREAL_2` — Extended Real Numbers: Bounds, Suprema, Infima, and Intervals (`MizarCCL/XXREAL_2.lean`)
+
+Translates `vendor/mml/xxreal_2.miz` (index 68 of 368). Defines minorants, majorants, supremum, infimum, left/right ends, and boundedness predicates (`def1`–`def12`), proves the finite-intersection scheme `sch_FinInter`, all 4 local lemmas (`lm1`–`lm3`, `lm5`), all cluster registrations (including finite nonempty sets having left/right ends, bounded integer sets having ends and real-bounded integer sets being finite), and all 96 theorems (`th1`–`th96`, 0 canceled).
+
+## 71. `XXREAL_3` — Basic Operations on Extended Real Numbers (`MizarCCL/XXREAL_3.lean`)
+
+Translates `vendor/mml/xxreal_3.miz` (index 69 of 368). Defines extended real addition, negation, subtraction, multiplication, inversion, and division (`def1`–`def6` and `extDiv`), proves all 27 local lemmas (`lm1`–`lm27`), all sign/realness/order cluster registrations, and all 105 theorems (`th1`–`th105`, 0 canceled).
+
+## 72. `MEMBER_1` — Operations on Sets of Numbers (`MizarCCL/MEMBER_1.lean`)
+
+Translates `vendor/mml/member_1.miz` (index 70 of 368). Defines all 24 pointwise set and scalar-set arithmetic operations over extended reals and complex numbers (`def1`–`def24`), proves all 5 local lemmas (`lm1`–`lm5`), all cluster registrations (emptiness, non-emptiness, number-type closures, and real-set compatibility), and all 235 theorems (`th1`–`th235`, 0 canceled).
+
+## 73. `SUPINF_1` — Infimum and Supremum of the Set of Real Numbers (`MizarCCL/SUPINF_1.lean`)
+
+Translates `vendor/mml/supinf_1.miz` (index 71 of 368). Defines `SetMajorant`, `SetMinorant`, `SUP`, and `INF` (`def1`–`def4`) along with `isR_eal` and `isBoolDomain`, proves all 5 cluster registrations, and proves all 9 theorems (`th1`–`th9`, 0 canceled) including `sup X = inf SetMajorant(X)`, `inf X = sup SetMinorant(X)`, `sup (union F) = sup (SUP F)`, and `inf (union F) = inf (INF F)`.
+
+## 74. `QUIN_1` — Quadratic Inequalities (`MizarCCL/QUIN_1.lean`)
+
+Translates `vendor/mml/quin_1.miz` (index 72 of 368). Defines the quadratic discriminant `delta(a, b, c) = b^2 - 4 * a * c` (`def1`) with its complex/real cluster registrations (`delta_isComplex`, `delta_isReal`, `delta_REAL`), and proves all 27 theorems (`th1`–`th27`, 0 canceled): completing the square (`th1`), definite quadratics (`th2`–`th5`), discriminant bounds (`th6`–`th13`), quadratic roots and factorization (`th14`–`th16`, `th20`), and the full sign classification of quadratic inequalities for `delta = 0` and `delta > 0` (`th17`–`th19`, `th21`–`th27`).
+
+## 75. `REALSET1` — Group and Field Definitions (`MizarCCL/REALSET1.lean`)
+
+Translates `vendor/mml/realset1.miz` (index 73 of 368). Defines binary-operation-preserving subsets (`isPreserv`, `def1`), restricted binary operations `R||A` (`def2`), `is_Bin_Op_Preserv` (`def3`), `isPresv` (`def4`), `F|||A` (`def5`), `isDnT` (`def6`), and `F!(A, x)` (`def7`), proves all 3 cluster registrations, and proves all 8 theorems (`th1`–`th8`, 0 canceled).
+
+## 76. `CLASSES2` — Universal Classes (`MizarCCL/CLASSES2.lean`)
+
+Translates `vendor/mml/classes2.miz` (index 74 of 368). Defines `isUniversal` and `isUniverse` (`def1`), `FinSETS` (`def2`), `SETS` (`def3`), `UniverseClosure` (`def4`), and the transfinite hierarchy `UNIVERSE` (`def5`), proves all 7 local lemmas (`lm1`–`lm7`) and cluster registrations, and proves all 73 theorems (`th1`–`th73`, 0 canceled), including `On W = card W` (`th9`), `Rank (card W) = W` for universal classes (`th31`), `Rank ω` is Tarski and `FinSETS = Rank ω` unconditionally in ZFC (`th62`–`th64`), and `A ∈ B ↔ UNIVERSE A ∈ UNIVERSE B` (`th70`).
+
+## 77. `ORDINAL4` — Increasing and Continuous Ordinal Sequences (`MizarCCL/ORDINAL4.lean`)
+
+Translates `vendor/mml/ordinal4.miz` (index 75 of 368). Defines transfinite sequence concatenation `concat` (`def1`), universe-bounded ordinals and sequences (`isOrdinalOf`, `isOrdinalSequenceOf`, `zeroOf`, `oneOf`, and closure under application, composition, successor, ordinal addition, and ordinal multiplication), proves both schemes (`sch_CriticalNumber` for fixed points of normal ordinal operations and `sch_UOSLambda`) and all cluster registrations, and proves all 38 theorems (`th1`–`th38`, 0 canceled), covering limits of increasing/continuous sequences (`th8`, `th14`, `th17`), ordinal exponentiation laws (`th20`–`th32`, including `exp(C, A +^ B) = exp(C, B) *^ exp(C, A)` and `exp(exp(C, A), B) = exp(C, B *^ A)`), fixed points in universes containing `ω` (`th36`), and cofinality transitivity and limit preservation (`th37`–`th38`).
+
+## 78. `FINSEQ_1` — Segments of Natural Numbers and Finite Sequences (`MizarCCL/FINSEQ_1.lean`)
+
+Translates `vendor/mml/finseq_1.miz` (index 76 of 368). Defines initial natural-number segments `Seg n` (`def1`), finite sequences `isFinSequence` (`def2`), length `len` (`def3`), typed sequences `isFinSequenceOf` (`def4`), `<*x*>` (`def5`/`def8`), `<*>D` (`def6`), concatenation `p ^ q` (`def7`), `<*x,y*>` (`def9`), `<*x,y,z*>` (`def10`), Kleene star `D*` (`def11`), finite subsequences (`def12`), canonical enumeration `Sgm X` (`def13`) and compaction `Seq p9` (`def14`), prefix restriction `p | m` (`def15`), reflexive-transitive closure `R[*]` (`def16`), and `isFinSequenceMembered` (`def18`), proves all 6 schemes (`sch_SeqEx`, `sch_SeqLambda`, `sch_IndSeq`, `sch_SepSeq`, `sch_SeqDEx`, `sch_FinSegRng`) and all cluster registrations, and proves all 90 theorems (`th1`–`th90`, 0 canceled).
+
+## 79. `RECDEF_1` — Recursive Definitions (`MizarCCL/RECDEF_1.lean`)
+
+Translates `vendor/mml/recdef_1.miz` (index 77 of 368). Provides `lm1`, the natural-valued function redefinition `redef_naturalValued_apply`, and all 18 recursion schemes on `NAT` and finite sequences (`RecEx`, `RecExD`, `FinRecEx`, `FinRecExD`, `SeqBinOpEx`, `LambdaSeqBinOpEx`, `FinRecUn`, `FinRecUnD`, `SeqBinOpUn`, `LambdaSeqBinOpUn`, `DefRec`, `LambdaDefRec`, `DefRecD`, `LambdaDefRecD`, `SeqBinOpDef`, `LambdaSeqBinOpDef`, `SeqExD`, `FinRecExD2`).
+
+## 80. `VALUED_1` — Properties of Number-Valued Functions (`MizarCCL/VALUED_1.lean`)
+
+Translates `vendor/mml/valued_1.miz` (index 78 of 368). Defines pointwise complex/real/rational/integer/natural function arithmetic (`fadd`, `sadd`, `fsubr`, `fmul`, `smul`, `fneg`, `finv`, `fsq`, `fsub`, `fdiv`, `fabs`), `Shift(p, k)`, and finite `NAT`-defined function location operators (`LastLoc`, `CutLastLoc`, `FirstLoc`), proves all 39 theorems (`th1`–`th39`, 0 canceled), and provides all cluster registrations.
+
+## 81. `FINSEQ_2` — Tuples, Projections and Cartesian Products of Finite Sequences
+
+- **Module:** `MizarCCL/FINSEQ_2.lean` (index 79 in `mizarccl_translation_order.yaml`).
+- **Contents:** 146 theorems (`th1`–`th146`), 7 definitions (`idseq`, `constSeq` `i |-> a`, `isFinSequenceSetOf`, `isTupleOf`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#`, `starMapsTo` `*-->a`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations covering segment min/max arithmetic, finite sequence induction and lambda construction, function-composition and pointwise binary-operation lifting (`F.:(p,q)`, `F[;](a,p)`, `F[:](p,a)`), fixed-length tuple sets (`i-tuples_on D = Funcs(Seg i, D)`), many-sorted products `M#`, and `Shift` inclusion (`th146`).
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `FINSEQ_2`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 82. `SEQ_1` — Real Sequences and Basic Operations on Them
+
+- **Module:** `MizarCCL/SEQ_1.lean` (index 80 in `mizarccl_translation_order.yaml`).
+- **Contents:** 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`), covering pointwise ring/field/absolute-value algebra on real sequences built over `VALUED_1`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `SEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 83. `COMSEQ_1` — Complex Sequences and Basic Operations on Them
+
+- **Module:** `MizarCCL/COMSEQ_1.lean` (index 81 in `mizarccl_translation_order.yaml`).
+- **Contents:** 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), and 1 registration (`nonZero_complexSequence_exists`), covering pointwise ring/field/modulus algebra on complex sequences built over `VALUED_1` and `SEQ_1`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `COMSEQ_1`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+## 84. `XBOOLEAN` — On the Arithmetic of Boolean Values
+
+- **Module:** `MizarCCL/XBOOLEAN.lean` (index 82 in `mizarccl_translation_order.yaml`).
+- **Contents:** 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE`, `TRUE`, `isBoolean`, `bnot`, `band`, `bor`, `bimp`, `biff`, `bnand`, `bnor`, `bxor`, `bdiff`), and all cluster registrations for two-valued Boolean arithmetic over `{0, 1}`.
+- **Verification:** Full `lake build` succeeds cleanly (0 errors, 0 warnings on `XBOOLEAN`); no `sorry`/`admit`/`axiom`; `#print axioms` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+### 85. `EQREL_1` (Equivalence Relations, index 83)
+Translated `vendor/mml/eqrel_1.miz` into `MizarCCL/EQREL_1.lean`: all 70 numbered theorems (`th1`–`th70`, 0 canceled), 14 definitions (`nabla` / `def1`, `isTolerance`, `isEquivalenceRelation`, `eqJoin` / `def2`, `Class`, `Classes` / `def3`, `isPartition` / `def4`, `SmallestPartition` / `def5`, `EqClass` / `def6`, `isFamilyClass`, `isPartitionMembered` / `def7`, `isPartFamily`, `Intersection` / `def8`, `proj` / `def9`), 1 scheme (`sch_ExEqRel`), 3 lemmas (`lm1`–`lm3`), and registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 86. `COMSEQ_2` (Convergent Complex Sequences, index 84)
+Translated `vendor/mml/comseq_2.miz` into `MizarCCL/COMSEQ_2.lean`: all 31 active theorems (`th1`–`th10`, `th12`, `th14`, `th16`, `th18`, `th20`, `th22`, `th24`, `th26`, `th28`, `th30`, `th32`–`th35`, `th37`–`th39`, `th41`–`th43`, `th45`; 14 canceled in MML), 6 definitions (`conj` / `def1`, redef `def2`, `isBounded` / `def3`, redef `def4`, `isConvergent` / `def5`, `lim` / `def6`), and all cluster registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 87. `SEQ_2` (Convergent Sequences and the Limits of Sequences, index 85)
+Translated `vendor/mml/seq_2.miz` into `MizarCCL/SEQ_2.lean`: all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+## 88. `FINSEQOP` — Binary Operations on Finite Sequences (index 86)
+
+Translated `vendor/mml/finseqop.miz` into `MizarCCL/FINSEQOP.lean` (~1,495 lines) with all 4 definitions (`isInverseOpWrt` `def1`, `isHavingAnInverseOp` `def2`, `theInverseOpWrt` `def3`, `binComp` `F*(f,g)` `def4`) and all 89 numbered theorems (`th1`–`th89`, 0 canceled): empty-domain lifting (`th1`–`th4`), constant-function lifting (`th5`–`th7`), composition and pointwise binary operations on finite-sequence concatenations, singletons, and constant tuples (`th8`–`th23`), algebraic laws (associativity, commutativity, distributivity, homomorphisms, unities, and idempotency) lifted to function spaces (`th24`–`th57`), inverse operations in monoids/groups (`th58`–`th68`), and induced binary-operation lifting on `i-tuples_on D` and `Funcs(C, D)` (`th69`–`th89`).
+
+### 89. `FINSEQ_3` (Non-contiguous Substrings and One-to-one Finite Sequences, index 87)
+Translated `vendor/mml/finseq_3.miz` into `MizarCCL/FINSEQ_3.lean` (~2,830 lines): all 150 active numbered theorems (`th1`–`th152`, with `th27`–`th28` canceled in MML) and all 4 definitions (`subseqDiff` `p - A` / `def1`, `Del` / `def2`, `ExtendRel` / `def3`, `isRepresentativesFS` / `def4`), covering segments and cardinality (`th1`–`th20`), finite-sequence domains, lengths, cuts, and concatenations (`th21`–`th59`), non-contiguous difference subsequences (`th60`–`th91`), one-to-one finite sequences (`th92`–`th103`), element deletion `Del(p, k)` (`th104`–`th114`), typed finite sequences, `ExtendRel`, representatives, and `product`/`doms`/`rngs`/`Union`/`meet`/`Frege`/`Funcs` on small tuples (`th115`–`th152`). Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 90. `MARGREL1` (Many-Argument Relations, index 88)
+Translated `vendor/mml/margrel1.miz` into `MizarCCL/MARGREL1.lean` (~660 lines): all 21 active numbered theorems (`th1`–`th9`, `th11`–`th22`; `th10` canceled in MML), all 3 schemes (`sch_relexist`, `sch_relDexist`, `sch_relDexist2`), and all 26 definitions/redefinitions (`def1`–`def26`) covering FinSequence-membered `with_common_domain` relations, `the_arity_of`, `relations_on D`, `empty_rel(D)`, `BOOLEAN = {0, 1}`, `ALL`, boolean-valued functions (`'not' p`, `p '&' q`), homogeneous and quasi-total partial functions `PartFunc of A*, A`, `PFuncFinSequence`, `arity(f)`, and `PFuncsDomHQN`. Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 91. `TOLER_1` (Relations of Tolerance, index 89)
+Translated `vendor/mml/toler_1.miz` into `MizarCCL/TOLER_1.lean` (~580 lines): all 40 numbered theorems (`th1`–`th40`, 0 canceled), all 4 definitions (`isTolSet` / `def1`, `isTolClassLike` / `def2`, `TolSets` / `def3`, `TolClasses` / `def4`), modes/synonyms `isTolClass` and `neighbourhood`, scheme `sch_ToleranceEx`, and cluster registrations for empty relations and `T |_2 Y`, including Kuratowski–Zorn extension of every tolerance set to a tolerance class (`th19`). Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 92. `TREES_1` (Introduction to Trees, index 90)
+Translated `vendor/mml/trees_1.miz` into `MizarCCL/TREES_1.lean` (~1,440 lines): all 56 numbered theorems (`th1`–`th56`, 0 canceled) and all 14 definitions (`def1`–`def14`), covering prefixes and `ProperPrefixes` (`th1`–`th18`), `Tree-like` sets, `Tree` closure under union/intersection, `elementary_tree`, `Leaves`, subtrees `T|p`, and tree replacement `T with-replacement (p, T1)` (`th19`–`th33`), equipotence `card (ProperPrefixes p) = len p` (`th34`–`th35`), prefix antichains, finite-tree `height` and `width` (`th36`–`th55`), and `TrivialInfiniteTree` equipotent to `NAT` (`th56`). Full `lake build` succeeds with zero errors/warnings and standard axioms only.
+
+### 93. `FINSEQ_4` (index 91)
+
+- **File**: `MizarCCL/FINSEQ_4.lean` (1,947 lines)
+- **Definitions (8)**: `isOneToOneAt` (`def1`), `justOnceValues` (`def2`), `invAt` (`def3`), `indexOf` (`def4`), `prefixBefore` (`def5`), `suffixAfter` (`def6`), `quadSeq` (`def7`), `quintSeq` (`def8`).
+- **Theorems (89 active, 2 canceled)**: `th1`–`th76`, `th78`, `th80`–`th91` (`th77` and `th79` canceled in MML), covering single-value preimages, first-occurrence indexing, prefix/suffix splitting around a value, finite bijection and pigeonhole theorems, `/.` accessors, 4- and 5-tuples, and equivalence-class / partition cardinality comparisons.
+- **Schemes (2)**: `sch_Sch1`, `sch_PiLambdaD`.
+- **Verification**: Full `lake build` green (99 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 94. `FINSOP_1` (Binary Operations Applied to Finite Sequences, index 92)
+
+- **File**: `MizarCCL/FINSOP_1.lean` (1,383 lines)
+- **Definitions (1) & Redefinitions (2)**: `foldOp` (`g "**" F`, `def1`), `override_isFunctionOf`, `findom_mem_Fin`.
+- **Theorems (21, 0 canceled)**: `th1`–`th21`, covering step-function witness existence and uniqueness (`th1`–`th2`), equivalence with `SETWISEO.setwiseFold` (`th3`), append/prepend/concatenation folding (`th4`–`th6`), permutation and injective range invariance (`th7`–`th8`), pointwise operation distribution (`th9`), empty/singleton/pair/constant/length-1/length-2 folds (`th10`–`th16`, `th20`–`th21`), and left/right distributivity and composition (`th17`–`th19`).
+- **Verification**: Full `lake build` green (100 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 95. `SETWOP_2` (Semigroup Operations on Finite Subsets, index 93)
+
+- **File**: `MizarCCL/SETWOP_2.lean` (1,784 lines)
+- **Definitions (1) & Redefinitions (2)**: `padSeq` (`[#](p, d)`, `def1`), `finSeg_mem_Fin`, `def2`.
+- **Theorems (41, 0 canceled)**: `th1`–`th41`, covering disjoint-union folding without idempotency (`th1`–`th4`), bijective reindexing and restriction invariance (`th5`–`th8`), interchange, distributivity, homomorphism, and inverse-operation laws for `setwiseFold` (`th9`–`th19`), padding `[#](p, d)` (`th20`–`th24`), and constant-sequence, homomorphism, interchange, and distributivity laws for `FINSOP_1.foldOp` on finite sequences and `i`-tuples (`th25`–`th41`).
+- **Verification**: Full `lake build` green (101 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` depends only on `[propext, Classical.choice, Quot.sound]`.
+
+### 96. `RFUNCT_1` — Partial Functions from a Domain to the Set of Real Numbers (index 94)
+- **Module**: `MizarCCL/RFUNCT_1.lean` (1,927 lines).
+- **Contents**: 2 definitions (partial quotient `pdiv` / `f1 / f2` and partial reciprocal `pinv` / `f^` with zero-preimage excision `dom f \ f"{0}`), 5 partial-function redefinitions (`COMPLEX`, `REAL`, and characteristic function `chi(X, C)`), and all 94 theorems (`th1`–`th94`) covering zero preimages, algebraic ring/division/reciprocal identities, restriction compatibility, totality, characteristic function algebra, boundedness (above, below, two-sided), and constant functions.
+
+### 97. `RVSUM_1` — The Sum and Product of Finite Sequences of Real Numbers (index 95)
+- **Module**: `MizarCCL/RVSUM_1.lean` (2,339 lines).
+- **Contents**: 6 definitions (`sqrreal`, `rmultreal`, `Sum`, `Product`, inner product `dot` / `|(x, y)|`, and `areOrthogonal`), 19 redefinitions (real finite-sequence and `i`-tuple typing and `FUNCOP_1`/`FUNCT_1` operator equivalences), and all 145 theorems (`th1`–`th145`) covering pointwise real-sequence algebra, `Sum` and `Product` linearity/monotonicity/positivity, the Cauchy-Schwarz inequality (`th92`), inner-product bilinearity and orthogonality (`th114`–`th136`), and concatenation/subsequence identities (`th137`–`th145`).
+
+### 98. `NEWTON` — Factorial and Newton Coefficients (index 96)
+- **Module**: `MizarCCL/NEWTON.lean` (1,907 lines).
+- **Contents**: 8 definitions (`pow` / `x |^ n`, `fact` / `n!`, `choose` / `n choose k`, `inPower` / `(a, b) In_Power n`, `newtonCoeff` / `Newton_Coeff n`, `SetPrimes`, `SetPrimenumber`, `primenumber`), 1 mode (`isPrimeNat`), 5 redefinitions, 1 scheme (`sch_Euklides9`), and all 89 theorems (`th1`–`th89`) covering exponentiation, factorials, Pascal's identity (`th22`), hockey-stick identity (`th26`), the binomial theorem (`th30`), `lcm`/`gcd` lattice identities (`th43`–`th62`), Bézout's identity (`th67`), Euclid's infinitude of primes (`th72`, `th79`), Euclid's lemma (`th80`), and unique 2-adic factorization (`th88`).
+
+### 99. `CARD_4` — Countable Sets and Hessenberg's Theorem (index 97)
+`MizarCCL/CARD_4.lean` (1256 lines) formalizes all 24 theorems (`th1`–`th24`, 0 canceled) and 3 Fraenkel countability schemes (`sch_FraenCoun1`–`sch_FraenCoun3`) of `vendor/mml/card_4.miz`. Countable sets are closed under subsets, finite sets, products (`th7`), fixed-length tuples (`th10`), countable indexed unions (`th11`), and finite sequences `D*` (`th13`), anchored by a self-contained proof of `NAT × NAT ≈ NAT` (`th5`) via the pairing polynomial `2 * n + (n + m) * (n + m + 1)`. For arbitrary infinite cardinals, Hessenberg's theorem `M * M = M` (`th15`) is proved directly by Kuratowski–Zorn (`ORDERS_1.th65`) over partial bijections `f : A × A → A` extending `omega × omega → omega`, yielding cardinal absorption (`th16`–`th19`), strict monotonicity (`th20`), `omega * card X = card X` (`th21`–`th22`), and `card (n-tuples_on D) = card D = card (D*)` (`th23`–`th24`).
+
+### 100. `CARD_5` — On Powers of Cardinals (index 98)
+`MizarCCL/CARD_5.lean` (1588 lines) formalizes all 39 theorems (`th1`–`th39`, 0 canceled), 3 definitions (cofinality `cf` / `def1`, cardinal-power function `powerfuncOf` / `def2`, and regular-cardinal attribute `isRegular` / `def3`), and 1 mode (`isAleph`) of `vendor/mml/card_5.miz`. Highlights include `nextcard` and `aleph` arithmetic (`th1`–`th4`), canonical increasing ordinal sequences for subsets of ordinals (`th5`–`th7`), cardinal exponentiation reductions (`th8`–`th15`), cofinality properties and König's inequalities `X < X^(cf X)` and `N < cf(M^N)` (`th16`–`th26`), regularity of `omega`, successor cardinals, and cofinalities alongside irregularity of `aleph_omega` (`th27`–`th31`), the limit-cardinal power-sum formulas `a^b = Sum(b powerfunc_of a)` for `b < cf a` and `a^b = (Sum(b powerfunc_of a))^(cf a)` for `cf a <= b < a` (`th32`–`th35`), and finite/singleton/omega order-type computations (`th36`–`th39`).
+
+### 101. `TREES_2` — König's Lemma (index 99)
+`MizarCCL/TREES_2.lean` (2255 lines) formalizes all 40 theorems (`th1`–`th40`, 0 canceled), 12 definitions (finite-order trees, chains, levels, successor sets, branches, decorated trees, decorated leaves/subtrees/replacements, and `branchdeg`), 3 redefinitions, and 10 schemes of `vendor/mml/trees_2.miz`. Key results include tree structural induction (`sch_TreeStructInd`), replacement commutativity at incomparable nodes (`th8`), Zorn's-lemma extension of every chain to a branch (`th28`), König's Lemma for finitely-branching and finite-order trees (`th29`–`th30`), `c=`-linear unions of functions, decorated trees, and `PFuncs` (`th33`–`th36`, `th40`), and structural decorated-tree existence schemes (`sch_DTreeStructEx_pred`, `sch_DTreeStructEx`, `sch_DTreeStructFinEx`) constructed via unique path traces.
+
+### 102. `VALUED_2` (`MizarCCL/VALUED_2.lean`, index 100)
+
+Translated `vendor/mml/valued_2.miz` (97 theorems `th1`–`th97`, 48 definitions `def1`–`def48`, 1 redefinition, 0 schemes) into `MizarCCL/VALUED_2.lean`. Defines `DOMS`, the 6 `*-functions-membered` attributes, the 12 `*_PFuncs`/`*_Funcs` function spaces over `COMPLEX`, `ExtREAL`, `REAL`, `RAT`, `INT`, `NAT`, the 6 `*-functions-valued` relation attributes, scalar division `fdivc` (`f (/) c`), and the 16 lifted operations on complex-function-valued functions (`fneg2`, `fnegArg`, `finv2`, `fabs2`, `fsadd2`, `fssub2`, `fsmul2`, `fsdiv2`, `ffadd2`, `ffsub2`, `ffmul2`, `ffdiv2`, `f2add`, `f2sub`, `f2mul`, `f2div`), and proves all 97 algebraic identities. Verified with full `lake build` (108 jobs, 0 errors, 0 warnings on `VALUED_2`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 103. `SEQM_3` (`MizarCCL/SEQM_3.lean`, index 101)
+
+Translated `vendor/mml/seqm_3.miz` (46 theorems `th1`–`th46`, 1 definition `isMonotone` / `def5`, 9 redefinitions `def1`–`def4`, `def6`–`def9`, `def10`, 0 schemes) into `MizarCCL/SEQM_3.lean`. Covers monotonicity characterizations for `Real_Sequence`, shift commutation with arithmetic operations, preservation of monotonicity and boundedness under subsequences, scalar multiplication, and addition, `Del` element lookup, and the discrete intermediate-value theorems (`th45`–`th46`). Verified with full `lake build` (109 jobs, 0 errors, 0 warnings on `SEQM_3`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 104. `RFINSEQ` (`MizarCCL/RFINSEQ.lean`, index 102)
+
+Translated `vendor/mml/rfinseq.miz` (33 theorems `th1`–`th33`, lemmas `lm3`, `lm4`, `lm7`, definitions `drop` and `MIM`, 2 redefinitions, 0 schemes) into `MizarCCL/RFINSEQ.lean`. Covers fiberwise equipotence of finite sequences, the drop and `MIM` operations, the consecutive-term characterization of non-increasing real finite sequences, existence and uniqueness of a non-increasing rearrangement (`th22`, `th23`), and the later addenda on inverse images, swaps, and integer sequences. Verified with full `lake build` (110 jobs, 0 errors, 0 warnings on `RFINSEQ`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 105. `SEQ_4` (`MizarCCL/SEQ_4.lean`, index 103)
+
+Translated `vendor/mml/seq_4.miz` (143 theorems `th1`–`th144` with `SEQ_4:63` canceled, 21 definitions `def1`–`def21`, 1 redefinition, 0 schemes) into `MizarCCL/SEQ_4.lean` (3,514 lines). Covers real-set `upper_bound`/`lower_bound` properties, monotone convergence, the monotone subsequence theorem (`th39`), Bolzano–Weierstrass (`th40`), the Cauchy completeness criterion (`th41`), complex `n`-tuple vector-space algebra (`COMPLEXn`), Euclidean norm and triangle inequalities (`th89`–`th105`), point/set distances and open/closed subsets of `COMPLEX n` (`th106`–`th132`), finite-subset extrema (`th133`), unique increasing rearrangement `Incr` (`th140`–`th141`, `def21`), and union bounds (`th142`–`th144`). Verified with full `lake build` (111 jobs, 0 errors, 0 warnings on `SEQ_4`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 106. `RCOMP_1` (`MizarCCL/RCOMP_1.lean`, index 104)
+
+Translated `vendor/mml/rcomp_1.miz` (23 theorems `th1`–`th23`, 4 definitions `isCompact`/`isClosed`/`isOpen`/`isNeighbourhood`, 4 interval redefinitions, 4 registrations, 0 schemes) into `MizarCCL/RCOMP_1.lean` (1,138 lines). Covers absolute-value interval characterizations (`th1`–`th3`), sequential compactness/closedness/openness, the Heine–Borel theorem (`th10`–`th11`), attainment of `upper_bound`/`lower_bound` in closed and compact sets (`th12`–`th14`), neighbourhood characterization of open sets (`th16`–`th20`), non-attainment of extrema in open sets (`th21`–`th22`), and interval-convexity characterizations of compact and bounded open intervals (`th15`, `th23`). Verified with full `lake build` (112 jobs, 0 errors, 0 warnings on `RCOMP_1`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+### 107. `RFUNCT_2` (`MizarCCL/RFUNCT_2.lean`, index 105)
+
+Translated `vendor/mml/rfunct_2.miz` (52 theorems `th1`–`th52`, 1 definition `isMonotone` / `def5`, 4 redefinitions `def1`–`def4`, 10 registrations, 0 schemes) into `MizarCCL/RFUNCT_2.lean` (1,278 lines). Covers subsequence composition with sequence arithmetic (`th1`–`th7`), `h /* seq` composition laws for real partial functions (`th8`–`th16`), inverse of restriction (`th17`), constant-function criteria via `upper_bound = lower_bound` (`th18`–`th19`), monotonicity of restricted real partial functions under subsets, scalar multiplication, addition, negation, and inversion on closed intervals `[.p, g.]` (`th20`–`th52`). Verified with full `lake build` (113 jobs, 0 errors, 0 warnings on `RFUNCT_2`), clean `sorry`/`admit`/`axiom` scan, and standard axioms only.
+
+- **PREPOWER** (index 106, `MizarCCL/PREPOWER.lean`, 2,619 lines): Real exponents and preliminaries for logarithms — 100 theorems (`th1`–`th100`), 7 active definitions/modes (geometric sequences `GeoSeq`, `n`-th roots `nRoot`, integer/rational/real powers `powZ`/`powQ`/`powR`, rational sequences `isRationalSequence` with canceled `PREPOWER:def 5` commented, rational-exponent sequences `powQSeq`), 4 redefinitions, 4 registrations, 0 schemes.
+
+- **FINSEQ_5** (index 107, `MizarCCL/FINSEQ_5.lean`, 1,482 lines): Some properties of restrictions of finite sequences — 84 theorems (`th1`–`th84`), 4 definitions (`cutBefore`/`f -| p`, `cutAfter`/`f |-- p`, reversal `Rev f`, insertion `Ins(f, n, p)`), 1 redefinition, 11 registrations, 0 schemes.
+
+- **REWRITE1** (index 108, `MizarCCL/REWRITE1.lean`, 1,905 lines): Reduction relations — 65 theorems (`th1`–`th65`), 27 definitions (forgetting concatenation `p $^ q`, reduction sequences, reducibility, convertibility, normal forms `nf`, convergence/divergence, co-well-foundedness, weak/strong normalization, commutation, UN/NF/Church-Rosser/confluence/local-confluence/subcommutativity, completeness, critical pairs, completions), 1 redefinition, 15 registrations (including Newman's Lemma), 2 schemes (`PathCatenation`, `coNoetherianInduction`).
+
+- **FUNCT_7** (index 109, `MizarCCL/FUNCT_7.lean`, 3,251 lines): Miscellaneous facts about functions — 139 theorems (`th1`–`th139`), 14 definitions (`In`, `equalOutside`, point update `f +* (i, x)`, `compose(p, X)`, `apply(p, x)`, `firstdom`, `lastrng`, `FuncSequence`, `iter(R, n)`, `Swap(F, x, y)`, `followed_by`, `followedBy2`), 5 redefinitions, 18 registrations, 6 schemes (`Kappa2D`, `FinMono`, `CardMono`, `CardMono9`, `FuncSeqInd`, `sch6`).
+
+- **SCHEME1** (index 110, `MizarCCL/SCHEME1.lean`, 1,042 lines): Schemes of existence of some types of functions — 4 modular residue theorems (`th1`–`th4`) and 22 existence schemes (subsequence extraction `ExRealSubseq`, periodic interleaved real sequences `ExRealSeq2`–`ExRealSeq5`, and 1- and 2-variable piecewise partial/total function existence schemes `PartFuncExD2`–`FuncExCD3`).
+
+- **ABIAN** (index 111, `MizarCCL/ABIAN.lean`, 1,175 lines): Abian's fixed point theorem — 12 theorems (`th1`–`th12`), 5 definitions (`isEven`/`isOdd`, `isAFixpointOf`, `withFixpoint`/`withoutFixpoints`, `isCovering`, orbit equivalence relation `=_f`), 3 redefinitions, 21 registration clusters, 0 schemes; includes Abian's 3-coloring theorem for fixpoint-free endofunctions (`th8`).
+
+- **POWER** (index 112, `MizarCCL/POWER.lean`, 1,488 lines): Real exponents and logarithms — 64 theorems (`th1`–`th64`), 4 definitions (`nRoot`, `toPower`, `log`, `number_e`), 4 redefinitions, 1 registration (identification of `toPower` with `PREPOWER.pow`), 0 schemes; proves existence, monotonicity, and algebraic laws of real powers and logarithms, convergence of `(1 + 1/(n+1))^(n+1)`, and the definition of Euler's constant `number_e`.
+
+- **SERIES_1** (index 113, `MizarCCL/SERIES_1.lean`, 2,157 lines): Series — 42 theorems (`th1`–`th42`), 6 definitions (`PartialSums`, `isSummable`, `Sum`, `isAbsolutelySummable`, `SumN`, `SumNM`), 3 redefinitions, 3 registrations, 0 schemes; proves linearity of partial sums and sums, comparison and Cauchy criteria, geometric series, ratio and root tests, Cauchy condensation test, p-series convergence/divergence, and absolute summability tests.
+
+- **`COMSEQ_3` (index 114)**: Complex sequences and series — complex geometric sequences `z GeoSeq` and `z #N n`, real/imaginary part functions `Re f` and `Im f` on complex-valued relations and sequences, convergence characterization via `Re` and `Im`, Cauchy criterion, 2D Bolzano–Weierstrass theorem (`th50`), complex summability and absolute summability, complex geometric series (`th64`–`th65`), and complex comparison, ratio, root, Cauchy condensation, and `p`-series tests (`th66`–`th76`). 76 theorems, 9 definitions, 5 redefinitions, 12 registrations, 0 schemes.
+
+- **`SUPINF_2` (index 115)**: Operations on extended real numbers and series of nonnegative extended reals — sup/inf of set sums and negations (`th8`–`th15`), pointwise sum and negation of `ExtREAL`-valued functions (`th16`–`th20`), boundedness characterizations (`th21`–`th33`), countable subset characterization via `NAT`-indexed enumerations (`def8`), partial sums `Ser(F)` and sums `SUM(F)` of extended-real sequences, comparison test, and finite-support summability (`th34`–`th52`). 51 theorems (1 canceled), 18 definitions, 9 redefinitions, 3 registrations, 0 schemes.
+
+- **`TREES_A` (index 116)**: Replacing subtrees at an antichain of prefixes in trees and decorated trees — `tree(T, P, T1)` for trees (`def1`) and decorated trees (`def2`–`def3`), prefix-comparability of concatenation (`th1`), union decompositions into unreplaced and pasted parts (`th2`–`th7`), subtree recovery `tree(T, P, T1)|p = T1` (`th8`), and agreement with single-node `with-replacement` when `P = {t}` (`th9`, `th16`). 16 theorems, 3 definitions, 1 redefinition, 1 registration, 0 schemes.
+
+- **`PRE_FF` (index 117)**: Preliminaries for Dijkstra's Fibonacci and `fusc` functions — Fibonacci numbers `Fib(n)` via pair recursion (`def1`, `th1`), integer division/modulo identities (`th2`–`th8`), base-2 logarithm and floor bounds (`th9`–`th13`), and Stern's diatomic / Dijkstra's `fusc` function `Fusc(n)` constructed by finite-sequence course-of-values recursion (`def2`) with its recurrence (`th14`–`th16`) and invariant identities (`th17`–`th20`). 20 theorems, 2 definitions, 1 redefinition, 0 registrations, 0 schemes.
+
+- **`TREES_3` (index 118)**: Sets and functions of trees and joining operations of trees — sets `Trees`, `FinTrees`, `Trees(D)`, `FinTrees(D)`, `constituted-*` and `*-yielding` attributes (`th1`–`th38`), product-decorated trees `T`1`, `T`2` (`th39`–`th40`), `T-Substitution` (`th41`–`th42`), tree joining `tree p`, `^T`, `tree(T1, T2)` with subtree, replacement, finiteness, and height characterizations (`th43`–`th81`), and root-label sequence `roots p` (`def18`). 81 theorems, 18 definitions, 6 redefinitions, 0 schemes.
+
+- **`TREES_4` (index 119)**: Joining of decorated trees — `root-tree x`, `x-flat_tree(p)`, `x-tree(p)`, `x-tree T`, `x-tree(T1, T2)` with injectivity, subtree, and `with-replacement` identities (`th1`–`th22`), the `ExpandTree` scheme, leaf-label substitution `(T, x) <- T'` (`def7`, `th23`), and projection commutativity for product-decorated trees (`th24`–`th32`). 32 theorems, 7 definitions, 5 redefinitions, 6 registrations, 1 scheme.
+
+- **`CARD_FIL` (index 120, `MizarCCL/CARD_FIL.lean`)**: 41 theorems (`th1`–`th41`, 0 canceled), 18 definitions (filters, ideals, duals, `N`-completeness, uniform/principal/ultrafilters, `ExtendFilter`, `Filters`, Fréchet filter/ideal, `GCH`, inaccessible/strong-limit/strongly-inaccessible/measurable cardinals, `predecessor`, `isInfMatrix`, `isUlamMatrixOf`), 1 redefinition, 7 registrations, 1 scheme (`sch_ElemProp`). Includes the Ultrafilter Lemma (`th17`), Ulam matrix construction (`th34`), and Ulam's Theorem that every measurable cardinal is strongly inaccessible (`th38`–`th41`).
+
+- **`BINARITH` (index 121, `MizarCCL/BINARITH.lean`)**: 22 theorems (`th1`–`th22`, 0 canceled), 7 definitions (`notTuple`, `carry`, `Binary`, `Absval`, `addTuple`, `addOvfl`, `areSummable`), 4 redefinitions, 0 schemes. Formalizes `n`-bit binary arithmetic on `BOOLEAN` tuples and proves correctness of binary addition with overflow (`th21`–`th22`).
+
+### PRE_CIRC (index 122)
+- **File**: `MizarCCL/PRE_CIRC.lean` (1138 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
+- **Summary**: Preliminaries to circuits: finite-image Fraenkel scheme, piecewise many-sorted set construction, recursive sequence existence/uniqueness, many-sorted product and commutation lemmas, finite tree subtree/replacement equipotence and cardinality identities (`th9`–`th22`), and non-finiteness of unbounded subsets of `NAT` (`th23`).
+
+### FINSEQ_6 (index 123)
+- **File**: `MizarCCL/FINSEQ_6.lean` (3196 lines)
+- **Coverage**: 126/126 theorems (`th1`–`th126`, 0 canceled), 3 definitions (`isCircular`, `Rotate`, `mid`), 1 redefinition (`mid_isFinSequenceOf`), 6 cluster registrations, 0 schemes.
+- **Summary**: Circular finite sequences: concatenation, reversal, `cutBefore`/`cutAfter`/`drop` identities (`th1`–`th88`), circularity and cyclic rotation `Rotate` with invariance and commutation properties (`th89`–`th106`), and forward/reversed slice operator `mid` with length, indexing, range, and reversal identities (`th107`–`th126`).
+
+### MBOOLEAN (index 124)
+- **File**: `MizarCCL/MBOOLEAN.lean` (625 lines)
+- **Coverage**: 36/36 theorems (`th1`–`th36`, 0 canceled), 2 definitions (`msBool`, `msUnion`), 2 cluster registrations (`msBool_isNonEmpty`, `msUnion_msEmpty_isEmptyYielding`), 0 schemes.
+- **Summary**: Pointwise power set (`msBool`) and pointwise union (`msUnion`) of many-sorted sets: characterization (`th1`, `th20`), constant-family and Boolean-operation identities (`th2`–`th19`, `th21`–`th31`), union bounds and disjointness (`th32`–`th35`), and union closure of finite-yielding chains (`th36`).
+
+### WSIERP_1 (index 125)
+- **File**: `MizarCCL/WSIERP_1.lean` (2,128 lines)
+- **Coverage**: 42/42 theorems (`th1`–`th42`, 0 canceled), 6 redefinitions, 2 cluster registrations, 0 schemes.
+- **Summary**: Elementary number theory culminating in the Chinese Remainder Theorem and Thue's theorem: integer/rational power and coprimality lemmas (`th1`–`th19`), deletion sum/product formulas on finite sequences (`th20`–`th21`, `th40`), rational lowest-terms and integer `n`-th root criteria (`th22`–`th25`), coprime factorization and linear Diophantine equations (`th26`–`th35`), the Chinese Remainder Theorem (`th36`–`th37`), Thue's theorem (`th38`), and floor/LCM identities (`th39`, `th41`–`th42`).
+
+### PZFMISC1 (index 126)
+- **File**: `MizarCCL/PZFMISC1.lean` (940 lines)
+- **Coverage**: 80/80 theorems (`th1`–`th80`, 0 canceled), 3 definitions (`msSingleton`, `msPair`, `is_transformable_to`), 2 cluster registrations, 0 schemes.
+- **Summary**: Pointwise singleton `{A}` and unordered pair `{A, B}` on many-sorted sets, many-sorted lifts of singleton/pair/Boolean/union/Cartesian-product identities (`th1`–`th80`), and the reflexive transformability predicate `is_transformable_to`.
+
+### TREES_9 (Index 127)
+- **Source**: `vendor/mml/trees_9.miz` — *On finite-branching trees and decorated trees*
+- **Translation**: `MizarCCL/TREES_9.lean` (2014 lines)
+- **Coverage**: 52/52 theorems (`th1`–`th52`), 13 definitions (`def1`–`def13`), 14 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of finite-branching trees and decorated trees, ordered successor sequences (`nodeSucc`, `dtreeSucc`), tree-formation decomposition (`roots`, `subtrees`), level finiteness and König-style branch extension (`th43`–`th51`), and stabilization of weakly decreasing sequences in `NAT` (`th52`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MSSUBFAM (Index 128)
+- **Source**: `vendor/mml/mssubfam.miz` — *Certain Facts about Families of Subsets of Many Sorted Sets*
+- **Translation**: `MizarCCL/MSSUBFAM.lean` (1151 lines)
+- **Coverage**: 53/53 theorems (`th1`–`th53`), 1 scheme (`sch_MSFExFunc`), 7 definitions, 23 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of `Intersect` on subset families, `ManySortedFunction` `doms`/`rngs` and choice scheme `MSFExFunc`, finite-yielding many-sorted sets (`th18`–`th30`), `MSSubsetFamily of M`, componentwise `meet SF` (`th31`–`th53`), and closure/bound attributes. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PROB_1 (Index 129)
+- **Source**: `vendor/mml/prob_1.miz` — *$\sigma$-Fields and Probability*
+- **Translation**: `MizarCCL/PROB_1.lean` (921 lines)
+- **Coverage**: 41/41 theorems (`th1`–`th41`), 17 definitions/modes, 10 cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of fields of subsets, countable set sequences (`Union`, `Complement`, `Intersection`), $\sigma$-fields, events, $\sigma$-additive probability measures (with Dirac existence proof via `th1` and `th28`), probability inequalities (`th30`–`th39`), generated $\sigma$-fields `sigma(X)`, halflines, and `Borel_Sets`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PROB_2 (Index 130)
+- **Source**: `vendor/mml/prob_2.miz` — *Probability. Independence of Events and Conditional Probability*
+- **Translation**: `MizarCCL/PROB_2.lean` (1168 lines)
+- **Coverage**: 39/39 theorems (`th1`–`th39`), 6 definitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of event-sequence monotonicity, equivalent non-descending/Union characterization of probability (`th10`), 3-event inclusion-exclusion (`th11`), pairwise and triple independence (`th19`–`th28`), conditional probability `P.|.B` (`condProb_isProbability`), law of total probability (`th31`–`th32`), and Bayes' theorem (`th36`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### LIMFUNC1 (Index 131)
+- **Source**: `vendor/mml/limfunc1.miz` — *The Limit of a Real Function at Infinity. Halflines. Real Sequence Divergent to Infinity*
+- **Translation**: `MizarCCL/LIMFUNC1.lean` (3608 lines)
+- **Coverage**: 115/115 theorems (`th1`–`th115`), 13 definitions, 1 synonym.
+- **Notes**: Complete pure-`TarskiSet` formalization of real halflines, sequences divergent to `±∞`, and limits/divergence of partial real functions at `±∞`, including all ε–M characterizations, algebraic limit laws, monotone divergence on halflines, squeeze theorems, order preservation, and reciprocal laws. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MEASURE1 (Index 132)
+- **Source**: `vendor/mml/measure1.miz` — *The Basic Concepts of Measure Theory*
+- **Translation**: `MizarCCL/MEASURE1.lean` (1328 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 1 scheme (`sch_DomsetFamEx`), 7 definitions/modes/attributes, 1 synonym, 11 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of subset-family De Morgan laws, `Field_Subset` and `SigmaField` closure characterizations, finitely additive `Measure of S`, countable families `N_Sub_set_fam of X`, disjoint-valued `Sep_Sequence of S`, $\sigma$-additive `sigma_Measure of S`, and `measure_zero` sets. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### MEASURE2 (Index 133)
+- **Source**: `vendor/mml/measure2.miz` — *Some Properties of the Measure*
+- **Translation**: `MizarCCL/MEASURE2.lean` (998 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 3 definitions, 2 redefinitions, 3 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of countable measurable families `N_Measure_fam of S`, cumulative-union and disjointified set sequences, countable subadditivity (`th11`), countable unions and meets of null sets (`th14`–`th16`), monotone measurable families, and continuity of $\sigma$-measures from below (`th23`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### RFUNCT_3 (Index 134)
+- **Source**: `vendor/mml/rfunct_3.miz` — *Properties of Partial Functions from a Domain to the Set of Real Numbers*
+- **Translation**: `MizarCCL/RFUNCT_3.lean` (3738 lines)
+- **Coverage**: 84/84 theorems (`th1`–`th84`), 14 definitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of positive/negative parts of reals and partial real functions (`max+`, `max-`), characteristic functions `chi(A, B)`, pointwise sums of finite sequences of partial real functions, convexity on subsets (`th55`–`th62`), decreasing finite rearrangements `FinS(F, X)` with fiberwise equinumerosity (`th63`–`th76`), and finite-domain sums `Sum(F, X)` (`th77`–`th84`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### NAT_2 (Index 135)
+- **Source**: `vendor/mml/nat_2.miz` — *Natural Numbers*
+- **Translation**: `MizarCCL/NAT_2.lean` (755 lines)
+- **Coverage**: 30/30 theorems (`th1`–`th30`), 2 schemes, 1 redefinition, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of natural-number division, remainder, truncated subtraction (`th2`–`th30`), powers of 2, parity via `mod 2` (`th21`–`th23`), trivial/non-trivial naturals (`def1`, `th28`–`th29`), finite recursive existence `NonUniqPiFinRecExD`, and induction from 2 `Indfrom2`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ARROW (Index 136)
+- **Source**: `vendor/mml/arrow.miz` — *Arrow's Impossibility Theorem*
+- **Translation**: `MizarCCL/ARROW.lean` (1116 lines)
+- **Coverage**: 15/15 theorems (`th1`–`th15`), 4 definitions/redefinitions, 4 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of Freek Wiedijk's Mizar encoding of Geanakoplos's proof of Arrow's Impossibility Theorem, covering `LinPreorders A`, `LinOrders A` (connected `Order of A`), extremal-voter construction, dictatorship for weak orders (`th14`), and dictatorship for strict linear orders (`th15`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### PRE_POLY (Index 137)
+- **Source**: `vendor/mml/pre_poly.miz` — *Preliminaries to Polynomials*
+- **Translation**: `MizarCCL/PRE_POLY.lean` (3579 lines)
+- **Coverage**: 75/75 theorems (`th1`–`th75`), 17 definitions + `isBag` mode, 2 schemes, redefinitions and registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of `FlattenSeq`, `SgmX`, `FinSequence-yielding` pointwise concatenation `F ^^ G`, `support` and `finite-support` functions, bags `Bags X` and `EmptyBag X`, lexicographic linear order `BagOrder n`, bag divisibility, `NatMinor f` cardinality via `multnat $$ (support f, addnat[:](f, 1))` (`th63`), `divisors b`, `decomp b`, and the associativity permutation theorem for `decomp` (`th74`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CARD_LAR (Index 138)
+- **Source**: `vendor/mml/card_lar.miz` — *Mahlo and inaccessible cardinals*
+- **Translation**: `MizarCCL/CARD_LAR.lean` (1586 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 11 definitions, 1 redefinition, 6 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of closed, unbounded, club, and stationary sets, `LBound` and `limpoints`, `< cf M`-completeness of the club filter (`th23`), Mahlo and strongly Mahlo cardinals implying inaccessible and strongly inaccessible (`th26`–`th31`), cardinal unions (`th32`–`th33`), and the theorem that `Rank M` is a Tarski class and Grothendieck `Universe` for every strongly inaccessible cardinal `M` (`th34`–`th38`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_LANG (Index 139)
+- **Source**: `vendor/mml/zf_lang.miz` — *A Model of ZF Set Theory Language*
+- **Translation**: `MizarCCL/ZF_LANG.lean` (1898 lines)
+- **Coverage**: 89/89 theorems (`th1`–`th89`), 42 definitions, 2 schemes (`sch_ZFInd`, `sch_ZFCompInd`), 5 registrations, 1 redefinition.
+- **Notes**: Complete pure-`TarskiSet` formalization of the Polish-notation ZF first-order language (`VAR`, `WFF`, atomic/boolean/quantifier constructors, unique readability, structural destructors, immediate constituents, subformula ordering, `Subformulae H`, and structural/complete induction schemes). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_MODEL (Index 140)
+- **Source**: `vendor/mml/zf_model.miz` — *Models and Satisfiability. Defining by Structural Induction and Free Variables in ZF-formulae*
+- **Translation**: `MizarCCL/ZF_MODEL.lean` (1190 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 12 definitions, 4 schemes, 2 redefinitions, 1 registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of structural recursion schemes over `WFF`, free variables `Free H`, valuation spaces `VAL D`, satisfaction sets `St(H, E)`, Tarski satisfaction `D, f |= H` and validity `E |= H`, the ZF axioms, and `isBeingAModelOfZF`. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZFMODEL1 (Index 141)
+- **Source**: `vendor/mml/zfmodel1.miz` — *Properties of ZF Models*
+- **Translation**: `MizarCCL/ZFMODEL1.lean` (1195 lines)
+- **Coverage**: 18/18 theorems (`th1`–`th18`), 4 definitions (`defFunc'`, `defFunc`, `isDefinableIn`, `isParametricallyDefinableIn`).
+- **Notes**: Complete pure-`TarskiSet` formalization of ZF-axiom characterizations in epsilon-transitive sets (extensionality, pairs, unions, infinity, power sets, replacement), the coincidence lemma (`th13`), definable and parametrically definable functions, and necessary/sufficient conditions for `isBeingAModelOfZF` (`th17`–`th18`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_LANG1 (Index 142)
+- **Source**: `vendor/mml/zf_lang1.miz` — *Replacing of Variables in Formulas of ZF Theory*
+- **Translation**: `MizarCCL/ZF_LANG1.lean` (2486 lines)
+- **Coverage**: 187/187 theorems (`th1`–`th187`), 3 definitions (`castCodomain`, `variablesIn`, `substVar`), 1 scheme (`sch_ZFInduction`), 3 redefinitions, 1 registration (`Free_isFinite`).
+- **Notes**: Complete pure-`TarskiSet` formalization of ZF formula destructors and classification (`th1`–`th39`), subformula and `Free H` equations (`th40`–`th70`), valuation updates, propositional tautologies, and first-order quantifier laws (`th71`–`th134`), `variables_in H` (`th135`–`th151`), and variable replacement `H/(x, y)` preserving well-formedness, formula kinds, and destructors (`th152`–`th187`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_REFLE (Index 143)
+- **Source**: `vendor/mml/zf_refle.miz` — *The Reflection Theorem*
+- **Translation**: `MizarCCL/ZF_REFLE.lean` (1118 lines)
+- **Coverage**: 21/21 theorems (`th1`–`th21`), 4 schemes, 4 definitions, 3 redefinitions, 2 registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of Grothendieck universes as ZF models (`th1`–`th6`), ordinal-sequence recursion/induction schemes over universes, `NAT, VAR are_equipotent` (`th17`), the **Reflection Theorem** (`th20`), and `Rank M is being_a_model_of_ZF` for every uncountable strongly inaccessible cardinal `M` (`th21`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### QC_LANG1 (Index 144)
+- **Source**: `vendor/mml/qc_lang1.miz` — *A First Order Language*
+- **Translation**: `MizarCCL/QC_LANG1.lean` (1615 lines)
+- **Coverage**: 31/31 theorems (`th1`–`th31`), 41 definitions (`Def1`–`Def41`), 3 schemes (`sch_QCInd`, `sch_QCInd2`, `sch_QCFuncEx`), registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of the parametrized first-order language over `QC-alphabet A`: variables, predicate symbols, `QC-WFF(A)`, prefix-free unique readability (`th9`–`th13`), structural destructors (`th14`–`th16`), structural induction/recursion schemes, `still_not-bound_in`, and the well-ordering on `QC-symbols(A)` (`th19`–`th31`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### QC_LANG2 (Index 145)
+- **Source**: `vendor/mml/qc_lang2.miz` — *Connectives and Subformulae of the First Order Language*
+- **Translation**: `MizarCCL/QC_LANG2.lean` (1198 lines)
+- **Coverage**: 98/98 theorems (`th1`–`th98`), 22 definitions (`Def1`–`Def22`).
+- **Notes**: Complete pure-`TarskiSet` formalization of derived connectives (`FALSUM`, `=>`, `'or'`, `<=>`, `Ex`, 2- and 3-variable quantifiers), derived-formula destructors, immediate constituents, subformula and proper-subformula partial order, and `Subformulae H` equations. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### QC_LANG3 (Index 146)
+- **Source**: `vendor/mml/qc_lang3.miz` — *Variables in Formulae of the First Order Language*
+- **Translation**: `MizarCCL/QC_LANG3.lean` (849 lines)
+- **Coverage**: 72/72 theorems (`th1`–`th72`), 6 definitions (`Def1`–`Def6`), 7 schemes.
+- **Notes**: Complete pure-`TarskiSet` formalization of structural-recursion uniqueness/evaluation schemes over `QC-WFF(A)`, `variables_in(l, V)`, `still_not-bound_in` and closedness laws (`th1`–`th29`), variable constructors and disjointness (`th30`–`th34`), and `Vars(p, V)`, `Free p`, `Fixed p` equations (`th35`–`th72`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_LANG (Index 147)
+- **Source**: `vendor/mml/cqc_lang.miz` — *A Classical First Order Language*
+- **Translation**: `MizarCCL/CQC_LANG.lean` (828 lines)
+- **Coverage**: 33/33 theorems (`th1`–`th33`), 5 definitions, 9 schemes, registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of classical first-order formulas `CQC-WFF(A)`, substitutions `Subst(l, f)`, `CQC-variable_list`, closure properties (`th4`–`th14`), 9 CQC induction/recursion schemes, substitution `p.x` (`th15`–`th28`), and the `FUNCT_4` addendum (`th29`–`th33`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_THE1 (Index 148)
+- **Source**: `vendor/mml/cqc_the1.miz` — *A First-Order Predicate Calculus. Axiomatics, the Consequence Operation and a Concept of Proof*
+- **Translation**: `MizarCCL/CQC_THE1.lean` (1475 lines)
+- **Coverage**: 68/68 theorems (`th1`–`th68`), 9 definitions, redefinition & registrations.
+- **Notes**: Pure-`TarskiSet` formalization of Hilbert-style first-order predicate calculus: theories, consequence operator `Cn(X)`, finite proof sequences over `CQC-WFF(Al) × {0..9}`, proof completeness (`th36`), compactness (`th37`), tautologies `TAUT(Al)`, entailment `X |- s`, and validity. Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### VALUAT_1 (Index 149)
+- **Source**: `vendor/mml/valuat_1.miz` — *Interpretation and Satisfiability in the First Order Logic*
+- **Translation**: `MizarCCL/VALUAT_1.lean` (1076 lines)
+- **Coverage**: 47/47 theorems (`th1`–`th47`), 8 definitions, redefinitions & registrations.
+- **Notes**: Pure-`TarskiSet` formalization of first-order Tarskian semantics: valuations, `FOR_ALL(x, p)`, interpretations, recursive truth function `Valid(p, J)`, satisfiability `J, v |= p`, coincidence (`th27`), substitution valuation (`th30`–`th31`), and soundness of all CQC axioms and rules (`th32`–`th47`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### ZF_FUND1 (Index 150)
+- **Source**: `vendor/mml/zf_fund1.miz` — *Mostowski's Fundamental Operations - Part I*
+- **Translation**: `MizarCCL/ZF_FUND1.lean` (1702 lines)
+- **Coverage**: 37/37 theorems (`th1`–`th37`), 12 definitions, registrations.
+- **Notes**: Pure-`TarskiSet` formalization of Mostowski's fundamental operations A1–A7, variable coding `decode : ω ≃ VAR`, finite function-space closure (`th2`–`th17`), and the main theorem `Diagram(H, E) ∈ X` for all ZF-formulas `H` (`th18`–`th22`). Zero `sorry`/`admit`/`axiom`; full `lake build` clean.
+
+### CQC_SIM1 (Index 151)
+- **Source**: `vendor/mml/cqc_sim1.miz` — *Similarity of Formulae*
+- **Translation**: `MizarCCL/CQC_SIM1.lean` (1638 lines)
+- **Coverage**: 46/46 theorems (`th1`–`th46`), 14 definitions, 6 schemes, 3 redefinitions & registration.
+- **Notes**: Pure-`TarskiSet` formalization of alpha-equivalence (similarity) of CQC formulas: `NBI(p)`, `index(p)`, quantifier count `QuantNbr(p)`, variable separation `Separate(p, t)` and `SepVar(p)`, structural similarity `are_similar`, recursive separation `SepFunc`, and the characterization `p, q are_similar ↔ SepVar(p) = SepVar(q)` (`th44`–`th46`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### STRUCT_0 (Index 152)
+- **Source**: `vendor/mml/struct_0.miz` — *Preliminaries to Structures*
+- **Translation**: `MizarCCL/STRUCT_0.lean` (724 lines)
+- **Coverage**: 4/4 theorems (`th1`–`th4`), 5 base structures (`OneSorted`, `ZeroStr`, `OneStr`, `ZeroOneStr`, `TwoSorted`), 21 definitions, and all cluster registrations.
+- **Notes**: Root of Mizar's algebraic and topological structure hierarchy in pure `TarskiSet`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### ALGSTR_0 (Index 153)
+- **Source**: `vendor/mml/algstr_0.miz` — *Basic Algebraic Structures*
+- **Translation**: `MizarCCL/ALGSTR_0.lean` (526 lines)
+- **Coverage**: 6 algebraic structures (`AddMagma`, `AddLoopStr`, `MultMagma`, `MultLoopStr`, `MultLoopStr0`, `DoubleLoopStr`), 42 definitions (`Def1`–`Def42`), and all cluster registrations.
+- **Notes**: Core algebraic hierarchy extending `STRUCT_0` with binary operations, inverses (`-x`, `/x`, `x"`), cancelability, complementability, invertibility, and trivial 1-element models. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### PRE_TOPC (Index 154)
+- **Source**: `vendor/mml/pre_topc.miz` — *Topological Spaces and Continuous Functions*
+- **Translation**: `MizarCCL/PRE_TOPC.lean` (905 lines)
+- **Coverage**: 36/36 theorems (`th1`–`th36`), `TopStruct`, 14 definitions (`Def1`–`Def14`), and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` general topology: open/closed sets, subspaces `T|P`, continuity, Kuratowski closure `Cl A`, and separation axioms `T_0`–`T_4`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### ORDERS_2 (Index 155)
+- **Source**: `vendor/mml/orders_2.miz` — *Kuratowski - Zorn Lemma*
+- **Translation**: `MizarCCL/ORDERS_2.lean` (1012 lines)
+- **Coverage**: 56/56 theorems (`th1`–`th56`), `RelStr`, 13 definitions (`Def1`–`Def13`).
+- **Notes**: Pure-`TarskiSet` formalization of posets, chains, cones, initial segments, `f`-chains, linear-order restrictions, and the Kuratowski–Zorn Lemma (`th55`–`th56`). Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### GRAPH_1 (Index 156)
+- **Source**: `vendor/mml/graph_1.miz` — *Graphs*
+- **Translation**: `MizarCCL/GRAPH_1.lean` (924 lines)
+- **Coverage**: 34/34 theorems (`th1`–`th34`), `MultiGraphStruct`, 25 definitions (`Def1`–`Def25`), and scheme `GraphSeparation`.
+- **Notes**: Pure-`TarskiSet` multigraphs: `dom`/`cod`, tolerant graph union, chains/paths/cycles, subgraphs, vertex/edge counts and degrees, and subgraph powerset `bool G`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### CAT_1 (Index 157)
+- **Source**: `vendor/mml/cat_1.miz` — *Introduction to Categories and Functors*
+- **Translation**: `MizarCCL/CAT_1.lean` (1508 lines)
+- **Coverage**: 85/85 active theorems (`th1`–`th90`), `CatStr`, 22 definitions, and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` categories and functors: `1Cat(o,m)`, Hom-sets, monics/epis/invertibles, initial/terminal/isomorphic objects, functors, `Obj(T)`, full/faithful/isomorphic functors, and `hom(T,c,c')`. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### LATTICES (Index 158)
+- **Source**: `vendor/mml/lattices.miz` — *Introduction to Lattice Theory*
+- **Translation**: `MizarCCL/LATTICES.lean` (927 lines)
+- **Coverage**: 25/25 active theorems (`th3`–`th27`), `MeetSemiLattStr`/`JoinSemiLattStr`/`LattStr`, 25 definitions, and all cluster registrations.
+- **Notes**: Pure-`TarskiSet` semilattices, lattices, distributive/modular/bounded/complemented/Boolean lattices, median distributivity criterion, De Morgan laws, and initial/final subsets. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### TOPS_1 (Index 159)
+- **Source**: `vendor/mml/tops_1.miz` — *Subsets of Topological Spaces*
+- **Translation**: `MizarCCL/TOPS_1.lean` (1096 lines)
+- **Coverage**: 71/71 theorems (`th1`–`th71`) and 8 definitions (`Def1`–`Def8`).
+- **Notes**: Pure-`TarskiSet` interior, frontier, dense, boundary, nowhere dense, and condensed subsets in topological spaces. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+### CONNSP_1 (Index 160)
+- **Source**: `vendor/mml/connsp_1.miz` — *Connected Spaces*
+- **Translation**: `MizarCCL/CONNSP_1.lean` (1231 lines)
+- **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`).
+- **Notes**: Pure-`TarskiSet` separated sets, connected spaces and subsets, continuous surjective preservation, joined points, and connected components. Zero `sorry`/`admit`/`axiom`, zero linter warnings; full `lake build` clean.
+
+- **TOPS_2** (index 161, `MizarCCL/TOPS_2.lean`): Families of open and closed subsets, finite meets/unions, restrictions of families to subspaces, continuous maps (characterizations via open/closed sets, closure, interior, composition, restriction, pasting/subspace preservation), inverse maps, and homeomorphisms (symmetry, composition, closure/interior/connectedness preservation). 65/65 theorems, 5 definitions; zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+- **RLVECT_1** (index 162, `MizarCCL/RLVECT_1.lean`): Real linear spaces (`RLSStruct`, `TrivialRLSStruct`, `isRealLinearSpace`), additive loop/group identities, scalar multiplication laws, and finite sums (`Sum`) including scalar linearity, negation, concatenation additivity, permutation invariance for injective sequences, and 0/1/2/3-element sum evaluations. 83/83 theorems, 1 structure, 13 definitions; zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+- **RLSUB_1** (index 163, `MizarCCL/RLSUB_1.lean`): Linearly closed subsets, subspaces of real linear spaces (construction from linearly closed subsets, reflexivity/antisymmetry/transitivity, zero and whole subspaces), and cosets (membership, equality, equivalence characterizations, and uniqueness of underlying subspace). 82/82 theorems, 6 definitions; zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### 164. GROUP_1 (`MizarCCL/GROUP_1.lean`)
+Translates MML `group_1.miz` (51 theorems `th1`–`th51`, 13 definitions). Formalizes multiplicative groups on `ALGSTR_0.MultMagma`: group-like, unital, associative, and commutative predicates (`isGroupLike`, `isUnital`, `isAssociative`, `isCommutative`, `isGroup`), identity `oneG`, inverse `invG`, unary inverse operator `inverseOp`, natural and integer powers (`power`, `pow`), periodic elements (`isPeriodic`), and element order (`isBeingOfOrder`, `ord`). Proves all 51 theorems including uniqueness of identity and inverses, cancellation and solvability, `SETWISEO`/`FINSEQOP` unity and inverse-operator characterizations, integer exponent laws, divisibility of exponents by `ord h`, periodicity of finite groups (via pigeonhole on `CARD_1`), and commutative-group identities. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### 165. VECTSP_1 (`MizarCCL/VECTSP_1.lean`)
+Translates MML `vectsp_1.miz` (37 theorems `th1`–`th37`, 1 structure `VectSpStr`, 19 definitions). Formalizes `G_Real` and `F_Real`, `AddGroup`/`AbGroup`, distributivity and unitality predicates on `ALGSTR_0.DoubleLoopStr`/`MultLoopStr`, `isField`, field division `divF`, the vector space structure `VectSpStr` over a `STRUCT_0.OneSorted` with scalar multiplication `smul` and negation operator `comp`, vector-space axioms (`isVectSp`), `isFanoian`, and `isAdditive`. Proves all 37 theorems covering field and ring arithmetic, vector-space scalar laws, additive-group identities, `AbGroup` as a commutative `GROUP_1` group, and positive powers of zero. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### 166. ALGSTR_1 (`MizarCCL/ALGSTR_1.lean`)
+Translates MML `algstr_1.miz` (17 theorems `th1`–`th17`, 12 definitions). Formalizes additive loops (`isLeftZeroed`, `isAddLeftInvertible`, `isAddRightInvertible`, `isLoopLike`, `isLoop`), multiplicative loops and groups (`isInvertible`, `isMultLoop`, `isMultGroup`, `divM`), and multiplicative loops/groups with zero (`multEX_0`, `isAlmostInvertible`, `isMultLoop0Like`, `isMultLoop0`, `isMultGroup0`, `divM0`), proving all 17 characterization and inverse theorems. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### 167. COMPTS_1 (`MizarCCL/COMPTS_1.lean`)
+Translates MML `compts_1.miz` (23 theorems `th1`–`th23`, 5 definitions). Formalizes compact spaces (`isCompact`), compact subsets (`isCompactSubset`), discrete spaces (`oneTopSp`), and regularity/normality redefinitions (`def2`, `def3`). Proves all 23 theorems: subspace compactness, finite intersection property characterizations, Hausdorff separation of points from compact sets, closedness of compact sets in Hausdorff spaces, compactness of closed subsets, finite unions, and Hausdorff intersections, regularity and normality of compact Hausdorff spaces, continuous images and the compact-to-Hausdorff homeomorphism theorem, compactness of finite spaces, and pasting lemmas on compact subspaces. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+- **`RLSUB_2`** (index 168, `MizarCCL/RLSUB_2.lean`): Operations on subspaces of real linear spaces — sum `W1 + W2`, intersection `W1 / W2`, modular law, direct sums and Zorn-lemma existence of linear complements, unique decomposition `decomp`, and the bounded modular subspace lattice `SubspaceLattice V` (65/65 theorems, 11 definitions).
+
+- **`MIDSP_1`** (index 169, `MizarCCL/MIDSP_1.lean`): Midpoint algebras `MidStr`/`MidSp`, cancellation laws, bound-vector congruence `@@` and `##`, free vectors `p~`, atlas `vect(a, b)`, and the abelian vector group `vectgroup(M)` (1 structure, 18 definitions, 56/56 theorems).
+
+- **`FUNCSDOM`** (index 170, `MizarCCL/FUNCSDOM.lean`): Real function spaces `Funcs(A, REAL)` — pointwise operations, 2-dimensional basis construction, `RealVectSpace(A)`, commutative ring `RRing(A)`, and real algebra `AlgebraStr` / `RAlgebra(A)` (1 structure, 11 definitions, 27/27 theorems).
+
+- **`VECTSP_2`** (index 171, `MizarCCL/VECTSP_2.lean`): Integral domains `domRing`, skew-fields `Skew-Field`, division arithmetic, `RightModStr` and `BiModStr`, left/right/bi-module constructions over rings, and `MOD_1` module arithmetic (2 structures, 15 definitions, 37/37 theorems).
+
+- **`FILTER_0`** (index 172, `MizarCCL/FILTER_0.lean`): Filters, principal filters, Zorn-lemma ultrafilters, implicative (Heyting) lattices `p => q`, deduction theorem, Stone separation, filter sublattices `latt F`, and filter congruences `equivalence_wrt F` (14 definitions, 74/74 theorems).
+
+### `LATTICE2` (Index 173)
+Translated `vendor/mml/lattice2.miz` into `MizarCCL/LATTICE2.lean` (1255 lines, 7 definitions, 68 theorems `th1`–`th68`, 5 cluster registrations). Covers function restriction/override lemmas, algebraic absorption characterization of lattices, the dual lattice `L.:` and its involution, finite joins `FinJoin` and finite meets `FinMeet` via `SETWISEO.setwiseFold`, unity laws for `0_Lattice`/`1_Lattice`, distributivity over `FinJoin` in `D0_Lattice`, Heyting lattice (`H_Lattice`) characterization, and finite lattice boundedness/Heyting registrations. Full `lake build` green with zero warnings and standard axioms only.
+
+- **`RLVECT_2` (index 174)**: Linear combinations in real linear spaces — `SumSet`, `Carrier`, `ZeroLC`, `SumLC`, algebraic operations on linear combinations, the space `LC_RLSpace(V)` and its subspace `LC_RLSpace(A)`, and FinSequence sums in `VectSpStr` over a ring `R` (20 definitions, 71/71 theorems, 0 warnings).
+
+- **`METRIC_1` (index 175)**: Metric spaces — `MetrStruct`, `dist`, `DiscreteSpace`, `RealSpace`, `Ball`/`cl_Ball`/`Sphere`, pseudo-/semi-/non-symmetric-/ultrametric spaces, `ZeroSpace`, betweenness, and metric segments (1 structure, 32 definitions, 34/34 theorems, 0 warnings).
+
+- **`REAL_LAT` (index 176)**: The lattice of real numbers `Real_Lattice` and the lattice of real-valued functions `RealFunc_Lattice A` as distributive lattices (`D_Lattice`) (6 definitions, 28/28 theorems, 0 warnings).
+
+- **`CAT_2` (index 177)**: Subcategories, full subcategories, product categories `[:C, D:]`, curried bifunctors `S ?- c` / `S -? c'`, bifunctor construction (`th40`–`th41`), projection functors, paired functors `<:T, T':>`, and product functors `[:T, T':]` (12 definitions, 41/41 non-canceled theorems, 0 warnings).
+
+### RLVECT_3 (Basis of Real Linear Space, index 178)
+- Translated `vendor/mml/rlvect_3.miz` into `MizarCCL/RLVECT_3.lean` (1,169 lines; 4 definitions: `isLinearlyIndependent`, `linCarrier`, `Lin`, `isBasis`; 34/34 theorems `th1`–`th34`).
+- Proved linearity of `SumLC` (`th1`–`th4`) via `RLVECT_2.SumLC_eq_fold_superset` and finite induction (`FINSET_1.sch_Finite`), linear independence and span algebra (`th5`–`th23`), basis extension (`th24`) and basis extraction (`th25`) via Zorn's lemma (`ORDERS_1.th67`), and all auxiliary theorems (`th28`–`th34`).
+
+### GROUP_2 (Subgroups and Cosets of Subgroups, index 179)
+- Translated `vendor/mml/group_2.miz` into `MizarCCL/GROUP_2.lean` (1,990 lines; 17 definitions; 156/156 theorems `th1`–`th156`).
+- Covers subset products and inverses, subgroup existence and lattice meet `H1 /\ H2`, left/right cosets and their equipotence, coset families `LeftCosets`/`RightCosets`, finite disjoint union cardinality (`th156`), and Lagrange's theorem (`th147`: `card G = card H * Index H`; `th148`: `card H divides card G`; `th149`: index multiplicativity).
+### VECTSP_4 (index 180): Subspaces and Cosets of Subspaces in Vector Spaces
+`MizarCCL/VECTSP_4.lean` (1,178 lines) translates `vendor/mml/vectsp_4.miz` with 8 definitions (`isRing`, `isLinearlyClosed`, `isSubspace`, `mkSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`) and all 82/82 theorems (`th1`–`th82`), establishing the theory of linearly closed subsets, subspaces (including `ZeroSubspace` and `OmegaSubspace`), and cosets of subspaces in vector spaces over fields.
+### VECTSP_5 (index 181): Operations on Subspaces in Vector Space
+`MizarCCL/VECTSP_5.lean` (1,618 lines) translates `vendor/mml/vectsp_5.miz` with 10 definitions (`sumCarrier`, `subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`, `SubspaceLattice`), 1 registration (`Subspaces_nonempty`), Zorn's-lemma existence of linear complements over a field (`exists_linear_compl`), and all 62/62 theorems (`th1`–`th62`), establishing subspace sum/meet algebra, the modular law, direct sums, linear complements, unique decompositions, and the bounded modular (and complemented over fields) subspace lattice.
+### NORMSP_0 (index 182): Preliminaries to Normed Spaces
+`MizarCCL/NORMSP_0.lean` (227 lines) translates `vendor/mml/normsp_0.miz` with 2 structures (`NStr`, `NZeroStr`), 4 definitions (`norm`, `normFun`, `isDiscerning`, `isReflexive`), and all registrations and redefinition compatibilities for pointwise norms of partial functions and sequences.
+### NORMSP_1 (index 183): Real Normed Space
+`MizarCCL/NORMSP_1.lean` (1,012 lines) translates `vendor/mml/normsp_1.miz` with 1 structure (`NORMSTR`), 9 definitions (`isRealNormSpaceLike`, `isRealNormSpace`, `isSequenceOf`, `seqAdd`, `seqSub`, `seqSubPt`, `seqSmul`, `isConvergent`, `lim`), `exists_RealNormSpace`, and all 28/28 theorems (`th1`–`th28`) on real normed spaces, sequences, convergence, and limit algebra.
+
+
+### VFUNCT_1 (index 184)
+`MizarCCL/VFUNCT_1.lean` (1,363 lines) formalizes algebra of vector-valued partial functions into real linear and normed spaces: pointwise addition `fAdd`, subtraction `fSub`, scalar-function multiplication `fMul`, scalar multiplication `fSmul`, negation `fNeg`, and boundedness on subsets `isBoundedOn` (6 definitions, 4 totality registrations, and all 57 theorems `th1`–`th57`, covering zero-preimages, algebraic and norm identities, domain restrictions, totality, boundedness, and constancy).
+
+
+### VECTSP_6 (index 185)
+`MizarCCL/VECTSP_6.lean` (1,532 lines) formalizes linear combinations in vector spaces over arbitrary fields `GF`: `isLinearCombination`, finite support `Carrier`, `ZeroLC`, `isLinearCombinationOf`, FinSequence scaling `lcApply`, finite-support sum `SumLC` (characterized via one-to-one enumerations using `RLVECT_2.Sum_eq_setwiseFold` and `SETWOP_2`), and pointwise operations `lcAdd`, `lcSmul`, `lcNeg`, `lcSub` (11 definitions and all 49 theorems `th1`–`th49`).
+
+
+### VECTSP_7 (index 186)
+`MizarCCL/VECTSP_7.lean` (835 lines) formalizes linear independence, linear spans `Lin(A)`, and bases of vector spaces over arbitrary fields `GF` (3 definitions, 2 registrations, and all 20 theorems `th1`–`th20`, including Zorn's lemma proofs of basis extension `th17`/`th19` and basis extraction `th18`/`th20` via `ORDERS_1.th67`).
+
+
+### GROUP_3 (index 187)
+`MizarCCL/GROUP_3.lean` (2,055 lines) formalizes the classes of conjugation and normal subgroups in arbitrary groups: the set of strict subgroups `Subgroups G`, element/subset/subgroup conjugation (`a |^ b`, `A |^ g`, `A |^ B`, `H |^ a`), conjugacy equivalence relations and conjugacy classes for elements, subsets, and subgroups, normal subgroups (including the index-2 normality theorem `th128`), and normalizers with orbit-stabilizer index formulas (`th130`, `th135`, `th136`) (15 definitions, 3 registrations, and all 139 theorems `th1`–`th139`).
+
+
+### GROUP_4 (index 188)
+`MizarCCL/GROUP_4.lean` (1971 lines) formalizes the lattice of subgroups of a group: finite sequence products `Product F`, pointwise integer-power sequences `F |^ I`, generated subgroups `gr A` (with explicit word characterization `th28`), maximal subgroups and the Frattini subgroup `Phi(G)` (including the Zorn's-lemma characterization `Phi(G) = {a ∈ G : a is non-generating}` `th41`/`th42`), subgroup products `H1 * H2` and joins `H1 "\/" H2`, and the bounded subgroup lattice `lattice G` with `Bottom = (1).G` and `Top = (Omega).G` (2 schemes, 12 definitions, 1 registration, and all 73 theorems `th1`–`th73`).
+
+### `GR_CY_1` (index 189): Cyclic Groups
+
+We formalized Mizar `GR_CY_1` in `MizarCCL/GR_CY_1.lean` (1,028 lines: 6 definitions, 6 registrations, and all 23 theorems `th1`–`th23`). Building on `GROUP_4`, `FINSOP_1`, `INT_1`, `INT_2`, `NAT_D`, and `CARD_1`, we define integer-sequence sums `SumInt`, the additive group of integers `INTGroup`, modular addition `addintN` and finite cyclic groups `INTGroupN`, and the cyclic predicate `isCyclic`. Key results include the power-product identity (`th4`), the generator characterization `b ∈ gr {a} ↔ ∃ j : Integer, b = a |^ j` (`th5`), Lagrange-type order divisibility `ord a | card G` and `a |^ card G = 1_G` (`th6`–`th10`), the subgroup classification for prime-order groups (`th12`), the heredity of cyclicity to subgroups (`th20`), cyclicity of prime-order groups (`th21`), and cyclicity of `ℤ/nℤ` (`th22`) and `ℤ` (`th23`).
+
+### `REALSET2` (index 190): Properties of Fields
+
+We formalized Mizar `REALSET2` in `MizarCCL/REALSET2.lean` (904 lines: 6 definitions, 8 cluster registrations, and all 26 theorems `th1`–`th26`). We construct the two-element field `dL_Z_2` (`ℤ/2ℤ`) from explicit four-point overrides `add_2` and `mult_2`, formalize the `Field-like` attribute (`isFieldLike`) characterizing fields via multiplicative `DnT` operations whose restriction to `NonZero L` is an `AbGroup`, prove the bidirectional cluster equivalence with `VECTSP_1.isField`, and establish the multiplicative inverse operator `revf` on `NonZero F` together with its uniqueness, involution, closure, and cancellation laws (`th1`–`th26`).
+
+### `CONNSP_2` (index 191): Locally Connected Spaces
+
+We formalized Mizar `CONNSP_2` in `MizarCCL/CONNSP_2.lean` (761 lines: 7 definitions and all 29 theorems `th1`–`th29`). Building on `PRE_TOPC`, `TOPS_1`, `TOPS_2`, and `CONNSP_1`, we define point and set neighborhoods (`isNeighborhoodOfPoint`, `isNeighborhoodOfSet`), local connectedness at a point, globally, and on subsets (`Def3`–`Def6`), and quasi-components (`qComponentOf`). Key results include the open-component characterization of local connectedness (`th18`), extension of connected open subsets of subspaces (`th19`), separation of disjoint closed connected sets by disjoint open connected sets in locally connected normal spaces (`th20`–`th21`), closedness of quasi-components (`th25`), inclusion `Component_of x ⊆ qComponent_of x` (`th26`), and the neighborhood characterization of closure (`th27`).
+
+### `METRIC_3` (index 192): Cartesian Products of Metric Spaces
+
+We formalized Mizar `METRIC_3` in `MizarCCL/METRIC_3.lean` (1723 lines: 3 schemes, 23 definitions, 9 `MetrSpace` registrations, and all 30 theorems `th1`–`th30`). We establish the 2-, 3-, and 4-tuple Cartesian lambda schemes (`sch_LambdaMCART`, `sch_LambdaMCART1`, `sch_LambdaMCART2`), construct the L1 product metric spaces on 2-, 3-, and 4-fold products (`MetrSpaceCart2`, `MetrSpaceCart3`, `MetrSpaceCart4`, `th1`–`th9`) and Euclidean L2 product metric spaces on 2- and 3-fold products (`MetrSpaceCart2S`, `MetrSpaceCart3S`, `th10`–`th18`) via full proofs of the 2D Minkowski inequality (`th12`) and the 3D Cauchy–Schwarz inequality (`th16`–`th17`), and instantiate the concrete taxicab and Euclidean spaces on `ℝ²` and `ℝ³` (`RealSpaceCart2`, `EuklSpace2`, `RealSpaceCart3`, `EuklSpace3`, `th19`–`th30`).
+
+### `OPPCAT_1` (index 193): Opposite Categories and Contravariant Functors
+
+We formalized Mizar `OPPCAT_1` in `MizarCCL/OPPCAT_1.lean` (1124 lines: 13 definitions, 1 registration, and all 70 active theorems `th2`–`th13`, `th15`–`th72`). We construct the opposite category `C opp` using domain-swapped composition `FUNCT_4.swapDom`, register it as a category, prove the standard categorical dualities (`monic`/`epi`, `invertible`, `initial`/`terminal`), define contravariant functors and the functor-reversing operators `/*S`, `*'S`, `S*'`, `id* C`, and `*id C`, and verify all functoriality and object-map laws.
+
+### `FILTER_1` (index 194): Quotient Lattices and Filters
+
+We formalized Mizar `FILTER_1` in `MizarCCL/FILTER_1.lean` (2308 lines: 6 schemes, 9 definitions, 3 registrations, and all 61 theorems `th1`–`th61`). We develop quotient unary and binary operations `u // R` and `b // R` on equivalence classes, construct quotient implicative and Boolean lattices `I // FI`, establish Cartesian product lattices `[:L1, L2:]` and lattice order isomorphisms via `LattRel L`, prove all Boolean and implicative equivalence identities (`th50`–`th60`), and prove the Boolean lattice direct decomposition theorem `B ≅ [:B // <.a.), latt <.a.):]` (`th61`).
+
+### `NAT_LAT` (index 195): The Lattice of Natural Numbers and Its Sublattice
+
+We formalized Mizar `NAT_LAT` in `MizarCCL/NAT_LAT.lean` (549 lines: 13 definitions, 5 registrations, and all 16 theorems `th1`–`th16`). We construct the divisibility lattice `Nat_Lattice` on `ℕ` with join `lcm` and meet `gcd` (lower-bounded by `0_NN = 1`), define the positive-integer sublattice `NatPlus_Lattice` on `NATPLUS = {n ∈ ℕ : 0 < n}`, formalize the general `SubLattice` mode via `REALSET1.restrictBinOp`, and prove `NatPlus_Lattice is SubLattice of Nat_Lattice` (`th16`).
+
+### `GROUP_5` (index 196): Commutator and Center of a Group
+
+We formalized Mizar `GROUP_5` in `MizarCCL/GROUP_5.lean` (1725 lines: all 10 definitions and all 82 theorems `th1`–`th82`). Key results include entrywise sequence conjugation (`th14`–`th15`), binary and triple commutator identities culminating in the Hall–Witt identity (`th46`), normality and join-bilinearity of commutator subgroups `[.N1, N2.]` (`th68`–`th71`), the derived subgroup `G'` and its inclusion in every index-2 subgroup (`th76`), and the center `center G` with its conjugacy-class characterization (`th77`–`th82`).
+
+### `CAT_3` (index 197): Products and Coproducts in Categories
+
+We formalized Mizar `CAT_3` in `MizarCCL/CAT_3.lean` (1838 lines: 2 schemes, all 18 definitions, and all 86 theorems `th1`–`th86`). We develop indexed families of morphisms (`doms`, `cods`, opposite families, and family compositions `F * f`, `f * F`, `F "*" G`), retractions and coretractions (composition closure, monic/epi/invertible characterizations, functor preservation, and `C opp` duality), terminal and initial unique morphisms `term` and `init`, indexed and binary categorical products (`th41`–`th61`), and indexed and binary coproducts (`th62`–`th86`) established via duality with `OPPCAT_1.oppCat` (`th71`, `th78`).
+
+### `NATTRA_1` (index 198): Natural Transformations and Discrete Categories
+
+We formalized Mizar `NATTRA_1` in `MizarCCL/NATTRA_1.lean` (1666 lines: 18 active definitions, 2 registrations, and all 47 active theorems `th1`, `th2`, `th4`–`th48`). We establish product-function and binary-operation restriction theorems (`th1`–`th2`), subcategory restriction and construction criteria (`th4`–`th10`), transformations, natural transformations, vertical composition, and natural equivalences with inverses (`th18`–`th31`), construct the full functor category `Functors(A, B)` on `NatTrans(A, B)` (`th32`–`th36`), and develop discrete categories and the identity subcategory `IdCat(C)` including `IdCat([:A, B:]) = [:IdCat(A), IdCat(B):]` (`th37`–`th48`).
+
+### `MATRIX_1` (index 199): Matrices — Abelian Group of Matrices
+
+We formalized Mizar `MATRIX_1` in `MizarCCL/MATRIX_1.lean` (1332 lines: 2 schemes, 16 definitions, 6 registrations, and all 47 theorems `th1`–`th47`). We define tabular finite sequences, `Matrix of D` and `Matrix of m, n, D`, matrix `width`, `Indices`, entry access `entry`, and prove the matrix lambda and existence schemes (`sch_MatrixLambda`, `sch_MatrixEx`). We construct matrix transpose, rows `Line` and columns `Col`, square matrix addition, negation, zero, identity, and diagonal matrices, prove that `n-G_Matrix_over F` forms an Abelian group (`G_Matrix_over_isAbGroup`), and establish `Values M = Union (rngs M)` as a finite set satisfying `card (Values M) ⊆ len M * width M` (`th46`).
+
+### `PCOMPS_1` (index 200): Paracompact and Metrizable Spaces
+
+We formalized Mizar `PCOMPS_1` in `MizarCCL/PCOMPS_1.lean` (842 lines: 1 scheme, 8 definitions, 5 registrations, and all 36 theorems `th1`–`th36`). We define locally finite subset families and the closure family `clf FX`, prove that `clf` preserves local finiteness (`th18`) and commutes with arbitrary unions of locally finite families (`th20`–`th21`), establish that compact spaces are paracompact (`th22`) and that Hausdorff paracompact spaces are regular (`th24`) and normal (`th25`), and construct the metric-induced topology `TopSpaceMetr PM` (`th33`–`th34`) together with `isMetricOf`, `SpaceMetr`, and metrizable spaces (`th35`–`th36`).
+
+### `MIDSP_2` (index 201): Atlas of Midpoint Algebra
+
+We formalized Mizar `MIDSP_2` in `MizarCCL/MIDSP_2.lean` (817 lines: 15 definitions, 8 registrations, and all 33 active theorems `th1`–`th23`, `th25`–`th34`; `th24` canceled). We define `Double`, `Half`, `midpoint_operator` (uniquely 2-divisible) Abelian groups, group atlases `isAtlasOf`, and associating atlases, establish that `vectgroup(M)` is a `midpoint_operator` Abelian group with associating atlas `vectFn M` (`th21`–`th23`), construct the induced midpoint space `MidSpOf` from any atlas (`th25`–`th26`), prove the representation theorem characterizing midpoint spaces by associating atlases (`th27`), and develop the `AtlasStr`/`ATLAS` interface (`th28`–`th34`).
+
+### `ALI2` (index 202): Fix Point Theorem for Compact Spaces
+
+We formalized Mizar `ALI2` in `MizarCCL/ALI2.lean` (676 lines: 1 definition, 1 mode, 1 registration, and Theorem 1). We define contractions `isContraction M f` on non-empty metric spaces, register their existence via constant functions with Lipschitz constant `1/2`, and prove the Banach Fixed Point Theorem for compact metric spaces (`th1`): any contraction on a non-empty metric space `M` whose induced metric topology `TopSpaceMetr M` is compact has a unique fixed point, established via a centered nested family of closed sublevel sets of `x ↦ dist(x, f(x))`, `COMPTS_1.th4`, Bernoulli's inequality, and the Archimedean property (`SEQ_4.th3`).
+
+### `BHSP_1` (index 203): Real Unitary Space. Preliminary Concepts
+
+We formalized Mizar `BHSP_1` in `MizarCCL/BHSP_1.lean` (1223 lines: 1 structure `UNITSTR`, 7 definitions, 2 registrations, and all 63 theorems `th1`–`th63`). We define real unitary spaces extending `RLVECT_1.RLSStruct` with a symmetric positive-definite bilinear scalar product `inner X x y`, prove inner-product algebra and the Cauchy–Schwarz inequality (`th19`), develop orthogonality and the Pythagorean theorems (`th20`–`th25`), construct the induced norm `norm` and metric `dist` satisfying the triangle and reverse triangle inequalities (`th26`–`th43`), and establish all 20 vector-sequence algebraic identities (`th44`–`th63`).
+
+### `BHSP_2` (index 204): Introduction to Banach and Hilbert Spaces - Part II
+
+We formalized Mizar `BHSP_2` in `MizarCCL/BHSP_2.lean` (987 lines: all 7 definitions, 1 lemma `lm1`, and all 56 theorems `th1`–`th56`). We define sequence convergence and limits in real unitary spaces, prove uniqueness and linearity of limits (`th1`–`th19`), construct the real-valued norm and distance sequences `normSeq` and `distSeq` and establish continuity of the norm and metric under sequence operations (`th20`–`th39`), and develop open balls, closed balls, and spheres including translation invariance and `Ball(x, r) ∪ Sphere(x, r) = cl_Ball(x, r)` (`th40`–`th56`).
+
+### `ENS_1` (index 205): Category Ens
+
+We formalized Mizar `ENS_1` in `MizarCCL/ENS_1.lean` (1677 lines: all 26 active definitions, 5 registrations, and all 65 active theorems `th1`–`th20`, `th22`–`th66`; `def12` and `th21` canceled). We define `Funcs(V)`, `Maps(V)`, `Maps(A, B)`, identity mappings, and mapping composition (`th1`–`th20`), construct the category `Ens(V)` of sets and mappings for any non-empty set `V` (`th22`–`th40`), characterize its initial objects (empty set), terminal objects (singletons), monomorphisms (injective maps), epimorphisms (surjective maps), and full subcategories, and develop the covariant, contravariant, and bifunctorial hom-functors `hom?-(V, a)`, `hom-?(V, a)`, and `hom??(V, C)` together with their object actions and currying identities (`th41`–`th66`).
+
+### `BORSUK_1` (index 206): Retracts and Decompositions
+
+We formalized Mizar `BORSUK_1` in `MizarCCL/BORSUK_1.lean` (1875 lines: all 18 definitions, 11 registrations, and all 43 theorems `th1`–`th43`). We establish the neighborhood characterization of continuity and preimages of neighborhoods (`th1`–`th4`), construct the product topological space `[:X, Y:]`, `Base-Appr A`, and projection image functions `Pr1`/`Pr2`, and prove the Tube Lemma (`th5`–`th25`). We then construct quotient spaces `space D`, canonical projections `Proj D`, trivial extensions `TrivExt D`, upper semicontinuous decompositions into compacta (`DECOMPOSITION`), and the closed subspace embedding of `space D` into `space (TrivExt D)` (`th26`–`th39`), culminating in the unit interval `I[01]` and Borsuk's quotient retract and strong deformation retract theorems (`th40`–`th43`).
+
+We formalized Mizar `TBSP_1` in `MizarCCL/TBSP_1.lean` (1356 lines: all 8 definitions, 9 registrations, and all 26 theorems `th1`–`th26`). We establish real-power estimates for `0 < L < 1` via Bernoulli's inequality (`th1`–`th3`), define totally bounded metric spaces, sequences, convergence, limits, Cauchy sequences, and completeness (`th4`–`th6`), and prove the Banach Fixed Point Theorem (`th7`) as well as that compactness of `TopSpaceMetr T` implies completeness (`th8`) and total boundedness (`th9`). We then develop bounded metric spaces and subsets (`th10`–`th19`), including that total boundedness implies boundedness, and formalize the diameter of bounded subsets (`th20`–`th25`) and boundedness of the range of any Cauchy sequence (`th26`).
+
+
+We formalized Mizar `GRCAT_1` in `MizarCCL/GRCAT_1.lean` (1160 lines: 1 structure `GroupMorphismStr`, 30 definitions, 13 registrations, and all 31 active theorems). We establish universe closure for tuples and `Trivial-addLoopStr` (`th1`–`th3`, `th6`), full subcategories `cat(O)`, zero maps, additive composition, group morphisms, and associative composition (`th7`, `th9`–`th22`). We then construct the set-encoded `GroupObjects(UN)`, `Morphs(V)`, `dom(V)`, `cod(V)`, `comp(V)`, prove that `GroupCat(UN)` is a category (`th24`–`th36`), construct the full subcategories `AbGroupCat(UN)` (`th37`) and `MidOpGroupCat(UN)`, and prove the trailing bijection-inverse theorem (`th_waybel29_1`).
+
+
+We formalized Mizar `GROUP_6` in `MizarCCL/GROUP_6.lean` (1922 lines: all 11 definitions, 5 registrations, and all 81 theorems `th1`–`th81`). We establish subgroup-relative coset and intersection compatibility, derived-subgroup containment, normality of `B ∩ N` in `B`, and trivial-group cardinality (`th1`–`th12`). We construct the quotient group `G ./. N` via coset multiplication `CosOp N`, prove the group registration, subgroup and normal-subgroup inheritance (`th28`–`th29`), and the abelianization criterion `G ./. N` commutative iff `G' ≤ N` (`th30`). We then formalize group homomorphisms, trivial and natural homomorphisms, kernels `Ker g` and images `Image g`, injectivity/surjectivity/bijectivity characterizations (`th31`–`th65`), and group isomorphisms culminating in the First (`th78`–`th79`), Third (`th80`), and Second (`th81`) Isomorphism Theorems.
+
+
+
+We formalized Mizar `MATRIX_2` in `MizarCCL/MATRIX_2.lean` (1013 lines: all 14 definitions, registrations, and all 26 theorems `th1`–`th26`). We establish entries and addition of constant `n × m` matrices `(n, m) --> a`, dimensions, indices, and entries of 2×2 matrices `(a, b)][(c, d)` and 1×1 matrices `<*<*a*>*>` (`th1`–`th6`), together with row, column, and transpose laws including `(M@)@ = M`, `Line(M, i) = Col(M@, i)`, and `Line(M@, j) = Col(M, j)` (`th7`–`th16`). We define upper and lower triangular matrices (showing diagonal matrices are both), column/row deletion `DelCol`, `DelLine`, and `Deleting`, permutational sets and `Permutations n` (`th17`–`th19`), the symmetric group `Group_of_Perm n` with identity `idseq n` (`th20`–`th24`), transpositions, even permutations (`th25`), signed elements `-(x, p)`, `FinOmega`, and finiteness of `Permutations n` (`th26`).
+
+
+
+We formalized Mizar `MONOID_0` in `MizarCCL/MONOID_0.lean` (1251 lines: all definitions, registrations, and all 44 active theorems). We define `constituted-Functions` and `constituted-FinSeqs` structures, binary-operation and `MultMagma` invertibility, cancelability, idempotence, and unique decomposability (`th1`–`th4`, `th6`–`th7`, `th10`, `th13`–`th14`), and prove that an associative magma is invertible iff it is unital and has an inverse operation (`th15`). We formalize monoids, well-unital `MonoidalExtension` uniqueness (`th16`–`th20`), and `SubStr` / `MonoidalSubStr` restriction and algebraic inheritance (`th21`, `th23`–`th37`), followed by the concrete monoids `<REAL,+>`, `<NAT,+>`, `<REAL,*>`, `<NAT,*>`, the free monoid `D*+^`, partial and total function monoids `GPFuncs X` and `GFuncs X`, and the permutation group `GPerms X` (`th39`–`th40`, `th43`, `th50`, `th52`, `th54`, `th60`, `th63`, `th69`–`th71`, `th74`–`th75`, `th77`–`th78`).
+
+
+
+We formalized Mizar `RUSUB_1` in `MizarCCL/RUSUB_1.lean` (490 lines: all 5 definitions, subspace registration, and all 43 active theorems). We define subspaces of real unitary spaces by lifting `RLSUB_1.isSubspace` with the restricted inner product `W.scalar = restrictBinOp V.scalar W.carrier`, prove that every subspace of a real unitary space is itself a real unitary space inheriting all vector-space and inner-product operations (`th2`–`th3`, `th6`–`th7`, `th9`–`th11`, `th14`–`th18`), establish reflexivity, antisymmetry, transitivity, extensionality, and carrier characterization of subspaces (`th19`–`th22`, `th24`–`th25`), construct the zero and full subspaces `(0).V` and `(Omega).V` (`th29`–`th31`), and prove the complete coset theory for `v + W` (`th36`–`th37`, `th39`–`th41`, `th43`–`th46`, `th48`–`th50`, `th52`–`th53`, `th55`, `th57`, `th59`–`th63`, `th72`).
+
+
+We formalized Mizar `RUSUB_2` in `MizarCCL/RUSUB_2.lean` (734 lines: all 8 definitions, `SubspaceLattice`, and all 63 theorems `th1`–`th63`). Lifting the linear-subspace operations of `RLSUB_2` via inner-product restriction, we define subspace sum `W1 + W2` and intersection `W1 /\ W2` and prove their algebraic laws including idempotence, commutativity, associativity, absorption, modularity (`th29`), and the union-of-subspaces criterion (`th32`). We formalize `Subspaces(V)`, direct sums `V is_the_direct_sum_of W1, W2`, linear complements `Linear_Compl of W` (with existence), coset intersection characterizations (`th42`–`th43`), and unique direct-sum decompositions `v |-- (W1, W2)` (`th45`–`th53`). Finally, we prove that `LattStr (# Subspaces(V), SubJoin(V), SubMeet(V) #)` is a bounded (`01_Lattice`), modular, complemented lattice (`th54`–`th59`), together with meet monotonicity and coset corollaries (`th60`–`th63`).
+
+
+We formalized Mizar `RLVECT_4` in `MizarCCL/RLVECT_4.lean` (1491 lines: scheme `LambdaSep3` and all 39 theorems `th1`–`th39`). We establish vector subtraction cancellation, scalar negation, and coset monotonicity/equality (`th1`–`th5`), prove the function-construction scheme `sch_LambdaSep3` and existence of linear combinations with prescribed coefficients on 1-, 2-, and 3-element sets (`th37`–`th39`), derive the 3-element `Sum(L)` formula and linear-independence criterion (`th6`–`th7`), and characterize spans `Lin{...}` and affine cosets `v + Lin{...}` for 1-, 2-, and 3-element sets (`th8`–`th16`). We prove invariance of linear independence of pairs and triples under elementary operations and dependence of proportional pairs/triples (`th17`–`th32`), 1D and 2D span equality (`th33`–`th34`, proving `Lin{w1, w2} = Lin{v1, v2}`, independence of `{w1, w2}`, and `w1 ≠ w2` via the 2×2 determinant), and linear-dependence characterizations for pairs and triples (`th35`–`th36`).
+
+
+We formalized Mizar `RUSUB_3` in `MizarCCL/RUSUB_3.lean` (722 lines: both definitions `Lin` and `isBasis`, and all 45 theorems `th1`–`th45`). Lifting `RLVECT_3.Lin` via inner-product restriction, we establish span characterization, monotonicity, union and intersection laws, basis extension, and basis extraction (`th1`–`th15`). We prove that finite sums and linear combinations restrict and extend faithfully between a subspace `W` and its ambient space `V` (`th16`–`th20`), transfer linear independence between `W` and `V` (`th22`–`th23`), extend any basis of `W` to a basis of `V` (`th24`), establish non-redundancy `v ∉ Lin(A \ {v})` and maximality of bases (`th25`–`th26`), and prove `Lin_V(A) = Lin_W(A)` (`th27`–`th28`). Finally, we lift the 1-, 2-, and 3-element span, coset, and span-equality theorems (`th29`–`th39`) together with zero-subspace, meet/join, and coset corollaries (`th40`–`th45`).
+
+
+We formalized Mizar `RLVECT_5` in `MizarCCL/RLVECT_5.lean` (1537 lines: all 3 definitions `isFiniteDimensional`, `dim`, `nSubspacesOf`, and all 41 theorems `th1`–`th41`). We establish permutation and superset-enumeration invariance of linear-combination sums (`th1`–`th6`), faithful restriction and extension of linear combinations between subspaces and ambient spaces (`th7`–`th13`), transfer of linear independence, basis extension, non-redundancy, maximality, and span invariance (`th14`–`th20`). We prove the Steinitz exchange lemma (`th21`) and finite Steinitz exchange theorem (`th22`), deduce that every basis of a finite-dimensional space is finite and all bases share the same cardinality (`th23`–`th25`), and define `dim V` with monotonicity, full-subspace equality `dim W = dim V ↔ W = V`, and 0-/1-dimensional characterizations (`th26`–`th32`). Finally, we prove Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th35`), the intersection dimension bound (`th36`), direct-sum additivity (`th37`), and the family `n Subspaces_of V` (`th38`–`th41`).
+
+
+
+We formalized Mizar `RUSUB_4` in `MizarCCL/RUSUB_4.lean` (778 lines: all 9 definitions `isFiniteDimensional`, `dim`, `nSubspacesOf`, `isAffine`, `UpRLS`, `Up`, `isSubspaceLike`, `setAddVec`, `setAdd` with commutativity, and all 36 theorems `th1`–`th36`). Lifting `RLVECT_5` to real unitary spaces via `RUSUB_2` and `RUSUB_3`, we establish the Steinitz exchange lemma and theorem (`th1`–`th2`), finiteness and equal cardinality of bases in finite-dimensional real unitary spaces (`th3`–`th7`), dimension monotonicity, 0-/1-/2-dimensional characterizations (`th8`–`th14`), Grassmann's formula (`th15`), the intersection dimension bound (`th16`), direct-sum additivity (`th17`), and the family `n Subspaces_of V` (`th18`–`th21`). We then formalize `Affine` subsets, `Up(W)`, and `Subspace-like` subsets, proving that an affine subset containing `0.V` is subspace-like and coincides with the carrier of `Lin(A)` (`th22`–`th29`), and define subset translation `v + M` and Minkowski sum `M + N`, establishing `v + W = v + Up(W)`, `{v} + M = v + M`, and closure of `Affine` subsets under translation, intersection, and Minkowski addition (`th30`–`th36`).
+
+
+
+We formalized Mizar `T_0TOPSP` in `MizarCCL/T_0TOPSP.lean` (704 lines: all 8 definitions, registrations, and all 13 theorems `th1`–`th13`). We establish the saturation preimage identity `f"(f.:A) = A` (`th1`), define homeomorphism and open maps, construct the indiscernibility equivalence relation `Indiscernibility(T)`, its partition `Indiscernible(T)`, the quotient space `T_0-reflex(T) = space Indiscernible(T)`, and the continuous open canonical map `T_0-canonical_map(T)` (`th2`–`th8`). We prove the `T_0` separation compatibility `def7`, show that `T_0-reflex(T)` is a `T_0-TopSpace` (`th9`), prove homeomorphism lifting from `T_0`-reflexes under fiberwise equipotence (`th10`), and establish the universal factorization property of `T_0-reflex(T)` for continuous maps into `T_0`-spaces (`th11`–`th13`).
+
+We formalized Mizar `CANTOR_1` in `MizarCCL/CANTOR_1.lean` (467 lines: all 7 definitions, registrations, and all 18 theorems `th1`–`th18`). We define the union closure `UniCl`, finite-intersection closure `FinMeetCl`, topological bases and prebases, and the Cantor set `theCantorSet` (infinite product of `{0, 1}` with the product prebasis topology), establishing the closure and generation characterizations of bases and prebases (`th1`–`th18`).
+
+We formalized Mizar `TSEP_1` in `MizarCCL/TSEP_1.lean` (2,040 lines: all 7 definitions, registrations, and all 93 theorems `th1`–`th93`). We establish subspace lattice operations (`subspaceUnion`, `subspaceMeet`, distributivity, closed/open subspaces, `th1`–`th33`), separation and weak separation of subsets including closed-closed-open and open-open-closed decompositions (`th34`–`th62`), and lift all separation and weak-separation characterizations to topological subspaces (`th63`–`th93`).
+
+We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 definitions, 3 registrations, and all 44 theorems `th1`–`th44`). We prove closure-interior identities (`th1`–`th13`) and properties of condensed, closed-condensed, and open-condensed subsets (`th14`–`th29`), construct the complemented bounded lattice `DomainsLattice T` (`th30`), the Boolean lattices `ClosedDomainsLattice T` (`th31`–`th34`) and `OpenDomainsLattice T` (`th35`–`th38`), and prove both are sublattices of `DomainsLattice T` (`th39`–`th44`).
+
 **LATTICE3** (`MizarCCL/LATTICE3.lean`, 1,639 lines) formalizes complete lattices and their poset counterparts: all 22 definitions (`Def1`–`Def22`, including `BoolePoset`, `LattPOSet`, `latt`, `Sup`, `Inf`, and infinite join/meet distributivity), registrations, both schemes (`SingleFraenkel` and `FuncFraenkel`), and all 55 theorems (`th1`–`th55`), including completeness and infinite distributivity of `BooleLatt X`, join-distributivity of complete implicative lattices, and the monadic supremum-map construction of complete lattices.
