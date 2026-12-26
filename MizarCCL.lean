@@ -320,6 +320,7 @@ public import MizarCCL.COHSP_1
 public import MizarCCL.PUA2MSS1
 public import MizarCCL.ALTCAT_2
 public import MizarCCL.CLOSURE1
+public import MizarCCL.MSUALG_6
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
