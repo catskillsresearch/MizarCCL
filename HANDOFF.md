@@ -2173,3 +2173,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/ALTCAT_1.lean`
 - Coverage: All 4 schemes (`sch_MSSLambda2`, `sch_MSSLambda2D`, `sch_MSSLambda3`, `sch_MSSLambda3D`), structures `AltGraph` and `AltCatStr`, all 21 definitions (`def1` hom-set `homSet`, `def2` `isTransitive`, `def3` `brace1`, `def4` `brace2`, `def5` `isAssociativeComp`, `def6` `isWithRightUnits`, `def7` `isWithLeftUnits`, `def8` `comp`, `def9` `isCompositional`, `def10` `FuncComp`, `def11` `isQuasiFunctional`, `def12` `isSemiFunctional`, `def13` `isPseudoFunctional`, `def14` `EnsCat`, `def15` `isAssociative`, `def16` `isWithUnits`, `def17` `idm`, `def18` `isQuasiDiscrete`, `def19` `isPseudoDiscrete`, `def20` `DiscrCat`, plus mode `isAltCategory`), all numbered theorems (`th1`–`th4`, `th6`–`th8`, `th10`–`th14`, `th16`, `th18`, `th19`, `th23`–`th25`), the unlabeled theorems, lemma `lm1`, and all cluster registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### ORDERS_3 (index 235 of 368)
+- Source: `vendor/mml/orders_3.miz` (A. Grabowski, *On the Category of Posets*)
+- Target: `MizarCCL/ORDERS_3.lean`
+- Coverage: All 2 schemes (`sch_AltCatEx`, `sch_AltCatUniq`), all 8 definitions (`def1` `isDiscrete`, `def2` `isDisconnectedSubset`, `def3` `isDisconnected`, `def4` `isPOSetSetLike`, `def5` `isMonotone`, `def6` `MonFuncs`, `def7` `Carr`, `def9` `POSAltCat`), theorems `th4`, `th5`, `th6`, `th7`, the unlabeled theorems, lemmas `lm1`–`lm3`, and the cluster registrations. Relation structures that occur as set elements are encoded by `encodeRelStr`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

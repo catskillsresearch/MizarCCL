@@ -1747,3 +1747,5 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **233. `CAT_5`** (`MizarCCL/CAT_5.lean`, 3338 lines): Categorial categories and slice categories — triple-like morphisms and the `CatEx`/`CatUniq`/`FunctorEx` schemes, meets of subcategories, images of functors, categorial sets and Categorial categories, `cat a`, full Categorial categories, `Hom o` and `o Hom`, slice and co-slice categories, slice functors and contrafunctors, and all 34 theorems.
 
 - **234. `ALTCAT_1`** (`MizarCCL/ALTCAT_1.lean`, 1376 lines): Alternative categories — many-sorted lambda schemes, `AltGraph` and `AltCatStr`, binary compositions, compositional functions and `FuncComp`, quasi-, semi- and pseudo-functional categories, `EnsCat A`, units and identities `idm o`, discrete categories and `DiscrCat A`, and theorems `th1`–`th25`.
+
+- **235. `ORDERS_3`** (`MizarCCL/ORDERS_3.lean`, 677 lines): On the category of posets — discrete relation structures, disconnected and connected subsets, monotone functions and `MonFuncs`, `Carr`, the `AltCatEx`/`AltCatUniq` schemes, and `POSAltCat P` with transitivity, associativity and units.
