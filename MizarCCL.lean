@@ -262,6 +262,7 @@ public import MizarCCL.MSUALG_2
 public import MizarCCL.MSUALG_3
 public import MizarCCL.WAYBEL_5
 public import MizarCCL.YELLOW_5
+public import MizarCCL.YELLOW_7
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
