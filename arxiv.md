@@ -1771,3 +1771,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/waybel_3.miz` (Grzegorz Bancerek)
 - **Lean module:** `MizarCCL/WAYBEL_3.lean` (1787 lines)
 - **Summary:** Translates the way-below relation `<<`, compact elements, `waybelow`/`wayabove`, the axiom of approximation, continuous lattices, directed powers (`product J`), locally compact topological spaces, all 42 theorems (`th1`–`th42`), and all cluster registrations, including the characterization of `<<` in products of complete lattices (`th33`) and the equivalence between local compactness and continuity of the open-set lattice for regular spaces (`th41`–`th42`).
+
+### `TEX_2` (247/368) — Maximal Discrete Subspaces of Almost Discrete Topological Spaces
+- **Source:** `vendor/mml/tex_2.miz` (Zbigniew Karno)
+- **Lean module:** `MizarCCL/TEX_2.lean` (1794 lines)
+- **Summary:** Translates proper subspaces, singleton subspaces `Sspace(y)`, discrete and maximal discrete subsets/subspaces, choice scheme `sch_ExChoiceFCol`, all 73 theorems (`th1`–`th73`), and all cluster registrations, culminating in the existence of maximal discrete extensions (`th59`–`th61`) and continuous retractions from almost-discrete spaces onto their discrete and maximal discrete subspaces (`th68`–`th73`).

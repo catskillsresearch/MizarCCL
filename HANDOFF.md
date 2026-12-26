@@ -2233,3 +2233,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/WAYBEL_3.lean` (1787 lines)
 - Coverage: All 9 definitions (`isWayBelow`, `isCompact`, `waybelow`, `wayabove`, `isSatisfyingAxiomOfApproximation`, `isContinuous`, `isNonEmptyYielding`, `isReflexiveYielding`, `isLocallyCompact`), all 42 theorems (`th1`–`th42`, 0 canceled), and all cluster registrations (way-below in posets/chains/complete lattices, directed powers `YELLOW_1.product`, and topological spaces `InclPoset T.topology`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TEX_2 (247/368)
+- Source: `vendor/mml/tex_2.miz` (Z. Karno, *Maximal Discrete Subspaces of Almost Discrete Topological Spaces*)
+- File: `MizarCCL/TEX_2.lean` (1794 lines)
+- Coverage: All 6 definitions (`isProperSubSpace`, `Sspace`, `isDiscreteSubset` + closed characterization, `isMaximalDiscreteSubset`, `isMaximalDiscreteSubSpace`), scheme `sch_ExChoiceFCol`, all 73 theorems (`th1`–`th73`, 0 canceled), and all cluster registrations (including extension of discrete subspaces to maximal discrete subspaces in almost-discrete spaces and continuous retractions onto them).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

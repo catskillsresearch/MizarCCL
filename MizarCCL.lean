@@ -247,6 +247,7 @@ public import MizarCCL.TMAP_1
 public import MizarCCL.TEX_1
 public import MizarCCL.WAYBEL_2
 public import MizarCCL.WAYBEL_3
+public import MizarCCL.TEX_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
