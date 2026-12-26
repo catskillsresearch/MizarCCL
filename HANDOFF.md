@@ -2445,3 +2445,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - `EUCLID` (289/368, `MizarCCL/EUCLID.lean`, 1234 lines, 7 defs, 80 theorems): The Euclidean Space — all definitions (`REALn`, `absreal`, `zeroVec` `0*n`, `norm` `|.f.|`, `Pitag_dist`, `Euclid`, `TOP_REAL`, `coord1`/`coord2`, `point2` `|[x,y]|`, `oneVec` `1*n`, `oneREAL`), all theorems (`th4`–`th77`, with `th1`–`th3` and `th35` canceled in MML), and all cluster registrations.
 
 - `TOPMETR2` (290/368, `MizarCCL/TOPMETR2.lean`, 689 lines, 0 defs, 3 theorems): Some Facts about Union of Two Functions and Continuity of Union of Functions — all 3 theorems (`th1` injectivity of `f +* g`, `th2` range of `f +* g`, `th3` gluing two homeomorphisms `I[01] → T|P` and `I[01] → T|Q` meeting at `P ∩ Q = {p}` into a homeomorphism `I[01] → T|(P ∪ Q)`).
+
+### TOPREAL1 — The Topological Space E^2_T. Simple Curves (index 291/368)
+- **File:** `MizarCCL/TOPREAL1.lean` (2,148 lines), imported in `MizarCCL.lean`.
+- **Coverage:** all 13 definitions (`isAnArcOf`, `R2_unit_square`, `LSegSeq`, `L_tilde`, `isSpecial`, `isUnfolded`, `isSNC`, `isBeingSSeq`, `isBeingSPArc`, `north_halfline`, `east_halfline`, `south_halfline`, `west_halfline`), all 38 theorems (`th1`–`th38`), `lm1`–`lm2`, all 3 schemes (`sch_FraenkelAlt`, `sch_TRSubsetEx`, `sch_TRSubsetUniq`), and all cluster registrations (`TOP-REAL n` functional carrier and `T_2`, non-empty `R^2-unit_square`, `being_S-P_arc`, and the four halflines).
+- **Verification:** `lake build` passes with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/TOPREAL1.lean` is empty; `#print axioms` on `th2`, `th9`, `th24`, `th25`, `th38` reports only `[propext, Classical.choice, Quot.sound]`.
