@@ -275,6 +275,7 @@ public import MizarCCL.TOPGRP_1
 public import MizarCCL.RUSUB_5
 public import MizarCCL.CONVEX1
 public import MizarCCL.MSAFREE
+public import MizarCCL.MSUALG_4
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

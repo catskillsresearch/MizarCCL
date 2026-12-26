@@ -1856,3 +1856,6 @@ Formalized `CONVEX1` (Convex Sets and Convex Combinations) in `MizarCCL/CONVEX1.
 
 ### MSAFREE (Index 274/368)
 Formalized `MSAFREE` (Free Many Sorted Algebras) in `MizarCCL/MSAFREE.lean` (1,393 lines): many-sorted restriction `F || C` (`Def1`), disjoint union `coprod(X)` (`Def2`–`Def3`, `th2`), generator sets and freeness (`Def4`–`Def6`, `th3`), the term-tree grammar `DTConMSA(X)` and `FreeSort(X)` (`Def7`–`Def11`, `th4`–`th12`), the free many-sorted algebra `FreeMSA(X)`, free generator set `FreeGen(X)`, `Reverse(X)`, and the universal property and epimorphic representation of every non-empty many-sorted algebra (`Def12`–`Def21`, `th13`–`th19`).
+
+### MSUALG_4 — Congruences and Quotient Many-Sorted Algebras (275/368)
+Translated `vendor/mml/msualg_4.miz` into `MizarCCL/MSUALG_4.lean` (795 lines), covering all 6 theorems (`th1`–`th6`) and all 20 definitions on many-sorted equivalence relations, congruences, quotient algebras `QuotMSAlg`, natural epimorphisms `MSNatHom`, kernel congruences `MSCng`, induced quotient homomorphisms `MSHomQuot`, and the First Isomorphism Theorem (`th4`–`th6`).
