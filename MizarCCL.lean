@@ -315,6 +315,7 @@ public import MizarCCL.AUTALG_1
 public import MizarCCL.CIRCUIT1
 public import MizarCCL.EXTENS_1
 public import MizarCCL.GRAPH_2
+public import MizarCCL.WEIERSTR
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
