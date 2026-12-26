@@ -1743,3 +1743,5 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 
 - **232. `YELLOW_0`** (`MizarCCL/YELLOW_0.lean`, 973 lines): Bounds in posets and relational substructures — `sch_RelStrEx`, lower/upper-bounded and bounded `RelStr`, `ex_sup_of`/`ex_inf_of`, `sup`/`inf`, `Bottom`/`Top`, `SubRelStr`/`full`/`subrelstr`, meet/join/infs/sups-inheriting substructures, and all 70 theorems (`th1`–`th70`).
+
+- **233. `CAT_5`** (`MizarCCL/CAT_5.lean`, 3338 lines): Categorial categories and slice categories — triple-like morphisms and the `CatEx`/`CatUniq`/`FunctorEx` schemes, meets of subcategories, images of functors, categorial sets and Categorial categories, `cat a`, full Categorial categories, `Hom o` and `o Hom`, slice and co-slice categories, slice functors and contrafunctors, and all 34 theorems.

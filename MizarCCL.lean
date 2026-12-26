@@ -257,3 +257,4 @@ Root import of the 1–1 Lean translation. Modules follow
 
 
 
+public import MizarCCL.CAT_5

@@ -2161,3 +2161,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/YELLOW_0.lean`
 - Coverage: Scheme `sch_RelStrEx`, all 19 definitions (`def1`–`def3` reflexive/transitive/antisymmetric redefinitions, `def4` `isLowerBounded`, `def5` `isUpperBounded`, `def6` `isBounded`, `def7` `exSupOf`, `def8` `exInfOf`, `def9` `sup`, `def10` `inf`, `def11` `Bottom`, `def12` `Top`, `def13` `isSubRelStr`, `def14` `isFull`, `def15` `subrelstr`, `def16` `isMeetInheriting`, `def17` `isJoinInheriting`, `def18` `isInfsInheriting`, `def19` `isSupsInheriting`), all 70 numbered theorems (`th1`–`th70`, 0 canceled), and all cluster registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### CAT_5 (index 233 of 368)
+- Source: `vendor/mml/cat_5.miz` (G. Bancerek, *Categorial Categories and Slice Categories*)
+- Target: `MizarCCL/CAT_5.lean`
+- Coverage: All 3 schemes (`sch_CatEx`, `sch_CatUniq`, `sch_FunctorEx`), all 17 definitions (`def1` `withTripleLikeMorphisms`, `def2` meet of subcategories `meetCat`, `def3` `Image`, `def4`–`def5` `isCategorialSet`, `def6` `isCategorial`, `def7` `cat`, `def8` `isFull`, `def9` `HomTo`, `def10` `HomFrom`, `def11` `SliceCat`, `def12` `CoSliceCat`, `def13` `SliceFunctor`, `def14` `SliceContraFunctor`), all 34 theorems (`th1`–`th18`, `th20`–`th21`, `th23`–`th24`, `th27`–`th32`, plus the unlabeled theorems `th8`, `th19`, `th22`, `th25`, `th26`, `th33`, `th34`), lemma `lm1`, and all cluster/redefinition registrations. Categories are encoded as sets by `encodeCat`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
