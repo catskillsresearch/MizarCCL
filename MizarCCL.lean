@@ -304,6 +304,7 @@ public import MizarCCL.GOBOARD6
 public import MizarCCL.MOD_2
 public import MizarCCL.VECTSP_8
 public import MizarCCL.MSUALG_7
+public import MizarCCL.BORSUK_3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
