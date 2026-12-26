@@ -223,6 +223,7 @@ public import MizarCCL.CANTOR_1
 public import MizarCCL.TSEP_1
 public import MizarCCL.TDLAT_1
 public import MizarCCL.LATTICE3
+public import MizarCCL.TDLAT_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
