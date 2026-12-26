@@ -1859,3 +1859,6 @@ Formalized `MSAFREE` (Free Many Sorted Algebras) in `MizarCCL/MSAFREE.lean` (1,3
 
 ### MSUALG_4 — Congruences and Quotient Many-Sorted Algebras (275/368)
 Translated `vendor/mml/msualg_4.miz` into `MizarCCL/MSUALG_4.lean` (795 lines), covering all 6 theorems (`th1`–`th6`) and all 20 definitions on many-sorted equivalence relations, congruences, quotient algebras `QuotMSAlg`, natural epimorphisms `MSNatHom`, kernel congruences `MSCng`, induced quotient homomorphisms `MSHomQuot`, and the First Isomorphism Theorem (`th4`–`th6`).
+
+### `MSAFREE1` (index 276/368)
+Translated `vendor/mml/msafree1.miz` into `MizarCCL/MSAFREE1.lean` (661 lines): `th1`–`th5`, schemes `DTConstrUniq`, `FreeSortUniq`, and `ExtFreeGen`, definitions `Flatten` (Def1), `isDisjointValuedAlg` (Def2), and `SingleAlg` (Def3), `lm1`, and the disjoint-valuedness registrations for `FreeSort` and `FreeMSA`.

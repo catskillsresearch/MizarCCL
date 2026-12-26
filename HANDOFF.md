@@ -2375,3 +2375,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/MSUALG_4.lean` (795 lines), imported in `MizarCCL.lean`.
 - Coverage: All 6 theorems (`th1`–`th6`) and all 20 definitions (`isMSRelation`/Def1, `isMSRelationOf`/Def2, `isEquivalenceRelationMS`/Def3, `isMSCongruence`/Def4, `ClassAt`/Def5, `ClassMS`/Def6, `ClassFamily`/Def7, `ClassSetAt`/Def8, `RHash`/Def9, `QuotCharactAt`/Def10, `QuotCharact`/Def11, `QuotMSAlg`/Def12, `MSNatHomAt`/Def13, `MSNatHom`/Def14, `isEquivalenceRelationMS`/Def15, `isMSCongruence`/Def16, `MSCngAt`/Def17, `MSCng`/Def18, `MSHomQuotAt`/Def19, `MSHomQuot`/Def20) covering many-sorted equivalence relations, congruences, quotient many-sorted algebras, natural epimorphisms, homomorphism kernel congruences, and the First Isomorphism Theorem for many-sorted algebras.
 - Verified: `lake build` passes with zero warnings; `#print axioms` on `th1`–`th6` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+### MSAFREE1 — A Scheme for Extensions of Homomorphisms of Manysorted Algebras (index 276/368)
+- **File:** `MizarCCL/MSAFREE1.lean` (661 lines)
+- **Coverage:** All 5 theorems (`th1`–`th5`, including the unlabeled MSAFREE:5 corollary as `th3`), all 3 schemes (`sch_DTConstrUniq`, `sch_FreeSortUniq`, `sch_ExtFreeGen`), all 3 definitions (`Flatten`/Def1, `isDisjointValuedAlg`/Def2, `SingleAlg`/Def3), `lm1`, and all cluster registrations (`FreeSort`/`FreeMSA` disjoint-valued, `SingleAlg` non-empty disjoint-valued).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `sch_DTConstrUniq`, `th2`–`th5`, `lm1`, `sch_FreeSortUniq`, `sch_ExtFreeGen` shows only `[propext, Classical.choice, Quot.sound]`.
