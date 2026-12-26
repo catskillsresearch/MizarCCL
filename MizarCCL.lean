@@ -305,6 +305,7 @@ public import MizarCCL.MOD_2
 public import MizarCCL.VECTSP_8
 public import MizarCCL.MSUALG_7
 public import MizarCCL.BORSUK_3
+public import MizarCCL.ISOCAT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
