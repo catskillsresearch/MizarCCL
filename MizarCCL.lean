@@ -260,6 +260,7 @@ public import MizarCCL.MSUALG_1
 public import MizarCCL.PRALG_2
 public import MizarCCL.MSUALG_2
 public import MizarCCL.MSUALG_3
+public import MizarCCL.WAYBEL_5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
