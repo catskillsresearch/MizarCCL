@@ -220,6 +220,7 @@ public import MizarCCL.RLVECT_5
 public import MizarCCL.RUSUB_4
 public import MizarCCL.T_0TOPSP
 public import MizarCCL.CANTOR_1
+public import MizarCCL.TSEP_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

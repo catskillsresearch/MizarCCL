@@ -2091,3 +2091,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### CANTOR_1 — The Cantor Set (Index 219)
 - **File**: `MizarCCL/CANTOR_1.lean` (467 lines)
 - **Coverage**: 7 definitions (`def1`–`def7`: `UniCl`, `FinMeetCl`, `isBasis`, `isPrebasis`, `theCantorSet`), 3 registrations (`FinMeetCl_isBasis`, `theCantorSet_isTopSpace`, `theCantorSet_nonempty`), and all 18 theorems (`th1`–`th18`).
+
+### TSEP_1 — On the Weakly Separated Subspaces of Topological Spaces (Index 220)
+- **File**: `MizarCCL/TSEP_1.lean` (2,040 lines)
+- **Coverage**: 7 definitions (`def1`–`def7`: `isOpenSubSpace`, `subspaceUnion`, `missesSubSpace`/`meetsSubSpace`, `subspaceMeet`, `areWeaklySeparated`, `areSeparatedSubSpaces`, `areWeaklySeparatedSubSpaces`), registrations, and all 93 theorems (`th1`–`th93`).
