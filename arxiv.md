@@ -1903,3 +1903,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **TOPMETR2** (290/368): `MizarCCL/TOPMETR2.lean` (689 lines; 0 definitions, 3 theorems) — Union of two functions and gluing two homeomorphisms on `I[01]`.
 
 - **TOPREAL1** (291/368): `MizarCCL/TOPREAL1.lean` (2,148 lines; 13 definitions, 38 theorems, 3 schemes) — The topological space `E^2_T` and simple curves (arcs, `R^2-unit_square`, line-segment homeomorphisms, `LSeg(f, i)`, `L~f`, `being_S-Seq`, `being_S-P_arc`, and cardinal halflines).
+
+- **TOPREAL3** (292/368): `MizarCCL/TOPREAL3.lean` (2,153 lines; 0 definitions, 46 theorems) — Special polygons in `TOP-REAL 2` (Euclidean distance in `Euclid 2`, axis-aligned segment characterizations and midpoints, ball convexity and orthogonal projections, `L~(f|i)` recursion, `being_S-Seq` prefix preservation and 3-point constructions, and L-shaped intersections).
