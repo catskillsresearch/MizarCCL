@@ -288,6 +288,7 @@ public import MizarCCL.LATTICE5
 public import MizarCCL.YELLOW11
 public import MizarCCL.YELLOW13
 public import MizarCCL.RLTOPSP1
+public import MizarCCL.RSSPACE
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
