@@ -2356,3 +2356,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### TOPGRP_1 — The Definition and Basic Properties of Topological Groups (index 271/368)
 - **File:** `MizarCCL/TOPGRP_1.lean` (1920 lines)
 - **Coverage:** All 60 non-canceled theorems (`th1`–`th7`, `th9`–`th61`; `Th8` canceled in MML), `lm1`–`lm2`, `TopGrStr`, all 8 definitions (`leftMult`/Def1, `rightMult`/Def2, `isHomeomorphismBetween`/Def3, `isHomeomorphismOf`/Def4, `HomeoGroup`/Def5 with `HomeoGroup_isGroup`, `isHomogeneous`/Def6, `isUnContinuous`/Def7, `isBinContinuous`/Def8), and modes `isTopGroup` and `isTopologicalGroup`, including local basis generation from dense subsets (`th59`) and regularity of topological groups (`th60`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces (index 272/368)
+- **File:** `MizarCCL/RUSUB_5.lean` (1213 lines)
+- **Coverage:** All 54 theorems (`th1`–`th54`) and all 6 definitions (`isParallelTo`/Def1, `setSub`/Def2, `OrtCompSub`/Def3, `OrtCompSet`/Def4, `FamilyOpenSet`/Def5, `TopUnitSpace`/Def6), covering affine parallelism and uniqueness of parallel subspaces (`th1`–`th20`), orthogonal complements, Pythagorean theorem, and parallelogram law (`th21`–`th32`), and the open-ball topology `TopUnitSpace V` with openness/closedness of balls, closed balls, and spheres (`th33`–`th54`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.

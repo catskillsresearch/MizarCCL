@@ -1847,3 +1847,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### TOPGRP_1 — The Definition and Basic Properties of Topological Groups (index 271/368)
 - `MizarCCL/TOPGRP_1.lean` (1920 lines): formalizes group subset translations (`leftMult`, `rightMult`), homeomorphism characterizations, `HomeoGroup T` (`HomeoGroup_isGroup`), homogeneous spaces (`isHomogeneous`, `th35`–`th36`), `TopGrStr`, `isUnContinuous`, `isBinContinuous`, `isTopGroup`, `isTopologicalGroup`, `lm1`–`lm2`, and all 60 non-canceled theorems (`th1`–`th7`, `th9`–`th61`), including regularity of topological groups (`th60`).
+
+### RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces (index 272/368)
+- `MizarCCL/RUSUB_5.lean` (1213 lines): formalizes affine parallelism (`isParallelTo`), Minkowski difference (`setSub`), orthogonal complements (`OrtCompSub`, `OrtCompSet`), the Pythagorean theorem (`th30`), parallelogram law (`th31`), `FamilyOpenSet`, `TopUnitSpace`, and all 54 theorems (`th1`–`th54`).

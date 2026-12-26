@@ -272,6 +272,7 @@ public import MizarCCL.WAYBEL_9
 public import MizarCCL.WAYBEL11
 public import MizarCCL.YELLOW_9
 public import MizarCCL.TOPGRP_1
+public import MizarCCL.RUSUB_5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
