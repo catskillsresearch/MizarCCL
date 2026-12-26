@@ -1737,3 +1737,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 
 - **230. `DTCONSTR`** (`MizarCCL/DTCONSTR.lean`, 1491 lines): Decorated tree constructors and structural induction — `TS(G)`, `DTConstrInd`/`DTConstrIndDef`/`DTConstrUniqDef` schemes, `PeanoNat` with `PN-to-NAT`/`NAT-to-PN` bijection (`th11`–`th12`), `TerminalString`, `PreTraversal`, `PostTraversal`, their languages, and all 18 theorems (`th1`–`th18`).
+
+
+- **231. `PRALG_1`** (`MizarCCL/PRALG_1.lean`, 1485 lines): Product of families of universal algebras — binary product `[:U1, U2:]` and `Inv(A, B)` (`th1`–`th7`), `TrivialOp`/`TrivialOps`/`Trivial_Algebra` (`th8`–`th10`), `Univ_Alg-yielding`/`1-sorted-yielding`/`equal-signature` families, `Carrier`, `ComSign`, `ManySortedOperation`/`equal-arity` (`th11`), `F..f`, `ComAr`, `EmptySeq`, `[[: O :]]`, `ProdOp`, `ProdOpSeq`, and `ProdUnivAlg A`.

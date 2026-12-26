@@ -2149,3 +2149,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/DTCONSTR.lean`
 - Coverage: All 16 definitions (`def1` `TS`, `def2` `PeanoNat`, `def3` `isWithTerminals`, `def4` `isWithNonTerminals`, `def5` `isWithUsefulNonTerminals`, `def6` `isWithSubtrees`, `def7` `plusOne`, `def8` `PNtoNAT`, `def9` `PNsucc`, `def10` `NATtoPN`, `def11` `TerminalString`, `def12` `PreTraversal`, `def13` `PostTraversal`, `def14` `TerminalLanguage`, `def15` `PreTraversalLanguage`, `def16` `PostTraversalLanguage`), all 5 schemes (`sch_DTConstrStrEx`, `sch_DTConstrStrUniq`, `sch_DTConstrInd`, `sch_DTConstrIndDef`, `sch_DTConstrUniqDef`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### PRALG_1 (index 231 of 368)
+- Source: `vendor/mml/pralg_1.miz` (B. Madras, *Product of Family of Universal Algebras*)
+- Target: `MizarCCL/PRALG_1.lean`
+- Coverage: All 24 definitions (`def1`–`def2` `pr1`/`pr2` on `FinSequence of [:A, B:]`, `def3` `prodOp2` `[[:f1, f2:]]`, `def4` `Opers2`, `def5` `prodUAStr` `[:U1, U2:]`, `def6` `Inv`, `def7` `TrivialOp`, `def8` `TrivialOps`, `def9` `Trivial_Algebra`, `def10` `isUnivAlgYielding`, `def11` `isOneSortedYielding`, `def12` `isEqualSignature`, `def13` `Carrier`, `def14` `ComSign`, `def15` `isManySortedOperation`, `def16` `isEqualArity`, `def17`–`def18` `applyFamily` `F..f`, `def19` `ComAr`, `def20` `EmptySeq`, `def21` `prodOpFamily` `[[: O :]]`, `def22` `ProdOp`, `def23` `ProdOpSeq`, `def24` `ProdUnivAlg`), all 11 numbered theorems (`th1`–`th11`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
