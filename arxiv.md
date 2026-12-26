@@ -1801,3 +1801,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/heine.miz`
 - **Lean module:** `MizarCCL/HEINE.lean` (567 lines)
 - **Summary:** Translates the distance formula in subspaces of RealSpace, the lower bound `n ≤ seq.n` for increasing natural-valued real sequences, the sequence `k to_power seq` and divergence of `2 to_power seq` to +∞, and the Heine-Borel theorem that every closed interval space `Closed-Interval-TSpace(a,b)` is compact, proved from the supremum of the finitely coverable initial segments.
+
+### `TREAL_1` (253/368) — The Brouwer Fixed Point Theorem for Intervals
+- **Source:** `vendor/mml/treal_1.miz` (Toshihiko Watanabe)
+- **Lean module:** `MizarCCL/TREAL_1.lean` (1779 lines)
+- **Summary:** Translates closed-interval subspaces of `R^1` (closedness, union, and meet), interval endpoints `(#)(a,b)` and `(a,b)(#)`, the affine maps `L[01](t1,t2)` and `P[01](a,b,t1,t2)` establishing homeomorphisms between `I[01]` and `Closed-Interval-TSpace(a,b)`, connectedness of `I[01]` and every `Closed-Interval-TSpace(a,b)`, and the Brouwer fixed point theorem for `I[01]`, `Closed-Interval-TSpace(a,b)`, and subspaces of `R^1` (`th1`–`th24`, `lm1`–`lm2`).

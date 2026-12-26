@@ -253,6 +253,7 @@ public import MizarCCL.TSP_1
 public import MizarCCL.YELLOW_8
 public import MizarCCL.TOPMETR
 public import MizarCCL.HEINE
+public import MizarCCL.TREAL_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

@@ -2269,3 +2269,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/HEINE.lean` (567 lines)
 - Coverage: Def1 (`powerSeq`, `k to_power seq`), all 4 theorems (`th1`–`th4`, 0 canceled): distance in subspaces of RealSpace, `n ≤ seq.n` for increasing natural-valued sequences, divergence of `2 to_power seq` to +∞, and compactness of `Closed-Interval-TSpace(a,b)`.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TREAL_1 (253/368)
+- Source: `vendor/mml/treal_1.miz` (T. Watanabe, *The Brouwer Fixed Point Theorem for Intervals*)
+- File: `MizarCCL/TREAL_1.lean` (1779 lines)
+- Coverage: All 4 definitions (`leftEnd`/`Def1` `(#)(a,b)`, `rightEnd`/`Def2` `(a,b)(#)`, `L01`/`Def3` `L[01](t1,t2)`, `P01`/`Def4` `P[01](a,b,t1,t2)`), `lm1`–`lm2`, and all 24 theorems (`th1`–`th24`, 0 canceled): closed intervals as closed subspaces of `R^1`, union/meet of overlapping interval subspaces, affine homeomorphisms between `I[01]` and `Closed-Interval-TSpace(a,b)`, connectedness of `I[01]` and `Closed-Interval-TSpace(a,b)`, and the Brouwer Fixed Point Theorem for `I[01]`, `Closed-Interval-TSpace(a,b)`, and subspaces of `R^1`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
