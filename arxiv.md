@@ -1871,3 +1871,6 @@ Translated `vendor/mml/msualg_5.miz` into `MizarCCL/MSUALG_5.lean` (1248 lines):
 
 ### `CLOSURE2` (index 279/368)
 Translated `vendor/mml/closure2.miz` into `MizarCCL/CLOSURE2.lean` (1163 lines): `th1`–`th42`, many-sorted powerset `Bool M`, `|.S.|` and `|:S:|`, subset-family and set-operator attributes, `ClosureStr`, and the mutual inverse correspondence between many-sorted closure operators and closure systems (`ClOpToClSys` and `ClSysToClOp`, `th41`–`th42`).
+
+### `LATTICE4` (index 280/368)
+Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines): `th1`–`th43`, lattice homomorphisms and bijective isomorphism characterization (`isHomomorphism`, `def2`), preservation of implication/top/bottom/complement, `ClosedSubset`, `FinJoinId`/`FinMeetId` with distributive join-over-meet (`th25`), Boolean lattice subfields `isField`/`fieldBy`, `SetImp`, `compMap`, De Morgan laws for finite joins and meets (`th39`, `th41`), and the `field_by` characterization `th43`.

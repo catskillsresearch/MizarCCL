@@ -280,6 +280,7 @@ public import MizarCCL.MSAFREE1
 public import MizarCCL.MSAFREE2
 public import MizarCCL.MSUALG_5
 public import MizarCCL.CLOSURE2
+public import MizarCCL.LATTICE4
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
