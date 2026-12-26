@@ -2023,3 +2023,11 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Well-unital `MultLoopStr` / monoid theory, uniqueness of well-unital `MonoidalExtension` (`th20`), `SubStr` and `MonoidalSubStr` inheritance of unitality, commutativity, associativity, idempotence, cancelability, and unique decomposability (`th21`, `th23`–`th37`).
   - Concrete monoids `<REAL,+>`, `<NAT,+>`, `<REAL,*>`, `<NAT,*>`, the free monoid `D*+^`, partial/total function monoids `GPFuncs X` / `GFuncs X`, and the permutation group `GPerms X` (`th39`–`th78`).
 
+
+
+### RUSUB_1 — Subspaces and Cosets of Subspaces in Real Unitary Space (Index 212)
+- **File**: `MizarCCL/RUSUB_1.lean` (490 lines)
+- **Coverage**: 5 definitions (`isSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`), `mkSubspace` constructor + `isSubspace_isRealUnitarySpace` registration, and all 43 active theorems (`th2`–`th3`, `th6`–`th7`, `th9`–`th11`, `th14`–`th22`, `th24`–`th25`, `th29`–`th31`, `th36`–`th37`, `th39`–`th41`, `th43`–`th46`, `th48`–`th50`, `th52`–`th53`, `th55`, `th57`, `th59`–`th63`, `th72`).
+- **Highlights**:
+  - Subspace definition lifting `RLSUB_1.isSubspace` with inner-product restriction `W.scalar = restrictBinOp V.scalar W.carrier`, proving every subspace of a real unitary space is a real unitary space and inherits inner product, addition, scalar multiplication, negation, subtraction, and zero (`th2`–`th18`).
+  - Subspace lattice preorder (reflexivity, antisymmetry, transitivity, extensionality, carrier characterization `th19`–`th25`), zero and full subspaces `(0).V` and `(Omega).V` (`th29`–`th31`), and coset algebra `v + W` including coset equality, disjointness, closure, and translation invariance (`th36`–`th72`).
