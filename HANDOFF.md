@@ -2069,3 +2069,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Dimension `dim V` monotonicity, equality criterion `dim W = dim V ↔ W = V`, zero-space characterization `dim V = 0 ↔ V = (0).V`, and 1-dimensional characterization (`th28`–`th32`).
   - Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th35`), intersection lower bound (`th36`), direct-sum additivity (`th37`), and `n Subspaces_of V` (`th38`–`th41`).
 
+
+
+### RUSUB_4 — Dimension of Real Unitary Space (Index 217)
+- **File**: `MizarCCL/RUSUB_4.lean` (778 lines)
+- **Coverage**: 9 definitions (`isFiniteDimensional`, `dim`, `nSubspacesOf`, `isAffine`, `UpRLS`, `Up`, `isSubspaceLike`, `setAddVec`, `setAdd` with commutativity `setAdd_comm`) and all 36 theorems (`th1`–`th36`).
+- **Highlights**:
+  - Finite-dimensional real unitary spaces lifted from `RLVECT_5`: Steinitz exchange lemma and theorem (`th1`–`th2`), finiteness of bases and linearly independent subsets, equal cardinality of all bases, and finite-dimensionality of `(0).V` and all subspaces (`th3`–`th7`).
+  - Dimension `dim V` monotonicity, `card A = dim(Lin A)`, equality criterion `dim V = dim W ↔ (Omega).V = (Omega).W`, 0-/1-/2-dimensional characterizations (`th8`–`th14`), Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th15`), intersection lower bound (`th16`), direct-sum additivity (`th17`), and `n Subspaces_of V` (`th18`–`th21`).
+  - Affine subsets (`isAffine`), `Up(W)`, `Subspace-like` subsets, affine characterization of subspaces through `0.V` (`th22`–`th29`), and subset translation `v + M` / Minkowski sum `M + N` with affine preservation (`th30`–`th36`).
+
