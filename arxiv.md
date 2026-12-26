@@ -1850,3 +1850,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces (index 272/368)
 - `MizarCCL/RUSUB_5.lean` (1213 lines): formalizes affine parallelism (`isParallelTo`), Minkowski difference (`setSub`), orthogonal complements (`OrtCompSub`, `OrtCompSet`), the Pythagorean theorem (`th30`), parallelogram law (`th31`), `FamilyOpenSet`, `TopUnitSpace`, and all 54 theorems (`th1`–`th54`).
+
+### CONVEX1 (Index 273/368)
+Formalized `CONVEX1` (Convex Sets and Convex Combinations) in `MizarCCL/CONVEX1.lean` (1,726 lines): subset scalar multiplication (`Def1`), convex sets (`Def2`), closure under scaling, Minkowski sums/differences, affine translations, arbitrary intersections, and closed/open half-spaces in real unitary spaces (`th1`–`th20`, `lm1`–`lm10`); convex linear combinations and 1-, 2-, and 3-element carrier formulas (`Def3`, `lm11`–`lm15`, `th21`–`th29`); and the convex hull `conv(M)` (`Def4`–`Def5`, `th30`–`th41`, `isConvex_inter`).

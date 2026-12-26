@@ -2360,3 +2360,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces (index 272/368)
 - **File:** `MizarCCL/RUSUB_5.lean` (1213 lines)
 - **Coverage:** All 54 theorems (`th1`–`th54`) and all 6 definitions (`isParallelTo`/Def1, `setSub`/Def2, `OrtCompSub`/Def3, `OrtCompSet`/Def4, `FamilyOpenSet`/Def5, `TopUnitSpace`/Def6), covering affine parallelism and uniqueness of parallel subspaces (`th1`–`th20`), orthogonal complements, Pythagorean theorem, and parallelogram law (`th21`–`th32`), and the open-ball topology `TopUnitSpace V` with openness/closedness of balls, closed balls, and spheres (`th33`–`th54`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### CONVEX1 (Index 273/368)
+- **File:** `MizarCCL/CONVEX1.lean` (1,726 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 41 theorems (`th1`–`th41`), all 15 lemmas (`lm1`–`lm15`), all 5 definitions (`setSmul`/Def1, `isConvex`/Def2, `isConvexLC`/Def3, `ConvexFamily`/Def4, `conv`/Def5), and the addendum intersection cluster (`isConvex_inter`).
+- **Verification:** `lake build` green with zero warnings; `#print axioms` on `th13`, `th17`, `th26`, `th30`, `th41` clean (`[propext, Classical.choice, Quot.sound]`); no `sorry`, `admit`, or `axiom`.
