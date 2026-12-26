@@ -1791,3 +1791,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/yellow_8.miz` (Andrzej Trybulec)
 - **Lean module:** `MizarCCL/YELLOW_8.lean` (898 lines)
 - **Summary:** Translates local bases (`x-quasi_basis`, `Basis of x`), Baire spaces and their characterization by countable unions of nowhere dense sets, irreducible closed sets, dense points, sober spaces (Hausdorff → sober → `T_0`), the cofinite topology `CofinTop X` with its closed-set characterization and the `T_1` non-sober example for infinite `X`, and the closed-neighbourhood characterization of regular spaces used for local compactness, covering all 6 definitions and all 28 theorems (`th1`–`th28`).
+
+### `TOPMETR` (251/368) — Metric Spaces as Topological Spaces, Fundamental Concepts
+- **Source:** `vendor/mml/topmetr.miz` (Agata Darmochwał and Yatsuka Nakamura)
+- **Lean module:** `MizarCCL/TOPMETR.lean` (928 lines)
+- **Summary:** Translates metric subspaces and restrictions `M|A`, closed-interval metric and topological spaces, ball families, compactness of metric spaces via finite ball-family subcovers, the real line `R^1` and `Closed-Interval-TSpace(a,b)` with `Closed-Interval-TSpace(0,1) = I[01]`, continuity of affine maps of `R^1`, subspace relations between restricted topologies and nested closed intervals, and the real-membered attribute, covering all definitions and all 24 theorems (`th1`–`th24`).

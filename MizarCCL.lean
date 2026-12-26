@@ -251,6 +251,7 @@ public import MizarCCL.TEX_2
 public import MizarCCL.TEX_4
 public import MizarCCL.TSP_1
 public import MizarCCL.YELLOW_8
+public import MizarCCL.TOPMETR
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

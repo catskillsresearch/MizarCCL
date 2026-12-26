@@ -2257,3 +2257,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/YELLOW_8.lean` (898 lines)
 - Coverage: All 6 definitions (`isQuasiBasisAt` + mode `isBasisAt`, `isBaire`, `isIrreducible`, `isDensePointOf`, `isSober`, `CofinTop`), all 28 theorems (`th1`–`th28`, 0 canceled), and registrations (Basis of x existence, irreducible subset existence/triviality in Hausdorff spaces, Hausdorff → sober, sober existence, sober → `T_0`, `CofinTop` TopSpace-like/`T_1`/non-sober for infinite carriers, `T_1` non-sober existence).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TOPMETR (251/368)
+- Source: `vendor/mml/topmetr.miz` (A. Darmochwał, Y. Nakamura, *Metric Spaces as Topological Spaces — Fundamental Concepts*)
+- File: `MizarCCL/TOPMETR.lean` (928 lines)
+- Coverage: All definitions (`metrSub`/Def1 metric SubSpace, `metrRestrict`/Def2 `M|A`, `ClosedIntervalMSpace`/Def3, `isBallFamily`/Def4, `isCompactMetr`/Def5, `R1`, `ClosedIntervalTSpace`, `isRealMemberedStruct`/Def8), all 24 theorems (`th1`–`th24`, 0 canceled), `lm1`, and registrations (metric subspace existence, `R^1`/`I[01]`/`RealSpace` real-membered, `I[01]` subspace of `R^1`, subspaces of real-membered spaces).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
