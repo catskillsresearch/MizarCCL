@@ -2079,3 +2079,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Dimension `dim V` monotonicity, `card A = dim(Lin A)`, equality criterion `dim V = dim W ↔ (Omega).V = (Omega).W`, 0-/1-/2-dimensional characterizations (`th8`–`th14`), Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th15`), intersection lower bound (`th16`), direct-sum additivity (`th17`), and `n Subspaces_of V` (`th18`–`th21`).
   - Affine subsets (`isAffine`), `Up(W)`, `Subspace-like` subsets, affine characterization of subspaces through `0.V` (`th22`–`th29`), and subset translation `v + M` / Minkowski sum `M + N` with affine preservation (`th30`–`th36`).
 
+
+
+### T_0TOPSP — T_0 Topological Spaces (Index 218)
+- **File**: `MizarCCL/T_0TOPSP.lean` (704 lines)
+- **Coverage**: 8 definitions (`areHomeomorphic`, `isOpenMap`, `Indiscernibility`, `Indiscernible`, `T0Reflex`, `T0CanonicalMap`, `def7` compatibility for `T_0`, `isT0TopSpace`), registrations, and all 13 theorems (`th1`–`th13`).
+- **Highlights**:
+  - Saturation identity `f"(f.:A) = A` (`th1`), indiscernibility equivalence relation and partition `Indiscernible(T)`, quotient `T_0-reflex(T) = space Indiscernible(T)`, and canonical projection `T_0-canonical_map(T)` (`th2`–`th8`, including openness of the canonical map `th8`).
+  - `T_0`-space characterization (`def7`), proof that `T_0-reflex(T)` is a `T_0-TopSpace` (`th9`), homeomorphism lifting from `T_0`-reflexes via fiberwise equipotence (`th10`), and the universal factorization property of `T_0-reflex(T)` for continuous maps into `T_0`-spaces (`th11`–`th13`).
+
