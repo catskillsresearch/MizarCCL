@@ -293,6 +293,7 @@ public import MizarCCL.EUCLID
 public import MizarCCL.TOPMETR2
 public import MizarCCL.TOPREAL1
 public import MizarCCL.TOPREAL3
+public import MizarCCL.TOPREAL2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
