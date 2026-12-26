@@ -1868,3 +1868,6 @@ Translated `vendor/mml/msafree2.miz` into `MizarCCL/MSAFREE2.lean` (878 lines): 
 
 ### `MSUALG_5` (index 278/368)
 Translated `vendor/mml/msualg_5.miz` into `MizarCCL/MSUALG_5.lean` (1248 lines): `th1`–`th21`, single- and many-sorted equivalence closure and equivalence-relation lattices `EqRelLatt` and `EqRelLattMS`, congruence join/meet closure (`th12`–`th16`), and the bounded congruence sublattice `CongrLatt A` with `Bottom = id A.Sorts` and `Top = [|A.Sorts, A.Sorts|]`.
+
+### `CLOSURE2` (index 279/368)
+Translated `vendor/mml/closure2.miz` into `MizarCCL/CLOSURE2.lean` (1163 lines): `th1`–`th42`, many-sorted powerset `Bool M`, `|.S.|` and `|:S:|`, subset-family and set-operator attributes, `ClosureStr`, and the mutual inverse correspondence between many-sorted closure operators and closure systems (`ClOpToClSys` and `ClSysToClOp`, `th41`–`th42`).

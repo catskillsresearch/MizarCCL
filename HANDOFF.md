@@ -2390,3 +2390,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File:** `MizarCCL/MSUALG_5.lean` (1248 lines)
 - **Coverage:** All 21 theorems (`th1`–`th21`, including unlabeled theorems `th3`, `th7`, `th19`, `th20`, `th21`), all 6 definitions (`EqCl`/Def1, `EqRelLatt`/Def2, `EqClMS`/Def3, `msEqJoin`/Def4, `EqRelLattMS`/Def5, `CongrLatt`/Def6), `EqRelLatt_isLattice`, `EqRelLattMS_isLattice`, `CongrLatt_isSubLattice`, and `CongrLatt_isBounded`.
 - **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th2`, `th6`, `th8`, `th12`–`th21`, `EqRelLatt_isLattice`, `EqRelLattMS_isLattice`, `CongrLatt_isSubLattice`, and `CongrLatt_isBounded` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CLOSURE2 — On the Closure Operator and the Closure System of Many Sorted Sets (index 279/368)
+- **File:** `MizarCCL/CLOSURE2.lean` (1163 lines)
+- **Coverage:** All 42 theorems (`th1`–`th42`), all 23 definitions (`Bool`/Def1, `isSubsetFamily`, `absSet`/`|.S.|`/Def2, `absMS`/`|:S:|`/Def3, subset-family attributes Def4–Def9, `isSetOp`, set-operator attributes Def10–Def13, `ClosureStr`, `ClosureStr` attributes Def14–Def19, `Full`/Def20, `isClosureSystem`, `isClosureOperator`, `ClOpToClSys`/Def21, `Cl`/Def22, `ClSysToClOp`/Def23), and all cluster registrations (including the bijection `th41`/`th42` between closure operators and closure systems).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th2`, `def1`, `th13`, `th14`, `th22`–`th25`, `Bool_all_attrs`, `th33`, `th36`, `ClOpToClSys_isClosureSystem`, `th38`–`th42`, and `ClSysToClOp_isClosureOperator` shows only `[propext, Classical.choice, Quot.sound]`.
