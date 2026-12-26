@@ -299,6 +299,7 @@ public import MizarCCL.GOBOARD1
 public import MizarCCL.GOBOARD2
 public import MizarCCL.SPPOL_1
 public import MizarCCL.SPPOL_2
+public import MizarCCL.GOBOARD5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
