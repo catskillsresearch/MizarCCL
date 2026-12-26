@@ -66,7 +66,7 @@ local prefix:75 "-ᶜ " => XCMPLX_0.neg
 
 /-! ## Local Helpers -/
 
-private theorem zero_isNatural : ORDINAL1.isNatural (∅ : TarskiSet.{u}) :=
+theorem zero_isNatural : ORDINAL1.isNatural (∅ : TarskiSet.{u}) :=
   ORDINAL1.empty_isNatural
 
 private theorem zero_isReal : XREAL_0.isReal (∅ : TarskiSet.{u}) :=
@@ -89,7 +89,7 @@ private theorem one_isReal : XREAL_0.isReal (FUNCT_3.one : TarskiSet.{u}) :=
 private theorem num1_isNatural : ORDINAL1.isNatural (CARD_1.num1 : TarskiSet.{u}) :=
   ORDINAL1.succ_isNatural zero_isNatural
 
-private theorem two_isNatural : ORDINAL1.isNatural (CARD_1.num2 : TarskiSet.{u}) :=
+theorem two_isNatural : ORDINAL1.isNatural (CARD_1.num2 : TarskiSet.{u}) :=
   ORDINAL1.succ_isNatural num1_isNatural
 
 private theorem two_isReal : XREAL_0.isReal (XCMPLX_1.two : TarskiSet.{u}) :=
@@ -1231,3 +1231,280 @@ theorem th48 {n p p1 : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
   rw [hV.2.1 p1 p (mem_elem hp1) (mem_elem hp)] at h1
   have h2 := (RLVECT_4.th1 hV hp1 hp).2.2.2.1
   exact ⟨h1.symm, h2.symm⟩
+
+/-- `EUCLID:49` (`Th49`): `x * (p1 - p2) = x * p1 - x * p2`. -/
+theorem th49 {n x p1 p2 : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
+    (hx : XREAL_0.isReal x)
+    (hp1 : p1 ∈ (TOP_REAL n hn).carrier) (hp2 : p2 ∈ (TOP_REAL n hn).carrier) :
+    RLVECT_1.smul (TOP_REAL n hn).toRLSStruct x (ALGSTR_0.sub (TOP_REAL n hn).toAddLoopStr p1 p2) =
+      ALGSTR_0.sub (TOP_REAL n hn).toAddLoopStr
+        (RLVECT_1.smul (TOP_REAL n hn).toRLSStruct x p1)
+        (RLVECT_1.smul (TOP_REAL n hn).toRLSStruct x p2) :=
+  RLVECT_1.th34 (TOP_REAL_isRealLinearSpace hn) hx (mem_elem hp1) (mem_elem hp2)
+
+/-- `EUCLID:50` (`Th50`): `(x - y) * p = x * p - y * p`. -/
+theorem th50 {n x y p : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
+    (hx : XREAL_0.isReal x) (hy : XREAL_0.isReal y) (hp : p ∈ (TOP_REAL n hn).carrier) :
+    RLVECT_1.smul (TOP_REAL n hn).toRLSStruct (x -ᶜ y) p =
+      ALGSTR_0.sub (TOP_REAL n hn).toAddLoopStr
+        (RLVECT_1.smul (TOP_REAL n hn).toRLSStruct x p)
+        (RLVECT_1.smul (TOP_REAL n hn).toRLSStruct y p) :=
+  RLVECT_1.th35 (TOP_REAL_isRealLinearSpace hn) hx hy (mem_elem hp)
+
+/-! ## Section 4: The Plane `TOP-REAL 2` (`Def9`, `Def10`, `Th51`–`Th62`) -/
+
+/-- `EUCLID:def 9`: first coordinate `p`1 = p.1`. -/
+noncomputable def coord1 (p : TarskiSet.{u}) : TarskiSet.{u} :=
+  FUNCT_1.apply p (FUNCT_3.one : TarskiSet.{u})
+
+/-- `EUCLID:def 10`: second coordinate `p`2 = p.2`. -/
+noncomputable def coord2 (p : TarskiSet.{u}) : TarskiSet.{u} :=
+  FUNCT_1.apply p (CARD_1.num2 : TarskiSet.{u})
+
+/-- `EUCLID` synonym: `|[x, y]| = <*x, y*>`. -/
+noncomputable def point2 (x y : TarskiSet.{u}) : TarskiSet.{u} :=
+  FINSEQ_1.pairSeq x y
+
+private theorem seg2_iff (i : TarskiSet.{u}) :
+    i ∈ FINSEQ_1.Seg (CARD_1.num2 : TarskiSet.{u}) ↔ i = FUNCT_3.one ∨ i = CARD_1.num2 := by
+  rw [FINSEQ_1.th2.2, TARSKI.def2]
+
+theorem point2_mem_TOP_REAL_2 {x y : TarskiSet.{u}}
+    (hx : XREAL_0.isReal x) (hy : XREAL_0.isReal y) :
+    point2 x y ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier := by
+  rw [th22 two_isNatural, REALn, FINSEQ_2.mem_tuplesOn_iff]
+  have hfs := FINSEQ_1.pairSeq_isFinSequence x y
+  have h44 := (FINSEQ_1.th44 hfs).mp rfl
+  have hrng : RELAT_1.rng (point2 x y) ⊆ NUMBERS.REAL := by
+    intro v hv
+    obtain ⟨i, hi, rfl⟩ := (FUNCT_1.def3 hfs.1.2).mp hv
+    have hiSeg : i ∈ FINSEQ_1.Seg (CARD_1.num2 : TarskiSet.{u}) := by
+      rw [← h44.1, FINSEQ_1.def3 hfs]; exact hi
+    rcases (seg2_iff i).mp hiSeg with rfl | rfl
+    · rw [h44.2.1]; exact hx
+    · rw [h44.2.2]; exact hy
+  exact ⟨⟨hfs, hrng⟩, h44.1⟩
+
+/-- `EUCLID:52` (`Th52`): `|[x, y]|`1 = x ∧ |[x, y]|`2 = y`. -/
+theorem th52 (x y : TarskiSet.{u}) :
+    coord1 (point2 x y) = x ∧ coord2 (point2 x y) = y :=
+  ((FINSEQ_1.th44 (FINSEQ_1.pairSeq_isFinSequence x y)).mp rfl).2
+
+/-- `EUCLID:53` (`Th53`): `p = |[p`1, p`2]|` for `p ∈ TOP-REAL 2`. -/
+theorem th53 {p : TarskiSet.{u}}
+    (hp : p ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    p = point2 (coord1 p) (coord2 p) := by
+  have ht : FINSEQ_2.isTupleOf CARD_1.num2 NUMBERS.REAL p := by
+    rw [th22 two_isNatural, REALn, FINSEQ_2.mem_tuplesOn_iff] at hp; exact hp
+  exact (FINSEQ_1.th44 ht.1.1).mpr ⟨ht.2, rfl, rfl⟩
+
+/-- `EUCLID:51` (`Th51`): `∃ x y : Real, p = <*x, y*>` for `p ∈ TOP-REAL 2`. -/
+theorem th51 {p : TarskiSet.{u}}
+    (hp : p ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    ∃ x y, XREAL_0.isReal x ∧ XREAL_0.isReal y ∧ p = point2 x y :=
+  ⟨coord1 p, coord2 p,
+   apply_isReal_of_realFinSeq (th24 two_isNatural hp) _,
+   apply_isReal_of_realFinSeq (th24 two_isNatural hp) _,
+   th53 hp⟩
+
+/-- `EUCLID:54` (`Th54`): `0.TOP-REAL 2 = |[0, 0]|`. -/
+theorem th54 :
+    (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).ZeroF = point2 (∅ : TarskiSet.{u}) ∅ := by
+  have h0mem : (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).ZeroF ∈
+      (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier :=
+    th22 two_isNatural ▸ zeroVec_mem_REALn two_isNatural
+  have h1 : coord1 (zeroVec (CARD_1.num2 : TarskiSet.{u})) = ∅ :=
+    FINSEQ_2.th57 ((seg2_iff FUNCT_3.one).mpr (Or.inl rfl))
+  have h2 : coord2 (zeroVec (CARD_1.num2 : TarskiSet.{u})) = ∅ :=
+    FINSEQ_2.th57 ((seg2_iff CARD_1.num2).mpr (Or.inr rfl))
+  calc (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).ZeroF
+      = point2 (coord1 (zeroVec CARD_1.num2)) (coord2 (zeroVec CARD_1.num2)) := th53 h0mem
+    _ = point2 ∅ ∅ := by rw [h1, h2]
+
+/-- `EUCLID:55` (`Th55`): `p1 + p2 = |[p1`1 + p2`1, p1`2 + p2`2]|`. -/
+theorem th55 {p1 p2 : TarskiSet.{u}}
+    (hp1 : p1 ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier)
+    (hp2 : p2 ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    ALGSTR_0.add (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddMagma p1 p2 =
+      point2 (coord1 p1 +ᶜ coord1 p2) (coord2 p1 +ᶜ coord2 p2) := by
+  have h12 : ALGSTR_0.add (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddMagma p1 p2 ∈
+      (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier := by
+    rw [th64 two_isNatural hp1 hp2, th22 two_isNatural]
+    exact fadd_mem_REALn two_isNatural (th22 two_isNatural ▸ hp1) (th22 two_isNatural ▸ hp2)
+  have ht12 : FINSEQ_2.isTupleOf CARD_1.num2 NUMBERS.REAL (VALUED_1.fadd p1 p2) := by
+    have h := h12; rw [th64 two_isNatural hp1 hp2, th22 two_isNatural, REALn, FINSEQ_2.mem_tuplesOn_iff] at h; exact h
+  have hc1 : coord1 (VALUED_1.fadd p1 p2) = coord1 p1 +ᶜ coord1 p2 :=
+    VALUED_1.def1_apply (tuple_dom ht12 ▸ (seg2_iff FUNCT_3.one).mpr (Or.inl rfl))
+  have hc2 : coord2 (VALUED_1.fadd p1 p2) = coord2 p1 +ᶜ coord2 p2 :=
+    VALUED_1.def1_apply (tuple_dom ht12 ▸ (seg2_iff CARD_1.num2).mpr (Or.inr rfl))
+  calc ALGSTR_0.add (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddMagma p1 p2
+      = point2 (coord1 (VALUED_1.fadd p1 p2)) (coord2 (VALUED_1.fadd p1 p2)) := by
+          rw [← th64 two_isNatural hp1 hp2]; exact th53 h12
+    _ = point2 (coord1 p1 +ᶜ coord1 p2) (coord2 p1 +ᶜ coord2 p2) := by rw [hc1, hc2]
+
+/-- `EUCLID:56` (`Th56`): `|[x1, y1]| + |[x2, y2]| = |[x1 + x2, y1 + y2]|`. -/
+theorem th56 {x1 y1 x2 y2 : TarskiSet.{u}}
+    (hx1 : XREAL_0.isReal x1) (hy1 : XREAL_0.isReal y1)
+    (hx2 : XREAL_0.isReal x2) (hy2 : XREAL_0.isReal y2) :
+    ALGSTR_0.add (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddMagma
+        (point2 x1 y1) (point2 x2 y2) =
+      point2 (x1 +ᶜ x2) (y1 +ᶜ y2) := by
+  rw [th55 (point2_mem_TOP_REAL_2 hx1 hy1) (point2_mem_TOP_REAL_2 hx2 hy2),
+      (th52 x1 y1).1, (th52 x1 y1).2, (th52 x2 y2).1, (th52 x2 y2).2]
+
+/-- `EUCLID:57` (`Th57`): `x * p = |[x * p`1, x * p`2]|`. -/
+theorem th57 {x p : TarskiSet.{u}} (hx : XREAL_0.isReal x)
+    (hp : p ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    RLVECT_1.smul (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toRLSStruct x p =
+      point2 (x *ᶜ coord1 p) (x *ᶜ coord2 p) := by
+  have hxp : RLVECT_1.smul (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toRLSStruct x p ∈
+      (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier := by
+    rw [th65 two_isNatural hx hp, th22 two_isNatural]
+    exact smul_mem_REALn two_isNatural hx (th22 two_isNatural ▸ hp)
+  have htxp : FINSEQ_2.isTupleOf CARD_1.num2 NUMBERS.REAL (VALUED_1.smul x p) := by
+    have h := hxp; rw [th65 two_isNatural hx hp, th22 two_isNatural, REALn, FINSEQ_2.mem_tuplesOn_iff] at h; exact h
+  have hc1 : coord1 (VALUED_1.smul x p) = x *ᶜ coord1 p :=
+    VALUED_1.def5_apply (tuple_dom htxp ▸ (seg2_iff FUNCT_3.one).mpr (Or.inl rfl))
+  have hc2 : coord2 (VALUED_1.smul x p) = x *ᶜ coord2 p :=
+    VALUED_1.def5_apply (tuple_dom htxp ▸ (seg2_iff CARD_1.num2).mpr (Or.inr rfl))
+  calc RLVECT_1.smul (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toRLSStruct x p
+      = point2 (coord1 (VALUED_1.smul x p)) (coord2 (VALUED_1.smul x p)) := by
+          rw [← th65 two_isNatural hx hp]; exact th53 hxp
+    _ = point2 (x *ᶜ coord1 p) (x *ᶜ coord2 p) := by rw [hc1, hc2]
+
+/-- `EUCLID:58` (`Th58`): `x * |[x1, y1]| = |[x * x1, x * y1]|`. -/
+theorem th58 {x x1 y1 : TarskiSet.{u}}
+    (hx : XREAL_0.isReal x) (hx1 : XREAL_0.isReal x1) (hy1 : XREAL_0.isReal y1) :
+    RLVECT_1.smul (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toRLSStruct x (point2 x1 y1) =
+      point2 (x *ᶜ x1) (x *ᶜ y1) := by
+  rw [th57 hx (point2_mem_TOP_REAL_2 hx1 hy1), (th52 x1 y1).1, (th52 x1 y1).2]
+
+/-- `EUCLID:59` (`Th59`): `-p = |[-p`1, -p`2]|`. -/
+theorem th59 {p : TarskiSet.{u}}
+    (hp : p ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    ALGSTR_0.neg (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddLoopStr p =
+      point2 (-ᶜ coord1 p) (-ᶜ coord2 p) := by
+  have h1 : XREAL_0.isReal (coord1 p) := apply_isReal_of_realFinSeq (th24 two_isNatural hp) FUNCT_3.one
+  have h2 : XREAL_0.isReal (coord2 p) := apply_isReal_of_realFinSeq (th24 two_isNatural hp) CARD_1.num2
+  rw [th39 two_isNatural hp, th57 (XREAL_0.neg_isReal one_isReal) hp,
+      XCMPLX_1.th174 (real_isComplex one_isReal) (real_isComplex h1), one_mul_real h1,
+      XCMPLX_1.th174 (real_isComplex one_isReal) (real_isComplex h2), one_mul_real h2]
+
+/-- `EUCLID:60` (`Th60`): `-|[x1, y1]| = |[-x1, -y1]|`. -/
+theorem th60 {x1 y1 : TarskiSet.{u}} (hx1 : XREAL_0.isReal x1) (hy1 : XREAL_0.isReal y1) :
+    ALGSTR_0.neg (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddLoopStr (point2 x1 y1) =
+      point2 (-ᶜ x1) (-ᶜ y1) := by
+  rw [th59 (point2_mem_TOP_REAL_2 hx1 hy1), (th52 x1 y1).1, (th52 x1 y1).2]
+
+/-- `EUCLID:61` (`Th61`): `p1 - p2 = |[p1`1 - p2`1, p1`2 - p2`2]|`. -/
+theorem th61 {p1 p2 : TarskiSet.{u}}
+    (hp1 : p1 ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier)
+    (hp2 : p2 ∈ (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).carrier) :
+    ALGSTR_0.sub (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddLoopStr p1 p2 =
+      point2 (coord1 p1 -ᶜ coord1 p2) (coord2 p1 -ᶜ coord2 p2) := by
+  have g1 : XREAL_0.isReal (coord1 p2) := apply_isReal_of_realFinSeq (th24 two_isNatural hp2) FUNCT_3.one
+  have g2 : XREAL_0.isReal (coord2 p2) := apply_isReal_of_realFinSeq (th24 two_isNatural hp2) CARD_1.num2
+  rw [ALGSTR_0.sub, th59 hp2, th55 hp1 (point2_mem_TOP_REAL_2 (XREAL_0.neg_isReal g1) (XREAL_0.neg_isReal g2)),
+      (th52 _ _).1, (th52 _ _).2, ← sub_def _ _, ← sub_def _ _]
+
+/-- `EUCLID:62` (`Th62`): `|[x1, y1]| - |[x2, y2]| = |[x1 - x2, y1 - y2]|`. -/
+theorem th62 {x1 y1 x2 y2 : TarskiSet.{u}}
+    (hx1 : XREAL_0.isReal x1) (hy1 : XREAL_0.isReal y1)
+    (hx2 : XREAL_0.isReal x2) (hy2 : XREAL_0.isReal y2) :
+    ALGSTR_0.sub (TOP_REAL (CARD_1.num2 : TarskiSet.{u}) two_isNatural).toAddLoopStr
+        (point2 x1 y1) (point2 x2 y2) =
+      point2 (x1 -ᶜ x2) (y1 -ᶜ y2) := by
+  rw [th61 (point2_mem_TOP_REAL_2 hx1 hy1) (point2_mem_TOP_REAL_2 hx2 hy2),
+      (th52 x1 y1).1, (th52 x1 y1).2, (th52 x2 y2).1, (th52 x2 y2).2]
+
+/-! ## Section 5: Metric Subspaces, `1*n`, and Remaining Theorems (`Def11`–`Def12`, `Th63`, `Th72`–`Th77`) -/
+
+/-- `EUCLID:63` (`Th63`): for `P = Q ⊆ REAL n`, `(TOP-REAL n)|P = TopSpaceMetr ((Euclid n)|Q)`. -/
+theorem th63 {n P Q : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
+    (hQ : Q ⊆ (Euclid n).carrier) (hQne : Q ≠ (∅ : TarskiSet.{u})) (hPQ : P = Q) :
+    PRE_TOPC.restrictTop (TOP_REAL n hn).toTopStruct P =
+      PCOMPS_1.TopSpaceMetr (TOPMETR.metrRestrict (Euclid n) Q hQ) := by
+  subst hPQ
+  rw [def8_top hn]
+  have hsub : PRE_TOPC.isSubSpace
+      (PCOMPS_1.TopSpaceMetr (TOPMETR.metrRestrict (Euclid n) P hQ))
+      (PCOMPS_1.TopSpaceMetr (Euclid n)) :=
+    TOPMETR.th13 (Euclid_isMetrSpace hn) (TOPMETR.metrSub_isMetrSubSpace hQ)
+      (TOPMETR.metrSub_isMetrSpace hQ hQne (Euclid_isMetrSpace hn))
+  exact (PRE_TOPC.restrictTop_unique hsub rfl).symm
+
+/-- `EUCLID:def 11`: `1*n = n |-> 1`. -/
+noncomputable def oneVec (n : TarskiSet.{u}) : TarskiSet.{u} :=
+  FINSEQ_2.constSeq n (FUNCT_3.one : TarskiSet.{u})
+
+theorem oneVec_mem_REALn {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
+    oneVec n ∈ REALn n := by
+  rw [REALn, FINSEQ_2.mem_tuplesOn_iff]
+  have hfs := FINSEQ_2.constSeq_isFinSequence hn (FUNCT_3.one : TarskiSet.{u})
+  have hrng : RELAT_1.rng (oneVec n) ⊆ NUMBERS.REAL := by
+    intro y hy
+    have hsub := (FUNCOP_1.th13 (FINSEQ_1.Seg n) (FUNCT_3.one : TarskiSet.{u})).2 y hy
+    rw [(TARSKI.def1 _ _).mp hsub]; exact one_isReal
+  exact ⟨⟨hfs, hrng⟩, FINSEQ_2.constSeq_len hn _⟩
+
+/-- `EUCLID:def 12`: `1.REAL n = 1*n` as a point of `TOP-REAL n`. -/
+noncomputable def oneREAL (n : TarskiSet.{u}) : TarskiSet.{u} :=
+  oneVec n
+
+theorem oneREAL_mem_TOP_REAL {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
+    oneREAL n ∈ (TOP_REAL n hn).carrier :=
+  th22 hn ▸ oneVec_mem_REALn hn
+
+/-- `EUCLID:72` (`Th72`): `abs (1*n) = n |-> 1`. -/
+theorem th72 {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
+    VALUED_1.fabs (oneVec n) = FINSEQ_2.constSeq n (FUNCT_3.one : TarskiSet.{u}) := by
+  have h1 := (FINSEQ_2.mem_tuplesOn_iff n NUMBERS.REAL _).mp (oneVec_mem_REALn hn)
+  have hdom : RELAT_1.dom (VALUED_1.fabs (oneVec n)) = RELAT_1.dom (oneVec n) :=
+    VALUED_1.def11_dom _
+  apply isFinSeq_eq_ext (fabs_isFinSeqOf_REAL h1.1).1 h1.1.1 hdom
+  intro i hi
+  have hiSeg : i ∈ FINSEQ_1.Seg n := tuple_dom h1 ▸ (VALUED_1.def11_dom _ ▸ hi)
+  rw [VALUED_1.def11_apply hi, oneVec, FINSEQ_2.th57 hiSeg, COMPLEX1.th43 one_isReal (NAT_1.th2 one_isNatural)]
+
+/-- `EUCLID:73` (`Th73`): `|.1*n.| = sqrt n`. -/
+theorem th73 {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
+    norm (oneVec n) = SQUARE_1.sqrt n := by
+  have h1 := (FINSEQ_2.mem_tuplesOn_iff n NUMBERS.REAL _).mp (oneVec_mem_REALn hn)
+  have hsq : VALUED_1.fsq (oneVec n) = FINSEQ_2.constSeq n (FUNCT_3.one : TarskiSet.{u}) := by
+    have hdom : RELAT_1.dom (VALUED_1.fsq (oneVec n)) = RELAT_1.dom (oneVec n) :=
+      (VALUED_1.th11 h1.1.1.1 (isComplexValued_of_realValued h1.1.2)).1
+    apply isFinSeq_eq_ext (fsq_isFinSeqOf_REAL h1.1).1 h1.1.1 hdom
+    intro i hi
+    have hiSeg : i ∈ FINSEQ_1.Seg n := tuple_dom h1 ▸ (hdom ▸ hi)
+    rw [(VALUED_1.th11 h1.1.1.1 (isComplexValued_of_realValued h1.1.2)).2 i,
+        oneVec, FINSEQ_2.th57 hiSeg, SQUARE_1.sq, one_mul_real one_isReal]
+  unfold norm
+  rw [hsq, RVSUM_1.th80 hn one_isReal, mul_one_real (NUMBERS.th19 n ((ORDINAL1.def12 n).mp hn))]
+
+/-- `EUCLID:74` (`Th74`): `|.1.REAL n.| = sqrt n`. -/
+theorem th74 {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
+    norm (oneREAL n) = SQUARE_1.sqrt n :=
+  th73 hn
+
+/-- `EUCLID:75` (`Th75`): `1 ≤ n → 1 ≤ |.1.REAL n.|`. -/
+theorem th75 {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
+    (h1n : (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ n) :
+    (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ norm (oneREAL n) := by
+  rw [th74 hn, ← SQUARE_1.th18]
+  exact SQUARE_1.th26 one_isReal (NUMBERS.th19 n ((ORDINAL1.def12 n).mp hn))
+    (NAT_1.th2 one_isNatural) h1n
+
+/-- `EUCLID:76` (`Th76`): every `FinSequence of REAL` `f` is an element of `REAL (len f)`
+    and a point of `TOP-REAL (len f)`. -/
+theorem th76 {f : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequenceOf NUMBERS.REAL f) :
+    f ∈ REALn (FINSEQ_1.len f) ∧
+    f ∈ (TOP_REAL (FINSEQ_1.len f) (FINSEQ_1.len_isNatural hf.1)).carrier :=
+  ⟨lm1 hf, th22 (FINSEQ_1.len_isNatural hf.1) ▸ lm1 hf⟩
+
+/-- `EUCLID:77` (`Th77`): `REAL 0 = {0.TOP-REAL 0}`. -/
+theorem th77 :
+    REALn (∅ : TarskiSet.{u}) =
+      TARSKI.singleton (TOP_REAL (∅ : TarskiSet.{u}) zero_isNatural).ZeroF := by
+  rw [REALn, FINSEQ_2.th94 NUMBERS.REAL, th70 zero_isNatural, zeroVec, FINSEQ_2.th58]
+
+end EUCLID
