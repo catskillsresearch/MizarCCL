@@ -313,6 +313,7 @@ public import MizarCCL.MSATERM
 public import MizarCCL.MSUHOM_1
 public import MizarCCL.AUTALG_1
 public import MizarCCL.CIRCUIT1
+public import MizarCCL.EXTENS_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
