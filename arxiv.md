@@ -1887,3 +1887,6 @@ Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines):
 
 ### `LATTICE5` (index 284/368)
 Translated *On the Lattice of Equivalence Relations* (`MizarCCL/LATTICE5.lean`, 3189 lines): all 44 theorems (`th1`–`th44`), all 21 definitions (`EqRelLATT`, `isHomomorphism`, `isSublattice`, `are_joint_by`, `type_of`, `DistEsti` distance functions, `new_set`/`new_bi_fun`, transfinite one-step extensions `NextSet`/`NextDelta`, `isExtensionSeq`, `BasicDF`), and `lm2`–`lm4`, culminating in the Jónsson–Nation–Whitman theorem (`th44`) that every lattice is isomorphic to a sublattice of the lattice of equivalence relations on some set. Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
+
+### `YELLOW11` (index 285/368)
+Translated *On the Characterization of Modular and Distributive Lattices* (`MizarCCL/YELLOW11.lean`, 1732 lines): all 14 theorems (`th1`–`th14`), all 5 definitions (`N_5`, `M_3`, `isModular`, `intervalSet`, `isInterval`), `lm1`–`lm3`, and all cluster registrations, formalizing the pentagon (`N_5`) and diamond (`M_3`) sublattice characterizations of modular and distributive lattices (`th9`–`th12`), the Diamond Isomorphism Theorem (`th14`), and completeness of finite lattices. Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
