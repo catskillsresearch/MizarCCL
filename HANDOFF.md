@@ -2114,3 +2114,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/TDLAT_3.lean` (1,227 lines)
 - **Coverage**: All 5 definitions (`Def1`–`Def5`: `isDiscrete`, `isAntiDiscrete`, `isAlmostDiscrete`, `isExtremallyDisconnected`, `isHereditarilyExtremallyDisconnected`), cluster registrations (for discrete, anti-discrete, almost-discrete, extremally disconnected, and hereditarily extremally disconnected spaces and subspaces), and all 53 theorems (`th1`–`th53`).
 - **Key results**: Full characterizations of discrete, anti-discrete, almost-discrete, and extremally disconnected spaces (`th10`–`th36`), density and closed-subspace heredity (`th37`–`th38`), and lattice-theoretic characterizations of extremally disconnected spaces via `DomainsLattice X` being modular (`th49`), Boolean (`th53`), or equal to `ClosedDomainsLattice X` / `OpenDomainsLattice X` (`th41`, `th44`, `th50`–`th52`).
+
+### TOPS_3 (Remarks on Special Subsets of Topological Spaces)
+- **File**: `MizarCCL/TOPS_3.lean` (1,218 lines)
+- **Coverage**: All 4 definitions (`Def1`–`Def3` redefinition characterizations of `isBoundary`, `isDense`, `isNowhereDense`, and `Def4` `isEverywhereDense`) and all 85 theorems (`th1`–`th85`).
+- **Key results**: Closure/interior inequalities (`th3`–`th8`), full characterizations and decompositions of boundary, dense, nowhere-dense, and everywhere-dense subsets (`th9`–`th52`), subspace preservation and open-subspace equivalences (`th53`–`th70`), and `TopStruct` extensionality from open/closed/interior/closure operators (`th71`–`th85`).
