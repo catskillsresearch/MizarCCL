@@ -2221,3 +2221,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/TEX_1.lean` (1166 lines)
 - Source: `vendor/mml/tex_1.miz` (Zbigniew Karno, 1993, *On Discrete and Almost Discrete Topological Spaces*)
 - Coverage: 4 definitions (`isOneElement`, `isTrivial`/Def1, `cobool`/Def2, `ADTS`/Def3, `STS`/Def4), redefinitions of `discrete` (Def5) and `almost_discrete` (Def6), cluster registrations (`oneElement_antiDiscrete_discrete`, `discrete_antiDiscrete_trivial`, `ADTS_antiDiscrete`, `ADTS_isTopSpace`, `oneTopSp_discrete`, `STS_isTopSpace`), and all 37 theorems (`th1`–`th37`). Full `lake build` green, zero warnings, clean axioms.
+
+### WAYBEL_2 (245/368)
+- Source: `vendor/mml/waybel_2.miz` (A. Korniłowicz, *Meet-continuous Lattices*)
+- File: `MizarCCL/WAYBEL_2.lean` (2791 lines)
+- Coverage: Scheme `sch_ExNet`, all 7 definitions (`supNet`, `FinSups`, `infNet`, `inf_op`, `sup_op`, `isSatisfyingMC`, `isMeetContinuous`), all 56 theorems (`th1`–`th56`, 0 canceled), lemma `lm1`, and all cluster registrations (including `complete Heyting ↔ complete meet-continuous distributive`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
