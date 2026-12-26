@@ -317,6 +317,7 @@ public import MizarCCL.EXTENS_1
 public import MizarCCL.GRAPH_2
 public import MizarCCL.WEIERSTR
 public import MizarCCL.COHSP_1
+public import MizarCCL.PUA2MSS1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
