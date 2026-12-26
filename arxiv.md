@@ -1806,3 +1806,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/treal_1.miz` (Toshihiko Watanabe)
 - **Lean module:** `MizarCCL/TREAL_1.lean` (1779 lines)
 - **Summary:** Translates closed-interval subspaces of `R^1` (closedness, union, and meet), interval endpoints `(#)(a,b)` and `(a,b)(#)`, the affine maps `L[01](t1,t2)` and `P[01](a,b,t1,t2)` establishing homeomorphisms between `I[01]` and `Closed-Interval-TSpace(a,b)`, connectedness of `I[01]` and every `Closed-Interval-TSpace(a,b)`, and the Brouwer fixed point theorem for `I[01]`, `Closed-Interval-TSpace(a,b)`, and subspaces of `R^1` (`th1`–`th24`, `lm1`–`lm2`).
+
+### `BORSUK_2` (254/368) — Introduction to Homotopy Theory
+- **Source:** `vendor/mml/borsuk_2.miz` (Adam Grabowski)
+- **Lean module:** `MizarCCL/BORSUK_2.lean` (1281 lines)
+- **Summary:** Translates the Fraenkel cardinality scheme `FrCard`, the pasting lemma for compact subspaces of Hausdorff spaces (`th1`), openness of homeomorphism inverses (`th2`), paths, pathwise connected spaces (implying connectedness), path concatenation `P + Q` and reversal `-P` with constant-path identities (`th5`–`th7`, `th13`–`th15`), continuity of product maps `[:f,g:]` (`th8`–`th10`), product separation axioms (`T_0`, `T_1`, `T_2`), compactness/`T_2`/pathwise connectedness of `I[01]`, and path homotopy with reflexivity and symmetry (`th12`).

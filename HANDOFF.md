@@ -2275,3 +2275,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/TREAL_1.lean` (1779 lines)
 - Coverage: All 4 definitions (`leftEnd`/`Def1` `(#)(a,b)`, `rightEnd`/`Def2` `(a,b)(#)`, `L01`/`Def3` `L[01](t1,t2)`, `P01`/`Def4` `P[01](a,b,t1,t2)`), `lm1`–`lm2`, and all 24 theorems (`th1`–`th24`, 0 canceled): closed intervals as closed subspaces of `R^1`, union/meet of overlapping interval subspaces, affine homeomorphisms between `I[01]` and `Closed-Interval-TSpace(a,b)`, connectedness of `I[01]` and `Closed-Interval-TSpace(a,b)`, and the Brouwer Fixed Point Theorem for `I[01]`, `Closed-Interval-TSpace(a,b)`, and subspaces of `R^1`.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### BORSUK_2 (254/368)
+- Source: `vendor/mml/borsuk_2.miz` (A. Grabowski, *Introduction to Homotopy Theory*)
+- File: `MizarCCL/BORSUK_2.lean` (1281 lines)
+- Coverage: `lm1`, `sch_FrCard`, all 8 definitions/redefinitions (`areConnected`/`Def1` + reflexivity, `isPath`/`Def2`/`Def4`, `isPathwiseConnected`/`Def3`, `pathAdd`/`Def5`, `pathRev`/`Def6`, `productFunc_isFunctionOf`/`Def7`, `areHomotopic`/`Def8` + symmetry), all 13 active theorems (`th1`–`th3`, `th5`–`th10`, `th12`–`th15`; `th4` and `th11` canceled in MML), and all cluster registrations (`id` open/continuous, `pathwise_connected` → `connected`, `[:f,g:]` continuous, `[:T1,T2:]` `T_0`/`T_1`/`T_2`, `I[01]` compact/`T_2`/`pathwise_connected`, nonempty compact connected subset existence).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
