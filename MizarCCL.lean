@@ -274,6 +274,7 @@ public import MizarCCL.YELLOW_9
 public import MizarCCL.TOPGRP_1
 public import MizarCCL.RUSUB_5
 public import MizarCCL.CONVEX1
+public import MizarCCL.MSAFREE
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

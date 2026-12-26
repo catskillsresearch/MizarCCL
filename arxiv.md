@@ -1853,3 +1853,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### CONVEX1 (Index 273/368)
 Formalized `CONVEX1` (Convex Sets and Convex Combinations) in `MizarCCL/CONVEX1.lean` (1,726 lines): subset scalar multiplication (`Def1`), convex sets (`Def2`), closure under scaling, Minkowski sums/differences, affine translations, arbitrary intersections, and closed/open half-spaces in real unitary spaces (`th1`–`th20`, `lm1`–`lm10`); convex linear combinations and 1-, 2-, and 3-element carrier formulas (`Def3`, `lm11`–`lm15`, `th21`–`th29`); and the convex hull `conv(M)` (`Def4`–`Def5`, `th30`–`th41`, `isConvex_inter`).
+
+### MSAFREE (Index 274/368)
+Formalized `MSAFREE` (Free Many Sorted Algebras) in `MizarCCL/MSAFREE.lean` (1,393 lines): many-sorted restriction `F || C` (`Def1`), disjoint union `coprod(X)` (`Def2`–`Def3`, `th2`), generator sets and freeness (`Def4`–`Def6`, `th3`), the term-tree grammar `DTConMSA(X)` and `FreeSort(X)` (`Def7`–`Def11`, `th4`–`th12`), the free many-sorted algebra `FreeMSA(X)`, free generator set `FreeGen(X)`, `Reverse(X)`, and the universal property and epimorphic representation of every non-empty many-sorted algebra (`Def12`–`Def21`, `th13`–`th19`).

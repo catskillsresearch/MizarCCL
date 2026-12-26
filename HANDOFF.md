@@ -2365,3 +2365,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File:** `MizarCCL/CONVEX1.lean` (1,726 lines), imported in `MizarCCL.lean`.
 - **Coverage:** All 41 theorems (`th1`–`th41`), all 15 lemmas (`lm1`–`lm15`), all 5 definitions (`setSmul`/Def1, `isConvex`/Def2, `isConvexLC`/Def3, `ConvexFamily`/Def4, `conv`/Def5), and the addendum intersection cluster (`isConvex_inter`).
 - **Verification:** `lake build` green with zero warnings; `#print axioms` on `th13`, `th17`, `th26`, `th30`, `th41` clean (`[propext, Classical.choice, Quot.sound]`); no `sorry`, `admit`, or `axiom`.
+
+### MSAFREE (Index 274/368)
+- **File:** `MizarCCL/MSAFREE.lean` (1,393 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 19 theorems (`th1`–`th19`) and all 21 definitions (`msRestrict`/Def1, `coprodAt`/Def2, `coprod`/Def3, `isGeneratorSet`/Def4, `isFreeGeneratorSet`/Def5, `isFreeMSAlgebra`/Def6, `REL`/Def7, `DTConMSA`/Def8, `Sym`/Def9, `FreeSortAt`/Def10, `FreeSort`/Def11, `DenOp`/Def12, `FreeOper`/Def13, `FreeMSA`/Def14, `FreeGenAt`/Def15, `FreeGen`/Def16 with `FreeGen_isGeneratorSet`, `ReverseAt`/Def17, `Reverse`/Def18, `piTerm`/Def19, `operOfSym`/Def20, `piOp`/Def21).
+- **Verification:** `lake build` green with zero warnings; `#print axioms` on `th6`, `th10`, `FreeGen_isGeneratorSet`, `th16`, `th18`, `th19` clean (`[propext, Classical.choice, Quot.sound]`); no `sorry`, `admit`, or `axiom`.
