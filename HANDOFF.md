@@ -2109,3 +2109,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/TDLAT_2.lean` (1,637 lines)
 - **Coverage**: All 4 definitions (`Def1`–`Def4`: `IntFam`, `isDomainsFamily`, `isClosedDomainsFamily`, `isOpenDomainsFamily`), `ClFam` notation synonym for `PCOMPS_1.clf`, and all 110 non-canceled theorems (`th1`–`th16`, `th18`–`th111`; `Th17` is canceled in MML).
 - **Key results**: Closure/interior operations on subset families including finite-family interior-meet preservation (`th30` via `FINSET_1.sch_Finite`), iterated `Cl`/`Int` chains (`th31`–`th58`), completeness (`LATTICE3.isCompleteLattice`) and explicit `Sup`/`Inf` formulas for `DomainsLattice T` (`th86`–`th93`), `ClosedDomainsLattice T` (`th94`–`th102`), and `OpenDomainsLattice T` (`th103`–`th111`).
+
+### TDLAT_3 (Discrete, Almost Discrete, and Extremally Disconnected Spaces)
+- **File**: `MizarCCL/TDLAT_3.lean` (1,227 lines)
+- **Coverage**: All 5 definitions (`Def1`–`Def5`: `isDiscrete`, `isAntiDiscrete`, `isAlmostDiscrete`, `isExtremallyDisconnected`, `isHereditarilyExtremallyDisconnected`), cluster registrations (for discrete, anti-discrete, almost-discrete, extremally disconnected, and hereditarily extremally disconnected spaces and subspaces), and all 53 theorems (`th1`–`th53`).
+- **Key results**: Full characterizations of discrete, anti-discrete, almost-discrete, and extremally disconnected spaces (`th10`–`th36`), density and closed-subspace heredity (`th37`–`th38`), and lattice-theoretic characterizations of extremally disconnected spaces via `DomainsLattice X` being modular (`th49`), Boolean (`th53`), or equal to `ClosedDomainsLattice X` / `OpenDomainsLattice X` (`th41`, `th44`, `th50`–`th52`).
