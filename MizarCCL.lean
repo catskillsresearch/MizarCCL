@@ -233,6 +233,8 @@ public import MizarCCL.LANG1
 public import MizarCCL.DTCONSTR
 public import MizarCCL.PRALG_1
 public import MizarCCL.YELLOW_0
+public import MizarCCL.CAT_5
+public import MizarCCL.ALTCAT_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -257,4 +259,3 @@ Root import of the 1–1 Lean translation. Modules follow
 
 
 
-public import MizarCCL.CAT_5
