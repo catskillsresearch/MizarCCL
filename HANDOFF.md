@@ -2088,3 +2088,6 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Saturation identity `f"(f.:A) = A` (`th1`), indiscernibility equivalence relation and partition `Indiscernible(T)`, quotient `T_0-reflex(T) = space Indiscernible(T)`, and canonical projection `T_0-canonical_map(T)` (`th2`–`th8`, including openness of the canonical map `th8`).
   - `T_0`-space characterization (`def7`), proof that `T_0-reflex(T)` is a `T_0-TopSpace` (`th9`), homeomorphism lifting from `T_0`-reflexes via fiberwise equipotence (`th10`), and the universal factorization property of `T_0-reflex(T)` for continuous maps into `T_0`-spaces (`th11`–`th13`).
 
+### CANTOR_1 — The Cantor Set (Index 219)
+- **File**: `MizarCCL/CANTOR_1.lean` (467 lines)
+- **Coverage**: 7 definitions (`def1`–`def7`: `UniCl`, `FinMeetCl`, `isBasis`, `isPrebasis`, `theCantorSet`), 3 registrations (`FinMeetCl_isBasis`, `theCantorSet_isTopSpace`, `theCantorSet_nonempty`), and all 18 theorems (`th1`–`th18`).
