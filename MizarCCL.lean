@@ -232,6 +232,7 @@ public import MizarCCL.UNIALG_2
 public import MizarCCL.LANG1
 public import MizarCCL.DTCONSTR
 public import MizarCCL.PRALG_1
+public import MizarCCL.YELLOW_0
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

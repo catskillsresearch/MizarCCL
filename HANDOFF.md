@@ -2155,3 +2155,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/PRALG_1.lean`
 - Coverage: All 24 definitions (`def1`–`def2` `pr1`/`pr2` on `FinSequence of [:A, B:]`, `def3` `prodOp2` `[[:f1, f2:]]`, `def4` `Opers2`, `def5` `prodUAStr` `[:U1, U2:]`, `def6` `Inv`, `def7` `TrivialOp`, `def8` `TrivialOps`, `def9` `Trivial_Algebra`, `def10` `isUnivAlgYielding`, `def11` `isOneSortedYielding`, `def12` `isEqualSignature`, `def13` `Carrier`, `def14` `ComSign`, `def15` `isManySortedOperation`, `def16` `isEqualArity`, `def17`–`def18` `applyFamily` `F..f`, `def19` `ComAr`, `def20` `EmptySeq`, `def21` `prodOpFamily` `[[: O :]]`, `def22` `ProdOp`, `def23` `ProdOpSeq`, `def24` `ProdUnivAlg`), all 11 numbered theorems (`th1`–`th11`, 0 canceled), and all cluster/redefinition registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_0 (index 232 of 368)
+- Source: `vendor/mml/yellow_0.miz` (G. Bancerek, *Bounds in Posets and Relational Substructures*)
+- Target: `MizarCCL/YELLOW_0.lean`
+- Coverage: Scheme `sch_RelStrEx`, all 19 definitions (`def1`–`def3` reflexive/transitive/antisymmetric redefinitions, `def4` `isLowerBounded`, `def5` `isUpperBounded`, `def6` `isBounded`, `def7` `exSupOf`, `def8` `exInfOf`, `def9` `sup`, `def10` `inf`, `def11` `Bottom`, `def12` `Top`, `def13` `isSubRelStr`, `def14` `isFull`, `def15` `subrelstr`, `def16` `isMeetInheriting`, `def17` `isJoinInheriting`, `def18` `isInfsInheriting`, `def19` `isSupsInheriting`), all 70 numbered theorems (`th1`–`th70`, 0 canceled), and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

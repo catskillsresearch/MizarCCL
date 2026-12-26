@@ -1740,3 +1740,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 
 - **231. `PRALG_1`** (`MizarCCL/PRALG_1.lean`, 1485 lines): Product of families of universal algebras — binary product `[:U1, U2:]` and `Inv(A, B)` (`th1`–`th7`), `TrivialOp`/`TrivialOps`/`Trivial_Algebra` (`th8`–`th10`), `Univ_Alg-yielding`/`1-sorted-yielding`/`equal-signature` families, `Carrier`, `ComSign`, `ManySortedOperation`/`equal-arity` (`th11`), `F..f`, `ComAr`, `EmptySeq`, `[[: O :]]`, `ProdOp`, `ProdOpSeq`, and `ProdUnivAlg A`.
+
+
+- **232. `YELLOW_0`** (`MizarCCL/YELLOW_0.lean`, 973 lines): Bounds in posets and relational substructures — `sch_RelStrEx`, lower/upper-bounded and bounded `RelStr`, `ex_sup_of`/`ex_inf_of`, `sup`/`inf`, `Bottom`/`Top`, `SubRelStr`/`full`/`subrelstr`, meet/join/infs/sups-inheriting substructures, and all 70 theorems (`th1`–`th70`).
