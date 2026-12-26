@@ -1874,3 +1874,7 @@ Translated `vendor/mml/closure2.miz` into `MizarCCL/CLOSURE2.lean` (1163 lines):
 
 ### `LATTICE4` (index 280/368)
 Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines): `th1`–`th43`, lattice homomorphisms and bijective isomorphism characterization (`isHomomorphism`, `def2`), preservation of implication/top/bottom/complement, `ClosedSubset`, `FinJoinId`/`FinMeetId` with distributive join-over-meet (`th25`), Boolean lattice subfields `isField`/`fieldBy`, `SetImp`, `compMap`, De Morgan laws for finite joins and meets (`th39`, `th41`), and the `field_by` characterization `th43`.
+
+### WAYBEL12 (281/368): On the Baire Category Theorem
+- `MizarCCL/WAYBEL12.lean` (1,623 lines): 44 theorems (`th1`–`th44`), 6 definitions (`def1`–`def6`), 4 lemmas (`lm1`–`lm4`), and 6 cluster registrations formalizing countable dense families, generator sets, Scott-open filter bases, the continuous-lattice Baire Category Theorem (`th43`), and the locally compact topological Baire Category Theorem (`th44`). Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
+

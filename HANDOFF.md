@@ -2400,3 +2400,10 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File:** `MizarCCL/LATTICE4.lean` (1392 lines), imported in `MizarCCL.lean`.
 - **Coverage:** All 43 theorems (`th1`–`th43`), all 12 definitions (`isHomomorphism`/Def1, `def2`/areIsomorphic, `preservesImplication`/Def3, `preservesTop`/Def4, `preservesBottom`/Def5, `preservesComplement`/Def6, `isClosedSubset`, `FinJoinId`/Def7, `FinMeetId`/Def8, `isField`/Def9, `fieldBy`/Def10, `SetImp`/Def11, `compMap`/Def12), `lm1`–`lm2`, and all cluster registrations (`topFilter_isPrime`, `exists_nonEmpty_ClosedSubset`, `SetImp_isNonEmpty`).
 - **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th3`, `def2`, `th17`, `th25`, `th28`, `th31`, `fieldBy_isField`, `th42`, `th43` shows only `[propext, Classical.choice, Quot.sound]`.
+
+## WAYBEL12 (281/368) — On the Baire Category Theorem
+
+- **File:** `MizarCCL/WAYBEL12.lean` (1,623 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 44 theorems (`th1`–`th44`), all 6 definitions (`def1`, `isDenseFamily`/Def2, `isGeneratorSet`/Def3, `isDenseElem`/Def4, `isDenseSubset`/Def5, `def6`), 4 auxiliary lemmas (`lm1`–`lm4`), and all cluster registrations (`lower_isOpen_of_continuous`, `compl_downarrow_isOpen`, `exists_nonempty_GeneratorSet`, `Top_isDenseElem`, `exists_denseElem`, `exists_denseSubset`). Covers countable subsets/cardinals, order-theoretic properties of lower/upper sets and directed suprema, filter/ideal/downward-directed families, way-below approximations in continuous complete lattices, dense families and generator sets (Hofmann-Lawson / Scott-open filter bases), lattice-theoretic Baire Category Theorem (`th43`), and the topological Baire Category Theorem for locally compact spaces (`th44`).
+- **Verification:** `lake build` passes cleanly with zero errors and zero warnings on `MizarCCL.WAYBEL12`; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/WAYBEL12.lean` returns nothing; `#print axioms` on `th5`, `th27`, `th29`, `th33`, `th35`, `th39`, `th41`, `th43`, `def6`, `th44` reports only `[propext, Classical.choice, Quot.sound]`.
+
