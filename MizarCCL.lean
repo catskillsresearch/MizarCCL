@@ -242,6 +242,7 @@ public import MizarCCL.QUANTAL1
 public import MizarCCL.YELLOW_2
 public import MizarCCL.WAYBEL_1
 public import MizarCCL.YELLOW_3
+public import MizarCCL.YELLOW_4
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

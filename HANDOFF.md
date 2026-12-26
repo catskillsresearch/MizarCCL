@@ -2209,3 +2209,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### YELLOW_3 (241/368)
 - File: `MizarCCL/YELLOW_3.lean` (1229 lines)
 - Coverage: All 6 schemes (`sch_FraenkelA2`, `sch_InfUnion`, `sch_InfofInfs`, `sch_SupUnion`, `sch_SupofSups`, `sch_Kappa2DS`), all 3 definitions (`relProd`, `prodRelStr`, `isVoid`), lemma `lm1`, all 49 theorems (`th1`–`th49`), and all cluster registrations (product preservation of non-emptiness, reflexivity, antisymmetry, transitivity, suprema, infima, completeness, directed/filtered/upper/lower subsets, and void structures).
+
+### YELLOW_4 (index 242/368)
+- File: `MizarCCL/YELLOW_4.lean` (1279 lines)
+- Coverage: 4 definitions (`isFinerThan`, `isCoarserThan`, `subsetJoin`, `subsetMeet`), reflexivity/commutativity redefinitions, all 8 cluster registrations (non-empty, directed, filtered, upper/lower), `lm1`–`lm4`, and all 64 theorems `th1`–`th64`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
