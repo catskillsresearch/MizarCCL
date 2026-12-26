@@ -1731,3 +1731,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 - **228. `UNIALG_2`** (`MizarCCL/UNIALG_2.lean`): Subalgebras of universal algebras — similarity, `Operations`, closure, restricted operations `o/.A` and `Opers(U0, A)`, `SubAlgebra`, `UniAlgSetClosed`, `Constants`, `with_const_op`, `GenUnivAlg`, join/meet of subalgebras, `Sub(U0)`, `UniAlg_join`, `UniAlg_meet`, `UnSubAlLattice(U0)` (`isLattice`), and all 27 theorems (`th1`–`th27`).
 
+
+- **229. `LANG1`** (`MizarCCL/LANG1.lean`): Context-free grammars (`DTConstrStr`, `GrammarStr`), productions, `Terminals`/`NonTerminals`, string derivation and derivability, `Lang(G)`, canonical grammars (`EmptyGrammar`, `SingleGrammar`, `IterGrammar`, `TotalGrammar`), `isEfective`, `isFiniteGrammar`, `finSeqMap` `f*`, `R[*]` relation closure, `imageGrammar` `G.f`, and all 18 theorems (`th1`–`th18`).
+

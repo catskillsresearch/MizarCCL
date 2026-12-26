@@ -2137,3 +2137,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/UNIALG_2.lean`
 - Coverage: All 17 definitions (`def1` `areSimilar`, `def2` `Operations`, `def3` `isClosedOn`, `def4` `isOpersClosed`, `def5` `opRestrict` `o/.A`, `def6` `Opers(U0, A)`, `def7` `isSubAlgebra`, `def8` `UniAlgSetClosed`, `def9` `meetSubAlg` `U1 /\ U2`, `def10` `Constants`, `def11` `isWithConstOp`, `def12` `GenUnivAlg`, `def13` `joinSubAlg` `U1 "\/" U2`, `def14` `Sub`, `def15` `UniAlg_join`, `def16` `UniAlg_meet`, `def17` `UnSubAlLattice`), modes (`isPFuncsDomHQN`, `isPartFuncOf`, `isOperation`), all 27 numbered theorems (`th1`–`th27`, 0 canceled), and all cluster registrations (including `UnSubAlLattice_isLattice`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### LANG1 (index 229 of 368)
+- Source: `vendor/mml/lang1.miz` (P. L. Carlson & G. Bancerek, *Context-Free Grammar — Part 1*)
+- Target: `MizarCCL/LANG1.lean`
+- Coverage: Structures `DTConstrStr` and `GrammarStr`, modes `isSymbol` and `isString`, all 14 definitions (`def1` `symDerives`, `def2` `Terminals`, `def3` `NonTerminals`, `def4` `strDerives`, `def5` `isDerivableFrom`, `def6` `Lang`, `def7` `EmptyGrammar`, `def8` `SingleGrammar`, `def9` `IterGrammar`, `def10` `TotalGrammar`, `def11` `isEfective`, `def12` `isFiniteGrammar`, `def13` `finSeqMap`, `def14` `imageGrammar`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
