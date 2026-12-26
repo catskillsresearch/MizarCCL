@@ -283,6 +283,7 @@ public import MizarCCL.CLOSURE2
 public import MizarCCL.LATTICE4
 public import MizarCCL.WAYBEL12
 public import MizarCCL.WAYBEL14
+public import MizarCCL.YELLOW12
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

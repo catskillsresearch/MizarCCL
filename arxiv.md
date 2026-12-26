@@ -1882,3 +1882,5 @@ Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines):
 ### WAYBEL14 (282/368): The Scott Topology, Part II
 - `MizarCCL/WAYBEL14.lean` (1969 lines): 45 theorems (`th1`–`th45`), 1 definition (`isJointlyScottContinuous`), and 3 cluster registrations formalizing joint Scott-continuity of `sup_op L`, sobriety/compactness/Baireness of continuous lattices, Theorem II-1.14 (seven-way characterization of continuous lattices via `InclPoset (sigma L)`), and Corollary II-1.15 (characterization of algebraic lattices). Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
 
+
+- **`YELLOW12`** (index 283/368): Translated *On the Characterization of Hausdorff Spaces* (`MizarCCL/YELLOW12.lean`, 1176 lines) covering all 50 theorems (`th1`–`th50`) and 7 cluster registrations, including inf/sup preservation of `inf_op` and `sup_op`, open/closed subsets of products and projections, Hausdorff equalizer/diagonal characterizations (`th45`–`th46`), and refinements of product topologies (`th47`–`th50`).
