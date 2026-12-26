@@ -2296,3 +2296,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 
 - **File:** `MizarCCL/PRALG_2.lean` (871 lines)
 - **Coverage:** All 14 definitions (`Commute`/Def1, `Frege` redef/Def2, `prodOp`/Def3, `prodOpFamily`/Def4, `isMSAlgebraFamily`/Def5, `unionSorts`/Def6, `unionFamilySorts`/Def7, `prodMSAlg`/Def8, `Carrier`/Def9, `SORTS`/Def10, `OPER`/Def11, `familyOp`/Def12, `OPS`/Def13, `product`/Def14), all 12 theorems (`th1`–`th12`, 0 canceled), plus all non-empty/coherence registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### MSUALG_2 (index 258 of 368) — Subalgebras of a Many Sorted Algebra. Lattice of Subalgebras
+
+- **File:** `MizarCCL/MSUALG_2.lean` (1373 lines)
+- **Coverage:** All 21 numbered definitions (`isWithConstOp`/Def1, `isAllWithConstOp`/Def2, `ConstantsAt`/Def3, `Constants`/Def4, `isClosedOn`/Def5, `isOpersClosed`/Def6, `operRestrict`/Def7, `Opers`/Def8, `isMSSubAlgebra`/Def9, `SubSort`/Def10, `SubSortAll`/Def11, `SubSortAt`/Def13, `MSSubSort`/Def14, `restrictAlg`/Def15, `meetAlg`/Def16, `GenMSAlg`/Def17, `joinAlg`/Def18, `MSSub`/Def19, `MSAlgJoin`/Def20, `MSAlgMeet`/Def21) plus the mode `isMSSubset` and the unnumbered `MSSubAlLattice`; `lm1`–`lm2`; all 35 numbered theorems (`th1`–`th33`, `th35`; `th34` is not numbered in MML) and the unlabeled theorems, including the bounded lattice of subalgebras (`th33`), its bottom `GenMSAlg(Constants(U0))` and top `U0`. Subalgebras are encoded as pairs `[Sorts, Charact]` so that `MSSub(U0)` is a set. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
