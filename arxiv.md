@@ -1907,3 +1907,6 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **TOPREAL3** (292/368): `MizarCCL/TOPREAL3.lean` (2,153 lines; 0 definitions, 46 theorems) — Special polygons in `TOP-REAL 2` (Euclidean distance in `Euclid 2`, axis-aligned segment characterizations and midpoints, ball convexity and orthogonal projections, `L~(f|i)` recursion, `being_S-Seq` prefix preservation and 3-point constructions, and L-shaped intersections).
 
 - **TOPREAL2** (293/368): `MizarCCL/TOPREAL2.lean` (1749 lines; 2 definitions, 6 theorems, 3 cluster registrations) — Simple closed curves in `TOP-REAL 2` (`being_simple_closed_curve`, `Simple_closed_curve`, two-arc decomposition and compactness of `R^2-unit_square`, and two-arc characterizations `th5`–`th6`).
+
+- **TOPREAL4** (294/368): `MizarCCL/TOPREAL4.lean` (2,246 lines; 3 definitions, 29 theorems, 1 lemma) — Connectedness conditions using polygonal arcs (`is_S-P_arc_joining`, `being_special_polygon`, `being_Region`, S-Seq truncation/extension `th11`–`th23`, and polygonal-arc connectedness of regions in `TOP-REAL 2` `th24`–`th29`).
+
