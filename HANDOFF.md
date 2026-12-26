@@ -2049,3 +2049,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Cancellation identities, scalar negation, coset monotonicity and equality (`th1`–`th5`), and existence of linear combinations of 1-, 2-, and 3-element sets with prescribed coefficients via `sch_LambdaSep3` (`th37`–`th39`).
   - Explicit 3-element linear combination sum `Sum(L) = L.u * u + L.v * v + L.w * w` (`th6`), 3-element linear independence criterion (`th7`), and explicit characterizations of spans `Lin{...}` and cosets `v + Lin{...}` for 1-, 2-, and 3-element sets (`th8`–`th16`).
   - Preservation of linear independence of pairs and triples under elementary vector operations and linear dependence of proportional pairs/triples (`th17`–`th32`), plus 1D/2D span equality (including the 2×2 determinant proof of `th34`) and 2-/3-element linear dependence criteria (`th33`–`th36`).
+
+
+### RUSUB_3 — Basis of Real Unitary Space (Index 215)
+- **File**: `MizarCCL/RUSUB_3.lean` (722 lines)
+- **Coverage**: 2 definitions (`Lin`, `isBasis`) and all 45 theorems (`th1`–`th45`).
+- **Highlights**:
+  - Linear span `Lin(A)` of a subset of a real unitary space lifted from `RLVECT_3.Lin` via inner-product restriction, with spanning, monotonicity, union/intersection laws, basis extension, and basis extraction (`th1`–`th15`).
+  - Subspace linear-combination restriction and extension preserving `Carrier` and `Sum` (`th16`–`th20`), transfer of linear independence between subspaces and ambient spaces (`th22`–`th23`), extending a subspace basis to a basis of `V` (`th24`), non-redundancy of independent sets `v ∉ Lin(A \ {v})` (`th25`), maximality of bases (`th26`), and invariance `Lin_V(A) = Lin_W(A)` (`th27`–`th28`).
+  - Small-set spans and cosets for 1-, 2-, and 3-element sets (`th29`–`th39`) and auxiliary zero-subspace, meet/join, and coset monotonicity corollaries (`th40`–`th45`).
