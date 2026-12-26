@@ -238,6 +238,7 @@ public import MizarCCL.ALTCAT_1
 public import MizarCCL.ORDERS_3
 public import MizarCCL.YELLOW_1
 public import MizarCCL.WAYBEL_0
+public import MizarCCL.QUANTAL1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
