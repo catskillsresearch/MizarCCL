@@ -2131,3 +2131,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/UNIALG_1.lean` (242 lines)
 - Coverage: `UAStr` structure extending `STRUCT_0.OneSorted`, all 4 definitions (`def1` `isPartial`, `def2` `isQuasiTotal`, `def3` `isNonEmptyUAStr`, `def4` `signature` with existence & uniqueness), mode `isUniversalAlgebra` (`Universal_Algebra`), theorem `th1` (`UNIALG_1:1`), and all cluster registrations (existence of non-empty and universal `UAStr`, coherence of `charact` attributes, and addendum `charact_isFunctionYielding`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### UNIALG_2 (index 228 of 368)
+- Source: `vendor/mml/unialg_2.miz` (J. Kotowicz, B. Madras & M. Korolkiewicz, *Subalgebras of Universal Algebra*)
+- Target: `MizarCCL/UNIALG_2.lean`
+- Coverage: All 17 definitions (`def1` `areSimilar`, `def2` `Operations`, `def3` `isClosedOn`, `def4` `isOpersClosed`, `def5` `opRestrict` `o/.A`, `def6` `Opers(U0, A)`, `def7` `isSubAlgebra`, `def8` `UniAlgSetClosed`, `def9` `meetSubAlg` `U1 /\ U2`, `def10` `Constants`, `def11` `isWithConstOp`, `def12` `GenUnivAlg`, `def13` `joinSubAlg` `U1 "\/" U2`, `def14` `Sub`, `def15` `UniAlg_join`, `def16` `UniAlg_meet`, `def17` `UnSubAlLattice`), modes (`isPFuncsDomHQN`, `isPartFuncOf`, `isOperation`), all 27 numbered theorems (`th1`–`th27`, 0 canceled), and all cluster registrations (including `UnSubAlLattice_isLattice`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

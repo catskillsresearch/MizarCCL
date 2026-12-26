@@ -1728,3 +1728,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 - **227. `UNIALG_1`** (`MizarCCL/UNIALG_1.lean`, 242 lines): Universal algebra structure `UAStr`, attributes `isPartial`/`isQuasiTotal`/`isNonEmptyUAStr`, mode `Universal_Algebra`, `signature U1` (`def4`), theorem `th1`, and all cluster registrations.
 
+
+- **228. `UNIALG_2`** (`MizarCCL/UNIALG_2.lean`): Subalgebras of universal algebras — similarity, `Operations`, closure, restricted operations `o/.A` and `Opers(U0, A)`, `SubAlgebra`, `UniAlgSetClosed`, `Constants`, `with_const_op`, `GenUnivAlg`, join/meet of subalgebras, `Sub(U0)`, `UniAlg_join`, `UniAlg_meet`, `UnSubAlLattice(U0)` (`isLattice`), and all 27 theorems (`th1`–`th27`).
+
