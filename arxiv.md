@@ -1844,3 +1844,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### YELLOW_9 — Bases and Refinements of Topologies (index 270/368)
 - `MizarCCL/YELLOW_9.lean` (1646 lines): formalizes inclusion nets (`incl`, `plusId`, `oppPlusId`), `FinMeetCl`/`UniCl` closure identities, bases and prebases of topologies and product spaces, topological augmentations (`isTopAugmentation`), topological extensions (`isTopExtension`), refinements (`isRefinement`), `exists_Refinement`, and all 61 theorems (`th1`–`th61`).
+
+### TOPGRP_1 — The Definition and Basic Properties of Topological Groups (index 271/368)
+- `MizarCCL/TOPGRP_1.lean` (1920 lines): formalizes group subset translations (`leftMult`, `rightMult`), homeomorphism characterizations, `HomeoGroup T` (`HomeoGroup_isGroup`), homogeneous spaces (`isHomogeneous`, `th35`–`th36`), `TopGrStr`, `isUnContinuous`, `isBinContinuous`, `isTopGroup`, `isTopologicalGroup`, `lm1`–`lm2`, and all 60 non-canceled theorems (`th1`–`th7`, `th9`–`th61`), including regularity of topological groups (`th60`).

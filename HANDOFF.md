@@ -2352,3 +2352,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### YELLOW_9 — Bases and Refinements of Topologies (index 270/368)
 - **File:** `MizarCCL/YELLOW_9.lean` (1646 lines)
 - **Coverage:** All 61 theorems (`th1`–`th61`), `exists_Refinement` (`Lm1`), and all 6 definitions (`incl`/Def1, `plusId`/Def2, `oppPlusId`/Def3, `isTopAugmentation`/Def4, `isTopExtension`/Def5, `isRefinement`/Def6), covering `FinMeetCl`/`UniCl` closure properties (`th8`–`th21`), bases and prebases of topological spaces and products (`th22`–`th43`), topological augmentations and Scott topologies (`th44`–`th52`), and topological extensions and refinements (`th53`–`th61`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### TOPGRP_1 — The Definition and Basic Properties of Topological Groups (index 271/368)
+- **File:** `MizarCCL/TOPGRP_1.lean` (1920 lines)
+- **Coverage:** All 60 non-canceled theorems (`th1`–`th7`, `th9`–`th61`; `Th8` canceled in MML), `lm1`–`lm2`, `TopGrStr`, all 8 definitions (`leftMult`/Def1, `rightMult`/Def2, `isHomeomorphismBetween`/Def3, `isHomeomorphismOf`/Def4, `HomeoGroup`/Def5 with `HomeoGroup_isGroup`, `isHomogeneous`/Def6, `isUnContinuous`/Def7, `isBinContinuous`/Def8), and modes `isTopGroup` and `isTopologicalGroup`, including local basis generation from dense subsets (`th59`) and regularity of topological groups (`th60`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
