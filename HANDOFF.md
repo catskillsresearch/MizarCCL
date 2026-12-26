@@ -2095,3 +2095,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### TSEP_1 — On the Weakly Separated Subspaces of Topological Spaces (Index 220)
 - **File**: `MizarCCL/TSEP_1.lean` (2,040 lines)
 - **Coverage**: 7 definitions (`def1`–`def7`: `isOpenSubSpace`, `subspaceUnion`, `missesSubSpace`/`meetsSubSpace`, `subspaceMeet`, `areWeaklySeparated`, `areSeparatedSubSpaces`, `areWeaklySeparatedSubSpaces`), registrations, and all 93 theorems (`th1`–`th93`).
+
+### TDLAT_1 — The Lattice of Domains of a Topological Space (Index 221)
+- **File**: `MizarCCL/TDLAT_1.lean` (1,533 lines)
+- **Coverage**: 12 definitions (`def1`–`def12`: `DomainsOf`, `DomainsUnion`, `DomainsMeet`, `DomainsLattice`, `ClosedDomainsOf`, `ClosedDomainsUnion`, `ClosedDomainsMeet`, `ClosedDomainsLattice`, `OpenDomainsOf`, `OpenDomainsUnion`, `OpenDomainsMeet`, `OpenDomainsLattice`), 3 registrations, and all 44 theorems (`th1`–`th44`).
