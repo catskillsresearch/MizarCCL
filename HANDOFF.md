@@ -2125,3 +2125,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/URYSOHN1.lean` (1,176 lines)
 - Coverage: 8 definitions (`def1` `dyadic`, `def2` `DYADIC`, `def3` `DOM`, `def4` `dyad`, `def5` `axis`, `def6` `isNeighborhoodOfPoint` redef, `def7` `isT1` redef, `def8` `isBetween`), cluster registrations (`dyadic_nonempty`, `DYADIC_nonempty`, `DOM_nonempty`, `dyadic_subset_REAL`, `DYADIC_subset_REAL`, `DOM_subset_REAL`), and all 24 theorems (`th1`–`th24`, 0 canceled).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### UNIALG_1 (index 227 of 368)
+- Source: `vendor/mml/unialg_1.miz` (J. Kotowicz, B. Madras & M. Korolkiewicz, *Basic Notation of Universal Algebra*)
+- Target: `MizarCCL/UNIALG_1.lean` (242 lines)
+- Coverage: `UAStr` structure extending `STRUCT_0.OneSorted`, all 4 definitions (`def1` `isPartial`, `def2` `isQuasiTotal`, `def3` `isNonEmptyUAStr`, `def4` `signature` with existence & uniqueness), mode `isUniversalAlgebra` (`Universal_Algebra`), theorem `th1` (`UNIALG_1:1`), and all cluster registrations (existence of non-empty and universal `UAStr`, coherence of `charact` attributes, and addendum `charact_isFunctionYielding`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

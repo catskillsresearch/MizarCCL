@@ -1725,3 +1725,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 - **226. `URYSOHN1`** (`MizarCCL/URYSOHN1.lean`, 1,176 lines): Dyadic rationals `dyadic(n)`, `DYADIC`, `DOM`, `dyad(n)`, `axis(n, x)`, neighborhood/`T_1` redefinitions, `isBetween`, and all 24 theorems (`th1`–`th24`), culminating in the Urysohn inductive open-set extension step for normal spaces (`th24`).
 
+
+- **227. `UNIALG_1`** (`MizarCCL/UNIALG_1.lean`, 242 lines): Universal algebra structure `UAStr`, attributes `isPartial`/`isQuasiTotal`/`isNonEmptyUAStr`, mode `Universal_Algebra`, `signature U1` (`def4`), theorem `th1`, and all cluster registrations.
+
