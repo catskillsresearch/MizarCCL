@@ -2338,3 +2338,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 
 - **File:** `MizarCCL/WAYBEL_8.lean` (948 lines)
 - **Coverage:** All 5 definitions (`CompactSublatt`/Def1, `compactbelow`/Def2, `isSatisfyingAxiomK`/Def3, `isAlgebraic`/Def4, `isArithmetic`/Def5), all 31 theorems (`th1`–`th31`, 0 canceled) covering compact elements and Remark 4.2–4.3 (`th1`–`th3`), `compactbelow` (`th4`–`th6`), Proposition 4.5 characterizing algebraic lattices (`th7`), equality-invariance lemmas (`th8`–`th18`), Proposition 4.7 and Corollary 4.8 on arithmetic lattices (`th19`–`th22`), Proposition 4.9 on directed-sups-preserving closure operators (`th23`–`th25`), and Examples 4.11 on the algebraicity of `BoolePoset X` (`th26`–`th31`), plus all cluster registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### WAYBEL_9 (index 268/368)
+- File: `MizarCCL/WAYBEL_9.lean` (1,312 lines), imported at the top of `MizarCCL.lean`.
+- Coverage: `TopRelStr` and `isTopLattice` (Defs 1–8), all 9 definitions (`exSupOfNet`/Def1, `exInfOfNet`/Def2, `netInf`/Def3, `compNet`/Def4, `posetIdNet`/Def5, `truncateNet`/Def6, `limInf`/Def7, `TopRelStr`/Def8, `isAClusterPointOfNet`/Def9), `lm1`–`lm8`, and all 41 theorems (`th1`–`th41`, 0 canceled), including compactness via cluster points (`th30`–`th33`), closure of principal filters/ideals (`th27`–`th28`), convergence of eventually-directed/filtered nets (`th35`–`th36`, `th38`), completeness and boundedness of compact Hausdorff topological semilattices (`th39`–`th40`), and meet-continuity (`th37`, `th41`).
+- Verification: `lake build` green with zero warnings; `#print axioms` on `th30`, `th32`, `th33`, `th37`, `th40`, `th41` shows only `[propext, Classical.choice, Quot.sound]`.
