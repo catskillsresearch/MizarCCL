@@ -1862,3 +1862,6 @@ Translated `vendor/mml/msualg_4.miz` into `MizarCCL/MSUALG_4.lean` (795 lines), 
 
 ### `MSAFREE1` (index 276/368)
 Translated `vendor/mml/msafree1.miz` into `MizarCCL/MSAFREE1.lean` (661 lines): `th1`–`th5`, schemes `DTConstrUniq`, `FreeSortUniq`, and `ExtFreeGen`, definitions `Flatten` (Def1), `isDisjointValuedAlg` (Def2), and `SingleAlg` (Def3), `lm1`, and the disjoint-valuedness registrations for `FreeSort` and `FreeMSA`.
+
+### `MSAFREE2` (index 277/368)
+Translated `vendor/mml/msafree2.miz` into `MizarCCL/MSAFREE2.lean` (878 lines): `th1`–`th12`, definitions `SortsWithConstants`, `InputVertices`, `InnerVertices`, `isWithInputV`, `isInputValues`, `isCircuitLike`, `actionAt`, `FreeEnv`, `Eval`, `isFinitelyGenerated`, `isFiniteYieldingAlg`, `TrivialAlgebra`, `isMonotonic`, and `depth`, plus the monotonicity and free-term finiteness registrations.

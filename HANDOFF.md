@@ -2380,3 +2380,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File:** `MizarCCL/MSAFREE1.lean` (661 lines)
 - **Coverage:** All 5 theorems (`th1`–`th5`, including the unlabeled MSAFREE:5 corollary as `th3`), all 3 schemes (`sch_DTConstrUniq`, `sch_FreeSortUniq`, `sch_ExtFreeGen`), all 3 definitions (`Flatten`/Def1, `isDisjointValuedAlg`/Def2, `SingleAlg`/Def3), `lm1`, and all cluster registrations (`FreeSort`/`FreeMSA` disjoint-valued, `SingleAlg` non-empty disjoint-valued).
 - **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `sch_DTConstrUniq`, `th2`–`th5`, `lm1`, `sch_FreeSortUniq`, `sch_ExtFreeGen` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MSAFREE2 — Preliminaries to Circuits, I (index 277/368)
+- **File:** `MizarCCL/MSAFREE2.lean` (878 lines)
+- **Coverage:** All 12 theorems (`th1`–`th12`, including unlabeled theorems `th1`, `th4`, `th5`, `th8`, `th9`, `th12`), all 14 definitions (`SortsWithConstants`/Def1, `InputVertices`/Def2, `InnerVertices`/Def3, `isWithInputV`/Def4, `isInputValues`/Def5, `isCircuitLike`/Def6, `actionAt`/Def7, `FreeEnv`/Def8, `Eval`/Def9, `isFinitelyGenerated`/Def10, `isFiniteYieldingAlg`/Def11, `TrivialAlgebra`/Def12, `isMonotonic`/Def13, `depth`/Def14), and all cluster registrations (including `exists_nonVoid_withInputV_ManySortedSign`, `exists_nonVoid_finite_monotonic_CircuitLike_Sign`, `finiteYielding_isFinitelyGenerated`, `FreeMSA_elem_attrs`).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`–`th12`, `Eval_uniq`, `exists_nonVoid_finite_monotonic_CircuitLike_Sign`, and `depth_isNatural` shows only `[propext, Classical.choice, Quot.sound]`.
