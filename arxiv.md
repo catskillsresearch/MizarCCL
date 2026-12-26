@@ -1841,3 +1841,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 ### WAYBEL11 — The Scott Topology (index 269/368)
 - `MizarCCL/WAYBEL11.lean` (1,409 lines): formalizes Scott-open/closed subsets, `property(S)`, `limInf`, `isSLimitOf`, `ScottConvergence`, `sigma`, `ScottConvergence_isTopological`, and all 48 theorems (`th1`–`th48`), including Remark 1.4, Lemma 1.2, Proposition 1.6 corollary, Lemma 1.7 (`(ITERATED_LIMITS)` implies continuity), Theorem 1.8 (`T` continuous iff `Convergence T = Scott-Convergence T`), and Proposition 1.10 (bases of `wayabove` sets and interior formulas).
+
+### YELLOW_9 — Bases and Refinements of Topologies (index 270/368)
+- `MizarCCL/YELLOW_9.lean` (1646 lines): formalizes inclusion nets (`incl`, `plusId`, `oppPlusId`), `FinMeetCl`/`UniCl` closure identities, bases and prebases of topologies and product spaces, topological augmentations (`isTopAugmentation`), topological extensions (`isTopExtension`), refinements (`isRefinement`), `exists_Refinement`, and all 61 theorems (`th1`–`th61`).

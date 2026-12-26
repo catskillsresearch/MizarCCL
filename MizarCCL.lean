@@ -270,6 +270,7 @@ public import MizarCCL.WAYBEL_7
 public import MizarCCL.WAYBEL_8
 public import MizarCCL.WAYBEL_9
 public import MizarCCL.WAYBEL11
+public import MizarCCL.YELLOW_9
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
