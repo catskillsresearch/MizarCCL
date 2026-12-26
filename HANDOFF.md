@@ -1998,3 +1998,446 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Highlights**:
   - Normal subgroup properties inside subgroups, commutator/derived subgroup criteria, and trivial group cardinality characterization (`th1`–`th12`).
   - Quotient group `G ./. N` via coset multiplication `CosOp N`, group registration, unit/inverse/cardinality, subgroup & normal quotient closure, and abelianization `G ./. N commutative ↔ G' ≤ N` (`th13`–`th30`).
+  - Group homomorphisms preserving identity, inverses, conjugation, commutators, natural/integer powers, identity and composition, trivial & natural homomorphisms, kernel `Ker g` and image `Image g`, injectivity/surjectivity/bijectivity (`th31`–`th65`).
+  - Group isomorphisms (symmetry, transitivity, cardinality, finiteness, triviality, commutativity) and the First (`th78`–`th79`), Third (`th80`), and Second (`th81`) Isomorphism Theorems.
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+
+
+### MATRIX_2 — Some Properties of Some Special Matrices (Index 210)
+- **File**: `MizarCCL/MATRIX_2.lean` (1013 lines)
+- **Coverage**: 14 definitions (`constMat`, `mat2x2`, `isUpperTriangular`, `isLowerTriangular`, `DelCol`, `DelLine`, `Deleting`, `isPermutational`, `permLen`, `Permutations`, `permMult`, `Group_of_Perm`, `isBeingTransposition`, `isEven`, `signedElem`, `FinOmega`), 6 registrations (`constMat_isMatrixOf`, `mat2x2_isMatrixOf`, `diagonal_isUpperTriangular`, `diagonal_isLowerTriangular`, `DelLine_isMatrix`, `Deleting_isMatrix`, `Permutations_nonempty`, `Permutations_isPermutational`, `Group_of_Perm_isGroup`, `FinOmega_mem_Fin`), and all 26 theorems (`th1`–`th26`, 0 canceled).
+- **Highlights**:
+  - Constant `n × m` matrices `(n, m) --> a`, 2×2 matrices `(a, b)][(c, d)`, and 1×1 matrices `<*<*a*>*>` (`th1`–`th6`).
+  - General matrix row/column/transpose identities: `M.k = Line(M, k)`, transpose injectivity, dimensions, involution `(M@)@ = M`, `Line(M, i) = Col(M@, i)`, and `Line(M@, j) = Col(M, j)` (`th7`–`th16`).
+  - Upper/lower triangular matrices, `DelCol`, `DelLine`, and `Deleting`.
+  - Permutational sets, `permLen`, `Permutations n`, the symmetric group `Group_of_Perm n` with `idseq n = 1_(Group_of_Perm n)` (`th17`–`th24`), transpositions, even permutations (`th25`), signed elements `-(x, p)`, `FinOmega`, and finiteness of `Permutations n` (`th26`).
+
+
+
+### MONOID_0 — Monoids (Index 211)
+- **File**: `MizarCCL/MONOID_0.lean` (1251 lines)
+- **Coverage**: 34 definitions (`isConstitutedFunctions`, `isConstitutedFinSeqs`, binary-operation and `MultMagma` attributes `isLeftInvertibleOp`/`isRightInvertibleOp`/`isInvertibleOp`/`isLeftCancelableOp`/`isRightCancelableOp`/`isCancelableOp`/`isUniquelyDecomposableOp` and their magma lifts, `isMonoid`, `isMonoidalExtension`, `isSubStr`, `isMonoidalSubStr`, `REAL_add`, `NAT_add`, `NAT_add_0`, `REAL_mul`, `NAT_mul`, `NAT_mul_1`, `concatOp`, `freeMagma`, `freeMonoid`, `compOp`, `GPFuncs`, `MPFuncs`, `GFuncs`, `MFuncs`, `permsCarrier`, `GPerms`), registrations, and all 44 active theorems (`th1`–`th4`, `th6`–`th7`, `th10`, `th13`–`th21`, `th23`–`th26`, `th28`, `th30`–`th37`, `th39`–`th40`, `th43`, `th50`, `th52`, `th54`, `th60`, `th63`, `th69`–`th71`, `th74`–`th75`, `th77`–`th78`).
+- **Highlights**:
+  - Singleton binary operation universality (`th3`) and the characterization of invertible associative magmas as unital magmas with an inverse operation (`th15`).
+  - Well-unital `MultLoopStr` / monoid theory, uniqueness of well-unital `MonoidalExtension` (`th20`), `SubStr` and `MonoidalSubStr` inheritance of unitality, commutativity, associativity, idempotence, cancelability, and unique decomposability (`th21`, `th23`–`th37`).
+  - Concrete monoids `<REAL,+>`, `<NAT,+>`, `<REAL,*>`, `<NAT,*>`, the free monoid `D*+^`, partial/total function monoids `GPFuncs X` / `GFuncs X`, and the permutation group `GPerms X` (`th39`–`th78`).
+
+
+
+### RUSUB_1 — Subspaces and Cosets of Subspaces in Real Unitary Space (Index 212)
+- **File**: `MizarCCL/RUSUB_1.lean` (490 lines)
+- **Coverage**: 5 definitions (`isSubspace`, `ZeroSubspace`, `OmegaSubspace`, `coset`, `isCoset`), `mkSubspace` constructor + `isSubspace_isRealUnitarySpace` registration, and all 43 active theorems (`th2`–`th3`, `th6`–`th7`, `th9`–`th11`, `th14`–`th22`, `th24`–`th25`, `th29`–`th31`, `th36`–`th37`, `th39`–`th41`, `th43`–`th46`, `th48`–`th50`, `th52`–`th53`, `th55`, `th57`, `th59`–`th63`, `th72`).
+- **Highlights**:
+  - Subspace definition lifting `RLSUB_1.isSubspace` with inner-product restriction `W.scalar = restrictBinOp V.scalar W.carrier`, proving every subspace of a real unitary space is a real unitary space and inherits inner product, addition, scalar multiplication, negation, subtraction, and zero (`th2`–`th18`).
+  - Subspace lattice preorder (reflexivity, antisymmetry, transitivity, extensionality, carrier characterization `th19`–`th25`), zero and full subspaces `(0).V` and `(Omega).V` (`th29`–`th31`), and coset algebra `v + W` including coset equality, disjointness, closure, and translation invariance (`th36`–`th72`).
+
+
+### RUSUB_2 — Operations on Subspaces in Real Unitary Space (Index 213)
+- **File**: `MizarCCL/RUSUB_2.lean` (734 lines)
+- **Coverage**: 8 definitions (`subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`) plus `liftSubspace` and `SubspaceLattice`, and all 63 theorems (`th1`–`th63`).
+- **Highlights**:
+  - Sum `W1 + W2` and intersection `W1 /\ W2` of unitary subspaces with commutativity, associativity, absorption, modularity (`th29`), union characterization (`th32`), and meet monotonicity (`th60`).
+  - Direct sums `V is_the_direct_sum_of W1, W2`, existence of linear complements (`exists_linear_compl`), coset intersection characterization (`th42`–`th43`), unique direct-sum decomposition `v |-- (W1, W2)` (`th45`–`th53`).
+  - Subspace lattice `LattStr (# Subspaces(V), SubJoin(V), SubMeet(V) #)` proved to be a lattice, lower-bounded, upper-bounded, bounded (`01_Lattice`), modular, and complemented (`th54`–`th59`), plus carrier/coset corollaries (`th61`–`th63`).
+
+
+### RLVECT_4 — Linear Independence and Spans of Small Sets in Real Linear Spaces (Index 214)
+- **File**: `MizarCCL/RLVECT_4.lean` (1491 lines)
+- **Coverage**: 1 scheme (`sch_LambdaSep3`) and all 39 theorems (`th1`–`th39`).
+- **Highlights**:
+  - Cancellation identities, scalar negation, coset monotonicity and equality (`th1`–`th5`), and existence of linear combinations of 1-, 2-, and 3-element sets with prescribed coefficients via `sch_LambdaSep3` (`th37`–`th39`).
+  - Explicit 3-element linear combination sum `Sum(L) = L.u * u + L.v * v + L.w * w` (`th6`), 3-element linear independence criterion (`th7`), and explicit characterizations of spans `Lin{...}` and cosets `v + Lin{...}` for 1-, 2-, and 3-element sets (`th8`–`th16`).
+  - Preservation of linear independence of pairs and triples under elementary vector operations and linear dependence of proportional pairs/triples (`th17`–`th32`), plus 1D/2D span equality (including the 2×2 determinant proof of `th34`) and 2-/3-element linear dependence criteria (`th33`–`th36`).
+
+
+### RUSUB_3 — Basis of Real Unitary Space (Index 215)
+- **File**: `MizarCCL/RUSUB_3.lean` (722 lines)
+- **Coverage**: 2 definitions (`Lin`, `isBasis`) and all 45 theorems (`th1`–`th45`).
+- **Highlights**:
+  - Linear span `Lin(A)` of a subset of a real unitary space lifted from `RLVECT_3.Lin` via inner-product restriction, with spanning, monotonicity, union/intersection laws, basis extension, and basis extraction (`th1`–`th15`).
+  - Subspace linear-combination restriction and extension preserving `Carrier` and `Sum` (`th16`–`th20`), transfer of linear independence between subspaces and ambient spaces (`th22`–`th23`), extending a subspace basis to a basis of `V` (`th24`), non-redundancy of independent sets `v ∉ Lin(A \ {v})` (`th25`), maximality of bases (`th26`), and invariance `Lin_V(A) = Lin_W(A)` (`th27`–`th28`).
+  - Small-set spans and cosets for 1-, 2-, and 3-element sets (`th29`–`th39`) and auxiliary zero-subspace, meet/join, and coset monotonicity corollaries (`th40`–`th45`).
+
+
+### RLVECT_5 — Dimensions of Real Linear Spaces (Index 216)
+- **File**: `MizarCCL/RLVECT_5.lean` (1537 lines)
+- **Coverage**: 3 definitions (`isFiniteDimensional`, `dim`, `nSubspacesOf`) and all 41 theorems (`th1`–`th41`).
+- **Highlights**:
+  - Linear-combination existence, permutation invariance, and sum invariance for injective enumerations covering `Carrier L` (`th1`–`th6`), together with subspace restriction/extension of linear combinations preserving `Carrier` and `Sum` (`th7`–`th13`), transfer of linear independence and bases between `W` and `V` (`th14`–`th16`), non-redundancy `v ∉ Lin(A \ {v})`, maximality of bases, and span invariance `Lin_V(A) = Lin_W(A)` (`th17`–`th20`).
+  - Steinitz exchange lemma (`th21`) and Steinitz exchange theorem (`th22`) for finite spanning and linearly independent sets, finiteness and equal cardinality of all bases in finite-dimensional spaces (`th23`–`th25`), and finite-dimensionality of zero spaces and subspaces (`th26`–`th27`).
+  - Dimension `dim V` monotonicity, equality criterion `dim W = dim V ↔ W = V`, zero-space characterization `dim V = 0 ↔ V = (0).V`, and 1-dimensional characterization (`th28`–`th32`).
+  - Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th35`), intersection lower bound (`th36`), direct-sum additivity (`th37`), and `n Subspaces_of V` (`th38`–`th41`).
+
+
+
+### RUSUB_4 — Dimension of Real Unitary Space (Index 217)
+- **File**: `MizarCCL/RUSUB_4.lean` (778 lines)
+- **Coverage**: 9 definitions (`isFiniteDimensional`, `dim`, `nSubspacesOf`, `isAffine`, `UpRLS`, `Up`, `isSubspaceLike`, `setAddVec`, `setAdd` with commutativity `setAdd_comm`) and all 36 theorems (`th1`–`th36`).
+- **Highlights**:
+  - Finite-dimensional real unitary spaces lifted from `RLVECT_5`: Steinitz exchange lemma and theorem (`th1`–`th2`), finiteness of bases and linearly independent subsets, equal cardinality of all bases, and finite-dimensionality of `(0).V` and all subspaces (`th3`–`th7`).
+  - Dimension `dim V` monotonicity, `card A = dim(Lin A)`, equality criterion `dim V = dim W ↔ (Omega).V = (Omega).W`, 0-/1-/2-dimensional characterizations (`th8`–`th14`), Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th15`), intersection lower bound (`th16`), direct-sum additivity (`th17`), and `n Subspaces_of V` (`th18`–`th21`).
+  - Affine subsets (`isAffine`), `Up(W)`, `Subspace-like` subsets, affine characterization of subspaces through `0.V` (`th22`–`th29`), and subset translation `v + M` / Minkowski sum `M + N` with affine preservation (`th30`–`th36`).
+
+
+
+### T_0TOPSP — T_0 Topological Spaces (Index 218)
+- **File**: `MizarCCL/T_0TOPSP.lean` (704 lines)
+- **Coverage**: 8 definitions (`areHomeomorphic`, `isOpenMap`, `Indiscernibility`, `Indiscernible`, `T0Reflex`, `T0CanonicalMap`, `def7` compatibility for `T_0`, `isT0TopSpace`), registrations, and all 13 theorems (`th1`–`th13`).
+- **Highlights**:
+  - Saturation identity `f"(f.:A) = A` (`th1`), indiscernibility equivalence relation and partition `Indiscernible(T)`, quotient `T_0-reflex(T) = space Indiscernible(T)`, and canonical projection `T_0-canonical_map(T)` (`th2`–`th8`, including openness of the canonical map `th8`).
+  - `T_0`-space characterization (`def7`), proof that `T_0-reflex(T)` is a `T_0-TopSpace` (`th9`), homeomorphism lifting from `T_0`-reflexes via fiberwise equipotence (`th10`), and the universal factorization property of `T_0-reflex(T)` for continuous maps into `T_0`-spaces (`th11`–`th13`).
+
+### CANTOR_1 — The Cantor Set (Index 219)
+- **File**: `MizarCCL/CANTOR_1.lean` (467 lines)
+- **Coverage**: 7 definitions (`def1`–`def7`: `UniCl`, `FinMeetCl`, `isBasis`, `isPrebasis`, `theCantorSet`), 3 registrations (`FinMeetCl_isBasis`, `theCantorSet_isTopSpace`, `theCantorSet_nonempty`), and all 18 theorems (`th1`–`th18`).
+
+### TSEP_1 — On the Weakly Separated Subspaces of Topological Spaces (Index 220)
+- **File**: `MizarCCL/TSEP_1.lean` (2,040 lines)
+- **Coverage**: 7 definitions (`def1`–`def7`: `isOpenSubSpace`, `subspaceUnion`, `missesSubSpace`/`meetsSubSpace`, `subspaceMeet`, `areWeaklySeparated`, `areSeparatedSubSpaces`, `areWeaklySeparatedSubSpaces`), registrations, and all 93 theorems (`th1`–`th93`).
+
+### TDLAT_1 — The Lattice of Domains of a Topological Space (Index 221)
+- **File**: `MizarCCL/TDLAT_1.lean` (1,533 lines)
+- **Coverage**: 12 definitions (`def1`–`def12`: `DomainsOf`, `DomainsUnion`, `DomainsMeet`, `DomainsLattice`, `ClosedDomainsOf`, `ClosedDomainsUnion`, `ClosedDomainsMeet`, `ClosedDomainsLattice`, `OpenDomainsOf`, `OpenDomainsUnion`, `OpenDomainsMeet`, `OpenDomainsLattice`), 3 registrations, and all 44 theorems (`th1`–`th44`).
+
+### LATTICE3 (Complete Lattices)
+- **File**: `MizarCCL/LATTICE3.lean` (1,639 lines)
+- **Coverage**: All 22 definitions (`Def1`–`Def22`: `BoolePoset`, `LattPOSet`, `toPoset`/`toLattice` bijections, `isCompletePoset`, `isUpperSemiLattice`, `isLowerSemiLattice`, `isLUB`/`isGLB`, `posetJoin`/`posetMeet`, `latt`, `isLessThan`/`isSetLessThan`, `isCompleteLattice`, `isJoinDistributive`, `isMeetDistributive`, `Sup`, `Inf`), registrations (including `BoolePoset`, `LattPOSet`, and `latt` completeness), both schemes (`SingleFraenkel`, `FuncFraenkel`), and all 55 theorems (`th1`–`th55`).
+- **Key results**: Full equivalence between posets with binary joins/meets and lattices (`LattPOSet`/`latt`, `th19`), duality (`th20`), Boolean lattice completeness and infinite distributivity (`th25`–`th27`), complete implicative lattices being join-distributive (`th52`), infinite distributivity laws (`th53`–`th54`), and the monadic sup-map characterization of complete lattices (`th55`).
+
+### TDLAT_2 (Complete Lattices of Topological Domains)
+- **File**: `MizarCCL/TDLAT_2.lean` (1,637 lines)
+- **Coverage**: All 4 definitions (`Def1`–`Def4`: `IntFam`, `isDomainsFamily`, `isClosedDomainsFamily`, `isOpenDomainsFamily`), `ClFam` notation synonym for `PCOMPS_1.clf`, and all 110 non-canceled theorems (`th1`–`th16`, `th18`–`th111`; `Th17` is canceled in MML).
+- **Key results**: Closure/interior operations on subset families including finite-family interior-meet preservation (`th30` via `FINSET_1.sch_Finite`), iterated `Cl`/`Int` chains (`th31`–`th58`), completeness (`LATTICE3.isCompleteLattice`) and explicit `Sup`/`Inf` formulas for `DomainsLattice T` (`th86`–`th93`), `ClosedDomainsLattice T` (`th94`–`th102`), and `OpenDomainsLattice T` (`th103`–`th111`).
+
+### TDLAT_3 (Discrete, Almost Discrete, and Extremally Disconnected Spaces)
+- **File**: `MizarCCL/TDLAT_3.lean` (1,227 lines)
+- **Coverage**: All 5 definitions (`Def1`–`Def5`: `isDiscrete`, `isAntiDiscrete`, `isAlmostDiscrete`, `isExtremallyDisconnected`, `isHereditarilyExtremallyDisconnected`), cluster registrations (for discrete, anti-discrete, almost-discrete, extremally disconnected, and hereditarily extremally disconnected spaces and subspaces), and all 53 theorems (`th1`–`th53`).
+- **Key results**: Full characterizations of discrete, anti-discrete, almost-discrete, and extremally disconnected spaces (`th10`–`th36`), density and closed-subspace heredity (`th37`–`th38`), and lattice-theoretic characterizations of extremally disconnected spaces via `DomainsLattice X` being modular (`th49`), Boolean (`th53`), or equal to `ClosedDomainsLattice X` / `OpenDomainsLattice X` (`th41`, `th44`, `th50`–`th52`).
+
+### TOPS_3 (Remarks on Special Subsets of Topological Spaces)
+- **File**: `MizarCCL/TOPS_3.lean` (1,218 lines)
+- **Coverage**: All 4 definitions (`Def1`–`Def3` redefinition characterizations of `isBoundary`, `isDense`, `isNowhereDense`, and `Def4` `isEverywhereDense`) and all 85 theorems (`th1`–`th85`).
+- **Key results**: Closure/interior inequalities (`th3`–`th8`), full characterizations and decompositions of boundary, dense, nowhere-dense, and everywhere-dense subsets (`th9`–`th52`), subspace preservation and open-subspace equivalences (`th53`–`th70`), and `TopStruct` extensionality from open/closed/interior/closure operators (`th71`–`th85`).
+
+### URYSOHN1 (index 226 of 368)
+- Source: `vendor/mml/urysohn1.miz` (J. Bialas & Y. Nakamura, *Dyadic Numbers and $T_4$ Topological Spaces*)
+- Target: `MizarCCL/URYSOHN1.lean` (1,176 lines)
+- Coverage: 8 definitions (`def1` `dyadic`, `def2` `DYADIC`, `def3` `DOM`, `def4` `dyad`, `def5` `axis`, `def6` `isNeighborhoodOfPoint` redef, `def7` `isT1` redef, `def8` `isBetween`), cluster registrations (`dyadic_nonempty`, `DYADIC_nonempty`, `DOM_nonempty`, `dyadic_subset_REAL`, `DYADIC_subset_REAL`, `DOM_subset_REAL`), and all 24 theorems (`th1`–`th24`, 0 canceled).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### UNIALG_1 (index 227 of 368)
+- Source: `vendor/mml/unialg_1.miz` (J. Kotowicz, B. Madras & M. Korolkiewicz, *Basic Notation of Universal Algebra*)
+- Target: `MizarCCL/UNIALG_1.lean` (242 lines)
+- Coverage: `UAStr` structure extending `STRUCT_0.OneSorted`, all 4 definitions (`def1` `isPartial`, `def2` `isQuasiTotal`, `def3` `isNonEmptyUAStr`, `def4` `signature` with existence & uniqueness), mode `isUniversalAlgebra` (`Universal_Algebra`), theorem `th1` (`UNIALG_1:1`), and all cluster registrations (existence of non-empty and universal `UAStr`, coherence of `charact` attributes, and addendum `charact_isFunctionYielding`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### UNIALG_2 (index 228 of 368)
+- Source: `vendor/mml/unialg_2.miz` (J. Kotowicz, B. Madras & M. Korolkiewicz, *Subalgebras of Universal Algebra*)
+- Target: `MizarCCL/UNIALG_2.lean`
+- Coverage: All 17 definitions (`def1` `areSimilar`, `def2` `Operations`, `def3` `isClosedOn`, `def4` `isOpersClosed`, `def5` `opRestrict` `o/.A`, `def6` `Opers(U0, A)`, `def7` `isSubAlgebra`, `def8` `UniAlgSetClosed`, `def9` `meetSubAlg` `U1 /\ U2`, `def10` `Constants`, `def11` `isWithConstOp`, `def12` `GenUnivAlg`, `def13` `joinSubAlg` `U1 "\/" U2`, `def14` `Sub`, `def15` `UniAlg_join`, `def16` `UniAlg_meet`, `def17` `UnSubAlLattice`), modes (`isPFuncsDomHQN`, `isPartFuncOf`, `isOperation`), all 27 numbered theorems (`th1`–`th27`, 0 canceled), and all cluster registrations (including `UnSubAlLattice_isLattice`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### LANG1 (index 229 of 368)
+- Source: `vendor/mml/lang1.miz` (P. L. Carlson & G. Bancerek, *Context-Free Grammar — Part 1*)
+- Target: `MizarCCL/LANG1.lean`
+- Coverage: Structures `DTConstrStr` and `GrammarStr`, modes `isSymbol` and `isString`, all 14 definitions (`def1` `symDerives`, `def2` `Terminals`, `def3` `NonTerminals`, `def4` `strDerives`, `def5` `isDerivableFrom`, `def6` `Lang`, `def7` `EmptyGrammar`, `def8` `SingleGrammar`, `def9` `IterGrammar`, `def10` `TotalGrammar`, `def11` `isEfective`, `def12` `isFiniteGrammar`, `def13` `finSeqMap`, `def14` `imageGrammar`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### DTCONSTR (index 230 of 368)
+- Source: `vendor/mml/dtconstr.miz` (G. Bancerek, *On the Defining Function by Structural Induction*)
+- Target: `MizarCCL/DTCONSTR.lean`
+- Coverage: All 16 definitions (`def1` `TS`, `def2` `PeanoNat`, `def3` `isWithTerminals`, `def4` `isWithNonTerminals`, `def5` `isWithUsefulNonTerminals`, `def6` `isWithSubtrees`, `def7` `plusOne`, `def8` `PNtoNAT`, `def9` `PNsucc`, `def10` `NATtoPN`, `def11` `TerminalString`, `def12` `PreTraversal`, `def13` `PostTraversal`, `def14` `TerminalLanguage`, `def15` `PreTraversalLanguage`, `def16` `PostTraversalLanguage`), all 5 schemes (`sch_DTConstrStrEx`, `sch_DTConstrStrUniq`, `sch_DTConstrInd`, `sch_DTConstrIndDef`, `sch_DTConstrUniqDef`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### PRALG_1 (index 231 of 368)
+- Source: `vendor/mml/pralg_1.miz` (B. Madras, *Product of Family of Universal Algebras*)
+- Target: `MizarCCL/PRALG_1.lean`
+- Coverage: All 24 definitions (`def1`–`def2` `pr1`/`pr2` on `FinSequence of [:A, B:]`, `def3` `prodOp2` `[[:f1, f2:]]`, `def4` `Opers2`, `def5` `prodUAStr` `[:U1, U2:]`, `def6` `Inv`, `def7` `TrivialOp`, `def8` `TrivialOps`, `def9` `Trivial_Algebra`, `def10` `isUnivAlgYielding`, `def11` `isOneSortedYielding`, `def12` `isEqualSignature`, `def13` `Carrier`, `def14` `ComSign`, `def15` `isManySortedOperation`, `def16` `isEqualArity`, `def17`–`def18` `applyFamily` `F..f`, `def19` `ComAr`, `def20` `EmptySeq`, `def21` `prodOpFamily` `[[: O :]]`, `def22` `ProdOp`, `def23` `ProdOpSeq`, `def24` `ProdUnivAlg`), all 11 numbered theorems (`th1`–`th11`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_0 (index 232 of 368)
+- Source: `vendor/mml/yellow_0.miz` (G. Bancerek, *Bounds in Posets and Relational Substructures*)
+- Target: `MizarCCL/YELLOW_0.lean`
+- Coverage: Scheme `sch_RelStrEx`, all 19 definitions (`def1`–`def3` reflexive/transitive/antisymmetric redefinitions, `def4` `isLowerBounded`, `def5` `isUpperBounded`, `def6` `isBounded`, `def7` `exSupOf`, `def8` `exInfOf`, `def9` `sup`, `def10` `inf`, `def11` `Bottom`, `def12` `Top`, `def13` `isSubRelStr`, `def14` `isFull`, `def15` `subrelstr`, `def16` `isMeetInheriting`, `def17` `isJoinInheriting`, `def18` `isInfsInheriting`, `def19` `isSupsInheriting`), all 70 numbered theorems (`th1`–`th70`, 0 canceled), and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### CAT_5 (index 233 of 368)
+- Source: `vendor/mml/cat_5.miz` (G. Bancerek, *Categorial Categories and Slice Categories*)
+- Target: `MizarCCL/CAT_5.lean`
+- Coverage: All 3 schemes (`sch_CatEx`, `sch_CatUniq`, `sch_FunctorEx`), all 17 definitions (`def1` `withTripleLikeMorphisms`, `def2` meet of subcategories `meetCat`, `def3` `Image`, `def4`–`def5` `isCategorialSet`, `def6` `isCategorial`, `def7` `cat`, `def8` `isFull`, `def9` `HomTo`, `def10` `HomFrom`, `def11` `SliceCat`, `def12` `CoSliceCat`, `def13` `SliceFunctor`, `def14` `SliceContraFunctor`), all 34 theorems (`th1`–`th18`, `th20`–`th21`, `th23`–`th24`, `th27`–`th32`, plus the unlabeled theorems `th8`, `th19`, `th22`, `th25`, `th26`, `th33`, `th34`), lemma `lm1`, and all cluster/redefinition registrations. Categories are encoded as sets by `encodeCat`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### ALTCAT_1 (index 234 of 368)
+- Source: `vendor/mml/altcat_1.miz` (A. Trybulec, *Alternative Categories*)
+- Target: `MizarCCL/ALTCAT_1.lean`
+- Coverage: All 4 schemes (`sch_MSSLambda2`, `sch_MSSLambda2D`, `sch_MSSLambda3`, `sch_MSSLambda3D`), structures `AltGraph` and `AltCatStr`, all 21 definitions (`def1` hom-set `homSet`, `def2` `isTransitive`, `def3` `brace1`, `def4` `brace2`, `def5` `isAssociativeComp`, `def6` `isWithRightUnits`, `def7` `isWithLeftUnits`, `def8` `comp`, `def9` `isCompositional`, `def10` `FuncComp`, `def11` `isQuasiFunctional`, `def12` `isSemiFunctional`, `def13` `isPseudoFunctional`, `def14` `EnsCat`, `def15` `isAssociative`, `def16` `isWithUnits`, `def17` `idm`, `def18` `isQuasiDiscrete`, `def19` `isPseudoDiscrete`, `def20` `DiscrCat`, plus mode `isAltCategory`), all numbered theorems (`th1`–`th4`, `th6`–`th8`, `th10`–`th14`, `th16`, `th18`, `th19`, `th23`–`th25`), the unlabeled theorems, lemma `lm1`, and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### ORDERS_3 (index 235 of 368)
+- Source: `vendor/mml/orders_3.miz` (A. Grabowski, *On the Category of Posets*)
+- Target: `MizarCCL/ORDERS_3.lean`
+- Coverage: All 2 schemes (`sch_AltCatEx`, `sch_AltCatUniq`), all 8 definitions (`def1` `isDiscrete`, `def2` `isDisconnectedSubset`, `def3` `isDisconnected`, `def4` `isPOSetSetLike`, `def5` `isMonotone`, `def6` `MonFuncs`, `def7` `Carr`, `def9` `POSAltCat`), theorems `th4`, `th5`, `th6`, `th7`, the unlabeled theorems, lemmas `lm1`–`lm3`, and the cluster registrations. Relation structures that occur as set elements are encoded by `encodeRelStr`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_1 (index 236 of 368)
+- Source: `vendor/mml/yellow_1.miz` (C. Bylinski, *Boolean Posets, Posets under Inclusion and Products of Relational Structures*)
+- Target: `MizarCCL/YELLOW_1.lean`
+- Coverage: All 6 definitions (`def1` `InclPoset`, `def2` `BoolePoset`, `def3` `isRelStrYielding`, `def4` `product`, `def5` `powerRelStr` `T|^I`, `def6` `MonMaps`), all 28 theorems (`th1`–`th28`, 0 canceled), lemmas `lm1`–`lm5`, and all cluster/redefinition registrations (completeness/boundedness of `LattPOSet`, `BoolePoset`, `InclPoset T.topology`, and order/lattice properties of `Y|^X`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### WAYBEL_0 (index 237 of 368)
+- Source: `vendor/mml/waybel_0.miz` (G. Bancerek, *Directed Sets, Nets, Ideals, Filters, and Maps*)
+- Target: `MizarCCL/WAYBEL_0.lean`
+- Coverage: Structure `NetStr`, scheme `sch_HoldsEventually`, all 40 definitions (`isDirected`, `isFiltered`, `isFilteredInfsInheriting`, `isDirectedSupsInheriting`, `isAntitone`, `isDirectedRelStr`, `netmap`, `netApply`, `isMonotoneNet`, `isAntitoneNet`, `isEventuallyIn`, `isOftenIn`, `isEventuallyDirected`, `isEventuallyFiltered`, `downarrow`, `uparrow`, `downarrowPt`, `uparrowPt`, `isLower`, `isUpper`, `isPrincipalIdeal`, `isPrincipalFilter`, `Ids`, `Filt`, `Ids_0`, `Filt_0`, `finsups`, `fininfs`, `isConnected`, `preservesInfOf`, `preservesSupOf`, `isInfsPreserving`–`isDirectedSupsPreserving`, `isIsomorphic`, `isUpComplete`, `isMeetComplete`), modes (`isPrenet`, `isNet`, `isIdeal`, `isFilter`, `isChain`, `isSemilattice`, `isSupSemilattice`, `isLATTICE`), all 76 theorems (`th1`–`th76`, 0 canceled), and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### QUANTAL1 (index 238 of 368)
+- Source: `vendor/mml/quantal1.miz` (G. Bancerek, *Quantales*)
+- Target: `MizarCCL/QUANTAL1.lean`
+- Coverage: All 3 schemes (`sch_DenestFraenkel`, `sch_EmptyFraenkel`, `sch_LUBFraenkelDistr`), all 3 structures (`QuantaleStr`, `QuasiNetStr`, `GirardQuantaleStr`), all 27 definitions (`isDirected`, `isWithLeftZero`, `isWithRightZero`, `isWithZero`, `isRightDistributive`, `isLeftDistributive`, `isTimesAdditive`, `isTimesContinuous`, `isIdempotent`, `isInflationary`, `isDeflationary`, `isMonotoneOp`, `isJoinDistributiveOp`, `isTimesMonotone`, `resR` `-r>`, `resL` `-l>`, `isDualizing`, `isCyclic`, `isCyclicGirard`, `isDualizedGirard`, `BottomG`, `TopG`, `neg`, `Negation`, `negUnOp`, `negBinOp`, `delta`), modes (`isQuantale`, `isQuasiNet`, `isBlikleNet`, `isGirardQuantale`), all 34 theorems (`th1`–`th34`, 0 canceled), lemma `lm1`, and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_2 (239/368)
+- File: `MizarCCL/YELLOW_2.lean` (1438 lines)
+- Coverage: All 6 definitions (`funcLe`, `Image`, `SupMap`, `IdsMap`, `relSup`, `relInf`), all 55 theorems (`th1`–`th55`, including the Knaster-Tarski fixed-point theorem `th29`, infs/sups-inheriting sublattices `th30`–`th35`, and completeness of `InclPoset (Ids L)` `th40`–`th48`), and all cluster registrations.
+
+### WAYBEL_1 (240/368)
+- File: `MizarCCL/WAYBEL_1.lean` (2563 lines)
+- Coverage: All 25 definitions (`isDistributive`, `exMinOf`, `exMaxOf`, `isMinimumOf`, `isMaximumOf`, `areIsomorphic`, `isConnection`, `isGalois`, `isUpperAdjoint`, `isLowerAdjoint`, `isProjection`, `isClosure`, `isKernel`, `corestr`, `inclusion`, `meetMap`, `isHeyting`, `implMap`, `impl`, `neg`, `isComplementOf`, `isComplemented`, `isBoolean`), lemmas `lm1`–`lm7`, all 87 theorems (`th1`–`th87`, including adjoint functor theorems `th14`–`th15`, projection/closure/kernel factorizations `th34`–`th56`, `[IdsMap, SupMap]` Galois connection `th57`–`th58`, and Heyting/Boolean equivalence `th87`), and all cluster registrations.
+
+### YELLOW_3 (241/368)
+- File: `MizarCCL/YELLOW_3.lean` (1229 lines)
+- Coverage: All 6 schemes (`sch_FraenkelA2`, `sch_InfUnion`, `sch_InfofInfs`, `sch_SupUnion`, `sch_SupofSups`, `sch_Kappa2DS`), all 3 definitions (`relProd`, `prodRelStr`, `isVoid`), lemma `lm1`, all 49 theorems (`th1`–`th49`), and all cluster registrations (product preservation of non-emptiness, reflexivity, antisymmetry, transitivity, suprema, infima, completeness, directed/filtered/upper/lower subsets, and void structures).
+
+### YELLOW_4 (index 242/368)
+- File: `MizarCCL/YELLOW_4.lean` (1279 lines)
+- Coverage: 4 definitions (`isFinerThan`, `isCoarserThan`, `subsetJoin`, `subsetMeet`), reflexivity/commutativity redefinitions, all 8 cluster registrations (non-empty, directed, filtered, upper/lower), `lm1`–`lm4`, and all 64 theorems `th1`–`th64`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### TMAP_1 (index 243/368)
+- File: `MizarCCL/TMAP_1.lean` (2887 lines)
+- Coverage: 11 definitions (`funcUnion`, `isContinuousAt`, `restrictMap`, `incl`, `extTopology`, `modifiedTop`, `modid`, `modifiedTopSub`, `modidSub`, `mapUnion`), all cluster registrations (`subspaceUnion_isTopSpace`, `restrictMap_continuous`, `modifiedTop_isTopSpace`, `modifiedTop_nonempty`), and all 141 theorems `th1`–`th141`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+## TEX_1 (244/368)
+- File: `MizarCCL/TEX_1.lean` (1166 lines)
+- Source: `vendor/mml/tex_1.miz` (Zbigniew Karno, 1993, *On Discrete and Almost Discrete Topological Spaces*)
+- Coverage: 4 definitions (`isOneElement`, `isTrivial`/Def1, `cobool`/Def2, `ADTS`/Def3, `STS`/Def4), redefinitions of `discrete` (Def5) and `almost_discrete` (Def6), cluster registrations (`oneElement_antiDiscrete_discrete`, `discrete_antiDiscrete_trivial`, `ADTS_antiDiscrete`, `ADTS_isTopSpace`, `oneTopSp_discrete`, `STS_isTopSpace`), and all 37 theorems (`th1`–`th37`). Full `lake build` green, zero warnings, clean axioms.
+
+### WAYBEL_2 (245/368)
+- Source: `vendor/mml/waybel_2.miz` (A. Korniłowicz, *Meet-continuous Lattices*)
+- File: `MizarCCL/WAYBEL_2.lean` (2791 lines)
+- Coverage: Scheme `sch_ExNet`, all 7 definitions (`supNet`, `FinSups`, `infNet`, `inf_op`, `sup_op`, `isSatisfyingMC`, `isMeetContinuous`), all 56 theorems (`th1`–`th56`, 0 canceled), lemma `lm1`, and all cluster registrations (including `complete Heyting ↔ complete meet-continuous distributive`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### WAYBEL_3 (246/368)
+- Source: `vendor/mml/waybel_3.miz` (G. Bancerek, *The "Way-Below" Relation*)
+- File: `MizarCCL/WAYBEL_3.lean` (1787 lines)
+- Coverage: All 9 definitions (`isWayBelow`, `isCompact`, `waybelow`, `wayabove`, `isSatisfyingAxiomOfApproximation`, `isContinuous`, `isNonEmptyYielding`, `isReflexiveYielding`, `isLocallyCompact`), all 42 theorems (`th1`–`th42`, 0 canceled), and all cluster registrations (way-below in posets/chains/complete lattices, directed powers `YELLOW_1.product`, and topological spaces `InclPoset T.topology`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TEX_2 (247/368)
+- Source: `vendor/mml/tex_2.miz` (Z. Karno, *Maximal Discrete Subspaces of Almost Discrete Topological Spaces*)
+- File: `MizarCCL/TEX_2.lean` (1794 lines)
+- Coverage: All 6 definitions (`isProperSubSpace`, `Sspace`, `isDiscreteSubset` + closed characterization, `isMaximalDiscreteSubset`, `isMaximalDiscreteSubSpace`), scheme `sch_ExChoiceFCol`, all 73 theorems (`th1`–`th73`, 0 canceled), and all cluster registrations (including extension of discrete subspaces to maximal discrete subspaces in almost-discrete spaces and continuous retractions onto them).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TEX_4 (248/368)
+- Source: `vendor/mml/tex_4.miz` (Z. Karno, *Maximal Anti-Discrete Subspaces of Topological Spaces*)
+- File: `MizarCCL/TEX_4.lean` (1375 lines)
+- Coverage: All 18 definitions/redefinitions (`isAntiDiscreteSubset` + 6 characterizations, `isAntiDiscreteSetFamily`, `MaxADSF`, `isMaximalAntiDiscreteSubset` + 2 characterizations, `MaxADSet` + `Cl {x} ∩ meet {G open | x ∈ G}`, `MaxADSetSub`, `isMaximalAntiDiscreteSubSpace`, `MaxADSspace`, `MaxADSspaceSub`), all 89 theorems (`th1`–`th89`, 0 canceled), and registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TSP_1 (249/368)
+- Source: `vendor/mml/tsp_1.miz` (Z. Karno, *On Kolmogorov Topological Spaces*)
+- File: `MizarCCL/TSP_1.lean` (683 lines)
+- Coverage: All 17 definitions/redefinitions (open/closed subspace characterizations, `T_0` space/subset/subspace characterizations via open/closed sets and singleton closures), all 19 theorems (`th1`–`th19`, 0 canceled), and registrations (discrete → `T_0`, non-trivial anti-discrete → non-`T_0`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_8 (250/368)
+- Source: `vendor/mml/yellow_8.miz` (A. Trybulec, *Baire Spaces, Sober Spaces*)
+- File: `MizarCCL/YELLOW_8.lean` (898 lines)
+- Coverage: All 6 definitions (`isQuasiBasisAt` + mode `isBasisAt`, `isBaire`, `isIrreducible`, `isDensePointOf`, `isSober`, `CofinTop`), all 28 theorems (`th1`–`th28`, 0 canceled), and registrations (Basis of x existence, irreducible subset existence/triviality in Hausdorff spaces, Hausdorff → sober, sober existence, sober → `T_0`, `CofinTop` TopSpace-like/`T_1`/non-sober for infinite carriers, `T_1` non-sober existence).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TOPMETR (251/368)
+- Source: `vendor/mml/topmetr.miz` (A. Darmochwał, Y. Nakamura, *Metric Spaces as Topological Spaces — Fundamental Concepts*)
+- File: `MizarCCL/TOPMETR.lean` (928 lines)
+- Coverage: All definitions (`metrSub`/Def1 metric SubSpace, `metrRestrict`/Def2 `M|A`, `ClosedIntervalMSpace`/Def3, `isBallFamily`/Def4, `isCompactMetr`/Def5, `R1`, `ClosedIntervalTSpace`, `isRealMemberedStruct`/Def8), all 24 theorems (`th1`–`th24`, 0 canceled), `lm1`, and registrations (metric subspace existence, `R^1`/`I[01]`/`RealSpace` real-membered, `I[01]` subspace of `R^1`, subspaces of real-membered spaces).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### HEINE (252/368)
+- Source: `vendor/mml/heine.miz` (The Heine-Borel Theorem)
+- File: `MizarCCL/HEINE.lean` (567 lines)
+- Coverage: Def1 (`powerSeq`, `k to_power seq`), all 4 theorems (`th1`–`th4`, 0 canceled): distance in subspaces of RealSpace, `n ≤ seq.n` for increasing natural-valued sequences, divergence of `2 to_power seq` to +∞, and compactness of `Closed-Interval-TSpace(a,b)`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TREAL_1 (253/368)
+- Source: `vendor/mml/treal_1.miz` (T. Watanabe, *The Brouwer Fixed Point Theorem for Intervals*)
+- File: `MizarCCL/TREAL_1.lean` (1779 lines)
+- Coverage: All 4 definitions (`leftEnd`/`Def1` `(#)(a,b)`, `rightEnd`/`Def2` `(a,b)(#)`, `L01`/`Def3` `L[01](t1,t2)`, `P01`/`Def4` `P[01](a,b,t1,t2)`), `lm1`–`lm2`, and all 24 theorems (`th1`–`th24`, 0 canceled): closed intervals as closed subspaces of `R^1`, union/meet of overlapping interval subspaces, affine homeomorphisms between `I[01]` and `Closed-Interval-TSpace(a,b)`, connectedness of `I[01]` and `Closed-Interval-TSpace(a,b)`, and the Brouwer Fixed Point Theorem for `I[01]`, `Closed-Interval-TSpace(a,b)`, and subspaces of `R^1`.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### BORSUK_2 (254/368)
+- Source: `vendor/mml/borsuk_2.miz` (A. Grabowski, *Introduction to Homotopy Theory*)
+- File: `MizarCCL/BORSUK_2.lean` (1281 lines)
+- Coverage: `lm1`, `sch_FrCard`, all 8 definitions/redefinitions (`areConnected`/`Def1` + reflexivity, `isPath`/`Def2`/`Def4`, `isPathwiseConnected`/`Def3`, `pathAdd`/`Def5`, `pathRev`/`Def6`, `productFunc_isFunctionOf`/`Def7`, `areHomotopic`/`Def8` + symmetry), all 13 active theorems (`th1`–`th3`, `th5`–`th10`, `th12`–`th15`; `th4` and `th11` canceled in MML), and all cluster registrations (`id` open/continuous, `pathwise_connected` → `connected`, `[:f,g:]` continuous, `[:T1,T2:]` `T_0`/`T_1`/`T_2`, `I[01]` compact/`T_2`/`pathwise_connected`, nonempty compact connected subset existence).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_6 (index 255 of 368) — Moore-Smith Convergence
+
+- **File:** `MizarCCL/YELLOW_6.lean` (1547 lines)
+- **Coverage:** All 25 definitions (`theUniverseOf`/Def1, `isYieldingNonEmptyCarriers`/Def2, `def3`, `isConstantNet`/Def4, `ConstantNet`/Def5, `isSubNetStr`/Def6, `isFullSubNetStr`/Def7, `theValueOf`/Def8, `isSubnet`/Def9, `netRestrict`/Def10, `NetUniv`/Def11, `isNetSet`/Def12, `Iterated`/Def13, `OpenNeighborhoods`/Def14, `Lim`/Def15, `isConvergent`/Def16, `lim`/Def17, `isConvergenceClass`/Def18, `Convergence`/Def19, `isConstants`/Def20, `isSubnets`/Def21, `isDivergence`/Def22, `isIteratedLimits`/Def23, `ConvergenceSpace`/Def24, `isTopological`/Def25), all 44 theorems (`th1`–`th44`, 0 canceled) including Hausdorff characterization by uniqueness of net limits (`th35`), iterated limits (`th39`), and Kelley's convergence-class characterization theorem (`th44`), plus all registrations. Tarski-class existence is carried as an explicit hypothesis `CLASSES1.hasTarskiClass _`. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### MSUALG_1 (index 256 of 368) — Many Sorted Algebras
+
+- **File:** `MizarCCL/MSUALG_1.lean` (602 lines)
+- **Coverage:** Structures `ManySortedSign`, `ManySorted`, and `MSAlgebra`, all 14 definitions (`theArityOf`/Def1, `theResultSortOf`/Def2, `isNonEmpty`/Def3, `Args`/Def4, `Result`/Def5, `Den`/Def6, `isSegmental`/Def7, `MSSign`/Def8, `MSSorts`/Def9, `MSCharact`/Def10, `MSAlg`/Def11, `theSortOf`/Def12, `theCharactOf`/Def13, `oneAlg`/Def14), `lm1`–`lm2`, all 10 theorems (`th1`–`th10`, 0 canceled) including the bijection between universal algebras and segmental 1-sorted many-sorted algebras (`th9`, `th10`), plus all existence/coherence registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### PRALG_2 (index 257 of 368) — Products of Many Sorted Algebras
+
+- **File:** `MizarCCL/PRALG_2.lean` (871 lines)
+- **Coverage:** All 14 definitions (`Commute`/Def1, `Frege` redef/Def2, `prodOp`/Def3, `prodOpFamily`/Def4, `isMSAlgebraFamily`/Def5, `unionSorts`/Def6, `unionFamilySorts`/Def7, `prodMSAlg`/Def8, `Carrier`/Def9, `SORTS`/Def10, `OPER`/Def11, `familyOp`/Def12, `OPS`/Def13, `product`/Def14), all 12 theorems (`th1`–`th12`, 0 canceled), plus all non-empty/coherence registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### MSUALG_2 (index 258 of 368) — Subalgebras of a Many Sorted Algebra. Lattice of Subalgebras
+
+- **File:** `MizarCCL/MSUALG_2.lean` (1373 lines)
+- **Coverage:** All 21 numbered definitions (`isWithConstOp`/Def1, `isAllWithConstOp`/Def2, `ConstantsAt`/Def3, `Constants`/Def4, `isClosedOn`/Def5, `isOpersClosed`/Def6, `operRestrict`/Def7, `Opers`/Def8, `isMSSubAlgebra`/Def9, `SubSort`/Def10, `SubSortAll`/Def11, `SubSortAt`/Def13, `MSSubSort`/Def14, `restrictAlg`/Def15, `meetAlg`/Def16, `GenMSAlg`/Def17, `joinAlg`/Def18, `MSSub`/Def19, `MSAlgJoin`/Def20, `MSAlgMeet`/Def21) plus the mode `isMSSubset` and the unnumbered `MSSubAlLattice`; `lm1`–`lm2`; all 35 numbered theorems (`th1`–`th33`, `th35`; `th34` is not numbered in MML) and the unlabeled theorems, including the bounded lattice of subalgebras (`th33`), its bottom `GenMSAlg(Constants(U0))` and top `U0`. Subalgebras are encoded as pairs `[Sorts, Charact]` so that `MSSub(U0)` is a set. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### MSUALG_3 (index 259 of 368) — Homomorphisms of Many Sorted Algebras
+
+- **File:** `MizarCCL/MSUALG_3.lean` (1102 lines)
+- **Coverage:** All 12 numbered definitions (`msId`/Def1, `isMSOneToOne`/Def2, `isMSOnto`/Def3, `msInv`/Def4, `hashApp`/Def5, pointwise `msApp`/Def6 with `hashApp_eq_msApp` as the compatibility, `isHomomorphism`/Def7, `isEpimorphism`/Def8, `isMonomorphism`/Def9, `isIsomorphism`/Def10, `areIsomorphic`/Def11, `Image`/Def12) plus the mode `isMSFunOf`; `lm1`–`lm4`; the numbered theorems `th1`, `th2`, `th4`–`th16`, `th20`, `th22`; and the unlabeled theorems (identity compositions, reflexivity, symmetry and transitivity of `areIsomorphic`, epi iff `Image F = U2`, existence of an epi onto the image, and the epi–mono factorization). `Image F` is the restriction of `U2` to the image sorts, proved equal to `GenMSAlg` of those sorts. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### WAYBEL_5 — The Equational Characterization of Continuous Lattices (index 260/368)
+- **File:** `MizarCCL/WAYBEL_5.lean` (2,543 lines)
+- **Coverage:** `lm1`–`lm15`; Theorem 2.1 characterizations (`thm21_1_iff_2`, `thm21_1_iff_3`, `thm21_1_imp_4`, `thm21_4_imp_1`, `thm21_5_imp_4`); double-indexed sets (`isDoubleIndexedSet`, `th6`, `th8`–`th10`), componentwise `Sups`/`Infs` (`def1`–`def2`, `th11`–`th17`); equational characterizations of continuous lattices (`th18`, `thm23_1_iff_2`, `th20`, `thm23_1_iff_2'`, `th22`, `thm23_1_iff_3`); completely-distributive lattices (`isCompletelyDistributive`/Def3, `reg_1elem_completelyDistributive`, `th24`/Corollary 2.5, `th25`–`th26`, `reg_completelyDistributive_Heyting`); continuous lattice subframes and homomorphic images (`isCLSubFrame`, `th27`, `thm27_ii`, `th29`, `constMSFun`, `reg_constMSFun`, `th30`–`th32`, `thm27_iii`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### YELLOW_5 — Miscellaneous Facts about Relation Structure (index 261/368)
+- **File:** `MizarCCL/YELLOW_5.lean` (824 lines)
+- **Coverage:** All 69 theorems (`th1`–`th69`) and all definitions (`diff`/Def1 `a \ b`, `symDiff`/Def2 `a \+\ b` with `symDiff_comm`, `meets`/Def3 and `misses` with `meets_symm`), covering idempotence and monotonicity of join/meet, uniqueness of complements in Boolean lattices (`th11`), dual distributivity (`th17`), lower-bound and `meets`/`misses` laws (`th19`–`th32`), and Boolean lattice identities including De Morgan laws, difference, and symmetric difference (`th33`–`th69`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### YELLOW_7 — Duality in Relation Structures (index 262/368)
+- **File:** `MizarCCL/YELLOW_7.lean` (704 lines)
+- **Coverage:** All 51 theorems (`th1`–`th51`), `opp` (`L~`), `ComplMap` (Def1) with `reg_ComplMap_oneToOne` and `reg_ComplMap_isomorphic`, `reg_withSuprema_opp`, `reg_Boolean_opp`, and `doubleIndexed_apply_mem`. Covers duality for order properties, bounds, sups/infs, completeness, `fininfs`/`finsups`, `downarrow`/`uparrow`, meet/join, distributivity, directed/filtered, lower/upper, boundedness, complements, Boolean self-duality (`th38`), monotone/antitone maps, Galois connections (`th44`), double-indexed sets (`th45`–`th47`), dual complete distributivity (`th48`–`th50`), and self-duality of completely-distributive posets (`th51`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### ALG_1 — Homomorphisms of Algebras. Quotient Universal Algebra (index 263/368)
+- **File:** `MizarCCL/ALG_1.lean` (1,058 lines)
+- **Coverage:** All 21 theorems (`th1`–`th21`) and all 13 definitions (`isHomomorphism`/Def1, `isMonomorphism`/Def2, `isEpimorphism`/Def3, `isIsomorphism`/Def4, `areIsomorphic`/Def5, `Image`/Def6 with `Image_isSubAlgebra`, `isCongruence`/Def7, `QuotOp`/Def8 with `QuotOp_props`, `QuotOpSeq`/Def9 with `QuotOpSeq_props`, `QuotUnivAlg`/Def10 with `QuotUnivAlg_isUniversalAlgebra`, `Nat_Hom`/Def11 with `Nat_Hom_props`, `Cng`/Def12 with `Cng_isCongruence`, `HomQuot`/Def13 with `HomQuot_props`), including the First Isomorphism Theorem (`th19`–`th21`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### WAYBEL_4 — Auxiliary and Approximating Relations (index 264/368)
+- **File:** `MizarCCL/WAYBEL_4.lean` (1801 lines)
+- **Coverage:** All 61 theorems (`th1`–`th61`), `lm1`, all 26 definitions (`waybelowRel`/Def1, `IntRel`/Def2, `isAuxiliary1`–`isAuxiliary4`/Def3–Def6, `isAuxiliary`/Def7, `Aux`/Def8, `AuxBottom`/Def9, `ARBelow`/Def10, `ARAbove`/Def11, `ARBelowMap`/Def12, `MonSet`/Def13, `Rel2Map`/Def14, `Map2Rel`/Def15, `DownMap`/Def16, `isApproximatingRel`/Def17, `isApproximatingMap`/Def18, `App`/Def19, `isSatisfyingSI`/Def20, `isSatisfyingINT`/Def21, `isDirectedWrt`/Def22, `isMaximalWrt`/`isMaximalIn`/Def23–Def24, `isMinimalWrt`/`isMinimalIn`/Def25–Def26), and registrations (`IntRel_isAuxiliary`, `waybelowRel_isAuxiliary`, `AuxBottom_isAuxiliary`, `InclPoset_Aux_isComplete`, `ARBelow_isIdeal`), including the order isomorphism `Rel2Map L : InclPoset (Aux L) ≅ MonSet L` (`th33`), the characterization of continuous lattices via approximating auxiliary relations (`th45`–`th46`), and strong interpolation (`th50`–`th53`, `th61`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### WAYBEL_6 — Irreducible and Prime Elements (index 265/368)
+- **File:** `MizarCCL/WAYBEL_6.lean` (1,689 lines)
+- **Coverage:** All 39 theorems (`th1`–`th39`) and all 8 definitions (`isOpen`/Def1, `isMeetIrreducible`=`isIrreducible`/Def2, `isJoinIrreducible`/Def3, `IRR`/Def4, `isOrderGenerating`/Def5, `isPrime`/Def6, `PRIME`/Def7, `isCoPrime`/Def8), plus `mem_IRR`/`IRR_sub` and `mem_PRIME`/`PRIME_sub`. Covers meet-/join-preservation and inheritance of distributivity/meet-continuity (`th1`–`th4`), Scott-open filters and maximal elements in complements via Zorn's Lemma (`th5`–`th9`), irreducible elements and separation in continuous lattices (`th10`–`th14`), order-generating sets and `IRR L \ {Top L}` (`th15`–`th19`), prime/co-prime elements and characteristic maps (`th20`–`th33`), Theorem 3.13 (`PRIME L` order-generating implies distributive and meet-continuous, `th34`), Theorem 3.14 (distributive iff `PRIME L` order-generating iff Heyting, `th35`–`th36`), and Theorem 3.15 (completely-distributive iff continuous with co-prime suprema iff distributive continuous with `L opp` continuous, `th37`–`th39`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+### WAYBEL_7 (index 266 of 368) — Prime Ideals and Filters
+
+- **File:** `MizarCCL/WAYBEL_7.lean` (2401 lines)
+- **Coverage:** All 7 definitions (`isPrimeIdeal`/Def1, `isPrimeFilter`/Def2, `isUltra`/Def3, `isAClusterPointOf`/Def4, `isAConvergencePointOf`/Def5, `isPseudoprime`/Def6, `isMultiplicative`/Def7), `lm1`–`lm3`, all 46 theorems (`th1`–`th46`, 0 canceled) including the Prime Ideal Theorem (`th23`), Ultrafilter Lemma (`th26`), Proposition 3.20 (`th28`–`th30`), Alexander's Lemma (`th31`), Proposition 3.22 (`th32`), Proposition 3.24 on pseudoprimes (`th35`–`th39`), Lemma 3.25 on multiplicative auxiliary relations (`th40`–`th43`), and the equivalence between multiplicativity of `L-waybelow` and pseudoprime = prime (`th44`–`th46`), plus all cluster registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+### WAYBEL_8 (index 267 of 368) — Algebraic Lattices
+
+- **File:** `MizarCCL/WAYBEL_8.lean` (948 lines)
+- **Coverage:** All 5 definitions (`CompactSublatt`/Def1, `compactbelow`/Def2, `isSatisfyingAxiomK`/Def3, `isAlgebraic`/Def4, `isArithmetic`/Def5), all 31 theorems (`th1`–`th31`, 0 canceled) covering compact elements and Remark 4.2–4.3 (`th1`–`th3`), `compactbelow` (`th4`–`th6`), Proposition 4.5 characterizing algebraic lattices (`th7`), equality-invariance lemmas (`th8`–`th18`), Proposition 4.7 and Corollary 4.8 on arithmetic lattices (`th19`–`th22`), Proposition 4.9 on directed-sups-preserving closure operators (`th23`–`th25`), and Examples 4.11 on the algebraicity of `BoolePoset X` (`th26`–`th31`), plus all cluster registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### WAYBEL_9 (index 268/368)
+- File: `MizarCCL/WAYBEL_9.lean` (1,312 lines), imported at the top of `MizarCCL.lean`.
+- Coverage: `TopRelStr` and `isTopLattice` (Defs 1–8), all 9 definitions (`exSupOfNet`/Def1, `exInfOfNet`/Def2, `netInf`/Def3, `compNet`/Def4, `posetIdNet`/Def5, `truncateNet`/Def6, `limInf`/Def7, `TopRelStr`/Def8, `isAClusterPointOfNet`/Def9), `lm1`–`lm8`, and all 41 theorems (`th1`–`th41`, 0 canceled), including compactness via cluster points (`th30`–`th33`), closure of principal filters/ideals (`th27`–`th28`), convergence of eventually-directed/filtered nets (`th35`–`th36`, `th38`), completeness and boundedness of compact Hausdorff topological semilattices (`th39`–`th40`), and meet-continuity (`th37`, `th41`).
+- Verification: `lake build` green with zero warnings; `#print axioms` on `th30`, `th32`, `th33`, `th37`, `th40`, `th41` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### WAYBEL11 (index 269/368)
+- File: `MizarCCL/WAYBEL11.lean` (1,409 lines), imported at the top of `MizarCCL.lean`.
+- Coverage: All 10 definitions (`isInaccessible`/Def1, `isClosedUnderDirectedSups`/Def2, `hasPropertyS`/Def3, `isScott`/Def4, `limInf`/Def6, `isSLimitOf`/Def7, `ScottConvergence`/Def8, `netStrOf`/Def10, `netStrSingleton`/Def11, `sigma`/Def12), `ScottConvergence_isTopological` (all 4 Kelley axioms for continuous complete lattices), and all 48 theorems (`th1`–`th48`, 0 canceled), including Remark 1.4 (`th7`–`th16`), Lemma 1.2 (`th31`–`th34`), Examples 1.5(5) (`th36`), Proposition 1.6 corollary (`th38`), Lemma 1.7 (`th39`), Theorem 1.8 (`th40`), Remark 1.9 (`th41`), and Proposition 1.10 (`th43`–`th48`).
+- Verification: `lake build` green with zero warnings; `#print axioms` on `ScottConvergence_isTopological`, `th31`, `th38`, `th39`, `th40`, `th45`, `th48` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_9 — Bases and Refinements of Topologies (index 270/368)
+- **File:** `MizarCCL/YELLOW_9.lean` (1646 lines)
+- **Coverage:** All 61 theorems (`th1`–`th61`), `exists_Refinement` (`Lm1`), and all 6 definitions (`incl`/Def1, `plusId`/Def2, `oppPlusId`/Def3, `isTopAugmentation`/Def4, `isTopExtension`/Def5, `isRefinement`/Def6), covering `FinMeetCl`/`UniCl` closure properties (`th8`–`th21`), bases and prebases of topological spaces and products (`th22`–`th43`), topological augmentations and Scott topologies (`th44`–`th52`), and topological extensions and refinements (`th53`–`th61`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### TOPGRP_1 — The Definition and Basic Properties of Topological Groups (index 271/368)
+- **File:** `MizarCCL/TOPGRP_1.lean` (1920 lines)
+- **Coverage:** All 60 non-canceled theorems (`th1`–`th7`, `th9`–`th61`; `Th8` canceled in MML), `lm1`–`lm2`, `TopGrStr`, all 8 definitions (`leftMult`/Def1, `rightMult`/Def2, `isHomeomorphismBetween`/Def3, `isHomeomorphismOf`/Def4, `HomeoGroup`/Def5 with `HomeoGroup_isGroup`, `isHomogeneous`/Def6, `isUnContinuous`/Def7, `isBinContinuous`/Def8), and modes `isTopGroup` and `isTopologicalGroup`, including local basis generation from dense subsets (`th59`) and regularity of topological groups (`th60`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces (index 272/368)
+- **File:** `MizarCCL/RUSUB_5.lean` (1213 lines)
+- **Coverage:** All 54 theorems (`th1`–`th54`) and all 6 definitions (`isParallelTo`/Def1, `setSub`/Def2, `OrtCompSub`/Def3, `OrtCompSet`/Def4, `FamilyOpenSet`/Def5, `TopUnitSpace`/Def6), covering affine parallelism and uniqueness of parallel subspaces (`th1`–`th20`), orthogonal complements, Pythagorean theorem, and parallelogram law (`th21`–`th32`), and the open-ball topology `TopUnitSpace V` with openness/closedness of balls, closed balls, and spheres (`th33`–`th54`). Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### CONVEX1 (Index 273/368)
+- **File:** `MizarCCL/CONVEX1.lean` (1,726 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 41 theorems (`th1`–`th41`), all 15 lemmas (`lm1`–`lm15`), all 5 definitions (`setSmul`/Def1, `isConvex`/Def2, `isConvexLC`/Def3, `ConvexFamily`/Def4, `conv`/Def5), and the addendum intersection cluster (`isConvex_inter`).
+- **Verification:** `lake build` green with zero warnings; `#print axioms` on `th13`, `th17`, `th26`, `th30`, `th41` clean (`[propext, Classical.choice, Quot.sound]`); no `sorry`, `admit`, or `axiom`.
+
+### MSAFREE (Index 274/368)
+- **File:** `MizarCCL/MSAFREE.lean` (1,393 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 19 theorems (`th1`–`th19`) and all 21 definitions (`msRestrict`/Def1, `coprodAt`/Def2, `coprod`/Def3, `isGeneratorSet`/Def4, `isFreeGeneratorSet`/Def5, `isFreeMSAlgebra`/Def6, `REL`/Def7, `DTConMSA`/Def8, `Sym`/Def9, `FreeSortAt`/Def10, `FreeSort`/Def11, `DenOp`/Def12, `FreeOper`/Def13, `FreeMSA`/Def14, `FreeGenAt`/Def15, `FreeGen`/Def16 with `FreeGen_isGeneratorSet`, `ReverseAt`/Def17, `Reverse`/Def18, `piTerm`/Def19, `operOfSym`/Def20, `piOp`/Def21).
+- **Verification:** `lake build` green with zero warnings; `#print axioms` on `th6`, `th10`, `FreeGen_isGeneratorSet`, `th16`, `th18`, `th19` clean (`[propext, Classical.choice, Quot.sound]`); no `sorry`, `admit`, or `axiom`.
+
+### MSUALG_4 (index 275/368)
+- File: `MizarCCL/MSUALG_4.lean` (795 lines), imported in `MizarCCL.lean`.
+- Coverage: All 6 theorems (`th1`–`th6`) and all 20 definitions (`isMSRelation`/Def1, `isMSRelationOf`/Def2, `isEquivalenceRelationMS`/Def3, `isMSCongruence`/Def4, `ClassAt`/Def5, `ClassMS`/Def6, `ClassFamily`/Def7, `ClassSetAt`/Def8, `RHash`/Def9, `QuotCharactAt`/Def10, `QuotCharact`/Def11, `QuotMSAlg`/Def12, `MSNatHomAt`/Def13, `MSNatHom`/Def14, `isEquivalenceRelationMS`/Def15, `isMSCongruence`/Def16, `MSCngAt`/Def17, `MSCng`/Def18, `MSHomQuotAt`/Def19, `MSHomQuot`/Def20) covering many-sorted equivalence relations, congruences, quotient many-sorted algebras, natural epimorphisms, homomorphism kernel congruences, and the First Isomorphism Theorem for many-sorted algebras.
+- Verified: `lake build` passes with zero warnings; `#print axioms` on `th1`–`th6` confirms only `[propext, Classical.choice, Quot.sound]`.
+
+### MSAFREE1 — A Scheme for Extensions of Homomorphisms of Manysorted Algebras (index 276/368)
+- **File:** `MizarCCL/MSAFREE1.lean` (661 lines)
+- **Coverage:** All 5 theorems (`th1`–`th5`, including the unlabeled MSAFREE:5 corollary as `th3`), all 3 schemes (`sch_DTConstrUniq`, `sch_FreeSortUniq`, `sch_ExtFreeGen`), all 3 definitions (`Flatten`/Def1, `isDisjointValuedAlg`/Def2, `SingleAlg`/Def3), `lm1`, and all cluster registrations (`FreeSort`/`FreeMSA` disjoint-valued, `SingleAlg` non-empty disjoint-valued).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `sch_DTConstrUniq`, `th2`–`th5`, `lm1`, `sch_FreeSortUniq`, `sch_ExtFreeGen` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MSAFREE2 — Preliminaries to Circuits, I (index 277/368)
+- **File:** `MizarCCL/MSAFREE2.lean` (878 lines)
+- **Coverage:** All 12 theorems (`th1`–`th12`, including unlabeled theorems `th1`, `th4`, `th5`, `th8`, `th9`, `th12`), all 14 definitions (`SortsWithConstants`/Def1, `InputVertices`/Def2, `InnerVertices`/Def3, `isWithInputV`/Def4, `isInputValues`/Def5, `isCircuitLike`/Def6, `actionAt`/Def7, `FreeEnv`/Def8, `Eval`/Def9, `isFinitelyGenerated`/Def10, `isFiniteYieldingAlg`/Def11, `TrivialAlgebra`/Def12, `isMonotonic`/Def13, `depth`/Def14), and all cluster registrations (including `exists_nonVoid_withInputV_ManySortedSign`, `exists_nonVoid_finite_monotonic_CircuitLike_Sign`, `finiteYielding_isFinitelyGenerated`, `FreeMSA_elem_attrs`).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`–`th12`, `Eval_uniq`, `exists_nonVoid_finite_monotonic_CircuitLike_Sign`, and `depth_isNatural` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MSUALG_5 — Lattice of Congruences in a Many Sorted Algebra (index 278/368)
+- **File:** `MizarCCL/MSUALG_5.lean` (1248 lines)
+- **Coverage:** All 21 theorems (`th1`–`th21`, including unlabeled theorems `th3`, `th7`, `th19`, `th20`, `th21`), all 6 definitions (`EqCl`/Def1, `EqRelLatt`/Def2, `EqClMS`/Def3, `msEqJoin`/Def4, `EqRelLattMS`/Def5, `CongrLatt`/Def6), `EqRelLatt_isLattice`, `EqRelLattMS_isLattice`, `CongrLatt_isSubLattice`, and `CongrLatt_isBounded`.
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th2`, `th6`, `th8`, `th12`–`th21`, `EqRelLatt_isLattice`, `EqRelLattMS_isLattice`, `CongrLatt_isSubLattice`, and `CongrLatt_isBounded` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CLOSURE2 — On the Closure Operator and the Closure System of Many Sorted Sets (index 279/368)
+- **File:** `MizarCCL/CLOSURE2.lean` (1163 lines)
+- **Coverage:** All 42 theorems (`th1`–`th42`), all 23 definitions (`Bool`/Def1, `isSubsetFamily`, `absSet`/`|.S.|`/Def2, `absMS`/`|:S:|`/Def3, subset-family attributes Def4–Def9, `isSetOp`, set-operator attributes Def10–Def13, `ClosureStr`, `ClosureStr` attributes Def14–Def19, `Full`/Def20, `isClosureSystem`, `isClosureOperator`, `ClOpToClSys`/Def21, `Cl`/Def22, `ClSysToClOp`/Def23), and all cluster registrations (including the bijection `th41`/`th42` between closure operators and closure systems).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th2`, `def1`, `th13`, `th14`, `th22`–`th25`, `Bool_all_attrs`, `th33`, `th36`, `ClOpToClSys_isClosureSystem`, `th38`–`th42`, and `ClSysToClOp_isClosureOperator` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### LATTICE4 — Homomorphisms of Lattices, Subfields of Boolean Lattices (index 280/368)
+- **File:** `MizarCCL/LATTICE4.lean` (1392 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 43 theorems (`th1`–`th43`), all 12 definitions (`isHomomorphism`/Def1, `def2`/areIsomorphic, `preservesImplication`/Def3, `preservesTop`/Def4, `preservesBottom`/Def5, `preservesComplement`/Def6, `isClosedSubset`, `FinJoinId`/Def7, `FinMeetId`/Def8, `isField`/Def9, `fieldBy`/Def10, `SetImp`/Def11, `compMap`/Def12), `lm1`–`lm2`, and all cluster registrations (`topFilter_isPrime`, `exists_nonEmpty_ClosedSubset`, `SetImp_isNonEmpty`).
+- **Verification:** `lake build` green with zero warnings; zero `sorry`/`admit`/`axiom`; `#print axioms` on `th1`, `th3`, `def2`, `th17`, `th25`, `th28`, `th31`, `fieldBy_isField`, `th42`, `th43` shows only `[propext, Classical.choice, Quot.sound]`.
+
+## WAYBEL12 (281/368) — On the Baire Category Theorem
+
+- **File:** `MizarCCL/WAYBEL12.lean` (1,623 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 44 theorems (`th1`–`th44`), all 6 definitions (`def1`, `isDenseFamily`/Def2, `isGeneratorSet`/Def3, `isDenseElem`/Def4, `isDenseSubset`/Def5, `def6`), 4 auxiliary lemmas (`lm1`–`lm4`), and all cluster registrations (`lower_isOpen_of_continuous`, `compl_downarrow_isOpen`, `exists_nonempty_GeneratorSet`, `Top_isDenseElem`, `exists_denseElem`, `exists_denseSubset`). Covers countable subsets/cardinals, order-theoretic properties of lower/upper sets and directed suprema, filter/ideal/downward-directed families, way-below approximations in continuous complete lattices, dense families and generator sets (Hofmann-Lawson / Scott-open filter bases), lattice-theoretic Baire Category Theorem (`th43`), and the topological Baire Category Theorem for locally compact spaces (`th44`).
+- **Verification:** `lake build` passes cleanly with zero errors and zero warnings on `MizarCCL.WAYBEL12`; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/WAYBEL12.lean` returns nothing; `#print axioms` on `th5`, `th27`, `th29`, `th33`, `th35`, `th39`, `th41`, `th43`, `def6`, `th44` reports only `[propext, Classical.choice, Quot.sound]`.
+
+
+## WAYBEL14 (282/368) — The Scott Topology, Part II
+
+- **File:** `MizarCCL/WAYBEL14.lean` (1969 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 45 theorems (`th1`–`th45`), 1 definition (`isJointlyScottContinuous`/Def1), and all 3 cluster registrations (`compactbelow_isDirected`, `InclPoset_topology_isDistributive`, `sigma_nonempty`). Covers irredundant finite subcovers (`th1`), principal ideals/filters and way-below/way-above preliminaries, joins/meets/primality/co-primality in `InclPoset (the topology of T)`, compactness of `uparrow x` (`th22`), joint Scott-continuity of `sup_op L` and sobriety/compactness/local compactness/Baireness (Proposition II-1.11, Corollaries II-1.12–1.13, `th27`–`th32`), the seven-way characterization of continuous lattices via the Scott topology (Theorem II-1.14, `th33`–`th41`), and the characterization of algebraic lattices via compact-element bases (Corollary II-1.15, `th42`–`th45`).
+- **Verification:** `lake build` passes cleanly with zero errors and zero warnings on `MizarCCL.WAYBEL14`; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/WAYBEL14.lean` returns nothing; `#print axioms` on `th1`, `th17`, `th22`, `th27`, `th29`, `th30`, `th31`, `th32`, `th37`, `th40`, `th41`, `th44`, `th45` reports only `[propext, Classical.choice, Quot.sound]`.
+
+
+### YELLOW12 (index 283/368)
+- Translated `vendor/mml/yellow12.miz` ("On the Characterization of Hausdorff Spaces") into `MizarCCL/YELLOW12.lean` (1176 lines) and imported it in `MizarCCL.lean`.
+- Coverage: all 50 theorems (`th1`–`th50`) and 7 cluster registrations (`union_empty`, one-to-one swap `th7`, `inf_op_isInfsPreserving`, `sup_op_isSupsPreserving`, non-empty Basis `th34`, non-empty local Basis `th35`, strict/non-empty Refinement existence `exists_strict_Refinement`/`exists_nonempty_Refinement`).
+- Verification: `lake build` passes with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/YELLOW12.lean` returns nothing; `#print axioms` on `th4`, `th7`, `th8`, `th24`, `th25`, `th38`, `th41`, `th43`, `th45`, `th46`, `th48`, `th49`, `th50` reports only `[propext, Classical.choice, Quot.sound]`.
+
+### LATTICE5 — On the Lattice of Equivalence Relations (index 284/368)
+- **File:** `MizarCCL/LATTICE5.lean` (3189 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 44 theorems (`th1`–`th44`), all 21 definitions (`EqRelLATT`/Def1, `isHomomorphism`/Def2, `isSublattice`/Def3, `are_joint_by`/Def4, `type_of`/Def5, `isSymmetric`/Def6, `isZeroed`/Def7, `isUTI`/Def8, `alpha`/Def9, `new_set`/Def10, `new_bi_fun`/Def11, `DistEsti`/Def12, `ConsecutiveSet`/Def13, `isQuadrSeq`/Def14, `Quadr`/Def15, `BiFun`/Def16, `ConsecutiveDelta`/Def17, `NextSet`/Def18, `NextDelta`/Def19, `is_extension_of`/Def20, `isExtensionSeq`/Def20b, `BasicDF`/Def21), auxiliary lemmas `lm2`–`lm4`, and all cluster registrations (including the Jónsson–Nation–Whitman representation theorem `th44`: every lattice is isomorphic to a sublattice of `EqRelLATT X` for some set `X`).
+- **Verification:** `lake build` green with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/LATTICE5.lean` returns nothing; `#print axioms` on `th1`, `th7`, `th9`, `th13`, `th14`, `th15`, `th18`, `th36`, `th37`, `th41`, `th43`, `th44` reports only `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW11 — On the Characterization of Modular and Distributive Lattices (index 285/368)
+- **File:** `MizarCCL/YELLOW11.lean` (1732 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 14 theorems (`th1`–`th14`), all 5 definitions (`N_5`/Def1, `M_3`/Def2, `isModular`/Def3, `intervalSet`/Def4, `isInterval`/Def5, plus `isFullSublattice`), auxiliary lemmas `lm1`–`lm3`, and all cluster registrations (`N_5_isPoset`/`N_5_withInfima`/`N_5_withSuprema`, `M_3_isPoset`/`M_3_withInfima`/`M_3_withSuprema`, `distributive_isModular`, `intervalSet_isInterval`, `interval_isDirected`, `subrelstr_interval_isMeetInheriting`/`JoinInheriting`, `exists_finite_nonEmpty_LATTICE`, `finite_semilattice_isLowerBounded`, `finite_LATTICE_isComplete`). Formalizes Dedekind–Birkhoff's `N_5` modularity characterization (`th11`), Birkhoff's `M_3` distributivity characterization (`th12`), and the Diamond Isomorphism Theorem for modular lattices (`th14`).
+- **Verification:** `lake build` green with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/YELLOW11.lean` returns nothing; `#print axioms` on `th1`, `th5`, `th8`, `th9`, `th10`, `th11`, `th12`, `th13`, `th14`, `finite_LATTICE_isComplete` reports only `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW13 — Introduction to Meet-Continuous Topological Lattices (index 286/368)
+- **File:** `MizarCCL/YELLOW13.lean` (803 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 28 theorems (`th1`–`th28`), all 5 definitions (`isLocalBasis`/Def1–Def2, `isCorrectBasis`/Def3, `isSpaceBasis`/Def4, `isTopologicalSemilattice`/Def5), auxiliary lemmas `lm1`–`lm3` (with `lm4`–`lm5` subsumed in `th20`), and all cluster registrations (`carrier_isCompactSubset`, `finite_T1_isDiscrete`, `finite_isCompact`, `T4_isRegular`, `T3_isT2`, `trivial_reflexive_isTopologicalSemilattice`). Covers separation axioms on finite/discrete spaces, monotonicity of `downarrow (f .: X)`, injectivity of `IdsMap`/`SupMap` and `N ≅ InclPoset (Ids N)` for finite lattices (`th8`–`th10`), inf-preservation of `meetMap` in complete posets (`th11`–`th12`), open and neighborhood bases (`th13`–`th27`), and continuity of `meetMap` in topological semilattices (`th28`).
+- **Verification:** `lake build` green with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/YELLOW13.lean` returns nothing; `#print axioms` on `th1`, `th7`–`th11`, `th15`, `th16`, `th20`, `th26`, `th28` reports only `[propext, Classical.choice, Quot.sound]`.
+
+### RLTOPSP1 — Real Linear Topological Spaces (index 287/368)
+- **File:** `MizarCCL/RLTOPSP1.lean` (2583 lines), imported in `MizarCCL.lean`.
+- **Coverage:** All 71 theorems (`th1`–`th71`), all 13 definitions plus `RLTopStruct`, `isLinearTopSpace`, `isLocalBase` (`def1`/`LSeg`, `isConvexMembered`, `setNeg`, `isSymmetric`, `isCircled`, `isCircledMembered`, `isAddContinuous`, `isMultContinuous`, `transl`, `isLocallyConvex`, `isBounded`, `mlt`), auxiliary lemmas (`lm1`, `lm8`–`lm15`, `lm20`), and all cluster registrations (`linearTopSpace_exists`, `transl_isHomeomorphism`, `setAddVec_isOpen`, `setAdd_isOpen`, `setAddVec_isClosed`, `empty_isBounded`, `bounded_exists`, `mlt_isHomeomorphism`, `setSmul_isBounded`, `t2_of_t1`, `cl_isConvex`, `int_isConvex`, `cl_isCircled`, `cl_isBounded`). Covers convex/circled/symmetric subsets, translation and scalar-multiplication homeomorphisms, compact–closed separation (`th57`), `Cl A = meet {A + V}` (`th60`), circled and convex local bases (`th64`–`th67`), and `LSeg` addenda (`th68`–`th71`).
+- **Verification:** `lake build` green with zero errors and zero warnings; `rg -n '\b(sorry|admit|axiom)\b' MizarCCL/RLTOPSP1.lean` returns nothing; `#print axioms` on `th31`, `th35`, `th45`, `th48`, `th57`, `th60`, `th64`–`th67`, `th71` reports only `[propext, Classical.choice, Quot.sound]`.
+
+- `RSSPACE` (288/368, `MizarCCL/RSSPACE.lean`, 1040 lines, 13 defs, 42 theorems): Real Linear Space of Real Sequences — all 13 definitions (`the_set_of_RealSequences`, `seq_id`, `R_id`, `l_add`, `l_mult`, `Zeroseq`, `Linear_Space_of_RealSequences`, `Add_`, `Mult_`, `Zero_`, `the_set_of_l2RealSequences`, `l_scalar`, `l2_Space`), all 17 theorems (`th1`–`th17`), and all cluster registrations (Abelian/RLSStruct on real sequences, `Zeroseq ∈ l2`, linear closure of `l2`, `l2_Space` as a `RealLinearSpace`).
