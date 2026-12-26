@@ -2031,3 +2031,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **Highlights**:
   - Subspace definition lifting `RLSUB_1.isSubspace` with inner-product restriction `W.scalar = restrictBinOp V.scalar W.carrier`, proving every subspace of a real unitary space is a real unitary space and inherits inner product, addition, scalar multiplication, negation, subtraction, and zero (`th2`–`th18`).
   - Subspace lattice preorder (reflexivity, antisymmetry, transitivity, extensionality, carrier characterization `th19`–`th25`), zero and full subspaces `(0).V` and `(Omega).V` (`th29`–`th31`), and coset algebra `v + W` including coset equality, disjointness, closure, and translation invariance (`th36`–`th72`).
+
+
+### RUSUB_2 — Operations on Subspaces in Real Unitary Space (Index 213)
+- **File**: `MizarCCL/RUSUB_2.lean` (734 lines)
+- **Coverage**: 8 definitions (`subAdd`, `subMeet`, `Subspaces`, `isTheDirectSumOf`, `isLinearCompl`, `decomp`, `SubJoin`, `SubMeet`) plus `liftSubspace` and `SubspaceLattice`, and all 63 theorems (`th1`–`th63`).
+- **Highlights**:
+  - Sum `W1 + W2` and intersection `W1 /\ W2` of unitary subspaces with commutativity, associativity, absorption, modularity (`th29`), union characterization (`th32`), and meet monotonicity (`th60`).
+  - Direct sums `V is_the_direct_sum_of W1, W2`, existence of linear complements (`exists_linear_compl`), coset intersection characterization (`th42`–`th43`), unique direct-sum decomposition `v |-- (W1, W2)` (`th45`–`th53`).
+  - Subspace lattice `LattStr (# Subspaces(V), SubJoin(V), SubMeet(V) #)` proved to be a lattice, lower-bounded, upper-bounded, bounded (`01_Lattice`), modular, and complemented (`th54`–`th59`), plus carrier/coset corollaries (`th61`–`th63`).
