@@ -2179,3 +2179,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/ORDERS_3.lean`
 - Coverage: All 2 schemes (`sch_AltCatEx`, `sch_AltCatUniq`), all 8 definitions (`def1` `isDiscrete`, `def2` `isDisconnectedSubset`, `def3` `isDisconnected`, `def4` `isPOSetSetLike`, `def5` `isMonotone`, `def6` `MonFuncs`, `def7` `Carr`, `def9` `POSAltCat`), theorems `th4`, `th5`, `th6`, `th7`, the unlabeled theorems, lemmas `lm1`–`lm3`, and the cluster registrations. Relation structures that occur as set elements are encoded by `encodeRelStr`.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_1 (index 236 of 368)
+- Source: `vendor/mml/yellow_1.miz` (C. Bylinski, *Boolean Posets, Posets under Inclusion and Products of Relational Structures*)
+- Target: `MizarCCL/YELLOW_1.lean`
+- Coverage: All 6 definitions (`def1` `InclPoset`, `def2` `BoolePoset`, `def3` `isRelStrYielding`, `def4` `product`, `def5` `powerRelStr` `T|^I`, `def6` `MonMaps`), all 28 theorems (`th1`–`th28`, 0 canceled), lemmas `lm1`–`lm5`, and all cluster/redefinition registrations (completeness/boundedness of `LattPOSet`, `BoolePoset`, `InclPoset T.topology`, and order/lattice properties of `Y|^X`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

@@ -1749,3 +1749,5 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **234. `ALTCAT_1`** (`MizarCCL/ALTCAT_1.lean`, 1376 lines): Alternative categories — many-sorted lambda schemes, `AltGraph` and `AltCatStr`, binary compositions, compositional functions and `FuncComp`, quasi-, semi- and pseudo-functional categories, `EnsCat A`, units and identities `idm o`, discrete categories and `DiscrCat A`, and theorems `th1`–`th25`.
 
 - **235. `ORDERS_3`** (`MizarCCL/ORDERS_3.lean`, 677 lines): On the category of posets — discrete relation structures, disconnected and connected subsets, monotone functions and `MonFuncs`, `Carr`, the `AltCatEx`/`AltCatUniq` schemes, and `POSAltCat P` with transitivity, associativity and units.
+
+- **236. `YELLOW_1`** (`MizarCCL/YELLOW_1.lean`, 1158 lines): Boolean posets, posets under inclusion, and products of relational structures — `InclPoset`, `BoolePoset`, completeness/suprema/infima of `BoolePoset X` and `InclPoset T.topology`, `RelStr`-yielding families, `product J`, power structures `T|^I`, `MonMaps(S, T)`, and all 28 theorems (`th1`–`th28`).
