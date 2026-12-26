@@ -1910,3 +1910,6 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 
 - **TOPREAL4** (294/368): `MizarCCL/TOPREAL4.lean` (2,246 lines; 3 definitions, 29 theorems, 1 lemma) — Connectedness conditions using polygonal arcs (`is_S-P_arc_joining`, `being_special_polygon`, `being_Region`, S-Seq truncation/extension `th11`–`th23`, and polygonal-arc connectedness of regions in `TOP-REAL 2` `th24`–`th29`).
 
+
+- **GOBOARD1** (295/368): `MizarCCL/GOBOARD1.lean` (2,580 lines; 9 definitions, 37 theorems, 2 lemmas, 2 cluster registrations) — Introduction to Go-boards, Part I (`X_axis`, `Y_axis`, `Go-board`, `DelCol(G, i)`, `is_sequence_on`, row/column crossing theorems `th26`–`th37`).
+
