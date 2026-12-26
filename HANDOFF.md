@@ -2227,3 +2227,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/WAYBEL_2.lean` (2791 lines)
 - Coverage: Scheme `sch_ExNet`, all 7 definitions (`supNet`, `FinSups`, `infNet`, `inf_op`, `sup_op`, `isSatisfyingMC`, `isMeetContinuous`), all 56 theorems (`th1`–`th56`, 0 canceled), lemma `lm1`, and all cluster registrations (including `complete Heyting ↔ complete meet-continuous distributive`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### WAYBEL_3 (246/368)
+- Source: `vendor/mml/waybel_3.miz` (G. Bancerek, *The "Way-Below" Relation*)
+- File: `MizarCCL/WAYBEL_3.lean` (1787 lines)
+- Coverage: All 9 definitions (`isWayBelow`, `isCompact`, `waybelow`, `wayabove`, `isSatisfyingAxiomOfApproximation`, `isContinuous`, `isNonEmptyYielding`, `isReflexiveYielding`, `isLocallyCompact`), all 42 theorems (`th1`–`th42`, 0 canceled), and all cluster registrations (way-below in posets/chains/complete lattices, directed powers `YELLOW_1.product`, and topological spaces `InclPoset T.topology`).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
