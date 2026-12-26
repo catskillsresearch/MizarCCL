@@ -2185,3 +2185,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/YELLOW_1.lean`
 - Coverage: All 6 definitions (`def1` `InclPoset`, `def2` `BoolePoset`, `def3` `isRelStrYielding`, `def4` `product`, `def5` `powerRelStr` `T|^I`, `def6` `MonMaps`), all 28 theorems (`th1`–`th28`, 0 canceled), lemmas `lm1`–`lm5`, and all cluster/redefinition registrations (completeness/boundedness of `LattPOSet`, `BoolePoset`, `InclPoset T.topology`, and order/lattice properties of `Y|^X`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### WAYBEL_0 (index 237 of 368)
+- Source: `vendor/mml/waybel_0.miz` (G. Bancerek, *Directed Sets, Nets, Ideals, Filters, and Maps*)
+- Target: `MizarCCL/WAYBEL_0.lean`
+- Coverage: Structure `NetStr`, scheme `sch_HoldsEventually`, all 40 definitions (`isDirected`, `isFiltered`, `isFilteredInfsInheriting`, `isDirectedSupsInheriting`, `isAntitone`, `isDirectedRelStr`, `netmap`, `netApply`, `isMonotoneNet`, `isAntitoneNet`, `isEventuallyIn`, `isOftenIn`, `isEventuallyDirected`, `isEventuallyFiltered`, `downarrow`, `uparrow`, `downarrowPt`, `uparrowPt`, `isLower`, `isUpper`, `isPrincipalIdeal`, `isPrincipalFilter`, `Ids`, `Filt`, `Ids_0`, `Filt_0`, `finsups`, `fininfs`, `isConnected`, `preservesInfOf`, `preservesSupOf`, `isInfsPreserving`–`isDirectedSupsPreserving`, `isIsomorphic`, `isUpComplete`, `isMeetComplete`), modes (`isPrenet`, `isNet`, `isIdeal`, `isFilter`, `isChain`, `isSemilattice`, `isSupSemilattice`, `isLATTICE`), all 76 theorems (`th1`–`th76`, 0 canceled), and all cluster registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
