@@ -1890,3 +1890,6 @@ Translated *On the Lattice of Equivalence Relations* (`MizarCCL/LATTICE5.lean`, 
 
 ### `YELLOW11` (index 285/368)
 Translated *On the Characterization of Modular and Distributive Lattices* (`MizarCCL/YELLOW11.lean`, 1732 lines): all 14 theorems (`th1`–`th14`), all 5 definitions (`N_5`, `M_3`, `isModular`, `intervalSet`, `isInterval`), `lm1`–`lm3`, and all cluster registrations, formalizing the pentagon (`N_5`) and diamond (`M_3`) sublattice characterizations of modular and distributive lattices (`th9`–`th12`), the Diamond Isomorphism Theorem (`th14`), and completeness of finite lattices. Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
+
+### `YELLOW13` (index 286/368)
+Translated *Introduction to Meet-Continuous Topological Lattices* (`MizarCCL/YELLOW13.lean`, 803 lines): all 28 theorems (`th1`–`th28`), all 5 definitions (`isLocalBasis`, `isCorrectBasis`, `isSpaceBasis`, `isTopologicalSemilattice`), `lm1`–`lm3`, and all cluster registrations, covering finite/discrete separation properties, `N ≅ InclPoset (Ids N)` for finite lattices (`th10`), inf-preservation of `x "/\"` in complete posets (`th11`–`th12`), neighborhood bases (`th13`–`th27`), and continuity of `x "/\"` in topological semilattices (`th28`). Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
