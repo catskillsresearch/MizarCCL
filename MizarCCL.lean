@@ -250,6 +250,7 @@ public import MizarCCL.WAYBEL_3
 public import MizarCCL.TEX_2
 public import MizarCCL.TEX_4
 public import MizarCCL.TSP_1
+public import MizarCCL.YELLOW_8
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

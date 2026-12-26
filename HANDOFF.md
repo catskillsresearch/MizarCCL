@@ -2251,3 +2251,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/TSP_1.lean` (683 lines)
 - Coverage: All 17 definitions/redefinitions (open/closed subspace characterizations, `T_0` space/subset/subspace characterizations via open/closed sets and singleton closures), all 19 theorems (`th1`–`th19`, 0 canceled), and registrations (discrete → `T_0`, non-trivial anti-discrete → non-`T_0`).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_8 (250/368)
+- Source: `vendor/mml/yellow_8.miz` (A. Trybulec, *Baire Spaces, Sober Spaces*)
+- File: `MizarCCL/YELLOW_8.lean` (898 lines)
+- Coverage: All 6 definitions (`isQuasiBasisAt` + mode `isBasisAt`, `isBaire`, `isIrreducible`, `isDensePointOf`, `isSober`, `CofinTop`), all 28 theorems (`th1`–`th28`, 0 canceled), and registrations (Basis of x existence, irreducible subset existence/triviality in Hausdorff spaces, Hausdorff → sober, sober existence, sober → `T_0`, `CofinTop` TopSpace-like/`T_1`/non-sober for infinite carriers, `T_1` non-sober existence).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

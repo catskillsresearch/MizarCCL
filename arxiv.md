@@ -1786,3 +1786,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/tsp_1.miz` (Zbigniew Karno)
 - **Lean module:** `MizarCCL/TSP_1.lean` (683 lines)
 - **Summary:** Translates open/closed subspace characterizations, `T_0` (Kolmogorov) space, subset, and subspace characterizations (via separating open/closed sets and singleton closures), all 19 theorems (`th1`–`th19`), and registrations for discrete and anti-discrete spaces.
+
+### `YELLOW_8` (250/368) — Baire Spaces and Sober Spaces
+- **Source:** `vendor/mml/yellow_8.miz` (Andrzej Trybulec)
+- **Lean module:** `MizarCCL/YELLOW_8.lean` (898 lines)
+- **Summary:** Translates local bases (`x-quasi_basis`, `Basis of x`), Baire spaces and their characterization by countable unions of nowhere dense sets, irreducible closed sets, dense points, sober spaces (Hausdorff → sober → `T_0`), the cofinite topology `CofinTop X` with its closed-set characterization and the `T_1` non-sober example for infinite `X`, and the closed-neighbourhood characterization of regular spaces used for local compactness, covering all 6 definitions and all 28 theorems (`th1`–`th28`).
