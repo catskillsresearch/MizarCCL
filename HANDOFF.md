@@ -2291,3 +2291,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 
 - **File:** `MizarCCL/MSUALG_1.lean` (602 lines)
 - **Coverage:** Structures `ManySortedSign`, `ManySorted`, and `MSAlgebra`, all 14 definitions (`theArityOf`/Def1, `theResultSortOf`/Def2, `isNonEmpty`/Def3, `Args`/Def4, `Result`/Def5, `Den`/Def6, `isSegmental`/Def7, `MSSign`/Def8, `MSSorts`/Def9, `MSCharact`/Def10, `MSAlg`/Def11, `theSortOf`/Def12, `theCharactOf`/Def13, `oneAlg`/Def14), `lm1`–`lm2`, all 10 theorems (`th1`–`th10`, 0 canceled) including the bijection between universal algebras and segmental 1-sorted many-sorted algebras (`th9`, `th10`), plus all existence/coherence registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.
+
+### PRALG_2 (index 257 of 368) — Products of Many Sorted Algebras
+
+- **File:** `MizarCCL/PRALG_2.lean` (871 lines)
+- **Coverage:** All 14 definitions (`Commute`/Def1, `Frege` redef/Def2, `prodOp`/Def3, `prodOpFamily`/Def4, `isMSAlgebraFamily`/Def5, `unionSorts`/Def6, `unionFamilySorts`/Def7, `prodMSAlg`/Def8, `Carrier`/Def9, `SORTS`/Def10, `OPER`/Def11, `familyOp`/Def12, `OPS`/Def13, `product`/Def14), all 12 theorems (`th1`–`th12`, 0 canceled), plus all non-empty/coherence registrations. Zero `sorry`/`admit`/`axiom`, zero linter warnings, `#print axioms` clean.

@@ -1815,3 +1815,5 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **`YELLOW_6`** (*Moore-Smith Convergence*, A. Trybulec): `MizarCCL/YELLOW_6.lean` (1547 lines) — universe of nets `NetUniv`, parametrized families `net_set` and iterated nets `Iterated J`, poset of open neighborhoods, net limits `Lim N`, Hausdorff uniqueness of limits (`Th35`), convergence classes, `ConvergenceSpace`, and Kelley's theorem (`Th44`).
 
 - **`MSUALG_1`** (*Many Sorted Algebras*, A. Trybulec): `MizarCCL/MSUALG_1.lean` (602 lines) — many-sorted signatures `ManySortedSign`, `ManySorted`, `MSAlgebra`, `Args`/`Result`/`Den`, and equivalence with one-sorted universal algebras via `MSSign`/`MSAlg` and `1-Alg` (`Th1`–`Th10`).
+
+- **`PRALG_2`** (*Products of Many Sorted Algebras*, B. Madras): `MizarCCL/PRALG_2.lean` (871 lines) — `Commute`, `Frege`, binary products `[:U1, U2:]`, `MSAlgebra-Family`, `Carrier`, `SORTS`, `OPER`, `OPS`, and arbitrary direct products `product A` (`Th1`–`Th12`).

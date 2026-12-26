@@ -257,6 +257,7 @@ public import MizarCCL.TREAL_1
 public import MizarCCL.BORSUK_2
 public import MizarCCL.YELLOW_6
 public import MizarCCL.MSUALG_1
+public import MizarCCL.PRALG_2
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
