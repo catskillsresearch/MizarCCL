@@ -2205,3 +2205,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### WAYBEL_1 (240/368)
 - File: `MizarCCL/WAYBEL_1.lean` (2563 lines)
 - Coverage: All 25 definitions (`isDistributive`, `exMinOf`, `exMaxOf`, `isMinimumOf`, `isMaximumOf`, `areIsomorphic`, `isConnection`, `isGalois`, `isUpperAdjoint`, `isLowerAdjoint`, `isProjection`, `isClosure`, `isKernel`, `corestr`, `inclusion`, `meetMap`, `isHeyting`, `implMap`, `impl`, `neg`, `isComplementOf`, `isComplemented`, `isBoolean`), lemmas `lm1`–`lm7`, all 87 theorems (`th1`–`th87`, including adjoint functor theorems `th14`–`th15`, projection/closure/kernel factorizations `th34`–`th56`, `[IdsMap, SupMap]` Galois connection `th57`–`th58`, and Heyting/Boolean equivalence `th87`), and all cluster registrations.
+
+### YELLOW_3 (241/368)
+- File: `MizarCCL/YELLOW_3.lean` (1229 lines)
+- Coverage: All 6 schemes (`sch_FraenkelA2`, `sch_InfUnion`, `sch_InfofInfs`, `sch_SupUnion`, `sch_SupofSups`, `sch_Kappa2DS`), all 3 definitions (`relProd`, `prodRelStr`, `isVoid`), lemma `lm1`, all 49 theorems (`th1`–`th49`), and all cluster registrations (product preservation of non-emptiness, reflexivity, antisymmetry, transitivity, suprema, infima, completeness, directed/filtered/upper/lower subsets, and void structures).
