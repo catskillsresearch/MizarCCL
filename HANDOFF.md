@@ -2213,3 +2213,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### YELLOW_4 (index 242/368)
 - File: `MizarCCL/YELLOW_4.lean` (1279 lines)
 - Coverage: 4 definitions (`isFinerThan`, `isCoarserThan`, `subsetJoin`, `subsetMeet`), reflexivity/commutativity redefinitions, all 8 cluster registrations (non-empty, directed, filtered, upper/lower), `lm1`–`lm4`, and all 64 theorems `th1`–`th64`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+
+### TMAP_1 (index 243/368)
+- File: `MizarCCL/TMAP_1.lean` (2887 lines)
+- Coverage: 11 definitions (`funcUnion`, `isContinuousAt`, `restrictMap`, `incl`, `extTopology`, `modifiedTop`, `modid`, `modifiedTopSub`, `modidSub`, `mapUnion`), all cluster registrations (`subspaceUnion_isTopSpace`, `restrictMap_continuous`, `modifiedTop_isTopSpace`, `modifiedTop_nonempty`), and all 141 theorems `th1`–`th141`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
