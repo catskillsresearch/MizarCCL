@@ -302,6 +302,7 @@ public import MizarCCL.SPPOL_2
 public import MizarCCL.GOBOARD5
 public import MizarCCL.GOBOARD6
 public import MizarCCL.MOD_2
+public import MizarCCL.VECTSP_8
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
