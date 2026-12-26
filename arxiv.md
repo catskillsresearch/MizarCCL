@@ -1776,3 +1776,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/tex_2.miz` (Zbigniew Karno)
 - **Lean module:** `MizarCCL/TEX_2.lean` (1794 lines)
 - **Summary:** Translates proper subspaces, singleton subspaces `Sspace(y)`, discrete and maximal discrete subsets/subspaces, choice scheme `sch_ExChoiceFCol`, all 73 theorems (`th1`–`th73`), and all cluster registrations, culminating in the existence of maximal discrete extensions (`th59`–`th61`) and continuous retractions from almost-discrete spaces onto their discrete and maximal discrete subspaces (`th68`–`th73`).
+
+### `TEX_4` (248/368) — Maximal Anti-Discrete Subspaces of Topological Spaces
+- **Source:** `vendor/mml/tex_4.miz` (Zbigniew Karno)
+- **Lean module:** `MizarCCL/TEX_4.lean` (1375 lines)
+- **Summary:** Translates anti-discrete subsets and set families, maximal anti-discrete sets `MaxADSet(x)` and `MaxADSet(A)`, maximal anti-discrete subspaces `MaxADSspace(x)` and `MaxADSspace(A)`, all 18 definitions/redefinitions, and all 89 theorems (`th1`–`th89`), including the identity `MaxADSet(x) = Cl {x} ∩ ⋂{G open | x ∈ G}` and open/closed separation of distinct maximal anti-discrete components (`th53`–`th54`).

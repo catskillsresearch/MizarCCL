@@ -2239,3 +2239,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - File: `MizarCCL/TEX_2.lean` (1794 lines)
 - Coverage: All 6 definitions (`isProperSubSpace`, `Sspace`, `isDiscreteSubset` + closed characterization, `isMaximalDiscreteSubset`, `isMaximalDiscreteSubSpace`), scheme `sch_ExChoiceFCol`, all 73 theorems (`th1`–`th73`, 0 canceled), and all cluster registrations (including extension of discrete subspaces to maximal discrete subspaces in almost-discrete spaces and continuous retractions onto them).
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### TEX_4 (248/368)
+- Source: `vendor/mml/tex_4.miz` (Z. Karno, *Maximal Anti-Discrete Subspaces of Topological Spaces*)
+- File: `MizarCCL/TEX_4.lean` (1375 lines)
+- Coverage: All 18 definitions/redefinitions (`isAntiDiscreteSubset` + 6 characterizations, `isAntiDiscreteSetFamily`, `MaxADSF`, `isMaximalAntiDiscreteSubset` + 2 characterizations, `MaxADSet` + `Cl {x} ∩ meet {G open | x ∈ G}`, `MaxADSetSub`, `isMaximalAntiDiscreteSubSpace`, `MaxADSspace`, `MaxADSspaceSub`), all 89 theorems (`th1`–`th89`, 0 canceled), and registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
