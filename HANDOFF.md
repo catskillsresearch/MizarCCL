@@ -2143,3 +2143,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/LANG1.lean`
 - Coverage: Structures `DTConstrStr` and `GrammarStr`, modes `isSymbol` and `isString`, all 14 definitions (`def1` `symDerives`, `def2` `Terminals`, `def3` `NonTerminals`, `def4` `strDerives`, `def5` `isDerivableFrom`, `def6` `Lang`, `def7` `EmptyGrammar`, `def8` `SingleGrammar`, `def9` `IterGrammar`, `def10` `TotalGrammar`, `def11` `isEfective`, `def12` `isFiniteGrammar`, `def13` `finSeqMap`, `def14` `imageGrammar`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### DTCONSTR (index 230 of 368)
+- Source: `vendor/mml/dtconstr.miz` (G. Bancerek, *On the Defining Function by Structural Induction*)
+- Target: `MizarCCL/DTCONSTR.lean`
+- Coverage: All 16 definitions (`def1` `TS`, `def2` `PeanoNat`, `def3` `isWithTerminals`, `def4` `isWithNonTerminals`, `def5` `isWithUsefulNonTerminals`, `def6` `isWithSubtrees`, `def7` `plusOne`, `def8` `PNtoNAT`, `def9` `PNsucc`, `def10` `NATtoPN`, `def11` `TerminalString`, `def12` `PreTraversal`, `def13` `PostTraversal`, `def14` `TerminalLanguage`, `def15` `PreTraversalLanguage`, `def16` `PostTraversalLanguage`), all 5 schemes (`sch_DTConstrStrEx`, `sch_DTConstrStrUniq`, `sch_DTConstrInd`, `sch_DTConstrIndDef`, `sch_DTConstrUniqDef`), all 18 numbered theorems (`th1`–`th18`, 0 canceled), and all cluster/redefinition registrations.
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

@@ -1734,3 +1734,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 
 - **229. `LANG1`** (`MizarCCL/LANG1.lean`): Context-free grammars (`DTConstrStr`, `GrammarStr`), productions, `Terminals`/`NonTerminals`, string derivation and derivability, `Lang(G)`, canonical grammars (`EmptyGrammar`, `SingleGrammar`, `IterGrammar`, `TotalGrammar`), `isEfective`, `isFiniteGrammar`, `finSeqMap` `f*`, `R[*]` relation closure, `imageGrammar` `G.f`, and all 18 theorems (`th1`–`th18`).
 
+
+
+- **230. `DTCONSTR`** (`MizarCCL/DTCONSTR.lean`, 1491 lines): Decorated tree constructors and structural induction — `TS(G)`, `DTConstrInd`/`DTConstrIndDef`/`DTConstrUniqDef` schemes, `PeanoNat` with `PN-to-NAT`/`NAT-to-PN` bijection (`th11`–`th12`), `TerminalString`, `PreTraversal`, `PostTraversal`, their languages, and all 18 theorems (`th1`–`th18`).
