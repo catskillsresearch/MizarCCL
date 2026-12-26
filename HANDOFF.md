@@ -2099,3 +2099,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### TDLAT_1 — The Lattice of Domains of a Topological Space (Index 221)
 - **File**: `MizarCCL/TDLAT_1.lean` (1,533 lines)
 - **Coverage**: 12 definitions (`def1`–`def12`: `DomainsOf`, `DomainsUnion`, `DomainsMeet`, `DomainsLattice`, `ClosedDomainsOf`, `ClosedDomainsUnion`, `ClosedDomainsMeet`, `ClosedDomainsLattice`, `OpenDomainsOf`, `OpenDomainsUnion`, `OpenDomainsMeet`, `OpenDomainsLattice`), 3 registrations, and all 44 theorems (`th1`–`th44`).
+
+### LATTICE3 (Complete Lattices)
+- **File**: `MizarCCL/LATTICE3.lean` (1,639 lines)
+- **Coverage**: All 22 definitions (`Def1`–`Def22`: `BoolePoset`, `LattPOSet`, `toPoset`/`toLattice` bijections, `isCompletePoset`, `isUpperSemiLattice`, `isLowerSemiLattice`, `isLUB`/`isGLB`, `posetJoin`/`posetMeet`, `latt`, `isLessThan`/`isSetLessThan`, `isCompleteLattice`, `isJoinDistributive`, `isMeetDistributive`, `Sup`, `Inf`), registrations (including `BoolePoset`, `LattPOSet`, and `latt` completeness), both schemes (`SingleFraenkel`, `FuncFraenkel`), and all 55 theorems (`th1`–`th55`).
+- **Key results**: Full equivalence between posets with binary joins/meets and lattices (`LattPOSet`/`latt`, `th19`), duality (`th20`), Boolean lattice completeness and infinite distributivity (`th25`–`th27`), complete implicative lattices being join-distributive (`th52`), infinite distributivity laws (`th53`–`th54`), and the monadic sup-map characterization of complete lattices (`th55`).
