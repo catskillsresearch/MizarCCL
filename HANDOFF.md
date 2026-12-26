@@ -1979,3 +1979,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Bounded metric spaces and subsets, balls, finite unions, totally bounded implies bounded (`th10`–`th19`), diameter of bounded subsets, and boundedness of Cauchy sequence ranges (`th20`–`th26`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
 
+
+### GRCAT_1 — Categories of Groups (Index 208)
+- **File**: `MizarCCL/GRCAT_1.lean` (1160 lines)
+- **Coverage**: 1 structure (`GroupMorphismStr`), 30 definitions (`MorphsSub`, `domSub`, `codSub`, `compSub`, `cat`, `ZeroMap`, `dom`, `cod`, `fn`, `ZERO`, `isGroupMorphism`, `isMorphismOf`, `ID`, `mcomp`, `encodeAddLoopStr`, `encodeMorphism`, `isGroupDomainLike`, `isGroupDomain`, `isGroupMorphismDomainLike`, `isGroupMorphismDomain`, `isGroupMorphismDomainOf`, `isMapsSet`, `Maps`, `MorphsGH`, `GO`, `GroupObjects`, `MorphsV`, `domV`, `codV`, `compV`, `GroupCat`, `AbGroupObjects`, `AbGroupCat`, `MidOpGroupObjects`, `MidOpGroupCat`), 13 registrations, and all 31 active theorems (`th1`–`th3`, `th6`–`th7`, `th9`–`th14`, `th16`–`th22`, `th24`–`th25`, `th27`–`th34`, `th36`–`th37`, `th_waybel29_1`).
+- **Highlights**:
+  - Universe tuple closure, `Trivial-addLoopStr` operations and midpoint-operator registration (`th1`–`th3`, `th6`).
+  - Full subcategories `cat(O)`, `ZeroMap`, additive composition, `GroupMorphismStr`, `ZERO`, `ID`, morphism composition and associativity (`th7`, `th9`–`th22`).
+  - Set-encoded `AddGroup`s and group morphisms, `GroupObjects(UN)`, `Morphs(V)`, `dom(V)`, `cod(V)`, `comp(V)`, and the category `GroupCat(UN)` (`th24`–`th36`, full `CAT_1.isCategory` proof).
+  - Full subcategories `AbGroupCat(UN)` (`th37`) and `MidOpGroupCat(UN)`, plus the bijection-inverse theorem (`th_waybel29_1`).
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
