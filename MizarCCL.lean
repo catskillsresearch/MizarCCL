@@ -255,6 +255,7 @@ public import MizarCCL.TOPMETR
 public import MizarCCL.HEINE
 public import MizarCCL.TREAL_1
 public import MizarCCL.BORSUK_2
+public import MizarCCL.YELLOW_6
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
