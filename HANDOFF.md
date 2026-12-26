@@ -2217,3 +2217,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### TMAP_1 (index 243/368)
 - File: `MizarCCL/TMAP_1.lean` (2887 lines)
 - Coverage: 11 definitions (`funcUnion`, `isContinuousAt`, `restrictMap`, `incl`, `extTopology`, `modifiedTop`, `modid`, `modifiedTopSub`, `modidSub`, `mapUnion`), all cluster registrations (`subspaceUnion_isTopSpace`, `restrictMap_continuous`, `modifiedTop_isTopSpace`, `modifiedTop_nonempty`), and all 141 theorems `th1`–`th141`. Zero `sorry`/`admit`/`axiom`, zero linter warnings.
+## TEX_1 (244/368)
+- File: `MizarCCL/TEX_1.lean` (1166 lines)
+- Source: `vendor/mml/tex_1.miz` (Zbigniew Karno, 1993, *On Discrete and Almost Discrete Topological Spaces*)
+- Coverage: 4 definitions (`isOneElement`, `isTrivial`/Def1, `cobool`/Def2, `ADTS`/Def3, `STS`/Def4), redefinitions of `discrete` (Def5) and `almost_discrete` (Def6), cluster registrations (`oneElement_antiDiscrete_discrete`, `discrete_antiDiscrete_trivial`, `ADTS_antiDiscrete`, `ADTS_isTopSpace`, `oneTopSp_discrete`, `STS_isTopSpace`), and all 37 theorems (`th1`–`th37`). Full `lake build` green, zero warnings, clean axioms.
