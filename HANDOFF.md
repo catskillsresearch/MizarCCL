@@ -2119,3 +2119,9 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/TOPS_3.lean` (1,218 lines)
 - **Coverage**: All 4 definitions (`Def1`–`Def3` redefinition characterizations of `isBoundary`, `isDense`, `isNowhereDense`, and `Def4` `isEverywhereDense`) and all 85 theorems (`th1`–`th85`).
 - **Key results**: Closure/interior inequalities (`th3`–`th8`), full characterizations and decompositions of boundary, dense, nowhere-dense, and everywhere-dense subsets (`th9`–`th52`), subspace preservation and open-subspace equivalences (`th53`–`th70`), and `TopStruct` extensionality from open/closed/interior/closure operators (`th71`–`th85`).
+
+### URYSOHN1 (index 226 of 368)
+- Source: `vendor/mml/urysohn1.miz` (J. Bialas & Y. Nakamura, *Dyadic Numbers and $T_4$ Topological Spaces*)
+- Target: `MizarCCL/URYSOHN1.lean` (1,176 lines)
+- Coverage: 8 definitions (`def1` `dyadic`, `def2` `DYADIC`, `def3` `DOM`, `def4` `dyad`, `def5` `axis`, `def6` `isNeighborhoodOfPoint` redef, `def7` `isT1` redef, `def8` `isBetween`), cluster registrations (`dyadic_nonempty`, `DYADIC_nonempty`, `DOM_nonempty`, `dyadic_subset_REAL`, `DYADIC_subset_REAL`, `DOM_subset_REAL`), and all 24 theorems (`th1`–`th24`, 0 canceled).
+- Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.

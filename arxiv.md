@@ -1722,3 +1722,6 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 **TDLAT_3** (`MizarCCL/TDLAT_3.lean`, 1,227 lines) formalizes discrete, anti-discrete, almost-discrete, extremally disconnected, and hereditarily extremally disconnected topological spaces: all 5 definitions (`Def1`–`Def5`), registrations for spaces and subspaces, and all 53 theorems (`th1`–`th53`), culminating in the lattice-theoretic characterizations showing that `X` is extremally disconnected iff `DomainsLattice X` is modular (`th49`) iff it is Boolean (`th53`).
 
 **TOPS_3** (`MizarCCL/TOPS_3.lean`, 1,218 lines) formalizes special subsets of topological spaces: redefinition characterizations of boundary, dense, and nowhere-dense subsets (`Def1`–`Def3`), everywhere-dense subsets (`Def4`), and all 85 theorems (`th1`–`th85`) covering decompositions, subspace preservation, and `TopStruct` extensionality from open/closed/interior/closure operators.
+
+- **226. `URYSOHN1`** (`MizarCCL/URYSOHN1.lean`, 1,176 lines): Dyadic rationals `dyadic(n)`, `DYADIC`, `DOM`, `dyad(n)`, `axis(n, x)`, neighborhood/`T_1` redefinitions, `isBetween`, and all 24 theorems (`th1`–`th24`), culminating in the Urysohn inductive open-set extension step for normal spaces (`th24`).
+

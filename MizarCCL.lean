@@ -226,6 +226,7 @@ public import MizarCCL.LATTICE3
 public import MizarCCL.TDLAT_2
 public import MizarCCL.TDLAT_3
 public import MizarCCL.TOPS_3
+public import MizarCCL.URYSOHN1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
