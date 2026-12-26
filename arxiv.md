@@ -1819,3 +1819,5 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **`PRALG_2`** (*Products of Many Sorted Algebras*, B. Madras): `MizarCCL/PRALG_2.lean` (871 lines) — `Commute`, `Frege`, binary products `[:U1, U2:]`, `MSAlgebra-Family`, `Carrier`, `SORTS`, `OPER`, `OPS`, and arbitrary direct products `product A` (`Th1`–`Th12`).
 
 - **`MSUALG_2`** (*Subalgebras of a Many Sorted Algebra. Lattice of Subalgebras*, E. Burakowska): `MizarCCL/MSUALG_2.lean` (1373 lines) — constants of a many-sorted algebra, opers-closed many-sorted subsets, subalgebras `MSSubAlgebra` and their meets and joins, generated subalgebras `GenMSAlg`, the set `MSSub(U0)` of subalgebras, and the bounded lattice `MSSubAlLattice(U0)` (`Th1`–`Th33`, `Th35`).
+
+- **`MSUALG_3`** (*Homomorphisms of Many Sorted Algebras*, M. Korolkiewicz): `MizarCCL/MSUALG_3.lean` (1102 lines) — many-sorted identity, inverse and composition, the action `F # x` on argument tuples, homomorphisms, epimorphisms, monomorphisms, isomorphisms, and the image subalgebra `Image F` with the epi–mono factorization (`Th1`–`Th16`, `Th20`, `Th22`).
