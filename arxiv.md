@@ -1781,3 +1781,8 @@ We formalized Mizar `TDLAT_1` in `MizarCCL/TDLAT_1.lean` (1,533 lines: all 12 de
 - **Source:** `vendor/mml/tex_4.miz` (Zbigniew Karno)
 - **Lean module:** `MizarCCL/TEX_4.lean` (1375 lines)
 - **Summary:** Translates anti-discrete subsets and set families, maximal anti-discrete sets `MaxADSet(x)` and `MaxADSet(A)`, maximal anti-discrete subspaces `MaxADSspace(x)` and `MaxADSspace(A)`, all 18 definitions/redefinitions, and all 89 theorems (`th1`–`th89`), including the identity `MaxADSet(x) = Cl {x} ∩ ⋂{G open | x ∈ G}` and open/closed separation of distinct maximal anti-discrete components (`th53`–`th54`).
+
+### `TSP_1` (249/368) — On Kolmogorov Topological Spaces
+- **Source:** `vendor/mml/tsp_1.miz` (Zbigniew Karno)
+- **Lean module:** `MizarCCL/TSP_1.lean` (683 lines)
+- **Summary:** Translates open/closed subspace characterizations, `T_0` (Kolmogorov) space, subset, and subspace characterizations (via separating open/closed sets and singleton closures), all 19 theorems (`th1`–`th19`), and registrations for discrete and anti-discrete spaces.
