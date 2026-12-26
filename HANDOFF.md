@@ -2013,3 +2013,13 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Upper/lower triangular matrices, `DelCol`, `DelLine`, and `Deleting`.
   - Permutational sets, `permLen`, `Permutations n`, the symmetric group `Group_of_Perm n` with `idseq n = 1_(Group_of_Perm n)` (`th17`–`th24`), transpositions, even permutations (`th25`), signed elements `-(x, p)`, `FinOmega`, and finiteness of `Permutations n` (`th26`).
 
+
+
+### MONOID_0 — Monoids (Index 211)
+- **File**: `MizarCCL/MONOID_0.lean` (1251 lines)
+- **Coverage**: 34 definitions (`isConstitutedFunctions`, `isConstitutedFinSeqs`, binary-operation and `MultMagma` attributes `isLeftInvertibleOp`/`isRightInvertibleOp`/`isInvertibleOp`/`isLeftCancelableOp`/`isRightCancelableOp`/`isCancelableOp`/`isUniquelyDecomposableOp` and their magma lifts, `isMonoid`, `isMonoidalExtension`, `isSubStr`, `isMonoidalSubStr`, `REAL_add`, `NAT_add`, `NAT_add_0`, `REAL_mul`, `NAT_mul`, `NAT_mul_1`, `concatOp`, `freeMagma`, `freeMonoid`, `compOp`, `GPFuncs`, `MPFuncs`, `GFuncs`, `MFuncs`, `permsCarrier`, `GPerms`), registrations, and all 44 active theorems (`th1`–`th4`, `th6`–`th7`, `th10`, `th13`–`th21`, `th23`–`th26`, `th28`, `th30`–`th37`, `th39`–`th40`, `th43`, `th50`, `th52`, `th54`, `th60`, `th63`, `th69`–`th71`, `th74`–`th75`, `th77`–`th78`).
+- **Highlights**:
+  - Singleton binary operation universality (`th3`) and the characterization of invertible associative magmas as unital magmas with an inverse operation (`th15`).
+  - Well-unital `MultLoopStr` / monoid theory, uniqueness of well-unital `MonoidalExtension` (`th20`), `SubStr` and `MonoidalSubStr` inheritance of unitality, commutativity, associativity, idempotence, cancelability, and unique decomposability (`th21`, `th23`–`th37`).
+  - Concrete monoids `<REAL,+>`, `<NAT,+>`, `<REAL,*>`, `<NAT,*>`, the free monoid `D*+^`, partial/total function monoids `GPFuncs X` / `GFuncs X`, and the permutation group `GPerms X` (`th39`–`th78`).
+
