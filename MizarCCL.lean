@@ -308,6 +308,7 @@ public import MizarCCL.BORSUK_3
 public import MizarCCL.ISOCAT_1
 public import MizarCCL.METRIC_6
 public import MizarCCL.COH_SP
+public import MizarCCL.MONOID_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
