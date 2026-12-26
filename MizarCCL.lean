@@ -297,6 +297,7 @@ public import MizarCCL.TOPREAL2
 public import MizarCCL.TOPREAL4
 public import MizarCCL.GOBOARD1
 public import MizarCCL.GOBOARD2
+public import MizarCCL.SPPOL_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
