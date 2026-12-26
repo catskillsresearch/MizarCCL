@@ -1878,3 +1878,7 @@ Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines):
 ### WAYBEL12 (281/368): On the Baire Category Theorem
 - `MizarCCL/WAYBEL12.lean` (1,623 lines): 44 theorems (`th1`–`th44`), 6 definitions (`def1`–`def6`), 4 lemmas (`lm1`–`lm4`), and 6 cluster registrations formalizing countable dense families, generator sets, Scott-open filter bases, the continuous-lattice Baire Category Theorem (`th43`), and the locally compact topological Baire Category Theorem (`th44`). Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
 
+
+### WAYBEL14 (282/368): The Scott Topology, Part II
+- `MizarCCL/WAYBEL14.lean` (1969 lines): 45 theorems (`th1`–`th45`), 1 definition (`isJointlyScottContinuous`), and 3 cluster registrations formalizing joint Scott-continuity of `sup_op L`, sobriety/compactness/Baireness of continuous lattices, Theorem II-1.14 (seven-way characterization of continuous lattices via `InclPoset (sigma L)`), and Corollary II-1.15 (characterization of algebraic lattices). Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
+
