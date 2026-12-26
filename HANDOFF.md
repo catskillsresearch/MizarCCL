@@ -2201,3 +2201,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 ### YELLOW_2 (239/368)
 - File: `MizarCCL/YELLOW_2.lean` (1438 lines)
 - Coverage: All 6 definitions (`funcLe`, `Image`, `SupMap`, `IdsMap`, `relSup`, `relInf`), all 55 theorems (`th1`–`th55`, including the Knaster-Tarski fixed-point theorem `th29`, infs/sups-inheriting sublattices `th30`–`th35`, and completeness of `InclPoset (Ids L)` `th40`–`th48`), and all cluster registrations.
+
+### WAYBEL_1 (240/368)
+- File: `MizarCCL/WAYBEL_1.lean` (2563 lines)
+- Coverage: All 25 definitions (`isDistributive`, `exMinOf`, `exMaxOf`, `isMinimumOf`, `isMaximumOf`, `areIsomorphic`, `isConnection`, `isGalois`, `isUpperAdjoint`, `isLowerAdjoint`, `isProjection`, `isClosure`, `isKernel`, `corestr`, `inclusion`, `meetMap`, `isHeyting`, `implMap`, `impl`, `neg`, `isComplementOf`, `isComplemented`, `isBoolean`), lemmas `lm1`–`lm7`, all 87 theorems (`th1`–`th87`, including adjoint functor theorems `th14`–`th15`, projection/closure/kernel factorizations `th34`–`th56`, `[IdsMap, SupMap]` Galois connection `th57`–`th58`, and Heyting/Boolean equivalence `th87`), and all cluster registrations.
