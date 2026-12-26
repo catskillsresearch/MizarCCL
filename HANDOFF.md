@@ -2058,3 +2058,14 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Linear span `Lin(A)` of a subset of a real unitary space lifted from `RLVECT_3.Lin` via inner-product restriction, with spanning, monotonicity, union/intersection laws, basis extension, and basis extraction (`th1`–`th15`).
   - Subspace linear-combination restriction and extension preserving `Carrier` and `Sum` (`th16`–`th20`), transfer of linear independence between subspaces and ambient spaces (`th22`–`th23`), extending a subspace basis to a basis of `V` (`th24`), non-redundancy of independent sets `v ∉ Lin(A \ {v})` (`th25`), maximality of bases (`th26`), and invariance `Lin_V(A) = Lin_W(A)` (`th27`–`th28`).
   - Small-set spans and cosets for 1-, 2-, and 3-element sets (`th29`–`th39`) and auxiliary zero-subspace, meet/join, and coset monotonicity corollaries (`th40`–`th45`).
+
+
+### RLVECT_5 — Dimensions of Real Linear Spaces (Index 216)
+- **File**: `MizarCCL/RLVECT_5.lean` (1537 lines)
+- **Coverage**: 3 definitions (`isFiniteDimensional`, `dim`, `nSubspacesOf`) and all 41 theorems (`th1`–`th41`).
+- **Highlights**:
+  - Linear-combination existence, permutation invariance, and sum invariance for injective enumerations covering `Carrier L` (`th1`–`th6`), together with subspace restriction/extension of linear combinations preserving `Carrier` and `Sum` (`th7`–`th13`), transfer of linear independence and bases between `W` and `V` (`th14`–`th16`), non-redundancy `v ∉ Lin(A \ {v})`, maximality of bases, and span invariance `Lin_V(A) = Lin_W(A)` (`th17`–`th20`).
+  - Steinitz exchange lemma (`th21`) and Steinitz exchange theorem (`th22`) for finite spanning and linearly independent sets, finiteness and equal cardinality of all bases in finite-dimensional spaces (`th23`–`th25`), and finite-dimensionality of zero spaces and subspaces (`th26`–`th27`).
+  - Dimension `dim V` monotonicity, equality criterion `dim W = dim V ↔ W = V`, zero-space characterization `dim V = 0 ↔ V = (0).V`, and 1-dimensional characterization (`th28`–`th32`).
+  - Grassmann's formula `dim(W1 + W2) + dim(W1 /\ W2) = dim W1 + dim W2` (`th35`), intersection lower bound (`th36`), direct-sum additivity (`th37`), and `n Subspaces_of V` (`th38`–`th41`).
+
