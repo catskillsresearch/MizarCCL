@@ -209,6 +209,7 @@ public import MizarCCL.ENS_1
 public import MizarCCL.BORSUK_1
 public import MizarCCL.TBSP_1
 public import MizarCCL.GRCAT_1
+public import MizarCCL.GROUP_6
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

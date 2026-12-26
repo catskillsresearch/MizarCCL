@@ -1990,3 +1990,15 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Full subcategories `AbGroupCat(UN)` (`th37`) and `MidOpGroupCat(UN)`, plus the bijection-inverse theorem (`th_waybel29_1`).
 - **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
 
+
+
+### GROUP_6 — Homomorphisms and Isomorphisms of Groups. Quotient Group (Index 209)
+- **File**: `MizarCCL/GROUP_6.lean` (1922 lines)
+- **Coverage**: 11 definitions (`normalSubIn`, `Cosets`, `CosOp`, `quotientGroup`, `isMultiplicative`, `isHomomorphism`, `trivialHom`, `natHom`, `kerCarrier`, `Ker`, `Image`, `areIsomorphic`), 5 registrations (`reg_trivial_normal`, `reg_omega_normal`, `th10`, `quotientGroup_isGroup`, `Ker_isNormal`), and all 81 theorems (`th1`–`th81`, plus `lm3`, 0 canceled).
+- **Highlights**:
+  - Normal subgroup properties inside subgroups, commutator/derived subgroup criteria, and trivial group cardinality characterization (`th1`–`th12`).
+  - Quotient group `G ./. N` via coset multiplication `CosOp N`, group registration, unit/inverse/cardinality, subgroup & normal quotient closure, and abelianization `G ./. N commutative ↔ G' ≤ N` (`th13`–`th30`).
+  - Group homomorphisms preserving identity, inverses, conjugation, commutators, natural/integer powers, identity and composition, trivial & natural homomorphisms, kernel `Ker g` and image `Image g`, injectivity/surjectivity/bijectivity (`th31`–`th65`).
+  - Group isomorphisms (symmetry, transitivity, cardinality, finiteness, triviality, commutativity) and the First (`th78`–`th79`), Third (`th80`), and Second (`th81`) Isomorphism Theorems.
+- **Verification**: Full `lake build` green (0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
