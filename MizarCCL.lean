@@ -284,6 +284,7 @@ public import MizarCCL.LATTICE4
 public import MizarCCL.WAYBEL12
 public import MizarCCL.WAYBEL14
 public import MizarCCL.YELLOW12
+public import MizarCCL.LATTICE5
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
@@ -299,12 +300,3 @@ See `doc/COPYING.*`.
 Root import of the 1–1 Lean translation. Modules follow
 `mizarccl_translation_order.yaml`, least-dependent first.
 -/
-
-
-
-
-
-
-
-
-

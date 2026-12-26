@@ -1884,3 +1884,6 @@ Translated `vendor/mml/lattice4.miz` into `MizarCCL/LATTICE4.lean` (1392 lines):
 
 
 - **`YELLOW12`** (index 283/368): Translated *On the Characterization of Hausdorff Spaces* (`MizarCCL/YELLOW12.lean`, 1176 lines) covering all 50 theorems (`th1`–`th50`) and 7 cluster registrations, including inf/sup preservation of `inf_op` and `sup_op`, open/closed subsets of products and projections, Hausdorff equalizer/diagonal characterizations (`th45`–`th46`), and refinements of product topologies (`th47`–`th50`).
+
+### `LATTICE5` (index 284/368)
+Translated *On the Lattice of Equivalence Relations* (`MizarCCL/LATTICE5.lean`, 3189 lines): all 44 theorems (`th1`–`th44`), all 21 definitions (`EqRelLATT`, `isHomomorphism`, `isSublattice`, `are_joint_by`, `type_of`, `DistEsti` distance functions, `new_set`/`new_bi_fun`, transfinite one-step extensions `NextSet`/`NextDelta`, `isExtensionSeq`, `BasicDF`), and `lm2`–`lm4`, culminating in the Jónsson–Nation–Whitman theorem (`th44`) that every lattice is isomorphic to a sublattice of the lattice of equivalence relations on some set. Verified with `lake build`, zero warnings, zero `sorry`/`admit`/`axiom`.
