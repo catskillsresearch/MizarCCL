@@ -2197,3 +2197,7 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Target: `MizarCCL/QUANTAL1.lean`
 - Coverage: All 3 schemes (`sch_DenestFraenkel`, `sch_EmptyFraenkel`, `sch_LUBFraenkelDistr`), all 3 structures (`QuantaleStr`, `QuasiNetStr`, `GirardQuantaleStr`), all 27 definitions (`isDirected`, `isWithLeftZero`, `isWithRightZero`, `isWithZero`, `isRightDistributive`, `isLeftDistributive`, `isTimesAdditive`, `isTimesContinuous`, `isIdempotent`, `isInflationary`, `isDeflationary`, `isMonotoneOp`, `isJoinDistributiveOp`, `isTimesMonotone`, `resR` `-r>`, `resL` `-l>`, `isDualizing`, `isCyclic`, `isCyclicGirard`, `isDualizedGirard`, `BottomG`, `TopG`, `neg`, `Negation`, `negUnOp`, `negBinOp`, `delta`), modes (`isQuantale`, `isQuasiNet`, `isBlikleNet`, `isGirardQuantale`), all 34 theorems (`th1`–`th34`, 0 canceled), lemma `lm1`, and all cluster registrations.
 - Build: `lake build` green with zero warnings; `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`.
+
+### YELLOW_2 (239/368)
+- File: `MizarCCL/YELLOW_2.lean` (1438 lines)
+- Coverage: All 6 definitions (`funcLe`, `Image`, `SupMap`, `IdsMap`, `relSup`, `relInf`), all 55 theorems (`th1`–`th55`, including the Knaster-Tarski fixed-point theorem `th29`, infs/sups-inheriting sublattices `th30`–`th35`, and completeness of `InclPoset (Ids L)` `th40`–`th48`), and all cluster registrations.
