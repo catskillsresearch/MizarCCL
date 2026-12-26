@@ -2040,3 +2040,12 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
   - Sum `W1 + W2` and intersection `W1 /\ W2` of unitary subspaces with commutativity, associativity, absorption, modularity (`th29`), union characterization (`th32`), and meet monotonicity (`th60`).
   - Direct sums `V is_the_direct_sum_of W1, W2`, existence of linear complements (`exists_linear_compl`), coset intersection characterization (`th42`–`th43`), unique direct-sum decomposition `v |-- (W1, W2)` (`th45`–`th53`).
   - Subspace lattice `LattStr (# Subspaces(V), SubJoin(V), SubMeet(V) #)` proved to be a lattice, lower-bounded, upper-bounded, bounded (`01_Lattice`), modular, and complemented (`th54`–`th59`), plus carrier/coset corollaries (`th61`–`th63`).
+
+
+### RLVECT_4 — Linear Independence and Spans of Small Sets in Real Linear Spaces (Index 214)
+- **File**: `MizarCCL/RLVECT_4.lean` (1491 lines)
+- **Coverage**: 1 scheme (`sch_LambdaSep3`) and all 39 theorems (`th1`–`th39`).
+- **Highlights**:
+  - Cancellation identities, scalar negation, coset monotonicity and equality (`th1`–`th5`), and existence of linear combinations of 1-, 2-, and 3-element sets with prescribed coefficients via `sch_LambdaSep3` (`th37`–`th39`).
+  - Explicit 3-element linear combination sum `Sum(L) = L.u * u + L.v * v + L.w * w` (`th6`), 3-element linear independence criterion (`th7`), and explicit characterizations of spans `Lin{...}` and cosets `v + Lin{...}` for 1-, 2-, and 3-element sets (`th8`–`th16`).
+  - Preservation of linear independence of pairs and triples under elementary vector operations and linear dependence of proportional pairs/triples (`th17`–`th32`), plus 1D/2D span equality (including the 2×2 determinant proof of `th34`) and 2-/3-element linear dependence criteria (`th33`–`th36`).
