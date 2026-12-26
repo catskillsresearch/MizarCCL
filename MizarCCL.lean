@@ -311,6 +311,7 @@ public import MizarCCL.COH_SP
 public import MizarCCL.MONOID_1
 public import MizarCCL.MSATERM
 public import MizarCCL.MSUHOM_1
+public import MizarCCL.AUTALG_1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
