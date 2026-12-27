@@ -1992,3 +1992,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **YELLOW20** (article 349/368, 2,284 lines): Miscellaneous Facts about Functors (`MizarCCL/YELLOW20.lean`, 8 definitions/redefinitions, 3 schemes, 3 cluster registrations, 57 theorems).
 
 - **350. `FRECHET2`**: Sequential closure `Cl_Seq`, unique topological limits `lim`, cluster points `is_a_cluster_point_of`, metric-vs-topological convergence equivalence, permutation invariance schemes `PermSeq`/`PermSeq2`, and Kuratowski characterization of Fréchet spaces among sequential spaces (`MizarCCL/FRECHET2.lean`, 1790 lines; 5 lemmas, 3 definitions, 2 schemes, 45 theorems).
+
+- **351. `WAYBEL24`**: Scott-continuous function projections `Proj1`/`Proj2`, Lemma 2.9 on separate vs. joint directed-sup preservation, the poset of continuous maps `ContMaps(S, T)`, pointwise sup/inf interchange, Lemma 2.4 (`ContMaps(S, T)` is sups-inheriting and a complete lattice), and `SCMaps(S, T) = ContMaps(S, T)` (`MizarCCL/WAYBEL24.lean`, 1,654 lines; 3 definitions, 2 schemes, 1 lemma, 15 cluster registrations, 38 theorems).

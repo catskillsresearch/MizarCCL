@@ -351,6 +351,7 @@ public import MizarCCL.YELLOW15
 public import MizarCCL.YELLOW18
 public import MizarCCL.YELLOW20
 public import MizarCCL.FRECHET2
+public import MizarCCL.WAYBEL24
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
