@@ -2007,3 +2007,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **357. WAYBEL28** — *Lim-inf Convergence* (714 lines; 4 definitions, 1 redefinition, 4 cluster registrations, and 30 theorems).
 
 - **358. WAYBEL29** — *The Characterization of Continuity of Topologies* (2,477 lines; 5 definitions, 11 lemmas, 14 cluster registrations, and 33 theorems).
+
+- **359. WAYBEL30** — *Meet Continuous Lattices Revisited* (1,836 lines; 4 definitions, 1 scheme, 3 lemmas, 24 cluster registrations, and 40 theorems).
