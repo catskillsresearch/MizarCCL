@@ -1978,7 +1978,4 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - `WAYBEL15` (335/368): 2 definitions, 2 cluster registrations, 6 lemmas, 32 theorems (`MizarCCL/WAYBEL15.lean`, 1,631 lines).
 - `FUNCTOR3` (336/368): 6 definitions/modes, 8 cluster registrations, 2 lemmas, 43 theorems (`MizarCCL/FUNCTOR3.lean`, 1,995 lines).
 - `WAYBEL16` (337/368): 4 definitions/modes, 2 cluster registrations, 36 theorems (`MizarCCL/WAYBEL16.lean`, 997 lines).
-### Article 338: `WAYBEL17` (`MizarCCL/WAYBEL17.lean`)
-- **Lines**: 1,793
-- **Contents**: 4 definitions (`altSeq`, `SCMaps`, `NetStrPair`, `NetStrSubset`), 3 schemes (`sch_FuncFraenkelS`, `sch_FuncFraenkelSL`, `sch_NetFraenkelS`), 19 lemmas (`lm1`–`lm19`), 29 theorems (`th1`–`th29`), and cluster registrations covering Gierz et al. II-2 Proposition 2.1 (all 7 equivalent characterizations of Scott-continuous functions on continuous and algebraic complete Scott TopLattices).
-- **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
+- `WAYBEL17` (338/368): 4 definitions, 3 schemes, 19 lemmas, 29 theorems, cluster registrations (`MizarCCL/WAYBEL17.lean`, 1,793 lines).
