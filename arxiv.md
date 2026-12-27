@@ -1982,3 +1982,4 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - `YELLOW10` (339/368): 1 predicate symmetry, 13 cluster registrations, 70 theorems (`MizarCCL/YELLOW10.lean`, 2,254 lines).
 - `WAYBEL18` (340/368): 9 definitions, 1 lemma, cluster registrations, 19 theorems (`MizarCCL/WAYBEL18.lean`, 2,284 lines).
 - `FRECHET` (341/368): 8 definitions, 3 lemmas, cluster registrations, 36 theorems (`MizarCCL/FRECHET.lean`, 1,806 lines).
+- `WAYBEL19` (342/368): 5 definitions/modes, 1 scheme, 4 lemmas, 9 cluster registrations, 43 theorems (`MizarCCL/WAYBEL19.lean`, 2,205 lines).

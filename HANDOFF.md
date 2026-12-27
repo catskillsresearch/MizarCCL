@@ -2605,3 +2605,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/FRECHET.lean` (1,806 lines)
 - **Coverage**: 8 definitions (`Def1`–`Def8`: `Balls`, `isFirstCountable`, `isConvergentTo`, `isConvergent`, `Lim`, `isFrechet`, `isSequential`, `REAL_Q`), 3 lemmas (`lm1`–`lm3`), cluster registrations (non-empty local basis, `Balls` open local basis & countable, `R^1` first-countable, first-countable → Fréchet → sequential, `REAL?` non-empty `TopSpace`), and all 36 theorems (`th1`–`th36`) including `REAL?` is Fréchet (`th33`) but not first-countable (`th32`).
 - **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
+
+### WAYBEL19 — The Lawson Topology (342/368)
+- **File**: `MizarCCL/WAYBEL19.lean` (2,205 lines)
+- **Coverage**: 5 definitions/modes (`Def1`–`Def4`: `isLower`, `omega`, `isLawson`, `lambda`, plus mode `isTopPoset`), 1 scheme (`sch_TopInd`), 4 lemmas (`lm1`–`lm4`), 9 cluster registrations (trivial reflexive → lower, lower TopPoset → `T_0`, TopAugmentation preserves lower-bounded and continuous, existence of Lawson/Scott complete TopLattices, Theorem III-1.9 Lawson → `T_1` compact, Theorem III-1.10 Lawson → Hausdorff on continuous complete TopLattices), and all 43 theorems (`th1`–`th43`).
+- **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
