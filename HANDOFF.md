@@ -2672,3 +2672,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **362/368 YELLOW17** (MizarCCL/YELLOW17.lean, 534 lines): Full 1-to-1 translation of vendor/mml/yellow17.miz ("The Tichonov Theorem") — 1 scheme, 1 lemma, and 23 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **363/368 WAYBEL32** (MizarCCL/WAYBEL32.lean, 1,195 lines): Full 1-to-1 translation of vendor/mml/waybel32.miz ("On the Order-consistent Topology of Complete and Uncomplete Lattices") — 4 definitions, 16 cluster registrations, and 29 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **364/368 YELLOW19** (MizarCCL/YELLOW19.lean, 1,250 lines): Full 1-to-1 translation of vendor/mml/yellow19.miz ("On the characterizations of compactness") — 5 definitions, 2 lemmas, 9 cluster registrations, and 36 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.

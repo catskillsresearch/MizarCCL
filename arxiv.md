@@ -2017,3 +2017,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **362. YELLOW17** — *The Tichonov Theorem* (534 lines; 1 scheme, 1 lemma, and 23 theorems).
 
 - **363. WAYBEL32** — *On the Order-consistent Topology of Complete and Uncomplete Lattices* (1,195 lines; 4 definitions, 16 cluster registrations, and 29 theorems).
+
+- **364. YELLOW19** — *On the characterizations of compactness* (1,250 lines; 5 definitions, 2 lemmas, 9 cluster registrations, and 36 theorems).
