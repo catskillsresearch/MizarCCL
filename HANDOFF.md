@@ -2620,3 +2620,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/WAYBEL21.lean` (2,559 lines)
 - **Coverage**: 4 definitions/modes (`Def1`–`Def4`: `isSemilatticeHomomorphism`, `def2` / `opp+id` mode, `isEmbedding`, `isLimInfsPreserving`), 9 cluster registrations (existence of `SemilatticeHomomorphism`, meet-preserving → monotone, `SemilatticeHomomorphism` → meet-preserving, complete `CLSubFrame` existence, singleton `opp+id`, monotone/antitone net existence, `opp+id` antitone, `f * N` antitone, embedding existence), and all 54 theorems (`th1`–`th54`) covering meet/infs-preserving maps, `CLSubFrame`s, net limits under continuous maps, `lim_inf` of `opp+id` and `Net-Str D`, subnets/cofinal embeddings, Lawson-continuity equivalences (Theorem 1.8: continuous ⇔ infs- & directed-sups-preserving ⇔ `lim_infs`-preserving), and closed subalgebras in continuous Lawson lattices (Theorem 1.11).
 - **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
+
+### Article 345/368: WAYBEL22
+- Translated `vendor/mml/waybel22.miz` into `MizarCCL/WAYBEL22.lean` (1,427 lines).
+- Coverage: 2 lemmas (`lm1`–`lm2`), 3 definitions (`isFreeGenSetOf`, `FixedUltraFilters`, `extensionToHom`), 4 cluster registrations (`InclPoset (Filt L)` continuous, elements non-empty, `extensionToHom` directed-sups-preserving and infs-preserving via `WAYBEL_5.lm8`), and all 18 theorems (`th1`–`th18`, including the Representation Theorem for Free Continuous Lattices).
+- Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
