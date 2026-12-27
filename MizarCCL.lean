@@ -340,6 +340,7 @@ public import MizarCCL.FUNCTOR3
 public import MizarCCL.WAYBEL16
 public import MizarCCL.WAYBEL17
 public import MizarCCL.YELLOW10
+public import MizarCCL.WAYBEL18
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
