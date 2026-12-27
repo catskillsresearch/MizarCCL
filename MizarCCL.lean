@@ -328,6 +328,7 @@ public import MizarCCL.FUNCTOR1
 public import MizarCCL.PRALG_3
 public import MizarCCL.MSALIMIT
 public import MizarCCL.MSUALG_9
+public import MizarCCL.INSTALG1
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
