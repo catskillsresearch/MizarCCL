@@ -2658,3 +2658,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **355/368 WAYBEL26** (MizarCCL/WAYBEL26.lean, 2,228 lines): Full 1-to-1 translation of vendor/mml/waybel26.miz ("Continuous Lattices between T0 Spaces") — 5 definitions/redefinitions, 2 synonyms, 1 lemma, 9 cluster registrations, 45 theorems (th1–th45). Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **356/368 WAYBEL27** (MizarCCL/WAYBEL27.lean, 2,517 lines): Full 1-to-1 translation of vendor/mml/waybel27.miz ("Function Spaces in the Category of Directed Suprema Preserving Maps") — 5 definitions, 2 redefinitions, 1 lemma, 12 cluster registrations, and 47 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **357/368 WAYBEL28** (MizarCCL/WAYBEL28.lean, 714 lines): Full 1-to-1 translation of vendor/mml/waybel28.miz ("Lim-inf Convergence") — 4 definitions, 1 redefinition, 4 cluster registrations, and 30 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
