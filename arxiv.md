@@ -2005,3 +2005,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **356. WAYBEL27** — *Function Spaces in the Category of Directed Suprema Preserving Maps* (2,517 lines; 5 definitions, 2 redefinitions, 1 lemma, 12 cluster registrations, and 47 theorems).
 
 - **357. WAYBEL28** — *Lim-inf Convergence* (714 lines; 4 definitions, 1 redefinition, 4 cluster registrations, and 30 theorems).
+
+- **358. WAYBEL29** — *The Characterization of Continuity of Topologies* (2,477 lines; 5 definitions, 11 lemmas, 14 cluster registrations, and 33 theorems).
