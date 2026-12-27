@@ -2625,3 +2625,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Translated `vendor/mml/waybel22.miz` into `MizarCCL/WAYBEL22.lean` (1,427 lines).
 - Coverage: 2 lemmas (`lm1`–`lm2`), 3 definitions (`isFreeGenSetOf`, `FixedUltraFilters`, `extensionToHom`), 4 cluster registrations (`InclPoset (Filt L)` continuous, elements non-empty, `extensionToHom` directed-sups-preserving and infs-preserving via `WAYBEL_5.lm8`), and all 18 theorems (`th1`–`th18`, including the Representation Theorem for Free Continuous Lattices).
 - Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### Article 346/368: WAYBEL23
+- Translated `vendor/mml/waybel23.miz` into `MizarCCL/WAYBEL23.lean` (2,497 lines).
+- Coverage: 12 definitions (`Def1`–`Def12`: `isMeetClosed`, `isJoinClosed`, `isInfsClosed`, `isSupsClosed`, `weight`, `isSecondCountable`, `isCLBasis`, `isWithBottom`, `isWithTop`, `supMap`, `idsMap`, `baseMapFn`), 5 lemmas (`lm1`–`lm5`), cluster registrations (infs/sups/meet/join-closed, filtered/directed, with_bottom/top non-empty, `CLbasis` existence/non-empty, `subrelstr` poset/infima/suprema, monotone/infs-/sups-preserving ideal maps), and all 75 theorems (`union_Ids_subset`, `th1`–`th74`, including Propositions 4.2, 4.3, and 4.4 on bases of continuous lattices and topological weight).
+- Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
