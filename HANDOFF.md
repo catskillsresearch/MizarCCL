@@ -2635,3 +2635,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Translated `vendor/mml/yellow15.miz` into `MizarCCL/YELLOW15.lean` (1004 lines).
 - Coverage: 1 scheme (`sch_SeqLambda1C`), 3 definitions (`Def1`–`Def3`: `MergeSequence`, `Components`, `isInGeneralPosition`), 3 cluster registrations (`reg_finseq_boolean_valued`, `reg_Components_finite`, `reg_carrier_closed_bounded`), and all 28 non-canceled theorems (`th4`–`th31`, `Th1`–`Th3` canceled in MML) covering merge sequences, topological components, general position partitions, `card B = card (finsups L B)` for infinite `B`, `card T.carrier ≤ card T.topology` for `T_0` spaces, and finite/infinite basis characterizations.
 - Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### Article 348/368: YELLOW18
+- Translated `vendor/mml/yellow18.miz` into `MizarCCL/YELLOW18.lean` (3,620 lines).
+- Coverage: 1 lemma (`lm1`), 23 schemes (`sch_AltCatStrLambda` through `sch_NonUniqMSFunctionEx`), 9 definitions (`areEquivalent`, `areOpposite`, `areDual`, `isParaFunctional`, `isSetIdInheriting`, `isConcrete`, `concretizedMorphPred`, `Concretized`, `Concretization`), 11 cluster registrations, and all 46 theorems (`th1`–`th46`, including the Representation Theorem for Concrete Categories `th46`).
+- Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
