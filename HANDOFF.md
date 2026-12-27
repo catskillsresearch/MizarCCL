@@ -2682,3 +2682,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **367/368 WAYBEL34** (MizarCCL/WAYBEL34.lean, 2,690 lines): Full 1-to-1 translation of vendor/mml/waybel34.miz ("Duality Based on Galois Connection. Part I") — 18 definitions, 1 redefinition, 4 lemmas, 28 cluster registrations, and 67 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **368/368 WAYBEL35** (MizarCCL/WAYBEL35.lean, 1,006 lines): Full 1-to-1 translation of vendor/mml/waybel35.miz ("Morphisms Into Chains, Part I") — 10 definitions, 2 redefinitions, 1 synonym, 2 lemmas, 14 cluster registrations, and 26 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **Capstone pyramid (`MizarCCL/Capstone/`)**: Added 3-level capstone pyramid (`Articles1.lean`–`Articles4.lean`, `Families.lean`, `Domains.lean`) bundling all 10,494 effective frontier leaves into 368 per-article capstones, 176 family capstones, and 15 domain capstones (201 lines, 14,116 bytes) transitively reaching all 27,050 public theorems; imported in `MizarCCL.lean`. Builds cleanly with 0 warnings, 0 sorry/admit/axiom, axioms `[propext, Classical.choice, Quot.sound]` only.

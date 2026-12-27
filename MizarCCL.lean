@@ -369,6 +369,7 @@ public import MizarCCL.WAYBEL33
 public import MizarCCL.YELLOW21
 public import MizarCCL.WAYBEL34
 public import MizarCCL.WAYBEL35
+public import MizarCCL.Capstone.Domains
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
