@@ -2001,3 +2001,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **354. YELLOW16** — *Retracts and Inheritance* (2,109 lines; 7 definitions, 4 schemes, 2 lemmas, 16 cluster registrations, 56 theorems `th2`–`th57`).
 
 - **355. WAYBEL26** — *Continuous Lattices between T0 Spaces* (2,228 lines; 5 definitions/redefinitions, 2 synonyms, 1 lemma, 9 cluster registrations, 45 theorems (th1–th45)).
+
+- **356. WAYBEL27** — *Function Spaces in the Category of Directed Suprema Preserving Maps* (2,517 lines; 5 definitions, 2 redefinitions, 1 lemma, 12 cluster registrations, and 47 theorems).
