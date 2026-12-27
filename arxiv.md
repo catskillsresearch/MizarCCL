@@ -1977,3 +1977,4 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - `ALTCAT_4` (334/368): 5 definitions, 9 cluster registrations, 59 theorems (`MizarCCL/ALTCAT_4.lean`, 1,448 lines).
 - `WAYBEL15` (335/368): 2 definitions, 2 cluster registrations, 6 lemmas, 32 theorems (`MizarCCL/WAYBEL15.lean`, 1,631 lines).
 - `FUNCTOR3` (336/368): 6 definitions/modes, 8 cluster registrations, 2 lemmas, 43 theorems (`MizarCCL/FUNCTOR3.lean`, 1,995 lines).
+- `WAYBEL16` (337/368): 4 definitions/modes, 2 cluster registrations, 36 theorems (`MizarCCL/WAYBEL16.lean`, 997 lines).
