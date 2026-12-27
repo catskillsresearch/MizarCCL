@@ -1999,3 +1999,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - `WAYBEL25` (353/368, 2,328 lines): Injective Spaces, Part II — Scott augmentation of complete continuous lattice is injective (`th12`), specialization order `Omega T` (`def2`, `th13`–`th23`), fiber nets `commute(N, i, S)` (`def3`, `th24`–`th26`), monotone convergence (d-)spaces (`def4`, `th27`–`th43`), injective `T_0` spaces have Scott topology (`th37`), are compact/locally-compact/sober (`th38`), and `ContMaps(X, Omega Y)` is directed-sups-inheriting (`th43`).
 
 - **354. YELLOW16** — *Retracts and Inheritance* (2,109 lines; 7 definitions, 4 schemes, 2 lemmas, 16 cluster registrations, 56 theorems `th2`–`th57`).
+
+- **355. WAYBEL26** — *Continuous Lattices between T0 Spaces* (2,228 lines; 5 definitions/redefinitions, 2 synonyms, 1 lemma, 9 cluster registrations, 45 theorems (th1–th45)).
