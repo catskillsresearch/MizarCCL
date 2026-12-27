@@ -336,6 +336,7 @@ public import MizarCCL.EQUATION
 public import MizarCCL.FUNCTOR2
 public import MizarCCL.ALTCAT_4
 public import MizarCCL.WAYBEL15
+public import MizarCCL.FUNCTOR3
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
