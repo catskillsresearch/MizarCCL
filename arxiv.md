@@ -2013,3 +2013,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **360. WAYBEL31** — *Weights of Continuous Lattices* (1,331 lines; 2 definitions, 2 schemes, 3 lemmas, 4 cluster registrations, and 29 theorems).
 
 - **361. LATTICE7** — *Representation Theorem For Finite Distributive Lattices* (879 lines; 8 definitions, redefinitions, or modes, 1 scheme, 3 lemmas, 4 cluster registrations, and 16 theorems).
+
+- **362. YELLOW17** — *The Tichonov Theorem* (534 lines; 1 scheme, 1 lemma, and 23 theorems).
