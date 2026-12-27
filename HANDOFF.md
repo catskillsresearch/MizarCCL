@@ -2678,3 +2678,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **365/368 WAYBEL33** (MizarCCL/WAYBEL33.lean, 984 lines): Full 1-to-1 translation of vendor/mml/waybel33.miz ("Compactness of Lim-inf Topology") — 3 definitions, 4 lemmas, 7 cluster registrations, and 27 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **366/368 YELLOW21** (MizarCCL/YELLOW21.lean, 1,548 lines): Full 1-to-1 translation of vendor/mml/yellow21.miz ("Categorial Background for Duality Theory") — 11 definitions, 2 redefinitions, 2 synonyms, 10 schemes, 1 lemma, 24 cluster registrations, and 19 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **367/368 WAYBEL34** (MizarCCL/WAYBEL34.lean, 2,690 lines): Full 1-to-1 translation of vendor/mml/waybel34.miz ("Duality Based on Galois Connection. Part I") — 18 definitions, 1 redefinition, 4 lemmas, 28 cluster registrations, and 67 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.

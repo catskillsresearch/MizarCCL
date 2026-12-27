@@ -2023,3 +2023,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **365. WAYBEL33** — *Compactness of Lim-inf Topology* (984 lines; 3 definitions, 4 lemmas, 7 cluster registrations, and 27 theorems).
 
 - **366. YELLOW21** — *Categorial Background for Duality Theory* (1,548 lines; 11 definitions, 2 redefinitions, 2 synonyms, 10 schemes, 1 lemma, 24 cluster registrations, and 19 theorems).
+
+- **367. WAYBEL34** — *Duality Based on Galois Connection. Part I* (2,690 lines; 18 definitions, 1 redefinition, 4 lemmas, 28 cluster registrations, and 67 theorems).
