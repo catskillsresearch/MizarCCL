@@ -2640,3 +2640,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Translated `vendor/mml/yellow18.miz` into `MizarCCL/YELLOW18.lean` (3,620 lines).
 - Coverage: 1 lemma (`lm1`), 23 schemes (`sch_AltCatStrLambda` through `sch_NonUniqMSFunctionEx`), 9 definitions (`areEquivalent`, `areOpposite`, `areDual`, `isParaFunctional`, `isSetIdInheriting`, `isConcrete`, `concretizedMorphPred`, `Concretized`, `Concretization`), 11 cluster registrations, and all 46 theorems (`th1`–`th46`, including the Representation Theorem for Concrete Categories `th46`).
 - Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### Article 349/368: YELLOW20
+- Translated `vendor/mml/yellow20.miz` into `MizarCCL/YELLOW20.lean` (2,284 lines).
+- Coverage: 8 definitions/redefinitions (`haveTheSameComposition`, `IntersectFunc`, `IntersectCat`, `def4_incl_functor`, `def5_restrict_covariant`, `def6_restrict_contravariant`, `areIsomorphicUnder`, `areAntiIsomorphicUnder`), 3 schemes (`sch_SubcategoryUniq`, `sch_FullSubcategoryEx`, `sch_FullSubcategoryUniq`), 3 cluster registrations (`reg_apply2_isFunction`, `reg_incl_idPreserving_compPreserving`, `reg_incl_Covariant`), and all 57 theorems (`th1`–`th57`) covering reverse functors, intersection of categories, subcategories, inclusion/restriction functors, and (anti-)isomorphisms under arbitrary functors.
+- Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.

@@ -1989,3 +1989,4 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **WAYBEL23** (article 346/368, 2,497 lines): Bases of Continuous Lattices (`MizarCCL/WAYBEL23.lean`, 12 definitions, 5 lemmas, cluster registrations, 75 theorems).
 - **YELLOW15** (article 347/368, 1004 lines): Components and Basis of Topological Spaces (`MizarCCL/YELLOW15.lean`, 1 scheme, 3 definitions, 3 cluster registrations, 28 theorems).
 - **YELLOW18** (article 348/368, 3,620 lines): Concrete Categories (`MizarCCL/YELLOW18.lean`, 1 lemma, 23 schemes, 9 definitions, 11 cluster registrations, 46 theorems).
+- **YELLOW20** (article 349/368, 2,284 lines): Miscellaneous Facts about Functors (`MizarCCL/YELLOW20.lean`, 8 definitions/redefinitions, 3 schemes, 3 cluster registrations, 57 theorems).
