@@ -1997,3 +1997,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 
 - **352. `YELLOW14`**: Function-yielding nets, isomorphism preservation of infima/suprema/bounds/sup-inf existence, closure of singletons in Tychonoff products (`x ∈ Cl {y} ↔ ∀ i, x.i ∈ Cl {y.i}` and `pi(Cl {x}, i) = Cl {x.i}`), retract/corestriction homeomorphisms, and `T_0`/`T_1` preservation under arbitrary products (`MizarCCL/YELLOW14.lean`, 1,045 lines; 4 definitions/redefinitions, 14 cluster registrations, 38 theorems).
 - `WAYBEL25` (353/368, 2,328 lines): Injective Spaces, Part II — Scott augmentation of complete continuous lattice is injective (`th12`), specialization order `Omega T` (`def2`, `th13`–`th23`), fiber nets `commute(N, i, S)` (`def3`, `th24`–`th26`), monotone convergence (d-)spaces (`def4`, `th27`–`th43`), injective `T_0` spaces have Scott topology (`th37`), are compact/locally-compact/sober (`th38`), and `ContMaps(X, Omega Y)` is directed-sups-inheriting (`th43`).
+
+- **354. YELLOW16** — *Retracts and Inheritance* (2,109 lines; 7 definitions, 4 schemes, 2 lemmas, 16 cluster registrations, 56 theorems `th2`–`th57`).
