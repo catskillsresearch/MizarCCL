@@ -332,6 +332,7 @@ public import MizarCCL.INSTALG1
 public import MizarCCL.WAYBEL10
 public import MizarCCL.ALTCAT_3
 public import MizarCCL.WAYBEL13
+public import MizarCCL.EQUATION
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
