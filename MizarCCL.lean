@@ -365,6 +365,7 @@ public import MizarCCL.LATTICE7
 public import MizarCCL.YELLOW17
 public import MizarCCL.WAYBEL32
 public import MizarCCL.YELLOW19
+public import MizarCCL.WAYBEL33
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

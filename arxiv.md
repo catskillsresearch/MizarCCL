@@ -2019,3 +2019,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **363. WAYBEL32** — *On the Order-consistent Topology of Complete and Uncomplete Lattices* (1,195 lines; 4 definitions, 16 cluster registrations, and 29 theorems).
 
 - **364. YELLOW19** — *On the characterizations of compactness* (1,250 lines; 5 definitions, 2 lemmas, 9 cluster registrations, and 36 theorems).
+
+- **365. WAYBEL33** — *Compactness of Lim-inf Topology* (984 lines; 3 definitions, 4 lemmas, 7 cluster registrations, and 27 theorems).

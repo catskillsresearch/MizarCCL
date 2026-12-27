@@ -2674,3 +2674,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **363/368 WAYBEL32** (MizarCCL/WAYBEL32.lean, 1,195 lines): Full 1-to-1 translation of vendor/mml/waybel32.miz ("On the Order-consistent Topology of Complete and Uncomplete Lattices") — 4 definitions, 16 cluster registrations, and 29 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **364/368 YELLOW19** (MizarCCL/YELLOW19.lean, 1,250 lines): Full 1-to-1 translation of vendor/mml/yellow19.miz ("On the characterizations of compactness") — 5 definitions, 2 lemmas, 9 cluster registrations, and 36 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **365/368 WAYBEL33** (MizarCCL/WAYBEL33.lean, 984 lines): Full 1-to-1 translation of vendor/mml/waybel33.miz ("Compactness of Lim-inf Topology") — 3 definitions, 4 lemmas, 7 cluster registrations, and 27 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
