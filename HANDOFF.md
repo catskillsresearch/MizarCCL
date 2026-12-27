@@ -2666,3 +2666,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **359/368 WAYBEL30** (MizarCCL/WAYBEL30.lean, 1,836 lines): Full 1-to-1 translation of vendor/mml/waybel30.miz ("Meet Continuous Lattices Revisited") — 4 definitions, 1 scheme, 3 lemmas, 24 cluster registrations, and 40 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **360/368 WAYBEL31** (MizarCCL/WAYBEL31.lean, 1,331 lines): Full 1-to-1 translation of vendor/mml/waybel31.miz ("Weights of Continuous Lattices") — 2 definitions, 2 schemes, 3 lemmas, 4 cluster registrations, and 29 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **361/368 LATTICE7** (MizarCCL/LATTICE7.lean, 879 lines): Full 1-to-1 translation of vendor/mml/lattice7.miz ("Representation Theorem For Finite Distributive Lattices") — 8 definitions, redefinitions, or modes, 1 scheme, 3 lemmas, 4 cluster registrations, and 16 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.

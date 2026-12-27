@@ -2011,3 +2011,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **359. WAYBEL30** — *Meet Continuous Lattices Revisited* (1,836 lines; 4 definitions, 1 scheme, 3 lemmas, 24 cluster registrations, and 40 theorems).
 
 - **360. WAYBEL31** — *Weights of Continuous Lattices* (1,331 lines; 2 definitions, 2 schemes, 3 lemmas, 4 cluster registrations, and 29 theorems).
+
+- **361. LATTICE7** — *Representation Theorem For Finite Distributive Lattices* (879 lines; 8 definitions, redefinitions, or modes, 1 scheme, 3 lemmas, 4 cluster registrations, and 16 theorems).
