@@ -1,4 +1,1616 @@
-[... earlier output omitted: 1613 lines, 156219 characters dropped from the start ...]
+# Handoff — MizarCCL
+
+1–1 Lean 4 translation of the Mizar articles used by the YELLOW* /
+WAYBEL* family. GitHub: `catskillsresearch/MizarCCL`. Vendored Mizar:
+`vendor/MML`. Queue: `mizarccl_translation_order.yaml`.
+
+The earlier idiomatic `YELLOW_17` Palomar extract (Mathlib Tychonoff)
+is abandoned. Do not submit that kit.
+
+## Resume Protocol (read this first)
+
+1. Read this `HANDOFF.md`.
+2. Confirm `vendor/MML_PIN` is `047822c4d814630b28eec8ca6b455e9eb912d5ff`
+   and `vendor/mml/` has `hidden.miz` plus the 368 queue articles.
+   There is no git submodule. An optional full clone may live at
+   gitignored `vendor/MML`.
+3. Read `vendor/README.md` and `mizarccl_translation_order.yaml`.
+4. Translate the next unused article in `translation_order` 1–1
+   (not Mathlib-paraphrase). See **Palomar submission policy** below;
+   do not expand Challenge/Solution per article during translation.
+5. `Challenge.lean` / `Solution.lean` / `comparator.json` are an interim
+   TARSKI scaffold for local Comparator discipline only. The old
+   YELLOW_17 extract is gone; do not restore it.
+6. Palomar editorial audit: `docs/PALOMAR_EDITORIAL_AUDIT.md`.
+   Vendored policy under `vendor/palomar-policy/`; full preflight uses
+   `gpt-5.6-sol`. CI runs `--mechanical-only` until capstones exist.
+
+## Palomar submission policy
+
+**Defer Palomar registry validation/submission** until the full
+used-module queue is translated:
+
+- All **368** articles in `mizarccl_translation_order.yaml` have 1–1
+  Lean modules under `MizarCCL/`, are imported from `MizarCCL.lean`,
+  and `lake build` is green with zero `sorry` in `MizarCCL/`.
+
+**At submission time**, Comparator compares **one capstone theorem per
+seed** — the biggest or most representative headline from each of the
+**58** YELLOW*/WAYBEL* seed files listed as `palomar_seeds` in the queue
+YAML (`yellow_*.miz` / `waybel_*.miz`). Not every theorem in those
+files, and not per-prefix Palomar kits along the way.
+
+**Until then:**
+
+- Continue sequential 1–1 article translation only.
+- Treat Challenge/Solution/comparator as an experimental local
+  Comparator/editorial-audit surface. They may contain any translated
+  results useful for testing Palomar relevance feedback and may be
+  expanded or replaced before the queue is complete.
+- Do **not** treat `scripts/palomar_preflight.sh` green as “submit now.”
+- Finishing a queue article does **not** require updating Challenge,
+  Solution, or `comparator.json`; changing them for experiments is
+  nevertheless allowed.
+- **Default preflight during translation:** `--mechanical-only` only.
+  Full editorial audit (~six LLM calls, ~$1–1.50) is for capstone-kit
+  dry-runs, not routine queue progress.
+- **Capstone packaging** (when Comparator files change toward submission):
+  pin every material Challenge dependency in `definition_names`; keep
+  `formalization.yaml` aligned with `comparator.json`; add `sources:`
+  for each compared result group. See `docs/PALOMAR_EDITORIAL_AUDIT.md`
+  → Capstone kit checklist. Deterministic checks:
+  `scripts/palomar_editorial_checks.py`.
+- **Do not expect infrastructure theorems to pass notability.** Queue
+  articles through SETWISEO are library-building on the path to YELLOW*/
+  WAYBEL*; Palomar indexes seed headline results, not cumulative progress.
+
+## Current status (2026-08-31)
+
+- Repo renamed: `catskillsresearch/yellow17` →
+  `catskillsresearch/MizarCCL` (via a brief `LeanMizar` name).
+- Used Mizar slice (no submodule): `vendor/mml/` has `hidden.miz`
+  plus the 368 queue articles at pin
+  `047822c4d814630b28eec8ca6b455e9eb912d5ff` (`vendor/MML_PIN`).
+- Used-module queue: **368** articles (58 YELLOW*/WAYBEL* seeds).
+  First: `TARSKI`. First seed: `YELLOW_0` (index 232). `YELLOW17` is
+  index 362. Last: `WAYBEL35`. Same closure is in
+  `waybel_yellow_dependencies.yaml` (10280 direct environ edges).
+- 1–1 Lean package `MizarCCL` started. `lake build` default is
+  `MizarCCL` (no Mathlib). Root `MizarCCL.lean` imports translated
+  articles. First article: `TARSKI` (`MizarCCL/TARSKI.lean`), with
+  `HIDDEN` defining `TarskiSet` (Aczel quotient; no `axiom`/`sorry`).
+  Next unused: `CLASSES1` (sequential; `PARTFUN2` at index 38 is already done). `SETWISEO`, `ORDERS_1`, `ORDINAL2` /
+  `ORDINAL3`, `FINSET_1` / `FINSUB_1`, `WELLSET1`, and `PARTFUN2` are
+  done, as are `MULTOP_1` / `FUNCT_4` / `FUNCT_3` / `SYSREL` /
+  `FUNCOP_1`.
+  Palomar Challenge/Solution/comparator: experimental local audit surface,
+  currently 15 compared theorems and 7 definitions: the TARSKI scaffold
+  plus `SETWISEO:59` (`PalomarExperiment.setwiseo_th59`). Submission is
+  deferred regardless of experimental contents; see Palomar submission
+  policy. Full preflight includes vendored PalomarPolicy
+  sync + `gpt-5.6-sol` editorial audit (`docs/PALOMAR_EDITORIAL_AUDIT.md`);
+  expect notability failure on the scaffold until capstones.
+
+## On finishing a work item
+
+1. `lake build` green; Solution sources have zero `sorry`; axiom audit
+   of compared theorems ⊆ `{propext, Classical.choice, Quot.sound}`.
+2. Challenge/Solution types match (`compare_challenge_solution_types.sh`).
+3. Append a dated checkpoint below; update status lines above.
+4. Update the corresponding section / catalog row in `arxiv.md`.
+   In Markdown tables, escape literal `|` as `\|`.
+
+## Context-cost hygiene
+
+- Filter shell output (`| grep -vE 'LEAN_PATH|trace:' | tail`).
+- Prefer appending to the end of this file over rewriting its middle.
+- Never read `arxiv_with_code.md` (PDF-pipeline artifact).
+
+## Choice discipline
+
+Data constructions should stay choice-free when possible. Compactness /
+Tychonoff may use `Classical.choice`; call it out in the proof note.
+
+---
+
+## Checkpoints
+
+### 2026-08-25 — Palomar/arxiv extract
+
+- Created this repository from the `scott_models` Palomar kit pattern.
+- Copied `mml/yellow17.miz` from `MizarSystem/MML` at
+  `047822c4d814630b28eec8ca6b455e9eb912d5ff`.
+- `Challenge.lean` / `comparator.json` list all 24 `Yellow17` theorems and
+  both definitions. `Solution.lean` imports `Yellow17`.
+- `lake build` green. `scripts/palomar_preflight.sh` passed: Challenge /
+  Solution types match; Solution has no `sorry`; compared theorems use
+  only `{propext, Classical.choice, Quot.sound}`.
+- `scripts/build_arxiv_pdf.sh` wrote `arxiv.pdf` / `view.pdf` (9 pages,
+  fonts embedded).
+- Git remote already set: `https://github.com/catskillsresearch/yellow17.git`
+  (no commits yet).
+
+### 2026-08-25 — `arxiv.md` inventory + Compendium
+
+- Expanded `arxiv.md` with the translation-session Mizar inventory
+  (FM `(1)`–`(24)` vs `Th1`–`Th22` / `Lm1` / `ElProductEx` / Tichonov)
+  and the completeness notes (merged wrappers; headline via Mathlib).
+- Bibliographic tie: Gierz et al., *A Compendium of Continuous Lattices*
+  (1980), **§III-1** (Lawson compactness via Tychonoff) and
+  **§VI-2–VI-3** (compact semilattices / fundamental theorem).
+  Also listed in `formalization.yaml` as background.
+
+### 2026-08-25 — waybel/yellow environ graph
+
+- Parsed `environ` in all 58 `yellow*.miz` / `waybel*.miz` files under
+  `../MML/mml`.
+- Wrote `waybel_yellow_dependencies.yaml`: union of environ article
+  names, restricted to the YELLOW*/WAYBEL* family (requirements and
+  self-vocabulary dropped). Articles ordered least-dependent →
+  most-dependent (58 nodes, 704 edges). Roots: `YELLOW_0`, `YELLOW18`.
+  Sink: `WAYBEL33` (47 transitive family deps). `YELLOW17` depends on
+  `YELLOW_1`, `WAYBEL_3`, `YELLOW_6`, `WAYBEL_7`, `WAYBEL18`.
+- Wrote `waybel_yellow_dependencies.mmd` (Mermaid `flowchart TB`;
+  `A --> B` means A depends on B).
+
+### 2026-08-25 — Palomar license SPDX
+
+- Palomar rejected `project.license` because `CC-BY-SA-3.0-or-later`
+  is not an SPDX identifier. Aligned the machine-readable license with
+  Mizar’s dual grant as `GPL-3.0-or-later OR CC-BY-SA-3.0` in
+  `formalization.yaml` and `LICENSE`.
+
+### 2026-08-25 — LeanMizar rename + vendor MML
+
+- Renamed GitHub repo to
+  https://github.com/catskillsresearch/LeanMizar
+  (old `yellow17` URL redirects). Local folder is still
+  `Desktop/yellow17`.
+- Added submodule `vendor/MML` at
+  `047822c4d814630b28eec8ca6b455e9eb912d5ff` (1153 articles +
+  processor).
+- Built `leanmizar_translation_order.yaml`: environ closure of 58
+  YELLOW*/WAYBEL* seeds, excluding vocabularies/requirements, ordered
+  by `mml.lar` with `TARSKI` first (368 articles, 0 forward edges).
+  `YELLOW17` alone closes to 233 articles. Regenerator:
+  `scripts/leanmizar_translation_order.py`.
+- Palomar plan: key theorem per seed after the 1–1 prefix exists.
+  Do not resubmit the idiomatic `YELLOW_17` kit.
+
+### 2026-08-25 — Rename to MizarCCL
+
+- Renamed GitHub repo again:
+  https://github.com/catskillsresearch/MizarCCL
+  (`yellow17` and `LeanMizar` URLs redirect). Local folder renamed to
+  `Desktop/MizarCCL`.
+- Queue files are now `mizarccl_translation_order.yaml` and
+  `scripts/mizarccl_translation_order.py`.
+
+### 2026-08-25 — Full WAYBEL/YELLOW environ closure YAML
+
+- Replaced the intra-family-only `waybel_yellow_dependencies.yaml`
+  (58 YELLOW*/WAYBEL* nodes) with the transitive environ closure
+  rooted at those 58 seeds: **368** articles under `vendor/MML/mml`,
+  least-dependent → most-dependent (`TARSKI` first, then `mml.lar`),
+  10280 direct edges, 0 forward edges. Unreached MML articles are
+  omitted. Same used-set as `mizarccl_translation_order.yaml`.
+
+### 2026-08-25 — Drop leftover top-level `mml/`
+
+- Removed Palomar-era `mml/yellow17.miz` and `mml/FROZEN.txt`. The
+  library lives only at `vendor/MML`. Retargeted `PROVENANCE.md`,
+  `formalization.yaml`, `arxiv.md`, and `scripts/palomar_preflight.sh`
+  to the submodule pin.
+
+### 2026-08-25 — `MizarCCL` package + TARSKI
+
+- Retargeted Lake to library `MizarCCL` (dropped Mathlib / Yellow17 /
+  Challenge / Solution as default targets).
+- `MizarCCL/HIDDEN.lean`: Mizar built-ins `set` and `∈` (`mizarMem`).
+- `MizarCCL/TARSKI.lean`: 1–1 of `vendor/MML/mml/tarski.miz`.
+  Axioms: extensionality, singleton, upair, union, regularity,
+  Fraenkel, Tarski–Grothendieck. Definitions: `⊆`, Kuratowski `pair`,
+  `are_equipotent`. Proved: `upair_comm`, `subset_refl`.
+  `#print axioms` of proved theorems ⊆ those constructors plus
+  `{set, mizarMem}`; no `Classical.choice`.
+- `MizarCCL.lean` imports HIDDEN and TARSKI. `lake build` green.
+
+### 2026-08-25 — HIDDEN/`TarskiSet` without `axiom`
+
+- `MizarCCL/HIDDEN.lean` no longer posts `axiom set` / `axiom mizarMem`.
+  `TarskiSet.{u}` is `Quotient` of Aczel `PreSet.{u}` by extensional
+  `Equiv`. Membership is defined. `set` is not a synonym for `Type`.
+- `MizarCCL/TARSKI.lean` proves the article over that model: `th1`–
+  `def 6`, `sch 1`, regularity, union. `th3` is universe-polymorphic:
+  `universeSet : TarskiSet.{u+1}` contains every `ulift X`, and is
+  closed under subsets (`subset_of_mem_universe`). Full Mizar (iii)
+  power-set witness and (iv) inaccessibility are not theorems of
+  `Type u`.
+- No `axiom` / `admit` / `sorry` in `MizarCCL/`. `#print axioms` of
+  public theorems ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice only in regularity / Fraenkel). `lake build` green.
+
+### 2026-08-25 — Palomar surface for TARSKI
+
+- Retargeted Challenge / Solution / `comparator.json` /
+  `formalization.yaml` / `arxiv.md` from the abandoned YELLOW_17
+  extract to the 12 Mizar-labelled TARSKI theorems (`th1`–`th3`,
+  `def1`–`def6`, `sch1`, `upair_comm`, `subset_refl`) and 7
+  constructors. `Solution.lean` imports `MizarCCL.TARSKI`.
+- Lake default targets include `MizarCCL`, `Challenge`, `Solution`.
+- Named `TARSKI.instHasSubset` so Challenge/Solution types match
+  under `pp.explicit`.
+- `scripts/palomar_preflight.sh` passed: types match; Solution /
+  `MizarCCL/*.lean` have no `sorry`; axioms ⊆
+  `{propext, Classical.choice, Quot.sound}`.
+
+### 2026-08-25 — Palomar-safe used-module vendor
+
+- Removed the `vendor/MML` git submodule (Palomar cannot preserve
+  submodules). Checked in `vendor/mml/` as ordinary files:
+  `hidden.miz` plus the 368 queue articles. Pin in `vendor/MML_PIN`.
+- `formalization.yaml` cites Trybulec `TARSKI` with relationship
+  `adapts` (universe-polymorphic `TARSKI:3`). Dropped the
+  self-notes `other` source.
+- Optional full MML clone stays at gitignored `vendor/MML` for
+  queue regeneration only.
+
+### 2026-08-25 — Apache-2.0 for Palomar
+
+- Palomar could not repair the dual SPDX
+  `GPL-3.0-or-later OR CC-BY-SA-3.0`. Root `LICENSE` is now the
+  Apache-2.0 text from `scott_models`; `project.license` is
+  `Apache-2.0`. Vendored `.miz` files keep the AMU notices.
+
+### 2026-08-25 — Challenge compiles without Lake
+
+- Palomar runs `lean Challenge.lean` with only the stdlib path, so
+  `import MizarCCL.HIDDEN` failed. `Challenge.lean` is now Init-only.
+  Shared carriers are copied verbatim from `HIDDEN.lean` (not
+  `sorry`); Palomar Comparator rejects extra constants whose values
+  differ (`PreSet.instSetoid`). `compare_challenge_solution_types.sh`
+  `#print`s those shared names. Named `instMembership` in HIDDEN.
+
+### 2026-08-25 — `TARSKI.instHasSubset` matches Solution
+
+- Challenge `subset` is the real predicate `∀ x, x ∈ X → x ∈ Y`, not
+  `sorry`, so `instHasSubset` agrees with `MizarCCL/TARSKI.lean`.
+  Preflight `#print`s `TARSKI.subset` and `TARSKI.instHasSubset`.
+
+### 2026-08-26 — Kuratowski injectivity and simp lemmas
+
+- Marked `singleton_iff`, `upair_iff`, and `union_iff` `@[simp]`.
+- Added `pair_inj`: `[x₁,y₁] = [x₂,y₂] ↔ x₁ = x₂ ∧ y₁ = y₂`.
+
+### 2026-08-27 — Single-file Mizar payload
+
+- `scripts/build_waybel_yellow_miz.py` concatenates
+  `translation_order` from `mizarccl_translation_order.yaml` into
+  `waybel_yellow.miz`. Each article is preceded by
+  `:: Module <STEM>` (filename root in caps). `hidden.miz` is not
+  on the queue and is omitted.
+
+### 2026-08-27 — XBOOLE_0 and XBOOLE_1
+
+- `MizarCCL/XBOOLE_0.lean`: Separation from `TARSKI:sch 1`, empty
+  set, `∪` `∩` `\`, `∆`, `misses`/`meets`, `⊂`, `c=`-comparable,
+  equality via double inclusion, `th1`–`th7`, registrations.
+  Environ import is `TARSKI` only. Mathlib is not used: these
+  constructors live on untyped `TarskiSet`, not `Set α`.
+- `MizarCCL/XBOOLE_1.lean`: `th1`–`th117` plus `Lm1`–`Lm5`,
+  following the Mizar article (membership via `def 3`–`def 5`,
+  inclusion, extensionality). Environ imports `TARSKI` and
+  `XBOOLE_0`.
+- No `sorry` / `axiom` in `MizarCCL/`. `#print axioms` of sampled
+  theorems ⊆ `{propext, Classical.choice, Quot.sound}`. `lake build`
+  green. Challenge/Solution types still match (Palomar remains
+  TARSKI). Next unused: `ENUMSET1`.
+
+### 2026-08-27 — ENUMSET1
+
+- `MizarCCL/ENUMSET1.lean`: `enumset3`–`enumset10` as
+  `union(upair(prefix, singleton last))`, `def1`–`def8`, `th1`–`th87`,
+  `lm1`–`lm9`. Membership lemmas use `lm1` plus a local `or_assoc`
+  (Lean 4.33 Init has no `Or.assoc`). No Lean insert notation.
+  Environ: `TARSKI`, `XBOOLE_0`, `XBOOLE_1`. Do not `open XBOOLE_0`
+  (shadows union/diff).
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (`th86` uses choice via difference). No `sorry`.
+
+### 2026-08-27 — XTUPLE_0
+
+- `MizarCCL/XTUPLE_0.lean`: pair attribute `isPair`, `fst`/`snd`,
+  `triple`/`quadruple` and their projections, `proj1`/`proj2` and
+  3-/4-place set projections, Boolean identities `th22`–`th45`.
+  Kuratowski injectivity is `th1` (from `TARSKI.pair_inj`). `proj1`
+  is Separation on `union (union X)` as in `Pre1`/`Def4`. Duplicate
+  Mizar labels `Th32`/`Th34`/`Th36` (quadruples) are `th40`/`th42`/`th44`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `fst`/`proj1`). `lake build` green. Challenge/Solution
+  types still match. Next unused: `XREGULAR`.
+
+### 2026-08-27 — XREGULAR
+
+- `MizarCCL/XREGULAR.lean`: `th1` (nonempty set has a disjoint
+  element, from `TARSKI:2`), depth-1..5 chain forms `th2`–`th6`,
+  and no 3–6 cycles `th7`–`th10`. Imports `ENUMSET1` only (no
+  `XTUPLE_0`, matching the Mizar environ).
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `ZFMISC_1` (power set / products; ~2400 lines).
+
+### 2026-08-27 — ZFMISC_1
+
+- `MizarCCL/ZFMISC_1.lean`: `bool` as the Aczel family of subsets
+  (`def1`), Cartesian `product` by Separation on
+  `bool (bool (X ∪ Y))` (`def2`), 3-/4-fold products, `lm1`–`lm21`,
+  `th1`–`th26` and `th28`–`th138` (`th27` canceled in Mizar).
+  `isTrivial` is `def10`. `th112` is the universe of `TarskiSet.{u}`
+  inside `{u+1}`, subset-closed; Mizar `bool`-closure and
+  inaccessibility are not claimed (need `bool (ulift N) = ulift (bool N)`
+  and `TARSKI:3`(iv)). Imports `XREGULAR` and `XTUPLE_0`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from Separation / `product`). No `sorry`. `lake build`
+  green. Challenge/Solution types still match. Next unused: `SUBSET_1`.
+
+### 2026-08-27 — SUBSET_1
+
+- `MizarCCL/SUBSET_1.lean`: `isElement` is membership when `X` is
+  nonempty and emptiness when `X` is empty (`def1`); not a Lean
+  subtype. `isSubset Y X` is `Y ⊆ X` (`Element of bool X`).
+  `emptyOf` / `hash` / `compl` are `{}E`, `[#]E`, `A\``. `choose`
+  is `the Element of S`. `isProper` is `A ≠ E`. Numbered `th1`–`th48`,
+  `lm1`–`lm3`, schemes `sch_SubsetEx`, `sch_SubsetEq`,
+  `sch_SubsetEx2`, `sch_SubComp`. Imports `ZFMISC_1` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `∅` / `\` / `choose` / Separation). No `sorry`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `SETFAM_1`.
+
+### 2026-08-27 — SETFAM_1
+
+- `MizarCCL/SETFAM_1.lean`: `meet` by Separation on `union X`
+  (`def1`); `isFiner` / `isCoarser`; pairwise `familyUnion` /
+  `familyIntersection` / `familyDifference` (`def4`–`def6`) by
+  Separation on a `bool` of unions; `isSubsetFamily` is
+  `F ⊆ bool D`; `complement` via `SUBSET_1.sch_SubsetEx`;
+  `Intersect` is `meet` if nonempty else the ambient set;
+  `isCover`, `withNonemptyElements`, `isEmptyMembered`,
+  `withProperSubsets`. Numbered `th1`–`th49`. Imports `SUBSET_1`
+  only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from Separation / `meet` / `∅`). No `sorry`. `lake build`
+  green. Challenge/Solution types still match. Next unused: `RELAT_1`.
+
+### 2026-08-27 — RELAT_1
+
+- `MizarCCL/RELAT_1.lean`: relations as sets of Kuratowski pairs
+  (`isRelation` / `def1`). `dom` / `rng` are `XTUPLE_0.proj1` /
+  `proj2`; `field` is their union. `converse`, `comp`, `id`,
+  `restrict`, `restrictRng`, `image`, `invimage`, `Im` / `Coim`.
+  `isXdefined` / `isXvalued` (`def18`/`def19`); `isEmptyYielding`
+  is Mizar `non-empty` (`def9`); `isEmptyYieldingSet` is
+  empty-yielding (`def15`). Numbered `th1`–`th186` except canceled
+  `4`–`6`, `116`–`117`, `136`–`137`. Schemes `sch_RelExistence`,
+  `sch_ExtensionalityR`. Imports `SUBSET_1` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from Separation / `comp` / `id` / `restrict` / `image`).
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCT_1`.
+
+### 2026-08-27 — FUNCT_1
+
+- `MizarCCL/FUNCT_1.lean`: a function is a function-like relation
+  (`isFunction` / `def1`). Application `f.x` is `apply` (`def2`).
+  Mizar `g*f` is `RELAT_1.comp f g` (apply `f` then `g`). Inverse
+  of a one-to-one function is `converse`. Restriction, image, and
+  inverse image are re-characterized via `apply`. `the_value_of`
+  a nonempty constant; `isFunctional`; `isCompatible`. Numbered
+  `th1`–`th111` except canceled `th30`. Schemes `sch_GraphFunc`,
+  `sch_FuncEx`, `sch_Lambda`, `sch_LambdaB`,
+  `sch_NonUniqBoundFuncEx`. Imports `RELAT_1` and `SETFAM_1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `apply` / Separation / `the_value_of` / `th111`).
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `GRFUNC_1`.
+
+### 2026-08-27 — GRFUNC_1
+
+- `MizarCCL/GRFUNC_1.lean`: a subset of a function is a function
+  (`th1`). Graph characterizations of inclusion, singleton and
+  two-point graphs, unions when domains miss or both sit in a
+  function, restrictions, inverse of the empty function, and
+  compatibility downward along subsets. Numbered `th1`–`th35`
+  except canceled `th18`, `th19`. Locals `lm1`–`lm3`. Imports
+  `FUNCT_1` and `ENUMSET1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `apply` / Separation). No `sorry`. `lake build`
+  green. Challenge/Solution types still match. Next unused:
+  `RELAT_2`.
+
+### 2026-08-27 — RELAT_2
+
+- `MizarCCL/RELAT_2.lean`: reflexive / irreflexive / symmetric /
+  antisymmetric / asymmetric / connected / strongly connected /
+  transitive, both `in X` (`def1`–`def8`) and on `field R`
+  (`def9`–`def16`). Official `th1`–`th4`, `th12`–`th13`, `th22`,
+  `th27`–`th28`, `th30`–`th31`. Canceled `th5`–`th11`, `th14`–`th21`,
+  `th23`–`th26`, `th29`. Registrations as helpers (`empty_is*`,
+  `id_is*`, converse / union / inter / diff closures). Import is
+  `RELAT_1` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `id` / `converse` / Separation). No `sorry`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `ORDINAL1`.
+
+### 2026-08-27 — ORDINAL1
+
+- `MizarCCL/ORDINAL1.lean`: ordinals as epsilon-transitive
+  epsilon-connected sets (`def4`). Successor, trichotomy, least
+  ordinal, transfinite induction, limit ordinals, T-sequences,
+  uniqueness/existence of transfinite recursion, `On` / `Lim` /
+  `omega` / naturals. Numbered `th5`–`th37` except canceled
+  `th1`–`th4`. Schemes `sch_OrdinalMin`, `sch_TransfiniteInd`,
+  `sch_TSUniq`, `sch_TSExist`, `sch_FuncTS`, `sch_ALFA`. `th36`
+  builds a limit above an ordinal via a `Nat`-indexed successor
+  chain (Lean model; Mizar uses universe bool-closure). Imports
+  `FUNCT_1` and `XREGULAR`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from Separation / `apply` / `omega` / `On`). No `sorry`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `WELLORD1`.
+
+### 2026-08-27 — WELLORD1
+
+- `MizarCCL/WELLORD1.lean`: well-orderings, initial segments
+  (`R-Seg`), `|_2` restriction, transfinite induction, order
+  isomorphisms, and comparability of well-orders (`th52`).
+  Locals `lm1`–`lm5`. Numbered `th1`–`th54` (`th38` / `th53` /
+  `th54` unlabeled). Defs `seg` / well-founded / well-ordering /
+  `restrict2` / isomorphism / `areIsomorphic` /
+  `canonical_isomorphism_of`. Imports `FUNCT_1` and `RELAT_2`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `apply` / Separation / `canonical_isomorphism_of`).
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `RELSET_1`.
+
+### 2026-08-27 — RELSET_1
+
+- `MizarCCL/RELSET_1.lean`: `Relation of X,Y` as a subset of
+  `[:X,Y:]` (`isRelationOf`). Domain/range/field, converse,
+  composition, restriction, image/invimage, identity, and
+  schemes `sch_RelOnSetEx` / `sch_RelOnDomEx` / `sch_ImEx` /
+  `sch_RelEq`. Numbered `th1`–`th32` (`Th13`, `Th15`, `Th22`
+  labeled). Import is `RELAT_1` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `id` / `restrict` / Separation). No `sorry`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `PARTFUN1`.
+
+### 2026-08-27 — PARTFUN1
+
+- `MizarCCL/PARTFUN1.lean`: partial functions as Function ∧
+  `Relation of X,Y`. Clip `<:f,X,Y:>`, totals, `PFuncs`,
+  tolerance, `TotFuncs`, `id` as a total relation of `X`,
+  `p/.i`. Numbered `th1`–`th80` (`th38` unlabeled inverse of
+  clip). Schemes `sch_LambdaC` / `sch_PartFuncEx` /
+  `sch_LambdaR` / `sch_LambdaC9`. Locals `lm1`–`lm4`. Import
+  is `GRFUNC_1`, `RELAT_2`, and `RELSET_1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `apply` / `clip` / `PFuncs` / `TotFuncs` /
+  Separation). No `sorry`. `lake build` green. Challenge/Solution
+  types still match. Next unused: `MCART_1`.
+
+### 2026-08-27 — MCART_1
+
+- `MizarCCL/MCART_1.lean`: tuples, projections, Cartesian
+  products. Pair/triple/quad characterizations, `product3` /
+  `product4` membership and monotonicity, `pr1`/`pr2`, nested
+  projections `fst11`/`fst12`/`snd21`/`snd22`, image of a
+  relation, `sch_BiFuncEx`. Numbered `th7`–`th92` (canceled
+  `1`–`6`, `25`, `27`–`29`, `44`, `46`, `71`, `82` omitted).
+  Locals `lm1`–`lm3`. Import is `FUNCT_1`, `ENUMSET1`, and
+  `XREGULAR`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `pr1`/`pr2` / `sch_Lambda` / Separation). No
+  `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCT_2`.
+
+### 2026-08-27 — WELLORD2
+
+- `MizarCCL/WELLORD2.lean`: inclusion order `RelIncl`, order
+  types, equipotence, Zermelo (`th17` via Hartogs + transfinite
+  enumeration, not Mizar TG-class inaccessibility), Axiom of Choice
+  (`th18`), and addenda on `RelIncl`. Numbered `th7`–`th17`
+  (`1`–`6` canceled), `lm1`, defs `RelIncl` / `order_type_of` /
+  `def1`–`def2`. Imports `WELLORD1`, `MCART_1`, and `ORDINAL1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `RelIncl` / Separation / `sch_TSExist` / `sch_Lambda`).
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCT_2`.
+
+### 2026-08-27 — FUNCT_2
+
+- `MizarCCL/FUNCT_2.lean`: functions from a set to a set.
+  `isQuasiTotal` / `isFunctionOf` / `Funcs`, onto / bijective /
+  permutation, image/preimage families, `composeAlong` (`p/*f`),
+  `FUNCTION_DOMAIN`, `Action`. Numbered `th1`–`th125` (canceled
+  `th37` omitted; Def7/Def8 absent in Mizar). Schemes `FuncEx1` /
+  `Lambda1` / `FuncExD` / `LambdaD` / `Lambda1C` / `LambdaSep1`–
+  `2` / `FunctRealEx` / `KappaMD` / `MChoice`. Imports `PARTFUN1`,
+  `MCART_1`, and `SETFAM_1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`
+  (choice from `Funcs` / Separation / schemes). No `sorry`.
+  `lake build` green. Challenge/Solution types still match. Next
+  unused: `BINOP_1`.
+
+### 2026-08-27 — BINOP_1
+
+- `MizarCCL/BINOP_1.lean`: binary operations. `apply2` (`f.(a,b)`),
+  `UnOp`/`BinOp`, commutative/associative/idempotent, unities,
+  distributivity, schemes (`FuncEx2`/`Lambda2`/…), addenda.
+  Numbered `th1`–`th20` (canceled attr redefines omitted). Import
+  is `FUNCT_2` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `DOMAIN_1`.
+
+### 2026-08-27 — DOMAIN_1
+
+- `MizarCCL/DOMAIN_1.lean`: domains and Cartesian products.
+  Pair/triple/quad domain facts, Fraenkel schemes, enumset subset
+  redefines, projection coherence. Numbered `th1`–`th34`, schemes
+  Fraenkel1–6 / SubsetD / SubsetFD / SubsetFD2 / AndScheme.
+  Imports `MCART_1` and `ORDINAL1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCT_3`.
+
+### 2026-08-27 — MULTOP_1 (parallel frontier)
+
+- `MizarCCL/MULTOP_1.lean`: three- and four-argument operations.
+  `apply3` / `apply4`, `TriOp` / `QuaOp`, `th1`–`th6`, schemes
+  FuncEx3D / TriOpEx / Lambda3D / TriOpLambda / FuncEx4D /
+  QuaOpEx / Lambda4D / QuaOpLambda. Import is `FUNCT_2` only.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Sequential next unused remains `FUNCT_3`.
+
+### 2026-08-27 — FUNCT_3
+
+- `MizarCCL/FUNCT_3.lean`: basic functions and operations on
+  functions. `imageFunc` / `invimageFunc`, `chi` / `incl` / `pr1` /
+  `pr2` / `delta` / `complex` / `productFunc`, schemes FuncEx3 /
+  Lambda3, numbered `th1`–`th80` (absolute Mizar theorem slots),
+  AMI_1 addenda, registrations (`productFunc_oneToOne`,
+  `exists_idempotent_binop`, `idempotent_reduce`). Imports
+  `BINOP_1` and `DOMAIN_1`.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCOP_1`.
+
+### 2026-08-27 — SYSREL (parallel frontier)
+
+- `MizarCCL/SYSREL.lean`: some properties of binary relations.
+  Locals `lm1`/`lm2`, numbered `th1`–`th40`, closure `CL`.
+  Import is `RELAT_1` only. Nothing canceled.
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Sequential next unused remains `FUNCOP_1`.
+
+### 2026-08-27 — FUNCOP_1
+
+- `MizarCCL/FUNCOP_1.lean`: binary operations applied to functions.
+  `tilde` (`f~`), `mapsTo` / `mapsTo2`, `applied` / `appliedRight` /
+  `appliedLeft`, `IFEQ`, `dotArrow`, function-/relation-yielding.
+  Locals `lm1`/`lm2`, defs `def1`–`def8`, numbered `th1`–`th89`.
+  Imports `FUNCT_3` and `WELLORD1`. Note: unlabeled `th46` stated
+  with `x ∈ X` (Mizar bare form used only under that hyp in-tree).
+- Sampled `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`.
+  No `sorry`. `lake build` green. Challenge/Solution types still
+  match. Next unused: `FUNCT_4` (also unlocks `ORDINAL2`, `PARTFUN2`).
+
+### 2026-08-28 — FUNCT_4
+
+- `MizarCCL/FUNCT_4.lean`: function override, domain swap, paired
+  function products, two-point maps, and range-value updates.
+  Definitions `override`, `swapDom`, `productPair`, `pairMapsTo`, and
+  `rangeUpdate`; numbered `th1`–`th125` cover all absolute Mizar
+  theorem slots. Late registrations preserve nonemptiness,
+  empty-yielding, partial-function bounds, function-yielding,
+  defined/valued/total, and compatibility properties.
+- Imports are `FUNCOP_1` and `ORDINAL1`. Root `MizarCCL.lean` now
+  imports `FUNCT_4`.
+- Representative `#print axioms` checks (definitions, `th39`, `th72`,
+  `th100`, `th104`, `th121`, `th125`) are exactly within
+  `{propext, Classical.choice, Quot.sound}`. No `sorry`; full
+  `lake build` green; Challenge/Solution types match.
+- Next unused: `ORDINAL2`. Incomplete parallel files remain
+  `WELLSET1` and `PARTFUN2`.
+
+### 2026-08-28 — FUNCT_4 audit follow-up
+
+- Corrected theorem indexing at `th66`–`th84`: the Def4 redefinition is
+  now `pairMapsTo_isFunctionOf`, each numbered theorem again matches its
+  absolute Mizar slot, and `th84` explicitly captures the two-point
+  override evaluation theorem.
+- Re-ran the full build, Challenge/Solution type comparison, zero-`sorry`
+  scan, and representative axiom checks including `th66` and `th84`;
+  all pass with axioms within
+  `{propext, Classical.choice, Quot.sound}`.
+
+### 2026-08-28 — ORDINAL2
+
+- `MizarCCL/ORDINAL2.lean`: ordinal sequences, sequence suprema and
+  infima, limits, ordinal addition/multiplication/exponentiation, and
+  transfinite recursion. Definitions `def1`–`def17`, numbered
+  `th1`–`th50`, all twenty schemes, `lm1`, and all ten registrations
+  cover the complete Mizar article; there are no canceled slots.
+- Mizar typing predicates are explicit hypotheses. Overloaded sequence
+  `sup` / `inf` are `sequenceSup` / `sequenceInf`; guarded `lim` is
+  totalized to the empty ordinal outside its defining guard.
+
+### 2026-08-28 — WELLSET1 and PARTFUN2
+
+- `MizarCCL/WELLSET1.lean`: `th1`–`th6`, `lm1`, and
+  `sch_RSeparation`; `th6` keeps Zermelo's theorem statement while
+  reusing the axiom-free `WELLORD2.th17` construction.
+- `MizarCCL/PARTFUN2.lean`: all `th1`–`th61`, five Mizar redefinitions,
+  and schemes `PartFuncExD`, `LambdaPFD`, and `UnPartFuncD`.
+- Root `MizarCCL.lean` imports all three modules. Full `lake build`,
+  Challenge/Solution type comparison, and zero-placeholder scans pass.
+  Representative axiom audits are within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `ORDINAL3`.
+
+### 2026-08-28 — ORDINAL3
+
+- `MizarCCL/ORDINAL3.lean`: ordinal arithmetic order laws,
+  pointwise ordinal-sequence addition/multiplication, subtraction,
+  Euclidean division and remainder, and natural-ordinal arithmetic.
+- Numbered `th1`–`th75` cover all absolute Mizar theorem slots.
+  Definitions `def1`–`def7` cover four sequence operations and
+  `ordinalSub` / `ordinalDiv` / `ordinalMod`; `lm1`, all four
+  registration claims, and both natural commutativity redefinitions
+  are represented. The source defines no schemes and has no canceled
+  slots.
+- Root `MizarCCL.lean` imports `ORDINAL3`. Full `lake build`,
+  Challenge/Solution type comparison, zero-placeholder scan, and
+  representative axiom audits pass; axioms remain within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FINSET_1`.
+
+### 2026-08-28 — FINSET_1
+
+- `MizarCCL/FINSET_1.lean`: the finite/infinite attributes, closure
+  under set and relation constructions, finite induction, centered
+  families, finite-yielding relations/functions, and finite-membered
+  families.
+- Numbered `th1`–`th15` cover every absolute Mizar theorem slot.
+  Definitions `def1`–`def6`, lemmas `lm1`–`lm3`, schemes
+  `sch_OLambdaC` / `sch_Finite`, the antonym notation, and all 54
+  registration claims are represented. There are no canceled slots.
+- Root `MizarCCL.lean` imports `FINSET_1`. Full `lake build`,
+  Challenge/Solution type comparison, zero-placeholder scan, and
+  representative axiom audits pass; axioms remain within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FINSUB_1`.
+
+### 2026-08-28 — FINSUB_1
+
+- `MizarCCL/FINSUB_1.lean`: union/intersection/difference-closed and
+  pre-Boolean families, the finite-subset family `Fin`, and the
+  `Finite_Subset` mode.
+- Numbered `th1`–`th18` cover all absolute Mizar theorem slots.
+  Definitions `def1`–`def5`, four operation redefinitions, the mode,
+  and all six registration claims are represented. The source has no
+  lemmas, local schemes, or canceled slots.
+- Root `MizarCCL.lean` imports `FINSUB_1`. Full `lake build`,
+  Challenge/Solution type comparison, zero-placeholder scan, and
+  representative axiom audits pass; axioms remain within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `ORDERS_1`.
+
+### 2026-08-29 — ORDERS_1
+
+- `MizarCCL/ORDERS_1.lean`: choice functions, order attributes,
+  Zorn's lemma (`th63` / `th64`), subset-inclusion maximality
+  (`th65`–`th68`), Hausdorff linear-extension (`th69`), the
+  `ZornMax` / `ZornMin` schemes, and the finite-image / order-type
+  addenda (`th85`–`th88`).
+- Numbered `th1`–`th88` cover all absolute Mizar theorem slots.
+  Definitions `def1`–`def14`, lemmas `lm1`–`lm17`, both schemes, and
+  the registration claims (empty and identity relations, converse
+  and restriction preservation, finite relations, RelIncl order
+  type) are represented. There are no canceled slots.
+- Root `MizarCCL.lean` imports `ORDERS_1`. Full `lake build`,
+  Challenge/Solution type comparison, zero-placeholder scan, and
+  representative axiom audits (`th1`, `th63`, `th69`, `sch_ZornMax`,
+  `th85`) pass; axioms remain within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `SETWISEO`.
+
+### 2026-08-31 — Palomar deferral and capstone policy
+
+- Decision: **no Palomar registry submission** until all 368 queue
+  articles are translated and green in `MizarCCL/`.
+- Submission scope: **one capstone theorem per seed** (58 YELLOW*/
+  WAYBEL* files in `palomar_seeds`), not full seed exports or
+  intermediate per-article Palomar kits.
+- Documented in Resume Protocol, Palomar submission policy (above),
+  `.cursor/rules/handoff-discipline.mdc`, queue YAML header, README,
+  and `formalization.yaml` `status.scope`.
+- TARSKI Challenge/Solution/comparator remains an interim development
+  scaffold only.
+
+### 2026-08-31 — TARSKI lift audit strengthened after Palomar review
+
+- Palomar's first AI verification accepted the mechanics but correctly
+  noted that the compared type of `ulift` alone did not rule out a
+  constant or unspecified map.
+- Added sorry-free `TARSKI.ulift_eq_iff` and
+  `TARSKI.ulift_mem_iff`: lifting reflects equality and preserves and
+  reflects membership. Both are now in the interim Comparator surface.
+- Narrowed all Palomar-facing prose: `th3` is explicitly the weakened
+  universe-polymorphic (i)–(ii) fragment, not Mizar's inaccessible
+  single-sort clauses (iii)–(iv), and the TARSKI scaffold is not
+  claimed to clear the research-interest threshold.
+- Full build, Challenge/Solution type comparison, zero-placeholder
+  scan, and permitted-axiom checks pass. Both lift laws audit to
+  `{propext, Quot.sound}`.
+
+### 2026-08-31 — Palomar editorial audit in preflight
+
+- Vendored [PalomarPolicy](https://github.com/PalomarRegistry/PalomarPolicy)
+  under `vendor/palomar-policy/` with pin `vendor/PALOMAR_POLICY_PIN`.
+  `scripts/palomar_policy_sync.py` checks upstream and auto-updates before
+  full preflight (revert via `git checkout -- vendor/palomar-policy
+  vendor/PALOMAR_POLICY_PIN`).
+- Added `scripts/palomar_editorial_checks.py`,
+  `scripts/palomar_mechanical_report.py`, and
+  `scripts/palomar_editorial_audit.py` via **Cursor SDK**
+  (`CURSOR_API_KEY` or `../tokens_ssto.yaml`). Substantive passes use
+  `gpt-5.6-sol`; classification/metadata use `composer-2.5`.
+- `scripts/palomar_preflight.sh`: full run = mechanical + editorial LLM
+  audit; `--mechanical-only` for CI/translation; `--no-policy-sync` for
+  offline reproducibility. Docs: `docs/PALOMAR_EDITORIAL_AUDIT.md`.
+- CI runs mechanical preflight only. Interim TARSKI scaffold still expected
+  to fail editorial notability until 58 capstones are selected.
+
+### 2026-08-31 — SETWISEO
+
+- `MizarCCL/SETWISEO.lean`: finite-subset function construction and
+  induction, commutative-associative finite folds, image invariance,
+  distributivity and homomorphism laws, the finite-union semilattice,
+  and the singleton map.
+- Numbered `th1`, `th2`, and `th6`–`th59` cover all 56 noncanceled
+  absolute Mizar theorem slots; slots 3–5 are canceled. Definitions
+  `def1`–`def6`, lemmas `lm1`–`lm2`, `FinSubFuncEx`, and all three
+  `FinSubInd` schemes are represented, including the exact `Def3` /
+  `Th16` auxiliary-function characterizations.
+- Root `MizarCCL.lean` imports `SETWISEO`. Full `lake build`,
+  mechanical Palomar preflight, Challenge/Solution type comparison,
+  zero-placeholder scan, and representative axiom audits (`th1`,
+  `FinSubFuncEx`, `def3`, `th16`, `th26`, `th30`, `def5`, `th53`,
+  `th59`) pass; axioms remain within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FRAENKEL`.
+
+### 2026-08-31 — Palomar packaging lessons captured
+
+- Full editorial dry-run on experimental `SETWISEO:59` kit: synthesis
+  **rejected** (definition fidelity, literature notability, metadata drift).
+  Confirmed interim infrastructure cannot pass notability by narrative tweak;
+  defer full audit until YELLOW*/WAYBEL* seed capstones.
+- Extended `scripts/palomar_editorial_checks.py` with deterministic checks:
+  sorry-definition pinning, `formalization.yaml` scope vs `comparator.json`,
+  compared-theorem source hints (`THEOREM_SOURCE_HINTS`).
+- Documented workflow, capstone checklist, and SETWISEO experiment takeaways
+  in `docs/PALOMAR_EDITORIAL_AUDIT.md`; updated Palomar policy in
+  `HANDOFF.md`, `.cursor/rules/handoff-discipline.mdc`, and `README.md`.
+  Default during translation: `palomar_preflight.sh --mechanical-only`.
+
+### 2026-12-24 — Module format + FRAENKEL
+
+- Converted all Lean files in the repo to Lean 4 module-system format
+  (`module`, `public import`, `@[expose] public section`) on v4.33.0.
+- `MizarCCL/FRAENKEL.lean`: all 5 labeled theorems (`th1`–`th5`), the
+  unlabeled finite-`Funcs` theorem (`th6`) and registration
+  (`funcs_isFinite`), and all 28 schemes (`sch_Fraenkel59` through
+  `sch_FraenkelFin9`). No definitions or canceled slots in the source.
+- Root `MizarCCL.lean` imports `FRAENKEL`. Full `lake build` green,
+  zero `sorry` in `MizarCCL/`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_1`.
+
+### 2026-12-24 — CARD_1
+
+- `MizarCCL/CARD_1.lean`: initial ordinals (`isCardinal`), cardinality
+  `card X`, Cantor–Bernstein (`th10`), Cantor's theorem (`th14`),
+  `nextcard`, limit cardinals, the transfinite `alef` sequence
+  (`def5`, `th19`–`th23`, `th46`), finite cardinals and numerals
+  `0`–`10` (`th49`–`th58`), `Segm`, and `N`-element sets
+  (`def7`, `th65`–`th70`).
+- All 70 absolute theorem slots (`th1`–`th70`), definitions
+  `def1`–`def7`, lemmas `lm1`–`lm4`, schemes `sch_CardinalInd`
+  and `sch_CardinalCompInd`, and registration claims are represented.
+  No canceled slots in the source.
+- Root `MizarCCL.lean` imports `CARD_1`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_5`.
+
+### 2026-12-24 — FUNCT_5
+
+- `MizarCCL/FUNCT_5.lean`: currying and uncurrying (`curry`, `uncurry`,
+  `curry'`, `uncurry'`), scheme `sch_LambdaFS`, function-space
+  equipotence/cardinality (`th57`–`th65`), nullary/unary/binary
+  operations on `1` (`op0`, `op1`, `op2`, `th66`–`th72`).
+- All 66 noncanceled theorem slots (`th1`, `th8`–`th72`; slots 2–7
+  are `canceled 6;`), definitions `def1`–`def6`, scheme `sch_LambdaFS`,
+  and redefinitions are represented.
+- Root `MizarCCL.lean` imports `FUNCT_5`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CLASSES1`
+  (since `PARTFUN2` at index 38 is already done).
+
+### 2026-12-24 — CLASSES1
+
+- `MizarCCL/CLASSES1.lean`: subset-closed and Tarski classes
+  (`isSubsetClosed`, `isTarski`, `isTarskiClassOf`, `TarskiClass`,
+  `TarskiClassAt`), von Neumann cumulative hierarchy `Rank` (`def6`,
+  `th29`–`th47`), transitive closure `theTransitiveClosureOf`
+  (`def7`, `th48`–`th62`), set rank `theRankOf` (`def8`,
+  `th63`–`th74`), choice scheme `sch_NonUniqFuncEx`, and fiberwise
+  equipotence (`areFiberwiseEquipotent`, `def9`, `th75`–`th83`).
+- All 83 theorem slots (`th1`–`th83`), definitions `def1`–`def9`,
+  lemmas `lm1`–`lm3`, scheme `sch_NonUniqFuncEx`, registrations, and
+  redefinition are represented; no canceled slots. `TarskiClass` items
+  take `hasTarskiClass X` explicitly to stay axiom-free; `th62` and
+  `theRankOf` (`th63`–`th73`) are unconditional via ε-induction.
+- Root `MizarCCL.lean` imports `CLASSES1`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `PBOOLE`.
+
+### 2026-12-24 — PBOOLE
+
+- `MizarCCL/PBOOLE.lean`: many-sorted sets (`isManySortedSet`),
+  pointwise membership/inclusion (`msMem`, `msSub`, `msSubMem`),
+  pointwise empty set (`msEmpty`), pointwise Boolean operations
+  (`msUnion`, `msInter`, `msDiff`, `msSymDiff`), `msOverlaps`,
+  `msMisses`, `msMeets`, `isManySortedFunction`, `isComponent`,
+  `isElementOf`, `isManySortedFunctionOf`, `msProd`, `msFuncs`,
+  `isManySortedSubset`, `msComp` (`**`), and `msImage` (`F.:.:A`).
+- All 146 theorem slots (`th1`–`th146`), definitions `def1`–`def20`,
+  lemma `lm1`, all 6 schemes (`sch_KuratowskiFunction`,
+  `sch_PSeparation`, `sch_MSSEx`, `sch_MSSLambda`, `sch_LambdaDMS`,
+  `sch_MSSExD`), registrations, and redefinitions are represented; no
+  canceled slots.
+- Root `MizarCCL.lean` imports `PBOOLE`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `CARD_3`.
+
+### 2026-12-24 — CARD_3
+
+- `MizarCCL/CARD_3.lean`: König's theorem and cardinal arithmetic
+  (`isCardinalYielding`, `Card`, `disjoin`, `Union`, `product`,
+  `pi`, `Sum`, `Product`, `sproduct`, `withCommonDomain`,
+  `DOM`, `productInv`, `isProductLike`, `isCountable`,
+  `isDenumerable`, `proj`, `down`).
+- All 106 noncanceled theorem slots (`th1`–`th72`, `th74`,
+  `th77`–`th109`; slots 73, 75–76 canceled in MML), definitions
+  `def1`–`def16` (+ `down`), lemmas `lm1`, `lm2`, `lmX`,
+  both schemes (`sch_CFLambda`, `sch_FuncSeparation`), and
+  registrations are represented. Includes König's theorem (`th41`)
+  and chain-union cardinality (`th45`–`th46`).
+- Root `MizarCCL.lean` imports `CARD_3`. Full `lake build` green,
+  zero `sorry`, representative axiom audits within
+  `{propext, Classical.choice, Quot.sound}`. Next unused: `FUNCT_6`.
+
+- **FUNCT_6** (index 42, `MizarCCL/FUNCT_6.lean`, 1,703 lines): All 60 theorems (`th1`–`th60`, zero canceled slots), 10 definitions (`def1`–`def10`: `SubFuncs`, `doms`, `rngs`, `meet`, `apply2`, `prodFun`, `Frege`, `FuncsL`, `FuncsR`, `commute`), 5 lemmas (`lm1`–`lm5`), and registrations. Full `lake build` passes with zero warnings and zero `sorry`. Next article: `ARYTM_3` (index 43).
+
+- **ARYTM_3** (index 43, `MizarCCL/ARYTM_3.lean`, 2474 lines): All 95 theorems (`th1`–`th95`, zero canceled slots), 13 definitions (`def1`–`def13`: `one`, `areRelativePrime`, `divides`, `lcm`, `hcf`, `RED`, `RATplus`, `numerator`, `denominator`, `quotient`, `add`, `mul`, `le` / `lt`), 5 lemmas (`lm1`–`lm5`), scheme `sch_DisNat`, registrations, and redefinitions. Full `lake build` passes with zero warnings, zero `sorry`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `ARYTM_2` (index 44).
+
+- **ARYTM_2** (index 44, `MizarCCL/ARYTM_2.lean`, 1879 lines): All 21 theorems (`th1`–`th21`, zero canceled slots), 9 definitions (`def1`–`def9`: `DEDEKIND_CUTS`, `REALplus`, `DEDEKIND_CUT`, `GLUED`, `le` / `lt`, `cutAdd`, `cutMul`, `add`, `mul`), 47 lemmas (`lm1`–`lm47`), and registrations. Full `lake build` passes with zero warnings, zero `sorry`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `ARYTM_1` (index 45).
+
+- **ARYTM_1** (index 45, `MizarCCL/ARYTM_1.lean`, 509 lines): All 28 theorems (`th1`–`th28`, zero canceled slots), 2 definitions (`def1`–`def2`: `subPlus` `x -' y` and `sub` `x - y`), and 14 lemmas (`lm1`–`lm14`). Full `lake build` passes with zero warnings, zero `sorry`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `NUMBERS` (index 46).
+
+- **NUMBERS** (index 46, `MizarCCL/NUMBERS.lean`, 850 lines): All 33 theorems (`th1`–`th33`, zero canceled slots; includes irrationality of `√2` in `th2`), 5 definitions (`def1`–`def5`: `REAL`, `COMPLEX`, `RAT`, `INT`, `ExtREAL`), 15 lemmas (`lm1`–`lm15`), redefinitions, and non-emptiness / infinitude registrations. Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `ARYTM_0` (index 47).
+
+- **ARYTM_0** (index 47, `MizarCCL/ARYTM_0.lean`, 1,150 lines): All 25 theorems (`th1`–`th25`, zero canceled slots), 5 definitions (`def1`–`def5`: `add`, `mul`, `opp`, `inv`, `mkComplex`), and 3 lemmas (`lm1`–`lm3`). Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XCMPLX_0` (index 48).
+
+- **XCMPLX_0** (index 48, `MizarCCL/XCMPLX_0.lean`, 649 lines): All 9 definitions (`def1`–`def9`: `i`, `isComplex`, `isZero`, `add`, `mul`, `neg`, `inv`, `sub`, `div`), 4 lemmas (`lm1`–`lm4`), and all cluster registrations (0 theorems, zero canceled slots). Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XXREAL_0` (index 49).
+
+- **XXREAL_0** (index 49, `MizarCCL/XXREAL_0.lean`, 914 lines): All 50 theorems (`th1`–`th50`, zero canceled slots), 11 definitions (`def1`–`def11`: `isExtReal`, `posInfty`, `negInfty`, `ExtREAL` redefinition, `le`/`lt`, `isPositive`, `isNegative`, `isZero`, `min`, `max`, `IFGT`), 9 lemmas (`lm1`–`lm9`), and all cluster registrations. Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XREAL_0` (index 50).
+
+- **XREAL_0** (index 50, `MizarCCL/XREAL_0.lean`, 661 lines): Both definitions (`def1`: `isReal`; `def2`: `subPlus` `r -' s`), lemmas `lm1`–`lm20`, and all real-closure and sign-preservation cluster registrations (0 theorems, zero canceled slots). Full `lake build` passes with zero warnings, zero `sorry`/`admit`/`axiom`, and axioms within `{propext, Classical.choice, Quot.sound}`. Next article: `XCMPLX_1` (index 51).
+
+### XCMPLX_1 (2026-12-24)
+- Translated `MizarCCL/XCMPLX_1.lean` (index 51 of 368; 51/368 done): all 235 theorems (`th1`–`th235`, 0 canceled) and all 19 lemmas (`lm1`–`lm19`), plus small-numeral helpers (`two`–`five` via `CARD_1`).
+- Wired `public import MizarCCL.XCMPLX_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`, `th71`, `th182`, `th213`, `th235` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `XREAL_1` (index 52).
+
+### XREAL_1 (2026-12-24)
+- Translated `MizarCCL/XREAL_1.lean` (index 52 of 368; 52/368 done): all 237 theorems (`th1`–`th237`, 0 canceled), all 38 local lemmas (`lm1`–`lm38`), and the `Element of REAL -> ext-real` registration.
+- Wired `public import MizarCCL.XREAL_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `XREAL_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`, `th41`, `th169`, `th227`, `th237` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `AXIOMS` (index 53).
+
+### AXIOMS (2026-12-24)
+- Translated `MizarCCL/AXIOMS.lean` (index 53 of 368; 53/368 done): all 4 theorems (`th1`–`th4`, 0 canceled — Dedekind completeness of `REAL`, closure of `NAT` under `+`, induction on `NAT ⊆ A`, and `k = { i ∈ NAT | i < k }`) and all 4 local lemmas (`lm1`–`lm4`).
+- Wired `public import MizarCCL.AXIOMS` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `AXIOMS`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1`–`th4` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `REAL_1` (index 54).
+
+### REAL_1 (2026-12-24)
+- Translated `MizarCCL/REAL_1.lean` (index 54 of 368; 54/368 done): mode `Real` (`isRealElement`), 2 cluster registrations, 10 functor redefinitions, and theorem `th1` (0 canceled — `REAL+ = { r ∈ REAL | 0 ≤ r }`).
+- Wired `public import MizarCCL.REAL_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `REAL_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `th1` and `exists_positive_Real` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `SQUARE_1` (index 55).
+
+### SQUARE_1 (2026-12-24)
+- Translated `MizarCCL/SQUARE_1.lean` (index 55 of 368; 55/368 done): scheme `sch_RealContinuity`, both definitions (`def1`: `sq`; `def2`: `sqrt`), all 9 local lemmas (`lm1`–`lm9`), all 59 theorems (`th1`–`th59`, 0 canceled), and all cluster registrations and redefinitions (`min`, `max`, `sq`, `sqrt`).
+- Wired `public import MizarCCL.SQUARE_1` into `MizarCCL.lean`.
+- `lake build` passes with 0 errors and 0 warnings on `SQUARE_1`; no `sorry`, `admit`, or `axiom` outside `Challenge.lean`; `#print axioms` on `sch_RealContinuity`, `def2`, `th20`, `th40`, `th59` uses only `[propext, Classical.choice, Quot.sound]`.
+- Next in `mizarccl_translation_order.yaml`: `NAT_1` (index 56).
+
+### `NAT_1` (index 56)
+- Added `MizarCCL/NAT_1.lean` and `public import MizarCCL.NAT_1` in `MizarCCL.lean`.
+- 60 theorems (`th1`–`th60`, 0 canceled), 3 definitions (`def1`: `min*`, `def2`: mode `sequence of X`, `def3`: shift `s ^\ k`), 1 local lemma (`lm1`), 18 schemes (`sch_Ind`, `sch_NatInd`, `sch_DefbyInd`, `sch_CompInd`, `sch_Min`, `sch_Max`, `sch_Regr`, `sch_Ind1`, `sch_CompInd1`, `sch_Indfrom1`, `sch_LambdaRecEx`, `sch_LambdaRecExD`, `sch_RecUn`, `sch_RecUnD`, `sch_LambdaRecUn`, `sch_LambdaRecUnD`, `sch_MinIndex`, `sch_MinPred`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `NAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `INT_1` (index 57)
+- Added `MizarCCL/INT_1.lean` and `public import MizarCCL.INT_1` in `MizarCCL.lean`.
+- 70 theorems (`th1`–`th37`, `th40`–`th72`; 2 canceled slots `th38`, `th39`), 10 definitions (`def1`: `INT` characterization; `def2`: `isInteger` / mode `Integer`; `def3`: `divides`; `def4`/`def5`: `are_congruent_mod`; `def6`: `floor`; `def7`: `ceil`; `def8`: `frac`; `def9`: `intDiv`; `def10`: `intMod`), 8 local lemmas (`lm1`–`lm8`), 8 schemes (`sch_SepInt`, `sch_IntIndUp`, `sch_IntIndDown`, `sch_IntIndFull`, `sch_IntMin`, `sch_IntMax`, `sch_FinInd`, `sch_FinInd2`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `INT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `RAT_1` (index 58)
+- Added `MizarCCL/RAT_1.lean` and `public import MizarCCL.RAT_1` in `MizarCCL.lean`.
+- 42 theorems (`th1`–`th3`, `th7`–`th45`; 3 canceled slots `th4`–`th6`), 4 definitions (`def1`: `RAT` characterization; `def2`: `isRational` / mode `Rational`; `def3`: `denominator`; `def4`: `numerator`), 7 local lemmas (`lm1`–`lm7`), plus all cluster registrations (closure of `RAT` under `+`, `-`, `*`, `/`, unary `-`, `"`).
+- `lake build` passes with 0 errors and 0 warnings on `RAT_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `MEMBERED` (index 59)
+- Added `MizarCCL/MEMBERED.lean` and `public import MizarCCL.MEMBERED` in `MizarCCL.lean`.
+- 37 theorems (`th1`–`th37`, 0 canceled), 7 attribute definitions (`def1`–`def6` for `*-membered` and `isAddClosed`), 18 predicate redefinitions (`def7`–`def12` for `⊆`, plus `=` and `meets`), 6 separation schemes (`sch_CMSeparation`–`sch_NMSeparation`), plus all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `MEMBERED`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `VALUED_0` (index 60)
+- Added `MizarCCL/VALUED_0.lean` and `public import MizarCCL.VALUED_0` in `MizarCCL.lean`.
+- 32 theorems (`th1`–`th32`, 0 canceled), 18 definitions/redefinitions (`def1`–`def6`: `*-valued` for relations; `def7`–`def12`: function redefinitions; `def13`–`def16`: `isIncreasing`, `isDecreasing`, `isNonDecreasing`, `isNonIncreasing`; `def17`: mode `isSubsequence`; `def18`: `isZeroed`), 1 local lemma (`lm1`), plus all cluster registrations and redefinitions.
+- `lake build` passes with 0 errors and 0 warnings on `VALUED_0`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `COMPLEX1` (index 61)
+- Added `MizarCCL/COMPLEX1.lean` and `public import MizarCCL.COMPLEX1` in `MizarCCL.lean`.
+- 80 theorems (`th1`–`th80`, 0 canceled), 12 definitions/redefinitions (`def1`–`def12`: `Re`, `Im`, equality redef, `one_r` = `1r`, algebraic redefinitions `+`, `*`, `-`, `-ᶜ`, `⁻¹`, `/`, `conj` = `z*'`, `cabs` = `|.z.|`, `abs` synonym), 26 local lemmas (`lm1`–`lm26`), plus all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `COMPLEX1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `ABSVALUE` (index 62)
+- Added `MizarCCL/ABSVALUE.lean` and `public import MizarCCL.ABSVALUE` in `MizarCCL.lean`.
+- 29 theorems (`th1`–`th18`, `th20`–`th30`; 1 canceled slot `th19`), 2 definitions (`def1` redefinition of `|.x.|` on reals, `def2` `sgn x` with projectivity), and cluster registrations (`sgn x -> integer`, `sgn x -> Real`).
+- `lake build` passes with 0 errors and 0 warnings on `ABSVALUE`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `INT_2` (index 63)
+- Added `MizarCCL/INT_2.lean` and `public import MizarCCL.INT_2` in `MizarCCL.lean`.
+- 34 theorems (`th1`–`th34`, 0 canceled), 4 definitions (`def1` `lcm`, `def2` `gcd` with Bézout's identity `gcd_bezout`, `def3` `are_relative_prime`, `def4` `isPrime`), redefinition `abs a -> Element of NAT`, 9 local lemmas (`lm1`–`lm9`), and cluster registrations (`-n -> non natural`, `prime for Nat`, `non zero non prime for Nat`).
+- `lake build` passes with 0 errors and 0 warnings on `INT_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `NAT_D` (index 64)
+- Added `MizarCCL/NAT_D.lean` and `public import MizarCCL.NAT_D` in `MizarCCL.lean`.
+- 70 theorems (`th1`–`th70`, 0 canceled), 5 redefinitions (`def1`–`def5`: `k div l`, `k mod l`, `k divides l`, `k lcm n`, `k gcd n`) plus `NAT` type redefinitions (including `i -' j`), 2 local lemmas (`lm1`–`lm2`), and 2 schemes (`sch_Euklides`, `sch_INDI`).
+- `lake build` passes with 0 errors and 0 warnings on `NAT_D`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `BINOP_2` (index 65)
+- Added `MizarCCL/BINOP_2.lean` and `public import MizarCCL.BINOP_2` in `MizarCCL.lean`.
+- 10 theorems (`th1`–`th10`, 0 canceled), 24 definitions (`def1`–`def24`: unary/binary arithmetic operations on `COMPLEX`, `REAL`, `RAT`, `INT`, `NAT`), 22 schemes (`sch_FuncDefUniq`, `sch_BinOpDefuniq`, typed `*FuncDefUniq`/`*BinOpDefuniq`/`*Lambda2D`/`*LambdaD`), 12 local lemmas (`lm1`–`lm12`), and commutativity/associativity/`having_a_unity` cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `BINOP_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `XXREAL_1` (index 66)
+- Added `MizarCCL/XXREAL_1.lean` and `public import MizarCCL.XXREAL_1` in `MizarCCL.lean`.
+- 428 theorems (`th1`–`th428`, 0 canceled), 4 interval definitions (`def1`–`def4`: `closedInt`, `halfOpenR`, `halfOpenL`, `openInt`), 1 Dedekind completeness scheme (`sch_Conti`), and `ext-real-membered`, `real-membered`, `empty`, and `non empty` cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `XXREAL_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `CARD_2` (index 67)
+- Added `MizarCCL/CARD_2.lean` and `public import MizarCCL.CARD_2` in `MizarCCL.lean`.
+- 101 theorems (`th1`–`th101`, 0 canceled), 3 definitions (`def1` `cardAdd`, `def2` `cardMul`, `def3` `cardExp`) with commutativity of `cardAdd` and `cardMul`, 2 schemes (`sch_FinRegularity`, `sch_MaxFinSetElem`), 10 local lemmas (`lm1`–`lm10`), and all 4 cluster registrations (`[x, y]` non-natural, infinite cardinal `-> limit_ordinal`, `Union f -> finite` for `Function of A, Fin B`, `product f -> finite` for finite finite-yielding `f`).
+- `lake build` passes with 0 errors and 0 warnings on `CARD_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `XXREAL_2` (index 68)
+- Added `MizarCCL/XXREAL_2.lean` and `public import MizarCCL.XXREAL_2` in `MizarCCL.lean`.
+- 96 theorems (`th1`–`th96`, 0 canceled), 12 definitions (`def1`–`def12`: `isMinorant`, `isMajorant`, `sup`, `inf`, `isLeftEnd`, `isRightEnd`, `isBoundedBelow`, `isBoundedAbove`, `isBounded`, `isRealBoundedBelow`, `isRealBoundedAbove`, `isRealBounded`), 1 scheme (`sch_FinInter`), 4 local lemmas (`lm1`–`lm3`, `lm5`), and all cluster registrations (including finite nonempty sets having left/right ends, bounded integer sets having left/right ends, real-bounded integer sets being finite, interval boundedness/sup/inf, and `max`/`min` of finite nonempty sets).
+- `lake build` passes with 0 errors and 0 warnings on `XXREAL_2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `XXREAL_3` (index 69)
+- Added `MizarCCL/XXREAL_3.lean` and `public import MizarCCL.XXREAL_3` in `MizarCCL.lean`.
+- 105 theorems (`th1`–`th105`, 0 canceled), 6 definitions (`def1`–`def6`: extended real `≤`, `extAdd`, `extNeg`, `extSub`, `extMul`, `extInv`, plus `extDiv`), 27 local lemmas (`lm1`–`lm27`), and all cluster registrations (non-real positive/negative existence, sign/order/realness closures for `+`, `-`, `*`, `"`, `/`).
+- `lake build` passes with 0 errors and 0 warnings on `XXREAL_3`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `MEMBER_1` (index 70)
+- Added `MizarCCL/MEMBER_1.lean` and `public import MizarCCL.MEMBER_1` in `MizarCCL.lean`.
+- 235 theorems (`th1`–`th235`, 0 canceled), 24 definitions (`def1`–`def24`: pointwise negation, reciprocal, addition, subtraction, multiplication, division on extended-real-membered and complex-membered sets plus all 12 scalar-set variants), 5 local lemmas (`lm1`–`lm5`), and all cluster registrations (empty, non-empty, ext-real/complex/real/rational/integer/natural-membered closures, and real-set compatibility identifications).
+- `lake build` passes with 0 errors and 0 warnings on `MEMBER_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `SUPINF_1` (index 71)
+- Added `MizarCCL/SUPINF_1.lean` and `public import MizarCCL.SUPINF_1` in `MizarCCL.lean`.
+- 9 theorems (`th1`–`th9`, 0 canceled), 4 definitions (`def1` `SetMajorant`, `def2` `SetMinorant`, `def3` `SUP`, `def4` `INF`) plus modes `isR_eal` and `isBoolDomain`, and all 5 cluster registrations (non-emptiness of `SetMajorant`, `SetMinorant`, `SUP`, `INF`, and existence of `bool_DOMAIN`).
+- `lake build` passes with 0 errors and 0 warnings on `SUPINF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `QUIN_1` (index 72)
+- Added `MizarCCL/QUIN_1.lean` and `public import MizarCCL.QUIN_1` in `MizarCCL.lean`.
+- 27 theorems (`th1`–`th27`, 0 canceled), 1 definition (`def1` `delta(a, b, c) = b^2 - 4 * a * c`), and 3 cluster registrations / redefinition (`delta_isComplex`, `delta_isReal`, `delta_REAL`).
+- `lake build` passes with 0 errors and 0 warnings on `QUIN_1`; no `sorry`/`admit`/`axiom` anywhere outside `Challenge.lean`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `REALSET1` (index 73)
+- Added `MizarCCL/REALSET1.lean` and `public import MizarCCL.REALSET1` in `MizarCCL.lean`.
+- 8 theorems (`th1`–`th8`, 0 canceled), 7 definitions (`def1` `isPreserv`, `def2` `restrictBinOp` `R||A`, `def3` `is_Bin_Op_Preserv`, `def4` `isPresv`, `def5` `restrictPresv` `F|||A`, `def6` `isDnT`, `def7` `restrictDnT` `F!(A,x)`), and 3 cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `REALSET1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `CLASSES2` (index 74)
+- Added `MizarCCL/CLASSES2.lean` and `public import MizarCCL.CLASSES2` in `MizarCCL.lean`.
+- 73 theorems (`th1`–`th73`, 0 canceled), 5 definitions (`def1` `isUniversal` + mode `isUniverse`, `def2` `FinSETS`, `def3` `SETS`, `def4` `UniverseClosure`, `def5` `UNIVERSE`), 7 local lemmas (`lm1`–`lm7`), and all cluster registrations.
+- Follows `CLASSES1` axiom-free discipline (`hasTarskiClass` / `hasAllTarskiClasses` passed as explicit hypotheses where Grothendieck's universe axiom is needed; `hasTarskiClass ∅` and `FinSETS = Rank ω` proved unconditionally in ZFC).
+- `lake build` passes with 0 errors and 0 warnings on `CLASSES2`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `ORDINAL4` (index 75)
+- Added `MizarCCL/ORDINAL4.lean` and `public import MizarCCL.ORDINAL4` in `MizarCCL.lean`.
+- 38 theorems (`th1`–`th38`, 0 canceled), 1 main definition (`def1` `concat` `fi ^ psi`), modes `isOrdinalOf` (`Ordinal of W`) and `isOrdinalSequenceOf` (`Ordinal-Sequence of W`), constants `zeroOf` (`0-element_of W`) and `oneOf` (`1-element_of W`), closure redefinitions (`apply_isOrdinalOf`, `comp_isOrdinalSequenceOf`, `succ_isOrdinalOf`, `add_isOrdinalOf`, `mul_isOrdinalOf`), 2 schemes (`sch_CriticalNumber`, `sch_UOSLambda`), and all cluster registrations (`last_isOrdinal`, `concat_isOrdinalSequence`, `concat_rng_subset`, `on_nonempty`, `isOrdinalSequence_of_isOrdinalSequenceOf`).
+- `lake build` passes with 0 errors and 0 warnings on `ORDINAL4`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `FINSEQ_1` (index 76)
+- Added `MizarCCL/FINSEQ_1.lean` and `public import MizarCCL.FINSEQ_1` in `MizarCCL.lean`.
+- 90 theorems (`th1`–`th90`, 0 canceled), definitions `Seg` (`def1`), `isFinSequenceLike` (`def2`), `isFinSequence`, `len` (`def3`), `isFinSequenceOf` (`def4`), `singletonSeq` `<*x*>` (`def5`/`def8`), `emptySeq` `<*>D` (`def6`), `concat` `p ^ q` (`def7`), `pairSeq` `<*x,y*>` (`def9`), `tripleSeq` `<*x,y,z*>` (`def10`), `finSeqs` `D*` (`def11`), `isFinSubsequenceLike` (`def12`), `isFinSubsequence`, `Sgm` (`def13`), `Seq` (`def14`), `cut` `p | m` (`def15`), `transClosure` `R[*]` (`def16`), `isFinSequenceMembered` (`def18`), 6 schemes (`sch_SeqEx`, `sch_SeqLambda`, `sch_IndSeq`, `sch_SepSeq`, `sch_SeqDEx`, `sch_FinSegRng`), and all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `FINSEQ_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `RECDEF_1` (index 77)
+- Added `MizarCCL/RECDEF_1.lean` and `public import MizarCCL.RECDEF_1` in `MizarCCL.lean`.
+- 0 theorems, 1 lemma (`lm1`), 1 redefinition (`redef_naturalValued_apply`), and all 18 schemes (`sch_RecEx`, `sch_RecExD`, `sch_FinRecEx`, `sch_FinRecExD`, `sch_SeqBinOpEx`, `sch_LambdaSeqBinOpEx`, `sch_FinRecUn`, `sch_FinRecUnD`, `sch_SeqBinOpUn`, `sch_LambdaSeqBinOpUn`, `sch_DefRec`, `sch_LambdaDefRec`, `sch_DefRecD`, `sch_LambdaDefRecD`, `sch_SeqBinOpDef`, `sch_LambdaSeqBinOpDef`, `sch_SeqExD`, `sch_FinRecExD2`).
+- `lake build` passes with 0 errors and 0 warnings on `RECDEF_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `VALUED_1` (index 78)
+- Added `MizarCCL/VALUED_1.lean` and `public import MizarCCL.VALUED_1` in `MizarCCL.lean`.
+- 39 theorems (`th1`–`th39`, 0 canceled), all 15 definitions (`fadd` `def1`, `sadd` `def2`, `fsubr` `def3`, `fmul` `def4`, `smul` `def5`, `fneg` `def6`, `finv` `def7`, `fsq` `def8`, `fsub` `def9`, `fdiv` `def10`, `fabs` `def11`, `Shift` `def12`, `LastLoc` `def13`, `CutLastLoc` `def14`, `FirstLoc` `def15`), and all cluster registrations.
+- `lake build` passes with 0 errors and 0 warnings on `VALUED_1`; no `sorry`/`admit`/`axiom`; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### `FINSEQ_2` (index 79)
+- File: `MizarCCL/FINSEQ_2.lean` (~1,790 lines), wired into `MizarCCL.lean`.
+- Coverage: 146 theorems (`th1`–`th146`, 0 canceled), 7 definitions (`idseq` `def1`, `constSeq` `i |-> a` `def2`, `isFinSequenceSetOf` `def3`, `isTupleOf` `def4`, `tuplesOn` `i-tuples_on D`, `manySortedProd` `M#` `def5`, `starMapsTo` `*-->a` `def6`), 2 schemes (`sch_SeqLambdaD`, `sch_IndSeqD`), and cluster registrations.
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.FINSEQ_2`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `SEQ_1` (index 80)
+- File: `MizarCCL/SEQ_1.lean` (~840 lines), wired into `MizarCCL.lean`.
+- Coverage: 54 theorems (`th1`–`th56`; `th28` and `th34` canceled in MML), 2 definitions (`isRealSequence` mode `Real_Sequence`, `isNonZero`), 1 redefinition (`redef_realValued_apply`), 1 registration (`nonZero_partFunc_NAT_REAL_exists`), 4 schemes (`sch_ExRealSeq`, `sch_PartFuncExD9`, `sch_LambdaPFD9`, `sch_UnPartFuncD9`), and 1 lemma (`lm1`).
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.SEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `COMSEQ_1` (index 81)
+- File: `MizarCCL/COMSEQ_1.lean` (~615 lines), wired into `MizarCCL.lean`.
+- Coverage: 49 theorems (`th1`–`th50`; `th28` canceled in MML), 2 definitions (`isComplexSequence` mode `Complex_Sequence`, `isNonZero` synonym), 1 scheme (`sch_ExComplexSeq`), 1 registration (`nonZero_complexSequence_exists`).
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.COMSEQ_1`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### `XBOOLEAN` (index 82)
+- File: `MizarCCL/XBOOLEAN.lean` (~1,080 lines), wired into `MizarCCL.lean`.
+- Coverage: 147 theorems (`th1`–`th147`, 0 canceled), 12 definitions (`FALSE` `def1`, `TRUE` `def2`, `isBoolean` `def3`, `bnot` `def4`, `band` `def5`, `bor` `def6`, `bimp` `def7`, `biff` `def8`, `bnand` `def9`, `bnor` `def10`, `bxor` `def11`, `bdiff` `def12`), and all cluster registrations.
+- Verified: full `lake build` passes with 0 errors and 0 warnings on `MizarCCL.XBOOLEAN`, 0 `sorry`/`admit`/`axiom`, standard axioms `[propext, Classical.choice, Quot.sound]` only.
+
+### EQREL_1 (index 83) — COMPLETE
+- `MizarCCL/EQREL_1.lean` (~1,520 lines), wired into `MizarCCL.lean`.
+- Translated all 70 numbered theorems (`th1`–`th70`, 0 canceled), 14 definitions (`nabla` `def1`, `isTolerance`, `isEquivalenceRelation`, `eqJoin` `def2`, `Class`, `Classes` `def3`, `isPartition` `def4`, `SmallestPartition` `def5`, `EqClass` `def6`, `isFamilyClass`, `isPartitionMembered` `def7`, `isPartFamily`, `Intersection` `def8`, `proj` `def9`), 1 scheme (`sch_ExEqRel`), 3 lemmas (`lm1`–`lm3`), and cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `EQREL_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### COMSEQ_2 (index 84) — COMPLETE
+- `MizarCCL/COMSEQ_2.lean` (~1,150 lines), wired into `MizarCCL.lean`.
+- Translated all 31 active theorems (`th1`–`th10`, `th12`, `th14`, `th16`, `th18`, `th20`, `th22`, `th24`, `th26`, `th28`, `th30`, `th32`–`th35`, `th37`–`th39`, `th41`–`th43`, `th45`; 14 canceled in MML), 6 definitions (`conj` / `def1`, redef `def2`, `isBounded` / `def3`, redef `def4`, `isConvergent` / `def5`, `lim` / `def6`), and all cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `COMSEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### SEQ_2 (index 85) — COMPLETE
+- `MizarCCL/SEQ_2.lean` (~590 lines), wired into `MizarCCL.lean`.
+- Translated all 35 numbered theorems (`th1`–`th35`, 0 canceled), 6 active definitions (`isBoundedAbove` / `def1`, `isBoundedBelow` / `def2`, redefinitions `def3`, `def4`, `def6`, `lim` / `def7`; `def5` canceled in MML), and all cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `SEQ_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+- `MizarCCL/FINSEQOP.lean` — `FINSEQOP` (index 86): 89 theorems (`th1`–`th89`, 0 canceled), 4 definitions (`isInverseOpWrt` `def1`, `isHavingAnInverseOp` `def2`, `theInverseOpWrt` `def3`, `binComp` `def4`); full `lake build` green (0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`.
+
+### FINSEQ_3 (index 87) — COMPLETE
+- `MizarCCL/FINSEQ_3.lean` (~2,830 lines), wired into `MizarCCL.lean`.
+- Translated all 150 active numbered theorems (`th1`–`th152`, with `th27`–`th28` canceled in MML) and all 4 definitions (`subseqDiff` `p - A` / `def1`, `Del` / `def2`, `ExtendRel` / `def3`, `isRepresentativesFS` / `def4`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `FINSEQ_3`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### MARGREL1 (index 88) — COMPLETE
+- `MizarCCL/MARGREL1.lean` (~660 lines), wired into `MizarCCL.lean`.
+- Translated all 21 active numbered theorems (`th1`–`th9`, `th11`–`th22`; `th10` canceled in MML), all 3 schemes (`sch_relexist`, `sch_relDexist`, `sch_relDexist2`), and all 26 definitions/redefinitions (`def1`–`def26`: `isRelation`, `theArityOf`, `isRelationLength`, `isRelationOf`, `isRelationOfLen`, `relationsOn`, `emptyRel`, `BOOLEAN`, `ALL`, `isBooleanValued`, `fnot`, `fand`, `isHomogeneous`, `isQuasiTotal`, `isPFuncFinSequence`, `isHomogeneousPFS`, `isQuasiTotalPFS`, `arity`, `isPFuncsDomHQN`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `MARGREL1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### TOLER_1 (index 89) — COMPLETE
+- `MizarCCL/TOLER_1.lean` (~580 lines), wired into `MizarCCL.lean`.
+- Translated all 40 numbered theorems (`th1`–`th40`, 0 canceled), all 4 definitions (`isTolSet` / `def1`, `isTolClassLike` / `def2`, `TolSets` / `def3`, `TolClasses` / `def4`), modes/synonyms (`isTolClass`, `neighbourhood`), 1 scheme (`sch_ToleranceEx`), and cluster registrations.
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `TOLER_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### TREES_1 (index 90) — COMPLETE
+- `MizarCCL/TREES_1.lean` (~1,440 lines), wired into `MizarCCL.lean`.
+- Translated all 56 numbered theorems (`th1`–`th56`, 0 canceled) and all 14 definitions (`def1`–`def14`: prefix characterization, `ProperPrefixes`, `isTreeLike`, `isTree`, `elementaryTree`, `Leaves`, `subtree` `T|p`, `isLeaf`, `isSubtree`, `withReplacement`, `isAntiChainOfPrefixesLike`, `isAntiChainOfPrefixesOf`, `height`, `width`, `TrivialInfiniteTree`).
+- Verification: full `lake build` exits 0 (0 errors, 0 warnings on `TREES_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+- **`FINSEQ_4` (index 91)** — `MizarCCL/FINSEQ_4.lean` (1,947 lines): 89 active numbered theorems (`th1`–`th76`, `th78`, `th80`–`th91`; `th77` and `th79` canceled in MML), 8 definitions (`isOneToOneAt` `def1`, `justOnceValues` `def2`, `invAt` `f <- y` `def3`, `indexOf` `x..p` `def4`, `prefixBefore` `p -| x` `def5`, `suffixAfter` `p |-- x` `def6`, `quadSeq` `<*x1,x2,x3,x4*>` `def7`, `quintSeq` `<*x1,x2,x3,x4,x5*>` `def8`), and 2 schemes (`sch_Sch1`, `sch_PiLambdaD`). Wired into `MizarCCL.lean`, full `lake build` green (99 jobs, 0 errors, 0 warnings), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### FINSOP_1 (index 92) — COMPLETE
+- `MizarCCL/FINSOP_1.lean` (1,383 lines), wired into `MizarCCL.lean`.
+- Translated all 21 numbered theorems (`th1`–`th21`, 0 canceled), 1 definition (`foldOp` / `g "**" F` / `def1`), and 2 redefinitions (`override_isFunctionOf`, `findom_mem_Fin`), covering step-function uniqueness (`th1`–`th2`), equivalence with `SETWISEO.setwiseFold` (`th3`), concatenation and associativity laws (`th4`–`th6`), permutation and one-to-one range invariance (`th7`–`th8`), pointwise binary-operation lifting (`th9`), empty/singleton/pair/constant/length-1/length-2 folds (`th10`–`th16`, `th20`–`th21`), and distributivity/homomorphism/product-tuple laws (`th17`–`th19`).
+- Verification: full `lake build` exits 0 (100 jobs, 0 errors, 0 warnings on `FINSOP_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### SETWOP_2 (index 93) — COMPLETE
+- `MizarCCL/SETWOP_2.lean` (1,784 lines), wired into `MizarCCL.lean`.
+- Translated all 41 numbered theorems (`th1`–`th41`, 0 canceled), 1 definition (`padSeq` / `[#](p, d)` / `def1`), and 2 redefinitions (`finSeg_mem_Fin`, `def2`), covering finite-subset folding laws (`th1`–`th4`), bijective reindexing and restriction invariance (`th5`–`th8`), interchange/distributivity/homomorphism/inverse laws for `SETWISEO.setwiseFold` (`th9`–`th19`), `[#](p, d)` padding properties (`th20`–`th24`), and constant-tuple, homomorphism, interchange, and distributivity laws for `FINSOP_1.foldOp` on sequences and `i`-tuples (`th25`–`th41`).
+- Verification: full `lake build` exits 0 (101 jobs, 0 errors, 0 warnings on `SETWOP_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` spot-checks return only `[propext, Classical.choice, Quot.sound]`.
+
+### `RFUNCT_1` (index 94)
+- **File**: `MizarCCL/RFUNCT_1.lean` (1,927 lines), wired into `MizarCCL.lean`.
+- **Translated**: 94 theorems (`th1`–`th94`, 0 canceled), 2 definitions (`pdiv` / `def1`, `pinv` / `def2`), 5 redefinitions (`pdiv_isPartFunc_COMPLEX`, `pdiv_isPartFunc_REAL`, `pinv_isPartFunc_COMPLEX`, `pinv_isPartFunc_REAL`, `chi_isPartFunc_REAL`).
+- **Verification**: Full `lake build` green (102 jobs, 0 errors, 0 warnings on `RFUNCT_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### `RVSUM_1` (index 95)
+- **File**: `MizarCCL/RVSUM_1.lean` (2,339 lines), wired into `MizarCCL.lean`.
+- **Translated**: 145 theorems (`th1`–`th145`, 0 canceled), 6 definitions (`sqrreal` / `def2`, `rmultreal` / `def3`, `Sum` / `def10`, `Product` / `def13`, `dot` / `def16`, `areOrthogonal` / `def17`), and 19 redefinitions (pointwise `fadd`/`fneg`/`fsub`/`smul`/`fsq`/`fmul` on real finite sequences and `i`-tuples, plus `diffreal` and `FUNCOP_1`/`FUNCT_1` equivalences).
+- **Verification**: Full `lake build` green (103 jobs, 0 errors, 0 warnings on `RVSUM_1`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### `NEWTON` (index 96)
+- **File**: `MizarCCL/NEWTON.lean` (1,907 lines), wired into `MizarCCL.lean`.
+- **Translated**: 89 theorems (`th1`–`th89`, 0 canceled), 8 definitions (`pow` / `def1`, `fact` / `def2`, `choose` / `def3`, `inPower` / `def4`, `newtonCoeff` / `def5`, `SetPrimes` / `def6`, `SetPrimenumber` / `def7`, `primenumber` / `def8`), 1 mode (`isPrimeNat`), 5 redefinitions, and 1 scheme (`sch_Euklides9`).
+- **Verification**: Full `lake build` green (104 jobs, 0 errors, 0 warnings on `NEWTON`), 0 `sorry`/`admit`/`axiom`, `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+
+### 97. `CARD_4` — Countable Sets and Hessenberg's Theorem (`vendor/mml/card_4.miz`)
+- **Module**: `MizarCCL/CARD_4.lean` (1256 lines), imported by `MizarCCL.lean`.
+- **Coverage**: 24 theorems (`th1`–`th24`, 0 canceled), 0 definitions/redefinitions, 3 schemes (`sch_FraenCoun1`, `sch_FraenCoun2`, `sch_FraenCoun3`).
+- **Highlights**: Countability of finite sets, `omega`, binary products, `n`-tuples, countable unions of countable sets (`th11`), `D*` for countable `D` (`th13`), and Fraenkel-style countable comprehension schemes; Cantor pairing injectivity `th4` (`2*n + (n+m)*(n+m+1)`, proved via `NAT_1` without division) giving `NAT × NAT ≈ NAT` (`th5`) and `omega * omega = omega` (`th6`); full Zorn's-lemma (`ORDERS_1.th65`) proof of Hessenberg's theorem `M * M = M` for every infinite cardinal `M` (`th15`), plus cardinal multiplication absorption/strict monotonicity (`th16`–`th22`) and `card (n-tuples_on D) = card D = card (D*)` for infinite `D` (`th23`–`th24`).
+- **Verification**: Full `lake build` green (105 jobs, 0 errors, 0 warnings on `CARD_4`), 0 `sorry`/`admit`/`axiom`, `#print axioms` standard (`[propext, Classical.choice, Quot.sound]`).
+
+### 98. `CARD_5` — On Powers of Cardinals (`vendor/mml/card_5.miz`)
+- **Module**: `MizarCCL/CARD_5.lean` (1588 lines), imported by `MizarCCL.lean`.
+- **Coverage**: 39 theorems (`th1`–`th39`, 0 canceled), 3 definitions (`cf` / `def1`, `powerfuncOf` / `def2`, `isRegular` / `def3`), 1 mode (`isAleph`), 0 redefinitions, 0 schemes.
+- **Highlights**: Successor cardinal `nextcard` and `aleph` identities (`th1`–`th4`), canonical order-isomorphism ordinal sequences for subsets of ordinals (`th5`–`th7`), cardinal exponentiation laws including `(2^M)^N = 2^(M*N)`, `M^N = 2^N` for `2 <= M <= 2^N`, and `(N^+)^M = N^+ * N^M` (`th8`–`th15`), cofinality `cf X` existence, cardinality, idempotence `cf (cf X) = cf X`, König's strict inequalities `X < X^(cf X)` and `cf(M^N) > N` (`th16`–`th26`), regular vs. irregular cardinals (`omega`, `nextcard M`, `cf M` regular; `aleph_omega` irregular, `th27`–`th31`), the limit-cardinal power-sum formulas (`th32`–`th35`), and finite/singleton/omega order types (`th36`–`th39`).
+- **Verification**: Full `lake build` green (106 jobs, 0 errors, 0 warnings on `CARD_5`), 0 `sorry`/`admit`/`axiom`, `#print axioms` standard (`[propext, Classical.choice, Quot.sound]`).
+
+### 99. `TREES_2` — König's Lemma (`vendor/mml/trees_2.miz`)
+- **Module**: `MizarCCL/TREES_2.lean` (2255 lines), imported by `MizarCCL.lean`.
+- **Coverage**: 40 theorems (`th1`–`th40`, 0 canceled), 12 definitions (`isFiniteOrder`, `isChain`, `isLevel`, `succ`, `level`, `isBranchLike`/`isBranch`, `isDecoratedTreeLike`/`isDecoratedTree`/`isDecoratedTreeOf`, `Leaves`, `subtree`, `withReplacement`, `branchdeg`), 3 redefinitions (`def1`, `apply_mem_D`, `Leaves_subset`), and 10 schemes (`sch_TreeStructInd`, `sch_FraenkelCard`, `sch_FraenkelFinCard`, `sch_FuncExOfMinNat`, `sch_InfiniteChain`, `sch_DTreeEx`, `sch_DTreeLambda`, `sch_DTreeStructEx`, `sch_DTreeStructFinEx`, `sch_DTreeStructEx_pred`).
+- **Highlights**: Prefix comparability and tree structural induction (`th1`–`th8`, `sch_TreeStructInd`), replacement commutativity (`th8`), levels and successor antichains (`th9`–`th18`), chain-to-branch extension via Kuratowski–Zorn (`ORDERS_1.th65`, `th28`), König's Lemma for finitely-branching and finite-order trees (`th29`–`th30`), decorated trees, subtrees, replacements, and `c=`-linear unions (`th31`–`th36`), structural decorated-tree existence schemes via path-trace recursion (`sch_DTreeStructEx_pred`, `sch_DTreeStructEx`, `sch_DTreeStructFinEx`), and Addenda (`branchdeg`, `th37`–`th40`).
+- **Verification**: Full `lake build` green (107 jobs, 0 errors, 0 warnings on `TREES_2`), 0 `sorry`/`admit`/`axiom`, `#print axioms` standard (`[propext, Classical.choice, Quot.sound]`).
+
+---
+
+## 100. `VALUED_2` (`MizarCCL/VALUED_2.lean`, index 100)
+
+- **Source**: `vendor/mml/valued_2.miz` (5,811 lines, 97 theorems, 48 core definitions, 1 explicit function-valued redefinition, 0 schemes).
+- **Lean file**: `MizarCCL/VALUED_2.lean` (~1,580 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Domain family `DOMS` (`def1`) and 6 `*-functions-membered` attributes (`def2`–`def7`, complex / ext-real / real / rational / integer / natural functions-membered).
+  - 12 function spaces `COMPLEX_PFuncs`/`COMPLEX_Funcs`, `ExtREAL_PFuncs`/`ExtREAL_Funcs`, `REAL_PFuncs`/`REAL_Funcs`, `RAT_PFuncs`/`RAT_Funcs`, `INT_PFuncs`/`INT_Funcs`, `NAT_PFuncs`/`NAT_Funcs` (`def8`–`def19`).
+  - 6 `*-functions-valued` relation attributes (`def20`–`def25`).
+  - Complex-valued function scalar division `fdivc` `f (/) c` (`def26`, `fdivc_apply`), together with all 34 first-level complex-function algebraic identities `th1`–`th44` (addition/subtraction/negation/multiplication/division with scalars and functions, `|c (#) g| = |c| (#) |g|`, `|g (/) c| = |g| (/) |c|`, `(c1 * c2) (#) g`, distributivity, and scalar-quotient identities).
+  - 16 lifted function-of-functions operations (`def27`–`def48`): unary `fneg2` (`[-]`), `fnegArg` (`{-}`), `finv2` (`["]`), `fabs2` (`|. .|`); scalar-lifted `fsadd2` (`[+]`), `fssub2` (`[-]`), `fsmul2` (`[#]`), `fsdiv2` (`[/]`); function-lifted `ffadd2` (`[+]`), `ffsub2` (`[-]`), `ffmul2` (`[#]`), `ffdiv2` (`[/]`); and binary lifted `f2add` (`[+]`), `f2sub` (`[-]`), `f2mul` (`[#]`), `f2div` (`[/]`), plus `VALUED_2:redef` (`def39`-`def48` range-typing).
+  - All 53 lifted-operation algebraic theorems `th45`–`th97` (associativity, commutativity, distributivity, negation, inversion, and absolute-value laws for lifted scalar/function/binary operations).
+- **Verification**: Full `lake build` succeeded (108 jobs, 0 errors, 0 warnings on `VALUED_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th9`, `th33`, `th44`, `th58`, `th73`, `th87`, `th97` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 101. `SEQM_3` (`MizarCCL/SEQM_3.lean`, index 101)
+
+- **Source**: `vendor/mml/seqm_3.miz` (1,739 lines, 46 theorems, 1 new definition, 9 redefinitions, 0 schemes).
+- **Lean file**: `MizarCCL/SEQM_3.lean` (~1,490 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Redefinitions `def1`–`def4` of `increasing`, `decreasing`, `non-decreasing`, `non-increasing` for `NAT`-defined `REAL`-valued functions, and attribute `isMonotone` (`def5`).
+  - All monotone sequence characterizations `th1`–`th12` (pairwise `n < m` / `n ≤ m`, offset `n + 1 + k` / `n + k`, comparison with `seq.0`), cluster registration `constant_isNonDecreasing_and_NonIncreasing`, `th13` (`sequence of NAT` characterization), and step-1 redefinitions `def6`–`def9`.
+  - `th14` (`n ≤ Nseq.n` for increasing `NAT`-sequences) and shift commutation `th15`–`th21` (`+`, unary `-`, binary `-`, `"`, `(#)`, `/"`, `r (#)`).
+  - Subsequence preservation `th22`–`th29` (monotonicity and boundedness) and scalar-multiplication/addition preservation `th30`–`th39`, plus `th40` (`id NAT` is increasing and natural-valued).
+  - Discrete step & `FinSequence` theorems `th41`–`th44` (`|r - s| = 1`, `|i - j| + |n - m| = 1`, `1 < n`, `Del(f, n).k`), `FinSequence` constant redefinition `def10`, and discrete intermediate-value / last-occurrence theorems `th45`–`th46`.
+- **Verification**: Full `lake build` succeeded (109 jobs, 0 errors, 0 warnings on `SEQM_3`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th14`, `th22`, `th34`, `th41`, `th44`, `th45`, `th46` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 102. `RFINSEQ` (`MizarCCL/RFINSEQ.lean`, index 102)
+
+- **Source**: `vendor/mml/rfinseq.miz` (2,111 lines, 33 theorems, 7 lemmas, 2 new definitions, 2 redefinitions, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RFINSEQ.lean` (2,314 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Fiberwise equipotence of finite sequences `th1`–`th5` (concatenation, swap, equal length and domain, permutation characterization, restriction to a finite set).
+  - `drop` (`f /^ n`, `def1`) with `th6`–`th8`, and `th9` (fiberwise equipotent real finite sequences have equal `Sum`).
+  - `MIM` (`def2`) with `th10`–`th17`.
+  - Redefinition `def3` of `non-increasing` by consecutive terms, `th18`–`th21`, `lm4`.
+  - `th22` (every finite sequence of REAL is fiberwise equipotent to a non-increasing one), `lm7`, `th23` (uniqueness).
+  - `th24`–`th33` (inverse images under scalar multiplication, one-to-one functions with equal ranges, `f /^ len f = {}`, value swap, drop length, index correspondence, left concatenation, middle-interval correspondence, integer sequences).
+  - `lm1`, `lm2`, `lm5`, `lm6` are induction steps folded into the proofs of `th5` and `th22`.
+- **Verification**: Full `lake build` succeeded (110 jobs, 0 errors, 0 warnings on `RFINSEQ`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th9`, `th22`, `th28`, `th32`, `th33` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 103. `SEQ_4` (`MizarCCL/SEQ_4.lean`, index 103)
+
+- **Source**: `vendor/mml/seq_4.miz` (3,996 lines, 143 active theorems + 1 canceled (`SEQ_4:63`), 21 definitions, 1 redefinition (`min_mem_NAT`), 0 schemes).
+- **Lean file**: `MizarCCL/SEQ_4.lean` (3,514 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Real set bounds `upperBound` / `lowerBound` (`def1`–`def2`), `th1`–`th12`, and epsilon-approximation helpers (`sup_approx`, `inf_approx`).
+  - Shift limits and constant/monotone/subsequence convergence `th13`–`th38` (including `nondec_boundedAbove_convergent`, `noninc_boundedBelow_convergent`, `monotone_bounded_convergent`).
+  - Monotone subsequence theorem (`th39`, via `RECDEF_1.sch_RecExD` and `NAT_1.sch_Min`), Bolzano–Weierstrass (`th40`), Cauchy completeness criterion (`th41`), and sequence/sup-inf relations (`th42`–`th48`).
+  - Complex `n`-tuple space `COMPLEXn` (`def10`), `zeroC` (`def11`), pointwise complex vector operations `addcomplex`/`compcomplex`/`diffcomplex`/`multcomplex`/`cmultcomplex`/`abscomplex` (`def4`–`def9`), and vector-space identities (`th49`–`th88`, with `SEQ_4:63` recorded as canceled).
+  - Euclidean norm `cnorm` (`def12`), Cauchy–Schwarz and triangle inequalities (`th89`–`th105`), point-to-set and set-to-set distances `distPointSet`/`distSetSet` (`def13`–`def14`), open/closed sets `isOpen`/`isClosed`/`ComplexOpenSets` (`def15`–`def20`), and metric/topological properties (`th106`–`th132`).
+  - Finite real-subset extrema (`th133`), `FinSequence` index/concatenation properties (`th134`–`th136`), increasing `FinSequence of REAL` existence/uniqueness (`th137`–`th141`), `Incr` (`def21`), union bounds (`th142`–`th143`), and `upper_bound` domination (`th144`).
+- **Verification**: Full `lake build` succeeded (111 jobs, 0 errors, 0 warnings on `SEQ_4`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th39`, `th40`, `th41`, `th98`, `th133`, `th140`, `th141`, `th144` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 104. `RCOMP_1` (`MizarCCL/RCOMP_1.lean`, index 104)
+
+- **Source**: `vendor/mml/rcomp_1.miz` (1,330 lines, 23 theorems, 4 definitions, 4 redefinitions, 4 registrations, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RCOMP_1.lean` (1,138 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Real-subset interval redefinitions (`closedInt_subset_REAL`, `openInt_subset_REAL`, `halfOpenR_subset_REAL`, `halfOpenL_subset_REAL`) and absolute-value interval characterizations (`th1`–`th3`).
+  - Sequential definitions `isCompact` (`def3`), `isClosed` (`def4`), `isOpen` (`def5`), and `isNeighbourhood` (`def6`), plus cluster registrations (`openInt_isOpen`, `compact_isClosed`, `exists_open_subset_REAL`, `neighbourhood_isOpen`).
+  - Closed/compact/open interval properties (`th4`–`th7`), compact implies closed (`th8`), Heine–Borel equivalence (`th9`–`th11`), extrema attainment in closed/compact sets (`th12`–`th14`), and interval characterization of compact interval-convex sets (`th15`).
+  - Neighbourhood properties and open-set characterization (`th16`–`th20`), non-attainment of extrema in open sets (`th21`–`th22`), and interval characterization of open bounded interval-convex sets (`th23`).
+- **Verification**: Full `lake build` succeeded (112 jobs, 0 errors, 0 warnings on `RCOMP_1`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th1`, `th6`, `th10`, `th11`, `th12`, `th15`, `th18`, `th23` uses only `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## 105. `RFUNCT_2` (`MizarCCL/RFUNCT_2.lean`, index 105)
+
+- **Source**: `vendor/mml/rfunct_2.miz` (1,925 lines, 52 theorems, 1 definition (`isMonotone`), 4 redefinitions (`def1`–`def4`), 10 registrations, 0 schemes, 0 canceled).
+- **Lean file**: `MizarCCL/RFUNCT_2.lean` (1,278 lines), imported in `MizarCCL.lean`.
+- **Contents**:
+  - Sequence difference characterization (`th1`), subsequence composition with arithmetic operations (`th2`–`th6`), and non-positive limit (`th7`).
+  - Composition `h /* seq` (`FUNCT_2.composeAlong`) with `PartFunc` arithmetic, negation, absolute value, partial reciprocal `pinv`, totality, and domain restrictions (`th8`–`th16`).
+  - Restriction of one-to-one functions and inverse of restriction `(h | X)" = (h") | (h.:X)` (`restrict_isOneToOne`, `th17`), plus constant-function criteria via `upperBound = lowerBound` (`th18`–`th19`).
+  - Monotonicity redefinitions (`def1`–`def4`), `isMonotone` (`def5`), restriction characterizations (`th20`–`th25`), cluster registrations, disjoint/intersection/subset monotonicity (`th26`–`th31`), scalar multiplication and sum monotonicity (`th32`–`th42`), singleton restrictions, identity, negation, and injectivity/inverse monotonicity on closed intervals `[.p, g.]` (`th43`–`th52`).
+- **Verification**: Full `lake build` succeeded (113 jobs, 0 errors, 0 warnings on `RFUNCT_2`); `sorry`/`admit`/`axiom` scan clean; `#print axioms` on `th2`, `th8`, `th17`, `th18`, `th27`, `th37`, `th50`, `th52` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### PREPOWER (index 106)
+- **File**: `MizarCCL/PREPOWER.lean` (2,619 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 100 theorems (`th1`–`th100`, 0 canceled), 7 active definitions/modes (`GeoSeq`/`def1`, `nRoot`/`def2`, `powZ`/`def3`, `powQ`/`def4`, `isRationalSequence`, `powQSeq`/`def6`, `powR`/`def7`, with canceled `PREPOWER:def 5` recorded as a comment), 4 redefinitions (`nRoot_isReal`, `powZ_isReal`, `powQ_isReal`, `powR_isReal`), 4 registrations (`abs_int_isNatural`, `powZ_isReal`, `powQ_isReal`, `exists_rational_sequence`), 0 schemes.
+- **Verification**: Full `lake build` green (114 jobs, 0 errors, 0 warnings on `PREPOWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### FINSEQ_5 (index 107)
+- **File**: `MizarCCL/FINSEQ_5.lean` (1,482 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 84 theorems (`th1`–`th84`, 0 canceled), 4 definitions (`cutBefore`/`def1`, `cutAfter`/`def2`, `Rev`/`def3`, `Ins`/`def4`), 1 redefinition (`rev_isFinSequenceOf`), 11 registrations (`empty_isOneToOne`, `cutBefore_isFinSequenceOf`, `cutAfter_isFinSequenceOf`, `rev_isFinSequence`, `rev_isFinSequenceOf`, `rev_isOneToOne`, `rev_empty`, `rev_nonempty`, `ins_isFinSequence`, `ins_isFinSequenceOf`, `ins_nonempty`), 0 schemes.
+- **Verification**: Full `lake build` green (115 jobs, 0 errors, 0 warnings on `FINSEQ_5`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### REWRITE1 (index 108)
+- **File**: `MizarCCL/REWRITE1.lean` (1,905 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 65 theorems (`th1`–`th65`, 0 canceled), 27 definitions (`forgetConcat`/`def1`, `isRedSequence`/`def2`, `reduces`/`def3`, `areConvertible`/`def4`, `isNormalForm`/`def5`, `isNormalFormOf`/`def6`, `areConvergent`/`def7`, `areDivergent`/`def8`, `areConvergent1`/`def9`, `areDivergent1`/`def10`, `hasNormalForm`/`def11`, `nf`/`def12`, `isCoWellFounded`/`def13`, `isWeaklyNormalizing`/`def14`, `isStronglyNormalizing`/`def15`, `commutesWeakly`/`def17`, `commutes`/`def18`, `withUNProperty`/`def19`, `withNFProperty`/`def20`, `isSubcommutative`/`def21`, `isConfluent`/`def22`, `withChurchRosserProperty`/`def23`, `isLocallyConfluent`/`def24`, `isComplete`/`def25`, `areEquivalent`/`def26`, `areCritical`/`def27`, `isCompletion`/`def28`), 1 redefinition (`def16`), 15 registrations (including Newman's Lemma), 2 schemes (`sch1_PathCatenation`, `sch2_coNoetherianInduction`).
+- **Verification**: Full `lake build` green (116 jobs, 0 errors, 0 warnings on `REWRITE1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### FUNCT_7 (index 109)
+- **File**: `MizarCCL/FUNCT_7.lean` (3,251 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 139 theorems (`th1`–`th139`, 0 canceled), 14 definitions (`In`/`def1`, `equalOutside`/`def2`, `update`/`def3`, `compose`/`def4`, `applySeq`/`def5`, `firstdom`/`def6`, `lastrng`/`def7`, `isFuncSeqLike`/`def8`, `isFuncSequenceOf`/`def9`, `isFuncSequenceAlong`/`def10`, `iter`/`def11`, `Swap`/`def12`, `followedBy`/`def13`, `followedBy2`/`def14`), 5 redefinitions, 18 registration blocks, 6 schemes (`sch1_Kappa2D`, `sch2_FinMono`, `sch3_CardMono`, `sch4_CardMono9`, `sch5_FuncSeqInd`, `sch6`).
+- **Verification**: Full `lake build` green (117 jobs, 0 errors, 0 warnings on `FUNCT_7`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### SCHEME1 (index 110)
+- **File**: `MizarCCL/SCHEME1.lean` (1,042 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 4 theorems (`th1`–`th4`, 0 canceled), 0 definitions, 0 redefinitions, 0 registrations, 22 schemes (`sch1_ExRealSubseq`, `sch2_ExRealSeq2`–`sch5_ExRealSeq5`, `sch6_PartFuncExD2`–`sch18_PartFuncExCS3`, `sch19_ExFuncD3`–`sch22_FuncExCD3`).
+- **Verification**: Full `lake build` green (118 jobs, 0 errors, 0 warnings on `SCHEME1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### ABIAN (index 111)
+- **File**: `MizarCCL/ABIAN.lean` (1,175 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 12 theorems (`th1`–`th12`, 0 canceled), 5 definitions (`isEven`/`isOdd`, `isAFixpointOf`, `withFixpoint`/`withoutFixpoints`, `isCovering`, `eqRel`/`=_f`), 3 redefinitions (`def2`, `iter_isFunctionOf`, `def4`), 21 registration clusters (even/odd arithmetic clusters, covering subset-family, `empty-membered -> trivial`, non-empty function, `bool X -> with_non-empty_element`, `odd -> non zero`), 0 schemes.
+- **Verification**: Full `lake build` green (119 jobs, 0 errors, 0 warnings on `ABIAN`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### POWER (index 112)
+- **File**: `MizarCCL/POWER.lean` (1,488 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 64 theorems (`th1`–`th64`, 0 canceled), 4 definitions (`nRoot`, `toPower`, `log`, `number_e`), 4 redefinitions (`Real` coherence), 1 registration (identification `a to_power n = a |^ n`), 0 schemes.
+- **Verification**: Full `lake build` green (120 jobs, 0 errors, 0 warnings on `POWER`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### SERIES_1 (index 113)
+- **File**: `MizarCCL/SERIES_1.lean` (2,157 lines), imported in `MizarCCL.lean`.
+- **Coverage**: 42 theorems (`th1`–`th42`, 0 canceled), 6 definitions (`PartialSums`, `isSummable`, `Sum`, `isAbsolutelySummable`, `SumN`, `SumNM`), 3 redefinitions (`add_isSequence`, `PartialSums_isRealSequence`, `nat_toPower_mem_NAT`), 3 registrations (`PartialSums_isRealValued`, `nat_toPower_isNatural`, `absolutelySummable_isSummable`), 0 schemes.
+- **Verification**: Full `lake build` green (121 jobs, 0 errors, 0 warnings on `SERIES_1`), zero `sorry`/`admit`/`axiom`, `#print axioms` standard only (`[propext, Classical.choice, Quot.sound]`).
+
+### COMSEQ_3 (index 114) — `MizarCCL/COMSEQ_3.lean`
+- **Source**: `vendor/mml/comseq_3.miz` (Krzysztof Hryniewiecki, 2,375 lines).
+- **Coverage**: 76 theorems (`th1`–`th76`, 0 canceled), 9 definitions (`GeoSeq` / `def1`, `def2` / `cPow_eq_GeoSeq`, `ReFun` / `def3`, `ImFun` / `def4`, `def5`, `def6`, `Sum` / `def7`, `isSummable` / `def8`, `isAbsolutelySummable` / `def9`), 5 redefinitions (`ReFun_isPartFunc`, `ImFun_isPartFunc`, `ReFun_isRealSequence`, `ImFun_isRealSequence`, `PartialSums_isComplexSequence`), 12 registrations (`ReFun_isRealValued`, `ImFun_isRealValued`, `ReFun_isConvergent`, `ImFun_isConvergent`, `exists_absSummable_ComplexSeq`, `summable_PartialSums_isConvergent`, `absSummable_fabs_isSummable`, `ReFun_isSummable`, `ImFun_isSummable`, `summable_isConvergent`, `th63` absolute summability → summability, plus complex-valued `PartialSums`), 0 schemes.
+- **Verification**: Full `lake build` green (122 jobs, 0 errors, 0 warnings on `COMSEQ_3`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `th12`, `th22`, `th36`, `th42`, `th50`, `th64`, `th76` (only `[propext, Classical.choice, Quot.sound]`).
+
+### SUPINF_2 (index 115) — `MizarCCL/SUPINF_2.lean`
+- **Source**: `vendor/mml/supinf_2.miz` (Jozef Bialas, 1,530 lines).
+- **Coverage**: 51 theorems (`th1`–`th52`, `th4` canceled in MML), 18 definitions (`supF` / `def1`, `infF` / `def2`, `addF` / `def3`, `negF` / `def4`, `isBoundedAbove` / `def5`, `isBoundedBelow` / `def6`, `isBounded` / `def7`, `def8` countable compatibility, `isDenumSet`, `isNonNegative` / `def9`, `isPosDenumSet`, `isNumOf` / `def10`, `Ser` / `def11`, `isSetOfSeries` / `def12`, `SUM` / `def13`, `isSumable` / `def14`, `SerF` / `def15`, `isNonNegativeRel` / `def16`, `SUMF` / `def17`, `isSummable` / `def18`), 9 redefinitions (`0.`, `-x`, `x + y`, `x - y`, `X + Y`, `-X`, `inf X`, `sup X`, `rng F`), 3 registrations (`bounded_iff_above_below`, `exists_countable_ExtREAL`, `exists_nonnegative_DenumSet`), 0 schemes.
+- **Verification**: Full `lake build` green (123 jobs, 0 errors, 0 warnings on `SUPINF_2`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th8`, `th14`, `th20`, `th31`, `th34`, `def8`, `th45`, `th48`, `th50`, `th52` (only `[propext, Classical.choice, Quot.sound]`).
+
+### TREES_A (index 116) — `MizarCCL/TREES_A.lean`
+- **Source**: `vendor/mml/trees_a.miz` (Grzegorz Bancerek, 1,147 lines).
+- **Coverage**: 16 theorems (`th1`–`th16`, 0 canceled), 3 definitions (`tree` / `def1` + `tree_isTree`, `decTree` / `def2`, `def3` `DecoratedTree of D` coherence), 1 redefinition (`singleton_isAntiChainOfPrefixes`), 1 registration (`exists_nonempty_AntiChainOfPrefixes`), 0 schemes.
+- **Verification**: Full `lake build` green (124 jobs, 0 errors, 0 warnings on `TREES_A`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `tree_isTree`, `th7`, `th8`, `th9`, `def2`, `th14`, `th16`, `def3` (only `[propext, Classical.choice, Quot.sound]`).
+
+### PRE_FF (index 117) — `MizarCCL/PRE_FF.lean`
+- **Source**: `vendor/mml/pre_ff.miz` (Grzegorz Bancerek & Piotr Rudnicki, 655 lines).
+- **Coverage**: 20 theorems (`th1`–`th20`, 0 canceled), 2 definitions (`Fib` / `def1`, `Fusc` / `def2`), 1 redefinition (`funcNatStar_apply_isFinSeq`), 0 registrations, 0 schemes.
+- **Verification**: Full `lake build` green (125 jobs, 0 errors, 0 warnings on `PRE_FF`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `th5`, `th6`, `th11`, `th13`, `th14`, `th15`, `th19`, `th20` (only `[propext, Classical.choice, Quot.sound]`).
+
+### TREES_3 (index 118) — `MizarCCL/TREES_3.lean`
+- **Source**: `vendor/mml/trees_3.miz` (Grzegorz Bancerek, 2,926 lines).
+- **Coverage**: 81 theorems (`th1`–`th81`, 0 canceled), 18 definitions (`Trees` / `def1`, `FinTrees` / `def2`, `isConstitutedTrees`/`FinTrees`/`DTrees` / `def3`–`def5`, `isDTreeSet` / `def6`, `TreesOf` / `def7`, `FinTreesOf` / `def8`, `isTreeYielding`/`FinTreeYielding`/`DTreeYielding` / `def9`–`def11`, `isDecoratedTree2`/`isDTreeSet2`, `proj1Tree`/`proj2Tree` / `def12`–`def13`, `isTSubstitution` / `def14`, `isTSubstitutionN`, `treeSeq` / `def15`, `hatTree` / `def16`, `treePair` / `def17`, `roots` / `def18`), 6 redefinitions, cluster registrations, 0 schemes.
+- **Verification**: Full `lake build` green (126 jobs, 0 errors, 0 warnings on `TREES_3`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `def1`, `def8`, `th37`, `th40`, `th49`, `th55`, `th57`, `treeSeq_isFinite`, `th79`, `th81`, `def18` (only `[propext, Classical.choice, Quot.sound]`).
+
+### TREES_4 (index 119) — `MizarCCL/TREES_4.lean`
+- **Source**: `vendor/mml/trees_4.miz` (Grzegorz Bancerek, 1,476 lines).
+- **Coverage**: 32 theorems (`th1`–`th32`, 0 canceled), 7 definitions (`isNode`, `rootTree`, `flatTree` / `def3`, `joinDTree` / `def4`, `joinDTree1`, `joinDTree2`, `substDTree` / `def7`), 5 redefinitions, 6 registrations, 1 scheme (`sch_ExpandTree`).
+- **Verification**: Full `lake build` green (127 jobs, 0 errors, 0 warnings on `TREES_4`); 0 `sorry`/`admit`/`axiom`; `#print axioms` spot-checked on `th1`, `def3`, `def4`, `th15`, `th18`, `th22`, `sch_ExpandTree`, `def7`, `th23`, `th27`, `th31`, `th32` (only `[propext, Classical.choice, Quot.sound]`).
+
+### `CARD_FIL` (index 120)
+
+- **File**: `MizarCCL/CARD_FIL.lean` (1,399 lines), wired into `MizarCCL.lean`.
+- **Coverage**: 41 theorems (`th1`–`th41`, 0 canceled), 18 definitions (`isFilter`, `isIdeal`, `dual`, `isMultiplicativeWith`, `isAdditiveWith`, `isUniform`, `isPrincipal`, `isUltrafilter`, `ExtendFilter`, `Filters`, `FrechetFilter`, `FrechetIdeal`, `GCH`, `isInaccessible`, `isStrongLimit`, `isStronglyInaccessible`, `isMeasurable`, `predecessor`, `isInfMatrix`, `isUlamMatrixOf`), 1 redefinition (`dual_isIdeal`), cluster registrations (`dual_ne_empty`, `FrechetFilter_isFilter`, `uniform_ultrafilter_non_principal`, `exists_non_principal_ultrafilter`, `nextcard_non_limit`, `non_limit_aleph_isRegular`, `predecessor_isAleph`), and 1 scheme (`sch_ElemProp`).
+- **Key highlights**: Filter/ideal duality (`th7`–`th12`), Ultrafilter Lemma via subset-inclusion Zorn's Lemma `ORDERS_1.th65` (`th17`), Fréchet filter/ideal and uniformity (`th18`–`th23`), inaccessible/strong-limit/GCH hierarchy (`th24`–`th31`), regularity of measurable cardinals (`th33`), Ulam matrix construction for every successor Aleph (`th34`), pairwise-disjoint family of `M` non-ideal subsets (`th35`), nonexistence of uniform `M`-complete ultrafilters on successor Alephs (`th37`), and Ulam's Theorem that every measurable cardinal is weakly and strongly inaccessible (`th38`–`th41`).
+- **Verification**: Full `lake build` green (128 jobs, 0 errors, 0 warnings on `CARD_FIL`), zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### `BINARITH` (index 121)
+
+- **File**: `MizarCCL/BINARITH.lean` (900 lines), wired into `MizarCCL.lean`.
+- **Coverage**: 22 theorems (`th1`–`th22`, 0 canceled), 7 definitions (`notTuple`, `carry`, `Binary`, `Absval`, `addTuple`, `addOvfl`, `areSummable`), 4 redefinitions (`bor_mem_BOOLEAN`, `bxor_mem_BOOLEAN`, `concat_isTupleOf`, `singletonSeq_isTupleOf`), 0 schemes.
+- **Key highlights**: Tuple-extension indexing (`th1`–`th2`), Boolean algebra identities (`th3`–`th13`), 1-bit Boolean tuples and `Absval` (`th14`–`th16`), inductive recurrences for `carry`, `addOvfl`, `addTuple`, and `Absval` (`th17`–`th20`), full correctness of `n`-bit binary addition with overflow bit `Absval(z1 + z2) + IFEQ(add_ovfl(z1, z2), FALSE, 0, 2^n) = Absval(z1) + Absval(z2)` (`th21`), and exact additivity for summable tuples (`th22`).
+- **Verification**: Full `lake build` green (129 jobs, 0 errors, 0 warnings on `BINARITH`), zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## PRE_CIRC (index 122)
+- File: `MizarCCL/PRE_CIRC.lean` (1138 lines)
+- Source: `vendor/mml/pre_circ.miz` ("Preliminaries to Circuits, I")
+- Coverage: 23/23 theorems (`th1`–`th23`, 0 canceled), 0 definitions, 8 cluster registrations, 4 schemes (`sch_FraenkelFinIm`, `sch_MSSLambda2Part`, `sch_LambdaRecCorrD`, `sch_LambdaMSFD`).
+- Notes: Pure `TarskiSet` proofs in module-system format; finite-image Fraenkel scheme, many-sorted set/function commutation and override lemmas, finite tree subtree/replacement cardinality identities, and infinite subsets of `NAT` (`th23`). Full `lake build` green (130 jobs); `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## FINSEQ_6 (index 123)
+- File: `MizarCCL/FINSEQ_6.lean` (3196 lines)
+- Source: `vendor/mml/finseq_6.miz` ("Circular Finite Sequences")
+- Coverage: 126/126 theorems (`th1`–`th126`, 0 canceled), 3 definitions (`isCircular`, `Rotate`, `mid`), 1 redefinition (`mid_isFinSequenceOf`), 6 cluster registrations, 0 schemes.
+- Notes: Pure `TarskiSet` proofs in module-system format; finite-sequence prefix/suffix/cut/drop/reversal identities, circularity (`isCircular`), cyclic rotation (`Rotate`), and sub-sequence slicing (`mid`). Full `lake build` green (131 jobs, 0 errors, 0 warnings on `FINSEQ_6`); zero `sorry`/`admit`/`axiom`; `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## MBOOLEAN (index 124)
+- File: `MizarCCL/MBOOLEAN.lean` (625 lines)
+- Source: `vendor/mml/mboolean.miz` ("Definitions and Basic Properties of Boolean & Union of Many Sorted Sets")
+- Coverage: 36/36 theorems (`th1`–`th36`, 0 canceled), 2 definitions (`msBool`, `msUnion`), 2 cluster registrations (`msBool_isNonEmpty`, `msUnion_msEmpty_isEmptyYielding`), 0 schemes.
+- Notes: Pure `TarskiSet` proofs in module-system format; pointwise power-set (`bool A`) and pointwise union (`union A`) operators on `ManySortedSet of I`, including comparability, Boolean algebra, product/Funcs inclusions, pairwise disjointness, and finite-yielding chain union closure (`th36`). Full `lake build` green (132 jobs, 0 errors, 0 warnings on `MBOOLEAN`); zero `sorry`/`admit`/`axiom`; `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## WSIERP_1 (index 125)
+- File: `MizarCCL/WSIERP_1.lean` (2,128 lines)
+- Source: `vendor/mml/wsierp_1.miz` ("The Chinese Remainder Theorem", by Agnieszka Sakowicz, Jaroslaw Gryko, and Adam Grabowski)
+- Coverage: 42/42 theorems (`th1`–`th42`, 0 canceled), 0 new definitions, 6 redefinitions (`concat_isFinSequenceOf`, `Sum_nat_isNatural`, `Product_nat_isNatural`, `def1`, `Del_isFinSequenceOf`, `Del_isFinSequenceOf_sub`), 2 cluster registrations (`pow_isInteger`, `Product_int_isInteger`), 0 schemes.
+- Notes: Pure `TarskiSet` proofs in module-system format; power/divisibility/coprimality lemmas (`th1`–`th19`), finite-sequence deletion sum/product identities (`th20`–`th21`, `th40`), coprime rational numerator/denominator and irrationality of integer `n`-th roots (`th22`–`th25`), Euclid/Gauss coprime-factor and linear Diophantine characterizations (`th26`–`th35`), Chinese Remainder Theorem for pairwise coprime sequences (`th36`–`th37`), Thue's theorem via pigeonhole (`th38`), and floor/ceiling/LCM identities (`th39`, `th41`–`th42`). Full `lake build` green (133 jobs, 0 errors, 0 warnings on `WSIERP_1`); zero `sorry`/`admit`/`axiom`; `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+## PZFMISC1 (index 126)
+- File: `MizarCCL/PZFMISC1.lean` (940 lines)
+- Source: `vendor/mml/pzfmisc1.miz` ("Some Basic Properties of Many Sorted Sets", by Artur Korniłowicz)
+- Coverage: 80/80 theorems (`th1`–`th80`, 0 canceled), 3 definitions (`msSingleton`, `msPair`, `is_transformable_to`), 2 cluster registrations (`msSingleton_isNonEmpty`/`msSingleton_isFiniteYielding`, `msPair_isNonEmpty`/`msPair_isFiniteYielding`), 0 schemes.
+- Notes: Pure `TarskiSet` proofs in module-system format; pointwise singleton `{A}` and unordered pair `{A, B}` on `ManySortedSet of I`, many-sorted lifts of `TARSKI`/`ENUMSET1`/`ZFMISC_1`/`SETWISEO` identities for singletons, pairs, Boolean/union operations, and Cartesian products (`th1`–`th80`), plus reflexive transformability `is_transformable_to`. Full `lake build` green (134 jobs, 0 errors, 0 warnings on `PZFMISC1`); zero `sorry`/`admit`/`axiom`; `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### TREES_9 (index 127 — Finite-Branching Trees, Successor Sequences, and Decorated-Tree Induction)
+
+- **File**: `MizarCCL/TREES_9.lean` (2014 lines)
+- **Coverage**: 52/52 theorems (`th1`–`th52`), 13 definitions (`def1`–`def13`: `treeIsFiniteBranching`, `dtreeIsFiniteBranching`, `treeIsAntiDiscrete`, `dtreeIsAntiDiscrete`, `nodeSucc`, `dtreeSucc`, `roots`, `subtrees`, `dtrees`, `dtreeSet`, `subtreeMap`, `dtreeSetOf`, `finTrees`), 14 cluster/existential registrations, 1 scheme-level induction principle (built via `TREES_2`/`NAT_1`).
+- **Highlights**: Finite-branching trees and decorated trees (`th1`–`th13`), successor finsequences `succ(T, t)` and `succ(D, t)` (`th14`–`th25`), `roots` / `subtrees` / `tree(x, p)` characterization (`th26`–`th30`), finsequence prefix splitting and decorated-tree successor indexing (`th31`–`th42`), König's lemma / level finiteness / height-bounded finite-branching trees (`th43`–`th51`), and stabilization of weakly decreasing sequences in `NAT` (`th52`).
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th11`, `th22`, `th30`, `th39`, `th45`, `th46`, `th47`, `th50`, `th52` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MSSUBFAM (index 128 — Families of Subsets of Many Sorted Sets)
+
+- **File**: `MizarCCL/MSSUBFAM.lean` (1151 lines)
+- **Coverage**: 53/53 theorems (`th1`–`th53`), 1 scheme (`sch_MSFExFunc`), 7 definitions (`isMSSubsetFamily`, `msMeet` = `Def1`, and attributes `isAdditive`, `isAbsolutelyAdditive`, `isMultiplicative`, `isAbsolutelyMultiplicative`, `isProperlyUpperBound`, `isProperlyLowerBound`), 23 cluster/existential registrations.
+- **Highlights**: `Intersect` laws for ordinary subset families (`th1`–`th10`), many-sorted elements and `doms`/`rngs`/`G ** F` (`th11`–`th17`), finite-yielding many-sorted sets including products, powersets, unions, function spaces, inclusion chains, and finite preimages (`th18`–`th30`), `MSSubsetFamily of M` and `meet SF` (`th31`–`th53`), and additivity/multiplicativity/bound attributes with `bool M` and implication registrations.
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_MSFExFunc`, `th1`, `th8`, `th17`, `th21`, `th26`, `th28`, `th30`, `th45`, `th53`, `msBool_all_attrs` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### PROB_1 (index 129 — σ-Fields and Probability)
+
+- **File**: `MizarCCL/PROB_1.lean` (921 lines)
+- **Coverage**: 41/41 theorems (`th1`–`th41`), 17 definitions/modes (`isComplClosed`, `isFieldSubset`, `isSetSequence`, `Complement`, `Intersection`, `isNonAscending`, `isNonDescending`, `isSigmaMultiplicative`, `isSigmaField`, `isSetSequenceOf`, `isEvent`, `topEvent`, `isProbability`, `sigmaFieldGen`, `halfline`, `Family_of_halflines`, `Borel_Sets`), 10 cluster/existential registrations.
+- **Highlights**: Eventually constant real sequence convergence (`th1`), complement-closed / `Field_Subset` closure laws (`th2`–`th10`), set sequences with `Union` / `Complement` / `Intersection` and `followedBy` (`th11`–`th14`, `th41`), `SigmaField` and `Event` algebra (`th15`–`th26`, `th40`), Dirac point-mass existence of `Probability` (`th27`–`th29`, `exists_probability`), `zeroed` registration and probability calculus (`th30`–`th39`), generated `sigma(X)`, `halfline`, `Family_of_halflines`, and `Borel_Sets`.
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th8`, `th14`, `th16`, `th17`, `th28`, `th29`, `exists_probability`, `probability_isZeroed`, `th38`, `th41`, `sigmaFieldGen_spec`, `Borel_Sets_isSigmaField` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### PROB_2 (index 130 — Independence of Events and Conditional Probability)
+
+- **File**: `MizarCCL/PROB_2.lean` (1168 lines)
+- **Coverage**: 39/39 theorems (`th1`–`th39`), 6 definitions (`atIntersection`, `isDisjointValued` = `Def2`, `isDisjointValuedSeq` = `Def3`, `areIndependent2` = `Def4`, `areIndependent3` = `Def5`, `condProb` = `Def6`), 1 registration (`Complement_isSetSequenceOf`).
+- **Highlights**: Cross-multiplication of quotients and shifted-difference limits (`th1`–`th2`), event-sequence intersection and monotonicity characterizations (`th3`–`th8`), extensionality and equivalent non-descending/Union definition of `Probability` (`th9`–`th10`), 3-event inclusion-exclusion and probability inequalities (`th11`–`th18`), 2- and 3-event independence with complement/disjoint-union closure (`th19`–`th28`), conditional probability `P.|.B` as a `Probability`, law of total probability, and Bayes' theorem for 2 and 3 events (`th29`–`th39`).
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th2`, `th6`, `th10`, `th11`, `th15`, `th25`, `th28`, `condProb_isProbability`, `th30`, `th37`, `th38`, `th39` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### LIMFUNC1 (index 131 — The Limit of a Real Function at Infinity. Halflines. Real Sequence Divergent to Infinity)
+
+- **File**: `MizarCCL/LIMFUNC1.lean` (3608 lines)
+- **Coverage**: 115/115 theorems (`th1`–`th115`), 13 definitions (`left_closed_halfline`, `right_closed_halfline`, `right_open_halfline`, `isDivergentToPosInfty`, `isDivergentToNegInfty`, `isConvergentInPosInfty`, `isDivergentInPosInftyToPosInfty`, `isDivergentInPosInftyToNegInfty`, `isConvergentInNegInfty`, `isDivergentInNegInftyToPosInfty`, `isDivergentInNegInftyToNegInfty`, `limInPosInfty`, `limInNegInfty`), 1 synonym (`left_open_halfline`).
+- **Highlights**: Halflines (`Def1`–`Def3`), monotonicity/sign of convergent sequences (`th1`–`th5`), algebra, monotonicity, comparison, and reciprocals of sequences divergent to `±∞` (`th6`–`th43`), ε–M / M–N characterizations of limits and divergence of real partial functions at `±∞` (`th44`–`th49`), divergence laws, halfline monotonicity, and comparison tests (`th50`–`th77`), `lim_in+infty` and `lim_in-infty` characterizations, full limit algebra, zero-times-bounded, squeeze theorem, order preservation, and reciprocals (`th78`–`th115`).
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th5`, `th10`, `th28`, `th34`, `th41`, `th44`, `th54`, `th62`, `th70`, `th79`, `th88`, `th98`, `th100`, `th104`, `th108`, `th115` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MEASURE1 (index 132 — The Basic Concepts of Measure Theory)
+
+- **File**: `MizarCCL/MEASURE1.lean` (1328 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 1 scheme (`sch_DomsetFamEx`), 7 definitions/modes/attributes (`def1`–`def7`, `isAdditive`, `isMeasure`, `isMeasureZero`, `isNSubSetFam`, `isSigmaAdditiveFam`, `isSepSequence`, `isSigmaAdditive`, `isSigmaMeasure`, `isSigmaMeasureZero`), 1 notation synonym (`complFamily`), 11 cluster/existential registrations.
+- **Highlights**: Subset-family De Morgan laws (`th4`), complement/cap/diff closure registrations and `Field_Subset` complement invariance (`th5`–`th7`), finitely additive `Measure of S` with monotonicity, subtraction, finite subadditivity, and `measure_zero` algebra (`th8`–`th14`), countable subset families `N_Sub_set_fam of X` (`th15`–`th21`), `SigmaField` characterization via countable meets (`th22`), disjoint-valued `Sep_Sequence of S` (`th23`–`th28`), and `sigma_Measure of S` reducing to `Measure of S` (`th29`) with full monotonicity, subtraction, subadditivity, countable union/meet closure, and `measure_zero` algebra (`th30`–`th38`).
+- **Verification**: Full `lake build` green (0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th4`, `sch_DomsetFamEx`, `th9`, `th14`, `th22`, `th29`, `th35`, `th38` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### MEASURE2 (index 133 — Some Properties of the Measure)
+
+- **File**: `MizarCCL/MEASURE2.lean` (998 lines)
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 3 definitions (`isNMeasureFam` = `Def1`, `isNonDecreasing` = `Def2`, `isNonIncreasing` = `Def3`), 2 redefinitions (`redef_meet_elem`, `redef_union_elem`), 3 existential registrations (`reg_nMeasureFam_exists`, `reg_nonDecreasing_exists`, `reg_nonIncreasing_exists`).
+- **Highlights**: Countable measurable families `N_Measure_fam of S` closed under `meet` and `union` (`th2`), difference and cumulative-union sequences with membership, monotonicity, and pairwise disjointification (`th3`–`th10`), countable subadditivity `M.(union T) ≤ SUM(M * F)` (`th11`), enumeration of `N_Measure_fam` (`th12`), countable union and meet of `measure_zero` sets (`th14`–`th16`), non-decreasing/non-increasing measurable families and disjointification (`th17`–`th22`), and continuity of $\sigma$-measures from below `M.(union rng F) = sup (rng (M * F))` (`th23`).
+- **Verification**: Full `lake build` green (0 warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th4`, `th10`, `th11`, `th12`, `th14`, `th20`, `th21`, `th23` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### RFUNCT_3 (index 134 — Properties of Partial Functions from a Domain to the Set of Real Numbers)
+
+- **File**: `MizarCCL/RFUNCT_3.lean` (3738 lines)
+- **Coverage**: 84/84 theorems (`th1`–`th84`), 14 definitions (`maxPos` = `Def1`, `maxNeg` = `Def2`, `PartFunc-set`/`PFuncs` = `Def3`, `addpfunc` = `Def4`, `SumPFunc` = `Def5`, `CHI` = `Def6`, `smulFinSeq` = `Def7`, `evalAt` = `Def8`, `isCommonForDom` = `Def9`, `maxPosF` = `Def10`, `maxNegF` = `Def11`, `isConvexOn` = `Def12`, `FinS` = `Def13`, `SumF` = `Def14`), redefinitions, and 1 registration (`reg_maxPosF_finite`).
+- **Highlights**: Positive and negative parts `max+ r` / `max- r` (`th1`–`th13`), pointwise sum of finite sequences of partial real functions `Sum G` and characteristic functions `chi(A, B)` with evaluation, scalar multiplication, and common-domain laws (`th14`–`th35`), positive and negative parts of partial real functions `max+ F` / `max- F` (`th36`–`th54`), convexity on subsets (`th55`–`th62`), decreasing finite rearrangements `FinS(F, X)` via fiberwise equinumerosity (`th63`–`th76`), and finite-domain sums `Sum(F, X)` with linearity, monotonicity, disjoint-union additivity, and triangle inequality (`th77`–`th84`).
+- **Verification**: Full `lake build` green (0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th24`, `th37`, `th62`, `th76`, `th84` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### NAT_2 (index 135 — Natural Numbers)
+
+- **File**: `MizarCCL/NAT_2.lean` (755 lines)
+- **Coverage**: 30/30 theorems (`th1`–`th30`), 2 schemes (`sch_NonUniqPiFinRecExD` = `NAT_2:sch 1`, `sch_Indfrom2` = `NAT_2:sch 2`), 1 redefinition (`def1` for `trivial` on `Nat`), 1 existential registration (`reg_nat_nonTrivial`).
+- **Highlights**: Finite non-unique recursive existence using `p/.n` (`sch_NonUniqPiFinRecExD`), floor-division bound (`th1`), natural division/remainder/truncated-subtraction laws (`th2`–`th9`, `th12`–`th15`, `th18`–`th20`, `th24`–`th27`, `th30`), powers of 2 divisibility and parity (`th10`–`th11`, `th16`–`th17`), parity via `mod 2` and quotient-parity invariance (`th21`–`th23`), trivial/non-trivial natural numbers (`def1`, `th28`–`th29`), and induction from 2 (`sch_Indfrom2`).
+- **Verification**: Full `lake build` green (0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_NonUniqPiFinRecExD`, `th1`, `th15`, `th23`, `th24`, `th27`, `def1`, `sch_Indfrom2`, `th30` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ARROW (index 136 — Arrow's Impossibility Theorem)
+
+- **File**: `MizarCCL/ARROW.lean` (1116 lines)
+- **Coverage**: 15/15 theorems (`th1`–`th15`), 4 definitions/redefinitions (`LinPreorders` = `Def1`, `LinOrders` = `Def2` + redef `Def3`, `leRel` = `Def4`, plus `geRel` synonym, `ltRel`/`gtRel` antonyms, and `redef_apply_subset`), 4 cluster/existential registrations (`reg_LinPreorders_nonEmpty`, `reg_connected_order`, `reg_LinOrders_nonEmpty`, `reg_LinPreorders_relLike` / `reg_LinOrders_relLike`).
+- **Highlights**: Cardinality distinct-element lemmas (`th1`–`th2`), linear preorders and linear orders characterized as connected `Order of A` (`Def1`–`Def3`), preorder manipulation lemmas (3-element strict chains, top/bottom placement, and extremal shifting preserving relative order, `th3`–`th13`), Geanakoplos's proof of Arrow's Impossibility Theorem for linear preorders (`th14`), and the strengthened version for strict linear orders (`th15`).
+- **Verification**: Full `lake build` green (0 warnings, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th2`, `def3`, `th7`, `th10`, `th13`, `th14`, `th15` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### PRE_POLY (index 137 — Preliminaries to Polynomials)
+
+- **File**: `MizarCCL/PRE_POLY.lean` (3579 lines)
+- **Coverage**: 75/75 theorems (`th1`–`th75`), 17 definitions (`FlattenSeq` = `Def1`, `SgmX` = `Def2`, `isFinSeqYielding` = `Def3`, `concatFun` = `Def4`, `def5` pointwise `+` redef, `bagSub` = `Def6`, `support` = `Def7`, `isFiniteSupport` = `Def8`, `bagLt` = `Def9`, `bagLe` = `Def10`, `bagDivides` = `Def11`, `Bags` = `Def12`, `EmptyBag` = `Def13`, `BagOrder` = `Def14`, `NatMinor` = `Def15`, `divisors` = `Def16`, `decomp` = `Def17`) plus `isBag` mode, redefinitions, 2 schemes (`sch_Regr1` = `PRE_POLY:sch 1`, `sch_SubFinite` = `PRE_POLY:sch 2`), and cluster/existential registrations.
+- **Highlights**: Flattening of finite sequences of finite sequences `FlattenSeq` (`th1`–`th6`, `th27`–`th32`), downward natural induction `Regr1` and finite-subset induction `SubFinite`, ordered enumeration `SgmX(R, A)` with extrema and cardinality (`th7`–`th11`, `th19`–`th21`), `Del` splitting and `FinSequence-yielding` pointwise concatenation `F ^^ G` (`th12`–`th18`), `Card` of finite sequences (`th22`–`th26`), pointwise `+`/`-'` and `support`/`finite-support` (`th33`–`th39`, `th75`), bags of an ordinal `Bags n`, lexicographic linear order `BagOrder n`, divisibility `d divides b`, `EmptyBag`, and `NatMinor f` cardinality formula `card NatMinor f = multnat $$ (support f, addnat[:](f, 1))` (`th40`–`th63`), ordered `divisors b` and `decomp b` with the associativity permutation theorem (`th64`–`th74`).
+- **Verification**: Full `lake build` green (0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th11`, `th27`, `th32`, `th45`, `th63`, `th74` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CARD_LAR (index 138 — Mahlo and Inaccessible Cardinals)
+
+- **File**: `MizarCCL/CARD_LAR.lean` (1586 lines)
+- **Coverage**: 38/38 theorems (`th1`–`th38`), 11 definitions (`isUnboundedIn` = `Def1`, `isClosedIn` = `Def2`, `isClubIn` = `Def3`, `isUnbounded` = `Def4`, `isClosed` = `Def5`, `LBound` = `Def6`, `isStationary` = `Def7`, `isStationaryIn` = `Def8`, `limpoints` = unlabeled `Def9`, `isMahlo` = `Def10`, `isStronglyMahlo` = `Def11`) plus `isBounded` antonym, 1 redefinition (`redef_element_subset_family`), and 6 cluster/existential registrations.
+- **Highlights**: Closed, unbounded, club, and stationary subsets of infinite limit ordinals (`th1`–`th15`), limit points `limpoints X` closedness and boundedness characterization (`th16`–`th19`), cofinality lower bound `cf M ⊆ card X` (`th20`), `< cf M`-completeness of the club filter when `omega ∈ cf M` (`th21`–`th25`), Mahlo implies regular, limit cardinal, and inaccessible (`th26`–`th29`), strongly Mahlo implies strong limit and strongly inaccessible (`th30`–`th31`), cardinal unions (`th32`–`th33`), and the proof that for any strongly inaccessible cardinal `M`, `card (Rank A) ∈ M` (`th34`), `card (Rank M) = M` (`th35`), `Rank M` is a Tarski class (`th36`), nonempty (`th37`), and a Grothendieck `Universe` (`th38`).
+- **Verification**: Full `lake build` green (146/146 jobs, 0 warnings, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th19`, `th23`, `th27`, `th31`, `th34`, `th35`, `th36`, `th38` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZF_LANG (Index 139) — `MizarCCL/ZF_LANG.lean`
+- **Source**: `vendor/mml/zf_lang.miz` (2404 lines) — *A Model of ZF Set Theory Language*
+- **Translation**: `MizarCCL/ZF_LANG.lean` (1898 lines), wired into `MizarCCL.lean`
+- **Coverage**: 89/89 theorems (`th1`–`th89`), 42 definitions (`Def1`–`Def42`), 2 schemes (`sch_ZFInd`, `sch_ZFCompInd`), 5 registrations, 1 redefinition.
+- **Notes**: Complete pure-`TarskiSet` formalization of the Polish-notation language of ZF set theory over `NAT`: variables `VAR = {k ∈ NAT | 5 ≤ k}`, atomic formulas `x '=' y` and `x 'in' y`, connectives `'not' H`, `H '&' F`, `All(x, H)`, derived connectives `'or'`, `'=>' `, `'<=>'`, `Ex`, `All(x, y, H)`, `Ex(x, y, H)`, inductive well-formedness `WFF`, unique readability (prefix-free Polish notation, `th1`–`th49`), structural destructors (`Var1`, `Var2`, `the_argument_of`, `the_left_argument_of`, `the_right_argument_of`, `bound_in`, `the_scope_of`, `th50`–`th59`), immediate constituents, subformulas, proper subformulas, `Subformulae H` (`th60`–`th89`), and structural & complete subformula induction schemes (`sch_ZFInd`, `sch_ZFCompInd`).
+- **Verification**: Full `lake build` green (147/147 jobs, 0 warnings in `ZF_LANG`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th32`, `th74`, `th89`, `sch_ZFInd`, `sch_ZFCompInd` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZF_MODEL (Index 140) — `MizarCCL/ZF_MODEL.lean`
+- **Source**: `vendor/mml/zf_model.miz` (1472 lines) — *Models and Satisfiability. Defining by Structural Induction and Free Variables in ZF-formulae*
+- **Translation**: `MizarCCL/ZF_MODEL.lean` (1190 lines), wired into `MizarCCL.lean`
+- **Coverage**: 23/23 theorems (`th1`–`th23`), 12 definitions (`Def1`–`Def12`), 4 schemes (`sch_ZFschex`, `sch_ZFschuniq`, `sch_ZFschresult`, `sch_ZFschproperty`), 2 redefinitions (`Free_subset_VAR`, `St_subset_VAL`), 1 registration (`VAL_nonempty`).
+- **Notes**: Complete pure-`TarskiSet` formalization of structural recursion graphs over `WFF`, free variables `Free H`, valuation spaces `VAL D = Funcs(VAR, D)`, Tarski satisfaction sets `St(H, E)` (`th2`–`th11`), satisfaction relation `D, f |= H` across all primitive and derived connectives and single/double quantifiers (`th12`–`th22`), validity `E |= H` (`th23`), the ZF axioms (extensionality, pairs, unions, infinity, power sets, substitution schema), and `E is being_a_model_of_ZF`.
+- **Verification**: Full `lake build` green (148/148 jobs, 0 warnings in `ZF_MODEL`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_ZFschex`, `sch_ZFschuniq`, `th1`, `th6`, `th21`, `th22`, `th23` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZFMODEL1 (Index 141) — `MizarCCL/ZFMODEL1.lean`
+- **Source**: `vendor/mml/zfmodel1.miz` (1931 lines) — *Properties of ZF Models*
+- **Translation**: `MizarCCL/ZFMODEL1.lean` (1195 lines), wired into `MizarCCL.lean`
+- **Coverage**: 18/18 theorems (`th1`–`th18`), 4 definitions (`Def1`–`Def4`: `defFunc'`, `defFunc`, `isDefinableIn`, `isParametricallyDefinableIn`).
+- **Notes**: Complete pure-`TarskiSet` formalization of the semantic characterization of ZF axioms in `epsilon-transitive` nonempty sets `E`: Extensionality (`th1`), Pairs (`th2`–`th3`), Unions (`th4`–`th5`), Infinity (`th6`–`th7`), Power Sets (`th8`–`th9`), Coincidence Lemma (`th13`) and quantifier introduction for non-free variables (`th10`–`th12`), parametrically and parameter-free definable functions `def_func'(H, val)` and `def_func(H, E)` (`Def1`–`Def4`, `th14`), Replacement/Substitution schema characterization via images of parametrically definable functions (`th15`–`th16`), and full necessary & sufficient characterization of `E is being_a_model_of_ZF` (`th17`–`th18`).
+- **Verification**: Full `lake build` green (149/149 jobs, 0 warnings in `ZFMODEL1`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th6`, `th8`, `th13`, `th15`, `th17`, `th18` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZF_LANG1 (Index 142) — `MizarCCL/ZF_LANG1.lean`
+- **Source**: `vendor/mml/zf_lang1.miz` (3310 lines) — *Replacing of Variables in Formulas of ZF Theory*
+- **Translation**: `MizarCCL/ZF_LANG1.lean` (2486 lines), wired into `MizarCCL.lean`
+- **Coverage**: 187/187 theorems (`th1`–`th187`), 3 definitions (`Def1`–`Def3`: `castCodomain`, `variablesIn`, `substVar`), 1 scheme (`sch_ZFInduction`), 3 redefinitions (`redef_update`, `redef_variablesIn`, `redef_substVar`), 1 registration (`Free_isFinite`).
+- **Notes**: Complete pure-`TarskiSet` formalization of structural destructor identities and classification (`th1`–`th39`), proper subformula transitivity and derived-connective `Subformulae` decompositions (`th40`–`th57`), `Free H` equations for all primitive and derived connectives and quantifiers (`th58`–`th70`), structural induction scheme `sch_ZFInduction`, valuation updates `v/(x, e)` and satisfaction/validity laws including propositional tautologies, De Morgan laws, modus ponens, and quantifier rules (`th71`–`th134`), finiteness of `Free H`, `variables_in H` equations and `Free H ⊆ variables_in H` (`Def2`, `th135`–`th151`), and syntactic variable replacement `H/(x, y)` with preservation of well-formedness, all 9 formula kinds, destructors, and variable sets (`Def3`, `th152`–`th187`).
+- **Verification**: Full `lake build` green (150/150 jobs, 0 warnings in `ZF_LANG1`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th57`, `th71`, `th101`, `th134`, `th151`, `th157`, `th187`, `sch_ZFInduction`, `Free_isFinite` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZF_REFLE (Index 143) — `MizarCCL/ZF_REFLE.lean`
+- **Source**: `vendor/mml/zf_refle.miz` (1366 lines) — *The Reflection Theorem*
+- **Translation**: `MizarCCL/ZF_REFLE.lean` (1118 lines), wired into `MizarCCL.lean`
+- **Coverage**: 21/21 theorems (`th1`–`th21`), 4 schemes (`sch_ALFA9Universe`, `sch_OrdSeqOfUnivEx`, `sch_UOSExist`, `sch_UniverseInd`), 4 definitions (`unionOrd` = `Def1`, `isSubclassOf`, `isDOMAINYielding` = `Def2`, `isDOMAINSequenceOf`), 3 redefinitions (`redef_unionOrd`, `redef_union_ordinal`, `redef_Union_DOMAINSequence`), 2 registrations (`exists_nonempty_elem`, `exists_DOMAINSequence`).
+- **Notes**: Complete pure-`TarskiSet` formalization of Grothendieck universes as models of ZF (`th1`–`th6`), ordinal-sequence recursion and induction schemes over a universe (`sch_ALFA9Universe`, `sch_OrdSeqOfUnivEx`, `sch_UOSExist`, `sch_UniverseInd`), `union(f, a)`, `On (Rank A) = A`, `NAT, VAR are_equipotent` (`th17`), `sup X ∈ W` (`th19`), the **Reflection Theorem** (`th20`: every ZF-formula admits an increasing continuous ordinal sequence of `W` whose nonzero fixed points reflect truth between `Union L` and `L.a`), and the addendum `M is strongly_inaccessible → Rank M is being_a_model_of_ZF` (`th21`).
+- **Verification**: Full `lake build` green (151/151 jobs, 0 warnings in `ZF_REFLE`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th6`, `th14`, `th17`, `th19`, `th20`, `th21`, `sch_ALFA9Universe`, `sch_UOSExist`, `sch_UniverseInd` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### QC_LANG1 (Index 144) — `MizarCCL/QC_LANG1.lean`
+- **Source**: `vendor/mml/qc_lang1.miz` (2414 lines) — *A First Order Language*
+- **Translation**: `MizarCCL/QC_LANG1.lean` (1615 lines), wired into `MizarCCL.lean`
+- **Coverage**: 31/31 theorems (`th1`–`th31`), 41 definitions (`Def1`–`Def41`), 3 schemes (`sch_QCInd`, `sch_QCInd2`, `sch_QCFuncEx`), registrations (`exists_QCAlphabet`, nonemptiness of variable/predicate/formula/symbol domains).
+- **Notes**: Complete pure-`TarskiSet` formalization of the parametrized first-order language over an arbitrary `QC-alphabet A = [: NAT, X :]`: symbols `QC-symbols(A)`, bound/fixed/free variables, predicate symbols `QC-pred_symbols(A)`, `k-ary_QC-pred_symbols(A)`, arity `the_arity_of P`, `QC-WFF(A)` (Polish-notation formulas: `VERUM(A)`, atomic `P!ll`, negative `'not' p`, conjunctive `p '&' q`, universal `All(x, p)`), prefix-free unique readability (`th9`–`th13`, `th18`), structural destructors (`the_pred_symbol_of`, `the_arguments_of`, `the_argument_of`, `the_left_argument_of`, `the_right_argument_of`, `bound_in`, `the_scope_of`, `th14`–`th16`), structural induction and recursion schemes (`sch_QCInd`, `sch_QCInd2`, `sch_QCFuncEx`), `still_not-bound_in` for variable lists and formulas (`Def29`–`Def31`), well-ordering on `QC-symbols(A)` with `<= `, `<`, `min Y`, `t++`, `x@A`, `x.k` (`Def32`–`Def41`, `th19`–`th31`).
+- **Verification**: Full `lake build` green (152/152 jobs, 0 warnings in `QC_LANG1`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th13`, `sch_QCInd`, `sch_QCFuncEx`, `th31` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### QC_LANG2 (Index 145) — `MizarCCL/QC_LANG2.lean`
+- **Source**: `vendor/mml/qc_lang2.miz` (1748 lines) — *Connectives and Subformulae of the First Order Language*
+- **Translation**: `MizarCCL/QC_LANG2.lean` (1198 lines), wired into `MizarCCL.lean`
+- **Coverage**: 98/98 theorems (`th1`–`th98`), 22 definitions (`Def1`–`Def22`, plus synonym `theConsequentOf`), 0 schemes.
+- **Notes**: Complete pure-`TarskiSet` formalization of unique readability and destructors (`th1`–`th7`), derived connectives and multi-variable quantifiers (`FALSUM`, `=>`, `'or'`, `<=>`, `Ex(x, p)`, `All(x, y, p)`, `Ex(x, y, p)`, `All(x, y, z, p)`, `Ex(x, y, z, p)`, `Def1`–`Def9`, `th8`–`th27`), derived attributes and destructors (`isDisjunctive`, `isConditional`, `isBiconditional`, `isExistential`, `theLeftDisjunctOf`, `theRightDisjunctOf`, `theAntecedentOf`, `theConsequentOf`, `theLeftSideOf`, `theRightSideOf`, `Def10`–`Def18`, `th28`–`th40`), immediate constituents (`Def19`, `th41`–`th50`), subformulas and proper subformulas with length strict monotonicity and partial-order laws (`Def20`–`Def21`, `th51`–`th81`), and `Subformulae H` equations for all primitive and derived connectives (`Def22`, `th82`–`th98`).
+- **Verification**: Full `lake build` green (153/153 jobs, 0 warnings in `QC_LANG2`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th29`, `th54`, `th63`, `th93`, `th98` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### QC_LANG3 (Index 146) — `MizarCCL/QC_LANG3.lean`
+- **Source**: `vendor/mml/qc_lang3.miz` (1396 lines) — *Variables in Formulae of the First Order Language*
+- **Translation**: `MizarCCL/QC_LANG3.lean` (849 lines), wired into `MizarCCL.lean`
+- **Coverage**: 72/72 theorems (`th1`–`th72`), 6 definitions (`Def1`–`Def6`: `variablesIn`, `boundVarOfSym`, `freeVarOfNat`, `Vars`, `Free`, `Fixed`), 7 schemes (`sch_QCFuncUniq`, `sch_QCDefD`, `sch_QCDResult9VERUM`, `sch_QCDResult9atomic`, `sch_QCDResult9negative`, `sch_QCDResult9conjunctive`, `sch_QCDResult9universal`).
+- **Notes**: Complete pure-`TarskiSet` formalization of structural-recursion uniqueness and evaluation schemes over `QC-WFF(A)`, `variables_in(l, V)`, `still_not-bound_in` and `isClosed` equations across all primitive and derived connectives (`th1`–`th29`), bound/free variable constructors `x.s` and `(A)a.k` with pairwise disjointness of bound, fixed, and free variables (`th30`–`th34`), and `Vars(p, V)`, `Free p`, `Fixed p` equations across all connectives and quantifiers (`th35`–`th72`).
+- **Verification**: Full `lake build` green (154/154 jobs, 0 warnings in `QC_LANG3`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_QCFuncUniq`, `sch_QCDefD`, `th19`, `th34`, `th72` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CQC_LANG (Index 147) — `MizarCCL/CQC_LANG.lean`
+- **Source**: `vendor/mml/cqc_lang.miz` (1473 lines) — *A Classical First Order Language*
+- **Translation**: `MizarCCL/CQC_LANG.lean` (828 lines), wired into `MizarCCL.lean`
+- **Coverage**: 33/33 theorems (`th1`–`th33`), 5 definitions (`isSubstitution`, `Subst` = `Def1`, `CQCWFF` = `Def2`, `isCQCVariableList`, `subst0` `p.x` = `Def3`), 9 schemes (`sch_CQCInd`, `sch_CQCFuncEx`, `sch_CQCFuncUniq`, `sch_CQCDefcorrectness`, `sch_CQCDefVERUM`, `sch_CQCDefatomic`, `sch_CQCDefnegative`, `sch_QCDefconjunctive`, `sch_QCDefuniversal`), redefinitions & registrations (`CQCWFF_nonempty`, `exists_CQCVariableList`, `predApp_CQCWFF`).
+- **Notes**: Complete pure-`TarskiSet` formalization of classical first-order formulas `CQC-WFF(A)` (formulas with no free or fixed variables): variable partition (`th1`), substitutions `Subst(l, f)` (`Def1`, `th2`–`th3`), `CQC-WFF(A)` and `CQC-variable_list` closure properties across all primitive and derived connectives (`Def2`, `th4`–`th14`), structural induction and recursion schemes on `CQC-WFF(A)` (`sch1`–`sch9`), single-variable substitution `p.x` for `(A)a.0` preserving `Fixed` and fixing free-variable-free formulas (`Def3`, `th15`–`th28`), and the `FUNCT_4`/`FUNCOP_1` addendum (`th29`–`th33`).
+- **Verification**: Full `lake build` green (155/155 jobs, 0 warnings in `CQC_LANG`, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_CQCInd`, `sch_CQCFuncEx`, `th26`, `th28`, `th33` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CQC_THE1 (Index 148) — `MizarCCL/CQC_THE1.lean`
+- **Source**: `vendor/mml/cqc_the1.miz` (1820 lines) — *A First-Order Predicate Calculus. Axiomatics, the Consequence Operation and a Concept of Proof*
+- **Translation**: `MizarCCL/CQC_THE1.lean` (1475 lines), wired into `MizarCCL.lean`
+- **Coverage**: 68/68 theorems (`th1`–`th68`), 9 definitions (`isBeingATheory` = `Def1`, `Cn` = `Def2`, `ProofStepKinds` = `Def3`, `isCorrectStepWrt` = `Def4`, `isProofWrt` = `Def5`, `Effect` = `Def6`, `TAUT` = `Def7`, `entails` `X |- s` = `Def8`, `isValid` = `Def9`), redefinition (`isValid_iff_mem_TAUT`), and registrations (`ProofStepKinds_nonempty`, `CQCWFF_isBeingATheory`).
+- **Notes**: Complete pure-`TarskiSet` formalization of classical first-order predicate calculus axiomatics, Tarskian consequence operator `Cn(X)` (extensivity, monotonicity, idempotence, theory characterization `th5`–`th20`), finite proof sequences over `CQC-WFF(Al) × {0..9}` (`th21`–`th32`), completeness of finite proofs (`th33`–`th36`), compactness (`th37`), tautologies `TAUT(Al)` (`th38`–`th49`), syntactic entailment `X |- s` (`th50`–`th58`), and validity (`th59`–`th68`).
+- **Verification**: Full `lake build` green (156/156 jobs, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th2`, `th20`, `th34`, `th36`, `th37`, `th68` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### VALUAT_1 (Index 149) — `MizarCCL/VALUAT_1.lean`
+- **Source**: `vendor/mml/valuat_1.miz` (1980 lines) — *Interpretation and Satisfiability in the First Order Logic*
+- **Translation**: `MizarCCL/VALUAT_1.lean` (1076 lines), wired into `MizarCCL.lean`
+- **Coverage**: 47/47 theorems (`th1`–`th47`), 8 definitions (`ValuationsIn` = `Def1`, `FOR_ALL` = `Def2`, `valList` `v *' ll` = `Def3`, `listInRel` `ll 'in' r` = `Def4`, `isInterpretation` = `Def5`, `Valid` = `Def6`, `satisfies` `J, v |= p` = `Def7`, `models` `J |= p` = `Def8`), redefinitions & registrations (`ValuationsIn_nonempty`, `ValuationsIn_isFunctionDomain`, `exists_interpretation`).
+- **Notes**: Complete pure-`TarskiSet` formalization of Tarskian semantics and soundness for first-order predicate calculus: valuation spaces `Valuations_in(Al, A)`, semantic universal quantifier `FOR_ALL(x, p)` (`th2`–`th3`), evaluation of variable lists `v *' ll` and atomic relations `ll 'in' r`, first-order interpretations `J`, recursive truth valuation `Valid(p, J)` (`th4`–`th15`), satisfiability `J, v |= p` (`th16`–`th25`), valuation updates (`th26`), coincidence lemma (`th27`–`th28`), substitution valuation lemma (`th30`–`th31`), and soundness of all CQC axioms and inference rules (`th32`–`th47`).
+- **Verification**: Full `lake build` green (157/157 jobs, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th2`, `th24`, `th27`, `th30`, `th31`, `th47` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ZF_FUND1 (Index 150) — `MizarCCL/ZF_FUND1.lean`
+- **Source**: `vendor/mml/zf_fund1.miz` (2401 lines) — *Mostowski's Fundamental Operations - Part I*
+- **Translation**: `MizarCCL/ZF_FUND1.lean` (1702 lines), wired into `MizarCCL.lean`
+- **Coverage**: 37/37 theorems (`th1`–`th37`), 12 definitions (`isBeingZFModel` = `Def1`, `decode` = `Def2`, `varCode` `x".v` = `Def3`, `code` = `Def4`, `Diagram` = `Def5`, `closedWrtA1`–`closedWrtA7` = `Def6`–`Def12`, `closedWrtA1A7` = `Def13`), and registrations (`decode_isFunction`, `decode_isOneToOne`, `code_isFinite`).
+- **Notes**: Complete pure-`TarskiSet` formalization of Mostowski's fundamental operations A1–A7 and Gödel-style closure of sets under all ZF-formula diagrams: Grothendieck-universe ZF-model membership (`th1`), variable coding `decode : ω ≃ VAR` and `code(A)` (`th25`–`th37`), closure of `closed_wrt_A1-A7` sets under set-theoretic operations, finite function spaces `Funcs(fs, a)`, projections, and fibers (`th2`–`th17`), and structural induction proving `Diagram(H, E) ∈ X` for every ZF-formula `H` whenever `E ∈ X` and `X` is closed under A1–A7 (`th18`–`th24`).
+- **Verification**: Full `lake build` green (158/158 jobs, 0 errors, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th1`, `th22`, `th29`, `th37` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CQC_SIM1 (Index 151) — `MizarCCL/CQC_SIM1.lean`
+- **Source**: `vendor/mml/cqc_sim1.miz` (2647 lines) — *Similarity of Formulae*
+- **Translation**: `MizarCCL/CQC_SIM1.lean` (1638 lines), wired into `MizarCCL.lean`
+- **Coverage**: 46/46 theorems (`th1`–`th46`), 14 definitions (`symOfBoundVar` = `Def1`, `NBI` = `Def2`, `index` = `Def3`, `QuantNbr` = `Def4`, `separate0` = `Def5`, `separate` = `Def6`, `cqcSub` `(p, x, y)` = `Def7`, `SepVar` = `Def8`, `areSimilar` = `Def9`, `SepFunc` = `Def10`, `SepFunc_p` = `Def11`, `SepFunc_a` = `Def12`, `SepFunc_h` = `Def13`, `areSimilar'` = `Def14`), 6 schemes (`sch_QCFuncExN`, `sch_CQCF2FuncEx`, `sch_CQCF2FUniq`, `sch_MaxFinDomElem`, `sch_CQCInd`, `sch_Sepregression`), 3 redefinitions (`NBI_nonempty`, `areSimilar_reflexive`, `areSimilar_symmetric`), and registration.
+- **Notes**: Complete pure-`TarskiSet` formalization of alpha-equivalence (similarity) of CQC formulas: symbol indices and non-bound-in symbol sets `NBI(p)` and `index(p)` (`th1`–`th14`, `th19`–`th23`), quantifier depth `QuantNbr(p)` (`th15`–`th18`), variable-separation operator `Separate(p, t)` and `SepVar(p)` (`th24`–`th35`), structural similarity relation `p, q are_similar` and its reflexive/symmetric/transitive equivalence properties (`th36`–`th38`), recursive separation decomposition `SepFunc` (`th39`–`th43`), and the fundamental theorem that two CQC formulas are similar iff their variable separations coincide (`th44`–`th46`).
+- **Verification**: Full `lake build` green (159/159 jobs, 0 errors, 0 warnings in `MizarCCL/CQC_SIM1.lean`, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_QCFuncExN`, `sch_CQCF2FuncEx`, `NBI_nonempty`, `th20`, `th34`, `th44`, `th46` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### STRUCT_0 (Index 152) — `MizarCCL/STRUCT_0.lean`
+- **Source**: `vendor/mml/struct_0.miz` (858 lines) — *Preliminaries to Structures*
+- **Translation**: `MizarCCL/STRUCT_0.lean` (724 lines), wired into `MizarCCL.lean`
+- **Coverage**: 4/4 theorems (`th1`–`th4`), 5 structures (`OneSorted`, `ZeroStr`, `OneStr`, `ZeroOneStr`, `TwoSorted`), 21 definitions (`Def1`–`Def21`), and all existence/coherence cluster registrations.
+- **Notes**: Introduces Mizar's root structure hierarchy in pure `TarskiSet` using Lean 4 `structure` inheritance (`ZeroOneStr extends ZeroStr, OneStr`, `TwoSorted extends OneSorted`): carrier modes (elements, subsets, functions, sequences, covers, operations), pointed constants `0.S` and `1.S`, `degenerated`, `trivial`, `finite`/`infinite`, `zero`, `void`, `NonZero S`, `C-element`, `feasible`, and `trivial'`.
+- **Verification**: Full `lake build` green (160/160 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `def10`, `th1`–`th4`, `exists_nonDegenerated_ZeroOneStr`, `exists_infinite_OneSorted` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ALGSTR_0 (Index 153) — `MizarCCL/ALGSTR_0.lean`
+- **Source**: `vendor/mml/algstr_0.miz` (857 lines) — *Basic Algebraic Structures*
+- **Translation**: `MizarCCL/ALGSTR_0.lean` (526 lines), wired into `MizarCCL.lean`
+- **Coverage**: 0/0 theorems (structure/definition/registration article), 6 structures (`AddMagma`, `AddLoopStr`, `MultMagma`, `MultLoopStr`, `MultLoopStr0`, `DoubleLoopStr`), 42 definitions (`Def1`–`Def42`), and all existence/coherence registrations.
+- **Notes**: Builds Mizar's core algebraic structure hierarchy over `STRUCT_0` with diamond `structure ... extends` inheritance: binary operations `+` and `*`, trivial 1-element instances (`TrivialAddMagma`, `TrivialAddLoopStr`, `TrivialMultMagma`, `TrivialMultLoopStr`, `TrivialMultLoopStr0`, `TrivialDoubleLoopStr`), left/right/two-sided additive and multiplicative cancelability, complementability, `-x`, `v - w`, invertibility, `/x`, `x"`, and almost-cancelability / almost-invertibility.
+- **Verification**: Full `lake build` green (161/161 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `neg_unique`, `inv_unique`, `inv0_unique`, `TrivialAddLoopStr_isComplementable`, `TrivialMultLoopStr0_isAlmostInvertible`, `exists_oneElement_DoubleLoopStr` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### PRE_TOPC (Index 154) — `MizarCCL/PRE_TOPC.lean`
+- **Source**: `vendor/mml/pre_topc.miz` (1518 lines) — *Topological Spaces and Continuous Functions*
+- **Translation**: `MizarCCL/PRE_TOPC.lean` (905 lines), wired into `MizarCCL.lean`
+- **Coverage**: 36/36 theorems (`th1`–`th36`), 1 structure (`TopStruct`), 14 definitions (`Def1`–`Def14`: `isTopSpace`, `isOpen`, `isClosed`, `isSubSpace`, `restrictTop` `T|P`, `isContinuous`, `Cl`, `isT0`, `isT1`, `isT2`, `isRegular`, `isNormal`, `isT3`, `isT4`), and all existence/coherence registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of general topology: topological spaces, open/closed duality (`th1`–`th6`), subspace topology and `T|P` (`th7`–`th13`), arbitrary intersections of closed sets (`th14`), Kuratowski closure operator `Cl A` (`th15`–`th24`, idempotence), continuity and corestriction (`th25`–`th27`, constant maps), separation axioms `T_0`–`T_4` with `T_2 → T_1 → T_0`, and `TopStruct` forgetful-projection invariance (`th28`–`th36`).
+- **Verification**: Full `lake build` green (162/162 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `subSpace_isTopSpace`, `th7`, `th14`, `th16`, `th20`, `th22`, `th26`, `th27`, `constFunc_isContinuous` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### ORDERS_2 (Index 155) — `MizarCCL/ORDERS_2.lean`
+- **Source**: `vendor/mml/orders_2.miz` (2290 lines) — *Kuratowski - Zorn Lemma*
+- **Translation**: `MizarCCL/ORDERS_2.lean` (1012 lines), wired into `MizarCCL.lean`
+- **Coverage**: 56/56 theorems (`th1`–`th56`), 1 structure (`RelStr`), 13 definitions (`Def1`–`Def13`: `isTotal`, `isReflexive`, `isTransitive`, `isAntisymmetric`, `le`, `lt`, `isStronglyConnected`/`isChain`, `UpperCone`, `LowerCone`, `InitSegm`, `isInitialSegm`, `isFChain`, `Chains`), and registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of relational structures, posets, chains (`th1`–`th13`), upper/lower cones (`th14`–`th23`), initial segments of well-ordered subsets (`th24`–`th35`), Bourbaki–Witt / Zermelo `f`-chains and their union `⋃ (Chains f)` (`th36`–`th45`), linear-order restrictions and extrema (`th46`–`th54`), and the Kuratowski–Zorn Lemma for both maximal (`th55`) and minimal (`th56`) elements.
+- **Verification**: Full `lake build` green (163/163 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th35`, `th41`, `th45`, `th48`, `th55`, `th56` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### GRAPH_1 (Index 156) — `MizarCCL/GRAPH_1.lean`
+- **Source**: `vendor/mml/graph_1.miz` (2243 lines) — *Graphs*
+- **Translation**: `MizarCCL/GRAPH_1.lean` (924 lines), wired into `MizarCCL.lean`
+- **Coverage**: 34/34 theorems (`th1`–`th34`), 1 structure (`MultiGraphStruct`), 25 definitions (`Def1`–`Def25`: `dom`/`cod`, `unionGraph` `G1 ∪ G2`, `isSumOf`, `isOriented`, `isNonMulti`, `isSimple`, `isConnected`, `isFiniteGraph`, `joins`, `areIncident`, `isChain`, `isOrientedChain`, `isPath`, `isOrientedPath`, `isCyclic`, `isCycle`, `isOrientedCycle`, `isSubgraph`, `VerticesCount`, `EdgesCount`, `EdgesIn`, `EdgesOut`, `Degree`, `boolGraph`), and scheme `sch_GraphSeparation`.
+- **Notes**: Complete pure-`TarskiSet` formalization of directed multigraphs extending `STRUCT_0.TwoSorted`, with canonical injective 4-tuple graph encoding `encodeGraph` for `boolGraph G` and `GraphSeparation`: tolerant graph union algebra (`th5`–`th13`), chain prefixes (`th4`, `th14`), subgraph partial order and hereditary properties (`th15`–`th27`), and subgraph powerset `bool G` lattice properties (`th28`–`th34`).
+- **Verification**: Full `lake build` green (164/164 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `sch_GraphSeparation`, `th4`, `th9`, `th15`, `th21`, `th28`, `th32`, `th34` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CAT_1 (Index 157) — `MizarCCL/CAT_1.lean`
+- **Source**: `vendor/mml/cat_1.miz` (1802 lines) — *Introduction to Categories and Functors*
+- **Translation**: `MizarCCL/CAT_1.lean` (1508 lines), wired into `MizarCCL.lean`
+- **Coverage**: 85/85 active theorems (`th1`–`th90`, skipping Mizar-canceled `th3`, `th10`, `th19`, `th20`, `th26`), 1 structure (`CatStr` extending `GRAPH_1.MultiGraphStruct`), 22 definitions (`isObject`, `isMorphism`, `dom`, `cod`, `comp`, `Hom`, `isMorphismOf`, `isCategoryLike`, `isTransitive`, `isAssociative`, `isReflexive`, `withIdentities`, `oneCat`, `isCategory`, `idM`, `isMonic`, `isEpi`, `isInvertible`, `invM`, `isTerminal`, `isInitial`, `areIsomorphic`, `isFunctor`, `Obj`, `objApply`, `idFunctor`, `isIsomorphicFunctor`, `isFull`, `isFaithful`, `homFunctor`), and all cluster registrations.
+- **Notes**: Complete pure-`TarskiSet` formalization of categories and functors: `1Cat(o,m)` (`th11`–`th14`), category axioms and composition/identity laws (`th15`–`th30`), monics/epis/invertibles and inverses (`th31`–`th47`), initial/terminal/isomorphic objects (`th48`–`th60`), functors, object maps `Obj(T)`, functor composition and identity (`th61`–`th79`), and isomorphic/full/faithful functors with `hom(T, c, c')` characterizations (`th80`–`th90`).
+- **Verification**: Full `lake build` green (165/165 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th9`, `oneCat_isCategory`, `th25`, `th45`, `th47`, `th52`, `th60`, `th73`, `th80`, `th89`, `th90` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### LATTICES (Index 158) — `MizarCCL/LATTICES.lean`
+- **Source**: `vendor/mml/lattices.miz` (940 lines) — *Introduction to Lattice Theory*
+- **Translation**: `MizarCCL/LATTICES.lean` (927 lines), wired into `MizarCCL.lean`
+- **Coverage**: 25/25 active theorems (`th3`–`th27`, skipping Mizar-canceled `th1`–`th2`), 3 structures (`MeetSemiLattStr`, `JoinSemiLattStr`, `LattStr`), 25 definitions (`Def1`–`Def25`: `join`, `meet`, `le`, lattice axioms, `isDistributive`, `isModular`, `isLowerBounded`, `isUpperBounded`, `isBounded`, `Bottom`, `Top`, `isComplementOf`, `isComplemented`, `isBoolean`, `compl`, `isInitial`, `isFinal`, `isMeetClosed`, `isJoinClosed`), and all cluster registrations (including 1-element Boolean modular lattice existence and idempotence reductions).
+- **Notes**: Complete pure-`TarskiSet` lattice theory: distributivity duality (`th3`), lattice partial order (`th4`–`th9`), self-dual median characterization of distributivity (`th10`, `th13`), cancellation (`th12`), `distributive -> modular`, `Bottom`/`Top` laws (`th14`–`th19`), Boolean complements & De Morgan laws (`th20`–`th26`), and initial/final subsets (`th27`).
+- **Verification**: Full `lake build` green (166/166 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `exists_Boolean_Lattice`, `th3`, `th10`, `th12`, `th13`, `th23`, `th24`, `th25`, `th26`, `th27` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### TOPS_1 (Index 159) — `MizarCCL/TOPS_1.lean`
+- **Source**: `vendor/mml/tops_1.miz` (1574 lines) — *Subsets of Topological Spaces*
+- **Translation**: `MizarCCL/TOPS_1.lean` (1096 lines), wired into `MizarCCL.lean`
+- **Coverage**: 71/71 theorems (`th1`–`th71`) and 8 definitions (`Def1`–`Def8`: `Int`, `Fr`, `isDense`, `isBoundary`, `isNowhereDense`, `isCondensed`, `isClosedCondensed`, `isOpenCondensed`).
+- **Notes**: Complete pure-`TarskiSet` general topology of subsets: closure/open/closed laws (`th1`–`th14`), interior and Kuratowski closure-interior identity (`th15`–`th27`), frontier algebra and `Fr Fr Fr K = Fr Fr K` (`th28`–`th43`), dense/boundary/nowhere-dense subsets (`th44`–`th60`), and condensed/closed-condensed/open-condensed subsets (`th61`–`th71`).
+- **Verification**: Full `lake build` green (167/167 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th13`, `th22`, `th26`, `th36`, `th41`, `th45`, `th51`, `th58`, `th66`, `th68`, `th71` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### CONNSP_1 (Index 160) — `MizarCCL/CONNSP_1.lean`
+- **Source**: `vendor/mml/connsp_1.miz` (1629 lines) — *Connected Spaces*
+- **Translation**: `MizarCCL/CONNSP_1.lean` (1231 lines), wired into `MizarCCL.lean`
+- **Coverage**: 46/46 theorems (`th1`–`th46`) and 7 definitions (`Def1`–`Def7`: `areSeparated`, `isConnectedSpace`, `isConnected`, `areJoined`, `isComponent`, `isComponentOf`, `ComponentOf`).
+- **Notes**: Complete pure-`TarskiSet` theory of connectedness: separated subsets (`th1`–`th9`), connected spaces and continuous images (`th10`–`th14`), connected subsets, closures, unions of connected families (`th15`–`th27`), joined points (`th28`–`th31`), and connected components `ComponentOf x` and component covers (`th32`–`th46`).
+- **Verification**: Full `lake build` green (168/168 jobs, 0 errors, 0 linter warnings, 0 `sorry`/`admit`/`axiom`); `#print axioms` on `th4`, `th9`, `th14`, `th17`, `th20`, `th22`, `th24`, `th25`, `th28`, `th37`, `th40`, `th43` shows only `[propext, Classical.choice, Quot.sound]`.
+
+### TOPS_2 (index 161)
+
+- **File**: `MizarCCL/TOPS_2.lean` (module format, wired into `MizarCCL.lean`)
+- **Coverage**: All 65/65 theorems (`th1`–`th65`) and 5 definitions (`isOpenFamily`, `isClosedFamily`, `restrictFamily`, `invFun`, `isHomeomorphism`, plus `preimageFamily`) from `vendor/mml/tops_2.miz`.
+- **Verification**: Full `lake build` green (169/169 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
+
+### RLVECT_1 (index 162)
+
+- **File**: `MizarCCL/RLVECT_1.lean` (module format, wired into `MizarCCL.lean`)
 - **Coverage**: Structure `RLSStruct`, 13 definitions (`VECTOR`, `smul`, `isAbelian`, `isAddAssociative`, `isRightZeroed`, `isVectorDistributive`, `isScalarDistributive`, `isScalarAssociative`, `isScalarUnital`, `TrivialRLSStruct`, `isRealLinearSpace`, `Sum`, `isZeroed`), and all 83/83 theorems (`th1`–`th83`) from `vendor/mml/rlvect_1.miz`.
 - **Verification**: Full `lake build` green (170/170 jobs), zero linter warnings, zero `sorry`/`admit`/`axiom`, `#print axioms` clean (`[propext, Classical.choice, Quot.sound]`).
 
