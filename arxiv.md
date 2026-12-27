@@ -1990,3 +1990,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **YELLOW15** (article 347/368, 1004 lines): Components and Basis of Topological Spaces (`MizarCCL/YELLOW15.lean`, 1 scheme, 3 definitions, 3 cluster registrations, 28 theorems).
 - **YELLOW18** (article 348/368, 3,620 lines): Concrete Categories (`MizarCCL/YELLOW18.lean`, 1 lemma, 23 schemes, 9 definitions, 11 cluster registrations, 46 theorems).
 - **YELLOW20** (article 349/368, 2,284 lines): Miscellaneous Facts about Functors (`MizarCCL/YELLOW20.lean`, 8 definitions/redefinitions, 3 schemes, 3 cluster registrations, 57 theorems).
+
+- **350. `FRECHET2`**: Sequential closure `Cl_Seq`, unique topological limits `lim`, cluster points `is_a_cluster_point_of`, metric-vs-topological convergence equivalence, permutation invariance schemes `PermSeq`/`PermSeq2`, and Kuratowski characterization of Fréchet spaces among sequential spaces (`MizarCCL/FRECHET2.lean`, 1790 lines; 5 lemmas, 3 definitions, 2 schemes, 45 theorems).
