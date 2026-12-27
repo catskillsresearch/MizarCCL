@@ -2025,3 +2025,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **366. YELLOW21** — *Categorial Background for Duality Theory* (1,548 lines; 11 definitions, 2 redefinitions, 2 synonyms, 10 schemes, 1 lemma, 24 cluster registrations, and 19 theorems).
 
 - **367. WAYBEL34** — *Duality Based on Galois Connection. Part I* (2,690 lines; 18 definitions, 1 redefinition, 4 lemmas, 28 cluster registrations, and 67 theorems).
+
+- **368. WAYBEL35** — *Morphisms Into Chains, Part I* (1,006 lines; 10 definitions, 2 redefinitions, 1 synonym, 2 lemmas, 14 cluster registrations, and 26 theorems).
