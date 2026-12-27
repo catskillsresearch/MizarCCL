@@ -331,6 +331,7 @@ public import MizarCCL.MSUALG_9
 public import MizarCCL.INSTALG1
 public import MizarCCL.WAYBEL10
 public import MizarCCL.ALTCAT_3
+public import MizarCCL.WAYBEL13
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users

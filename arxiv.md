@@ -1968,3 +1968,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **328 `INSTALG1`** (`MizarCCL/INSTALG1.lean`, 1,760 lines): 5 definitions/modes, 10 cluster registrations, 1 lemma, 1 scheme, and 44 theorems covering feasible signatures, subsignatures, algebra reducts, and free-algebra translation homomorphisms.
 - **329 `WAYBEL10`** (`MizarCCL/WAYBEL10.lean`, 1448 lines): 8 definitions/modes, 17 cluster registrations, 4 schemes, and 29 theorems covering closure operators, closure systems, and subalgebras.
 - **330 `ALTCAT_3`** (`MizarCCL/ALTCAT_3.lean`, 760 lines): 12 definitions, 7 cluster registrations, 1 lemma, and 30 theorems covering inverses, retractions, coretractions, mono/epi/iso morphisms, and initial/terminal/zero objects and morphisms in `AltCatStr`.
+
+- **331 `WAYBEL13`** (`MizarCCL/WAYBEL13.lean`, 1,541 lines): 2 cluster registrations, 5 lemmas (`lm1`–`lm5`), and 35 theorems (`th1`–`th35`) on algebraic and arithmetic lattices, ideal completions, products of algebraic lattices, isomorphism invariance, and Theorem 4.15.
