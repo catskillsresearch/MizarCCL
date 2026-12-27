@@ -2015,3 +2015,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **361. LATTICE7** — *Representation Theorem For Finite Distributive Lattices* (879 lines; 8 definitions, redefinitions, or modes, 1 scheme, 3 lemmas, 4 cluster registrations, and 16 theorems).
 
 - **362. YELLOW17** — *The Tichonov Theorem* (534 lines; 1 scheme, 1 lemma, and 23 theorems).
+
+- **363. WAYBEL32** — *On the Order-consistent Topology of Complete and Uncomplete Lattices* (1,195 lines; 4 definitions, 16 cluster registrations, and 29 theorems).

@@ -2670,3 +2670,5 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **361/368 LATTICE7** (MizarCCL/LATTICE7.lean, 879 lines): Full 1-to-1 translation of vendor/mml/lattice7.miz ("Representation Theorem For Finite Distributive Lattices") — 8 definitions, redefinitions, or modes, 1 scheme, 3 lemmas, 4 cluster registrations, and 16 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
 
 - **362/368 YELLOW17** (MizarCCL/YELLOW17.lean, 534 lines): Full 1-to-1 translation of vendor/mml/yellow17.miz ("The Tichonov Theorem") — 1 scheme, 1 lemma, and 23 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
+
+- **363/368 WAYBEL32** (MizarCCL/WAYBEL32.lean, 1,195 lines): Full 1-to-1 translation of vendor/mml/waybel32.miz ("On the Order-consistent Topology of Complete and Uncomplete Lattices") — 4 definitions, 16 cluster registrations, and 29 theorems. Builds cleanly with 0 warnings, 0 sorry/admit/axiom.
