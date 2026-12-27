@@ -2021,3 +2021,5 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - **364. YELLOW19** — *On the characterizations of compactness* (1,250 lines; 5 definitions, 2 lemmas, 9 cluster registrations, and 36 theorems).
 
 - **365. WAYBEL33** — *Compactness of Lim-inf Topology* (984 lines; 3 definitions, 4 lemmas, 7 cluster registrations, and 27 theorems).
+
+- **366. YELLOW21** — *Categorial Background for Duality Theory* (1,548 lines; 11 definitions, 2 redefinitions, 2 synonyms, 10 schemes, 1 lemma, 24 cluster registrations, and 19 theorems).
