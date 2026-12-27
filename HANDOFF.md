@@ -2600,3 +2600,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - **File**: `MizarCCL/WAYBEL18.lean` (2,284 lines)
 - **Coverage**: 9 definitions (`Def1`–`Def9`: `isTopStructYielding`, `productPrebasis`, `productTop`, `projTop`, `isInjective`, `Image`, `corestr`, `isRetractOf`, `Sierpinski_Space`), 1 lemma (`lm1`), cluster registrations (non-empty/TopSpace/T0/injective product, Sierpiński space, constant family), and 19 theorems (`th1`–`th19`) covering Tychonoff product topology, projections, Sierpiński space injectivity, Scott topology on $2^I$, $T_0$ embedding into $2^I$, and characterization of injective $T_0$ spaces as retracts of powers of Sierpiński space.
 - **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
+
+### FRECHET — First-countable, Sequential, and Fréchet Spaces (341/368)
+- **File**: `MizarCCL/FRECHET.lean` (1,806 lines)
+- **Coverage**: 8 definitions (`Def1`–`Def8`: `Balls`, `isFirstCountable`, `isConvergentTo`, `isConvergent`, `Lim`, `isFrechet`, `isSequential`, `REAL_Q`), 3 lemmas (`lm1`–`lm3`), cluster registrations (non-empty local basis, `Balls` open local basis & countable, `R^1` first-countable, first-countable → Fréchet → sequential, `REAL?` non-empty `TopSpace`), and all 36 theorems (`th1`–`th36`) including `REAL?` is Fréchet (`th33`) but not first-countable (`th32`).
+- **Verification**: `lake build MizarCCL` passes with zero warnings/errors; zero `sorry`/`admit`/`axiom`; `#print axioms` confirms `[propext, Classical.choice, Quot.sound]` only.
