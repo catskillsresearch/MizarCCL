@@ -1,0 +1,1178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{newunicodechar}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\let\origtextunderscore\_
+\renewcommand{\_}{\origtextunderscore\allowbreak}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₁}{\ensuremath{_{1}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{₉}{\ensuremath{_{9}}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\emergencystretch=3em
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\LTpre}{10pt}
+\setlength{\LTpost}{8pt}
+\renewcommand{\bibsection}{}
+\hypersetup{pdftitle={Translation of Mizar CCL and its support to Lean 4},pdfauthor={Lars Warren Ericson}}
+\newcounter{savedtable}
+\begin{document}
+
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{3.2cm}
+{\Huge\bfseries Translation of Mizar CCL\\ and its support to Lean 4\par}
+\vspace{2cm}
+{\Large Lars Warren Ericson\par}
+\vspace{0.4cm}
+{\large Catskills Research Company\par}
+\vspace{0.3cm}
+{\large \href{https://github.com/catskillsresearch/MizarCCL}{github.com/catskillsresearch/MizarCCL}\par}
+\vspace{0.2cm}
+{\large lars.ericson@catskillsresearch.com\par}
+\vspace{1.5cm}
+{\large December 27, 2026\par}
+\vspace{1cm}
+{\large\textbf{Palomar: TBD}\par}
+\vfill
+{\small\textcopyright\ 2026 Lars Warren Ericson\par}
+\end{titlepage}
+
+\begin{abstract}
+This report documents a pure formalization: a one-to-one translation into standalone Lean~4 (v4.33.0) \cite{Lean4} of the articles of the Mizar Mathematical Library \cite{MML,Grabowski2010} that formalize and support \emph{A Compendium of Continuous Lattices} by Gierz, Hofmann, Keimel, Lawson, Mislove, and Scott \cite{Gierz1980}. The translation contains no original mathematical work. It comprises 368 Mizar articles and the built-in article \texttt{HIDDEN}, giving 369 Lean files with 540,749 lines, together with six capstone files containing 11,728 lines. The development is built on the defined type \texttt{TarskiSet} and does not use Mathlib. It separates into a foundations and support layer (310 articles and \texttt{HIDDEN}) and a Compendium core (58 articles).
+
+The translated articles contain 27,050 public theorems. Their effective dependency graph has 659,130 edges, and 10,494 frontier theorems together cover every public theorem. A three-level capstone pyramid combines these into 368 article capstones, 176 family capstones, and 15 domain capstones. The translated library and its capstones are fully checked by Lean and contain no \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}; their proofs use only Lean's standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No counterexamples were found.
+
+None of the original Mizar authors or the authors of the Compendium was contacted.
+
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+
+\section{Introduction}
+The Mizar Mathematical Library (MML) contains a series of articles, principally the \texttt{WAYBEL} and \texttt{YELLOW} families, devoted to continuous lattices and related domain theory as presented in the Compendium \cite{Gierz1980}. This project translates those articles and every MML article on which they depend into Lean~4. The source is Mizar 7.13.01 / MML 4.181.1147, at revision \texttt{047822c4d814630b28eec8ca6b455e9eb912d5ff}, vendored in \href{https://github.com/catskillsresearch/MizarCCL/tree/main/vendor/mml}{\texttt{vendor/mml}}. The original Mizar articles remain under the licenses of the Association of Mizar Users; the Lean translation is distributed under Apache~2.0.
+
+Each Mizar article corresponds to one Lean module with the same name, and the translation follows the dependency order recorded in \href{https://github.com/catskillsresearch/MizarCCL/blob/main/mizarccl_translation_order.yaml}{\texttt{mizarccl\_translation\_order.yaml}}. The 58 core articles are the seeds of this dependency closure. The remaining 310 articles are the supporting closure. \texttt{HIDDEN}, which describes Mizar's built-in concepts, is translated as an additional foundational module.
+
+All mathematical content belongs to the original Mizar authors and to the mathematical literature on which their articles draw. The work reported here consists solely of translating that content and organizing the resulting library. The catalog tables below give, for every article, its original title, authors, year, bibliographic citation, and a pair of links to the Mizar source and the Lean translation in the repository. No source text is reproduced in this report.
+
+\subsection{Set-theoretic foundation and translation choices}
+Mizar treats sets as a single untyped sort. In Lean, \texttt{HIDDEN} (\href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/hidden.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{Lean}) defines \texttt{TarskiSet} as the quotient of Aczel pre-sets by extensional equivalence \cite{Aczel1988}, and defines membership on that quotient. \texttt{TARSKI} (\href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tarski.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{Lean}) develops Tarski--Grothendieck set theory \cite{Tarski1938,Tarski1939}.
+
+The translation uses the Lean module system throughout. Mizar's universe axiom \texttt{TARSKI:3} is represented through Lean universe polymorphism: the collection of all sets in one universe is a set in the next universe, and the lift between universes preserves and reflects equality and membership. This representation proves the containment and subset-closure clauses. Where the original development uses the power-set or inaccessibility clauses of the universe axiom, the Lean development uses alternative arguments from previously translated results, or carries the required conditions as explicit theorem assumptions. For example, the Zermelo well-ordering theorem in \texttt{WELLORD2} (\href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/wellord2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WELLORD2.lean}{Lean}) is proved using a Hartogs bound and transfinite enumeration with choice. These adaptations preserve the translated statements while keeping the library free of custom axioms.
+
+The root module \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL.lean}{\texttt{MizarCCL.lean}} imports the complete library. The library has no external Lean package dependencies.
+
+\subsection{Extraction of metadata and references}
+The script \href{https://github.com/catskillsresearch/MizarCCL/blob/main/scripts/analyze_mizarccl.py}{\texttt{scripts/analyze\_mizarccl.py}} reads the header of every Mizar article to obtain its title, authors, and date received. The 369 source files were received between 1989 and 2012. The same script scans Mizar comments and Lean documentation for literature references and writes a deduplicated bibliography. Each original Mizar article is included as a bibliographic entry, preserving attribution to its authors.
+
+Explicit external literature citations occur in the comments of \texttt{TARSKI} \cite{Tarski1938,Tarski1939} and in the bibliography at the end of \texttt{WEIERSTR} \cite{Dieudonne1960,Kelley1955,Yosida1968}. Comments in the Compendium core also refer to the Compendium by name or by page, theorem, and section; 268 page-specific comments occur in 22 core articles. The Lean documentation additionally names the Aczel construction used for sets. Editorial revision notes and dates recording the movement of material between Mizar articles are not treated as literature references.
+
+Line counts are physical lines, including comments and blank lines. Theorem counts and dependency statistics come from the compiled library at revision \texttt{8806f38}; the subsequent capstone addition left the translated article files unchanged.
+
+\section{Overview of the two layers}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Layer & Lean files & Mizar lines & Lean lines & Public theorems & Frontier \\
+\midrule
+Foundations and support & 311 & 595,009 & 443,393 & 23,363 & 9,200 \\
+Compendium core & 58 & 130,785 & 97,356 & 3,687 & 1,294 \\
+\midrule
+Total translation & 369 & 725,794 & 540,749 & 27,050 & 10,494 \\
+Capstone pyramid & 6 & -- & 11,728 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Size of the foundations and support layer, the Compendium core, and the capstone pyramid.}
+\label{tab:overview}
+\end{table}
+
+The foundations layer contains 86.4\% of the public theorems, and the Compendium core contains the remaining 13.6\%. Across the translated files there are 7,082 direct Lean imports: 5,961 within the foundations, 373 within the Compendium core, 736 from the core into the foundations, and 12 from supporting articles into earlier core articles. The last group arises because the library developed chronologically, and some later general-purpose articles build on earlier continuous-lattice articles. The classification follows the seed list in the translation order, so these supporting articles remain in the foundations layer.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figures/foundations_vs_ccl_blueprint.png}
+\caption{Domain-level Lean import graph separating the foundations and support layer from the Compendium core. Cross-layer arrows show each core-to-foundation connection with at least ten imports, the strongest such connection for every core theme, and all reverse connections.}
+\label{fig:blueprint}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/domain_import_matrix.png}
+\caption{Complete matrix of Lean imports between distinct domains, aggregated from the import statements of the translated files.}
+\label{fig:matrix}
+\end{figure}
+
+\subsection{Summary by domain}
+The foundations are organized by the mathematical domains used in the capstone pyramid. Five supporting articles on domain theory and coherent spaces share a capstone domain with the \texttt{YELLOW} family; here they are listed separately within the foundations. \texttt{TOPMETR2} is listed with metric spaces and the topology of real spaces. The Compendium core is organized by mathematical theme.
+
+{\small
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.43\linewidth}rrrr}
+\toprule
+Domain & Files & Lean lines & Theorems & Frontier \\
+\midrule
+\endfirsthead
+\toprule
+Domain & Files & Lean lines & Theorems & Frontier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{l}{\textbf{Foundations and support}} \\
+Sets and finite sets & 14 & 11,989 & 1,529 & 757 \\
+Relations and functions & 29 & 39,441 & 2,543 & 1,157 \\
+Finite sequences and finite operations & 12 & 21,882 & 1,169 & 460 \\
+Ordinals, cardinals, and well-orderings & 16 & 27,320 & 1,222 & 370 \\
+Formal logic, set-theoretic models, and discrete structures & 33 & 55,103 & 2,248 & 836 \\
+Number systems and arithmetic & 32 & 43,850 & 3,191 & 1,282 \\
+Sequences, real functions, measure, and probability & 24 & 38,967 & 2,006 & 839 \\
+Groups, monoids, and universal algebra & 48 & 58,953 & 3,049 & 1,147 \\
+Linear spaces and geometry & 28 & 37,746 & 1,744 & 677 \\
+Orders, lattices, and filters & 15 & 20,689 & 931 & 322 \\
+Supporting domain theory and coherent spaces & 5 & 8,852 & 504 & 157 \\
+General topology & 23 & 29,301 & 1,319 & 522 \\
+Metric spaces and topology of real spaces & 15 & 23,055 & 643 & 232 \\
+Categories, functors, and natural transformations & 17 & 26,245 & 1,265 & 442 \\
+\midrule
+\multicolumn{5}{l}{\textbf{Compendium core}} \\
+Ordered structures and the way-below relation & 11 & 15,598 & 863 & 350 \\
+Continuous, algebraic, and meet-continuous lattices & 16 & 27,916 & 874 & 298 \\
+Scott and Lawson topologies & 13 & 20,420 & 707 & 264 \\
+Injective spaces and retracts & 4 & 8,947 & 263 & 71 \\
+Scott-continuous maps and function spaces & 3 & 5,964 & 193 & 62 \\
+Galois connections, categories, and duality & 7 & 14,412 & 634 & 192 \\
+Weights and compactness & 4 & 4,099 & 153 & 57 \\
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\section{Foundations and support}
+This layer consists of the 310 supporting Mizar articles and \texttt{HIDDEN}. Within each domain, articles are listed in translation order. The numerical columns give Lean lines, public theorems, and effective frontier theorems.
+
+\subsection{Sets and finite sets}
+\label{sec:found_Sets}
+Built-in concepts, Tarski--Grothendieck set theory, Boolean operations, pairs, subsets, and families of sets. This group contains 14 Lean files, 11,989 lines, and 1,529 public theorems, of which 757 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{HIDDEN} & Built-in Concepts \cite{mml_HIDDEN}. \newline {\footnotesize Andrzej Trybulec, 1989} {\footnotesize Literature: \cite{Aczel1988}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/hidden.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{Lean} & 207 & 21 & 3 \\[3pt]
+\texttt{TARSKI} & Tarski Grothendieck Set Theory \cite{mml_TARSKI}. \newline {\footnotesize Andrzej Trybulec, 1989} {\footnotesize Literature: \cite{Tarski1938,Tarski1939,Aczel1988}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tarski.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{Lean} & 652 & 40 & 5 \\[3pt]
+\texttt{XBOOLE\_0} & Boolean Properties of Sets - Definitions \cite{mml_XBOOLE_0}. \newline {\footnotesize Library Committee, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xboole_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{Lean} & 399 & 51 & 10 \\[3pt]
+\texttt{XBOOLE\_1} & Boolean Properties of Sets - Theorems \cite{mml_XBOOLE_1}. \newline {\footnotesize Library Committee, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xboole_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_1.lean}{Lean} & 1,179 & 122 & 43 \\[3pt]
+\texttt{ENUMSET1} & Enumerated Sets \cite{mml_ENUMSET1}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/enumset1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ENUMSET1.lean}{Lean} & 681 & 112 & 53 \\[3pt]
+\texttt{XTUPLE\_0} & Kuratowski Pairs. Tuples and Projections \cite{mml_XTUPLE_0}. \newline {\footnotesize Grzegorz Bancerek, Artur Korniłowicz, Andrzej Trybulec, 2011} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xtuple_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XTUPLE_0.lean}{Lean} & 552 & 76 & 21 \\[3pt]
+\texttt{XREGULAR} & Consequences of Regularity Axiom \cite{mml_XREGULAR}. \newline {\footnotesize Andrzej Trybulec, 2012} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xregular.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XREGULAR.lean}{Lean} & 535 & 10 & 3 \\[3pt]
+\texttt{ZFMISC\_1} & Some Basic Properties of Sets \cite{mml_ZFMISC_1}. \newline {\footnotesize Czesław Byliński, 1989} {\footnotesize Literature: \cite{Aczel1988}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zfmisc_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZFMISC_1.lean}{Lean} & 1,920 & 166 & 45 \\[3pt]
+\texttt{SUBSET\_1} & Properties of Subsets \cite{mml_SUBSET_1}. \newline {\footnotesize Zinaida Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/subset_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SUBSET_1.lean}{Lean} & 860 & 102 & 55 \\[3pt]
+\texttt{SETFAM\_1} & Families of Sets \cite{mml_SETFAM_1}. \newline {\footnotesize Beata Padlewska, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/setfam_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SETFAM_1.lean}{Lean} & 955 & 80 & 43 \\[3pt]
+\texttt{FRAENKEL} & Function Domains and Frænkel Operator \cite{mml_FRAENKEL}. \newline {\footnotesize Andrzej Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/fraenkel.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FRAENKEL.lean}{Lean} & 681 & 35 & 18 \\[3pt]
+\texttt{MEMBERED} & On the Sets Inhabited by Numbers \cite{mml_MEMBERED}. \newline {\footnotesize Andrzej Trybulec, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/membered.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MEMBERED.lean}{Lean} & 639 & 136 & 102 \\[3pt]
+\texttt{MEMBER\_1} & Collective Operations on Number-Membered Sets \cite{mml_MEMBER_1}. \newline {\footnotesize Artur Korniłowicz, 2008} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/member_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MEMBER_1.lean}{Lean} & 1,687 & 375 & 192 \\[3pt]
+\texttt{XBOOLEAN} & On the Arithmetic of Boolean Values \cite{mml_XBOOLEAN}. \newline {\footnotesize Library Committee, 2006} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xboolean.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLEAN.lean}{Lean} & 1,042 & 203 & 164 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Relations and functions}
+\label{sec:found_RelationsAndFunctions}
+Binary and many-argument relations, total and partial functions, equivalence relations, Cartesian products, recursive definitions, and the preliminaries of mathematical structures. This group contains 29 Lean files, 39,441 lines, and 2,543 public theorems, of which 1,157 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{RELAT\_1} & Relations and Their Basic Properties \cite{mml_RELAT_1}. \newline {\footnotesize Edmund Woronowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/relat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RELAT_1.lean}{Lean} & 2,029 & 216 & 57 \\[3pt]
+\texttt{FUNCT\_1} & Functions and Their Basic Properties \cite{mml_FUNCT_1}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_1.lean}{Lean} & 1,826 & 150 & 40 \\[3pt]
+\texttt{GRFUNC\_1} & Graphs of Functions \cite{mml_GRFUNC_1}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/grfunc_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GRFUNC_1.lean}{Lean} & 519 & 40 & 14 \\[3pt]
+\texttt{RELAT\_2} & Properties of Binary Relations \cite{mml_RELAT_2}. \newline {\footnotesize Edmund Woronowicz, Anna Zalewska, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/relat_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RELAT_2.lean}{Lean} & 618 & 66 & 48 \\[3pt]
+\texttt{RELSET\_1} & Relations Defined on Sets \cite{mml_RELSET_1}. \newline {\footnotesize Edmund Woronowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/relset_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RELSET_1.lean}{Lean} & 484 & 43 & 26 \\[3pt]
+\texttt{PARTFUN1} & Partial Functions \cite{mml_PARTFUN1}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/partfun1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PARTFUN1.lean}{Lean} & 1,465 & 101 & 46 \\[3pt]
+\texttt{MCART\_1} & Tuples, Projections and Cartesian Products \cite{mml_MCART_1}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/mcart_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MCART_1.lean}{Lean} & 1,679 & 90 & 39 \\[3pt]
+\texttt{FUNCT\_2} & Functions from a Set to a Set \cite{mml_FUNCT_2}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_2.lean}{Lean} & 2,415 & 180 & 91 \\[3pt]
+\texttt{BINOP\_1} & Binary Operations \cite{mml_BINOP_1}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/binop_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BINOP_1.lean}{Lean} & 716 & 45 & 21 \\[3pt]
+\texttt{DOMAIN\_1} & Domains and Their Cartesian Products \cite{mml_DOMAIN_1}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/domain_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/DOMAIN_1.lean}{Lean} & 1,306 & 70 & 48 \\[3pt]
+\texttt{FUNCT\_3} & Basic Functions and Operations on Functions \cite{mml_FUNCT_3}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_3.lean}{Lean} & 2,467 & 120 & 39 \\[3pt]
+\texttt{FUNCOP\_1} & Binary Operations Applied to Functions \cite{mml_FUNCOP_1}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funcop_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCOP_1.lean}{Lean} & 2,285 & 147 & 71 \\[3pt]
+\texttt{FUNCT\_4} & The Modification of a Function by a Function and the Iteration of the Composition of a Function \cite{mml_FUNCT_4}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_4.lean}{Lean} & 3,134 & 156 & 68 \\[3pt]
+\texttt{MULTOP\_1} & Three-Argument Operations and Four-Argument Operations \cite{mml_MULTOP_1}. \newline {\footnotesize Michal Muzalewski, Wojciech Skaba, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/multop_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MULTOP_1.lean}{Lean} & 459 & 20 & 8 \\[3pt]
+\texttt{SYSREL} & Some Properties of Binary Relations \cite{mml_SYSREL}. \newline {\footnotesize Waldemar Korczyński, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/sysrel.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SYSREL.lean}{Lean} & 1,289 & 44 & 21 \\[3pt]
+\texttt{FUNCT\_5} & Curried and Uncurried Functions \cite{mml_FUNCT_5}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_5.lean}{Lean} & 1,514 & 84 & 21 \\[3pt]
+\texttt{PARTFUN2} & Partial Functions from a Domain to a Domain \cite{mml_PARTFUN2}. \newline {\footnotesize Jarosław Kotowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/partfun2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PARTFUN2.lean}{Lean} & 927 & 69 & 55 \\[3pt]
+\texttt{FUNCT\_6} & Cartesian Product of Functions \cite{mml_FUNCT_6}. \newline {\footnotesize Grzegorz Bancerek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_6.lean}{Lean} & 1,703 & 83 & 33 \\[3pt]
+\texttt{BINOP\_2} & Binary Operations on Numbers \cite{mml_BINOP_2}. \newline {\footnotesize Library Committee, 2004} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/binop_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BINOP_2.lean}{Lean} & 995 & 171 & 79 \\[3pt]
+\texttt{RECDEF\_1} & Recursive Definitions \cite{mml_RECDEF_1}. \newline {\footnotesize Krzysztof Hryniewiecki, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/recdef_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RECDEF_1.lean}{Lean} & 637 & 20 & 8 \\[3pt]
+\texttt{EQREL\_1} & Equivalence Relations and Classes of Abstraction \cite{mml_EQREL_1}. \newline {\footnotesize Konrad Raczkowski, Paweł Sadowski, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/eqrel_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/EQREL_1.lean}{Lean} & 1,631 & 97 & 38 \\[3pt]
+\texttt{MARGREL1} & Many-Argument Relations \cite{mml_MARGREL1}. \newline {\footnotesize Edmund Woronowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/margrel1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MARGREL1.lean}{Lean} & 696 & 62 & 28 \\[3pt]
+\texttt{TOLER\_1} & Relations of Tolerance \cite{mml_TOLER_1}. \newline {\footnotesize Krzysztof Hryniewiecki, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/toler_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOLER_1.lean}{Lean} & 581 & 45 & 26 \\[3pt]
+\texttt{FUNCT\_7} & Miscellaneous Facts about Functions \cite{mml_FUNCT_7}. \newline {\footnotesize Grzegorz Bancerek, Andrzej Trybulec, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funct_7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_7.lean}{Lean} & 3,251 & 180 & 79 \\[3pt]
+\texttt{SCHEME1} & Schemes of Existence of some Types of Functions \cite{mml_SCHEME1}. \newline {\footnotesize Jarosław Kotowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/scheme1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SCHEME1.lean}{Lean} & 1,043 & 26 & 19 \\[3pt]
+\texttt{STRUCT\_0} & Preliminaries to Structures \cite{mml_STRUCT_0}. \newline {\footnotesize Library Committee, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/struct_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/STRUCT_0.lean}{Lean} & 723 & 70 & 56 \\[3pt]
+\texttt{FUNCSDOM} & Real Functions Spaces \cite{mml_FUNCSDOM}. \newline {\footnotesize Henryk Oryszczyszyn, Krzysztof Prażmowski, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/funcsdom.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCSDOM.lean}{Lean} & 878 & 46 & 10 \\[3pt]
+\texttt{VFUNCT\_1} & Algebra of Vector Functions \cite{mml_VFUNCT_1}. \newline {\footnotesize Hiroshi Yamazaki, Yasunari Shidama, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vfunct_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VFUNCT_1.lean}{Lean} & 1,363 & 81 & 55 \\[3pt]
+\texttt{EXTENS\_1} & Extensions of Mappings on Generator Set \cite{mml_EXTENS_1}. \newline {\footnotesize Artur Korniłowicz, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/extens_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/EXTENS_1.lean}{Lean} & 808 & 21 & 13 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Finite sequences and finite operations}
+\label{sec:found_FiniteSequences}
+Finite sets, finite sequences, and operations extended to finite collections. This group contains 12 Lean files, 21,882 lines, and 1,169 public theorems, of which 460 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{FINSET\_1} & Finite Sets \cite{mml_FINSET_1}. \newline {\footnotesize Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finset_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSET_1.lean}{Lean} & 1,046 & 80 & 38 \\[3pt]
+\texttt{FINSUB\_1} & Boolean Domains \cite{mml_FINSUB_1}. \newline {\footnotesize Andrzej Trybulec, Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finsub_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSUB_1.lean}{Lean} & 348 & 35 & 21 \\[3pt]
+\texttt{SETWISEO} & Semilattice Operations on Finite Subsets \cite{mml_SETWISEO}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/setwiseo.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SETWISEO.lean}{Lean} & 2,377 & 90 & 36 \\[3pt]
+\texttt{FINSEQ\_1} & Segments of Natural Numbers and Finite Sequences \cite{mml_FINSEQ_1}. \newline {\footnotesize Grzegorz Bancerek, Krzysztof Hryniewiecki, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_1.lean}{Lean} & 2,040 & 146 & 34 \\[3pt]
+\texttt{FINSEQ\_2} & Finite Sequences and Tuples of Elements of a Non-empty Sets \cite{mml_FINSEQ_2}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_2.lean}{Lean} & 1,826 & 159 & 58 \\[3pt]
+\texttt{FINSEQOP} & Binary Operations Applied to Finite Sequences \cite{mml_FINSEQOP}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseqop.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQOP.lean}{Lean} & 1,510 & 93 & 48 \\[3pt]
+\texttt{FINSEQ\_3} & Non-contiguous Substrings and One-to-one Finite Sequences \cite{mml_FINSEQ_3}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_3.lean}{Lean} & 2,947 & 153 & 72 \\[3pt]
+\texttt{FINSEQ\_4} & Pigeon Hole Principle \cite{mml_FINSEQ_4}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_4.lean}{Lean} & 1,946 & 101 & 42 \\[3pt]
+\texttt{FINSOP\_1} & Binary Operations on Finite Sequences \cite{mml_FINSOP_1}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finsop_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSOP_1.lean}{Lean} & 1,382 & 25 & 7 \\[3pt]
+\texttt{SETWOP\_2} & Semigroup operations on finite subsets \cite{mml_SETWOP_2}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/setwop_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SETWOP_2.lean}{Lean} & 1,783 & 45 & 20 \\[3pt]
+\texttt{FINSEQ\_5} & Some Properties of Restrictions of Finite Sequences \cite{mml_FINSEQ_5}. \newline {\footnotesize Czesław Byliński, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_5.lean}{Lean} & 1,482 & 105 & 36 \\[3pt]
+\texttt{FINSEQ\_6} & On the Decomposition of Finite Sequences \cite{mml_FINSEQ_6}. \newline {\footnotesize Andrzej Trybulec, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/finseq_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_6.lean}{Lean} & 3,195 & 137 & 48 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Ordinals, cardinals, and well-orderings}
+\label{sec:found_OrdinalsAndCardinals}
+Ordinal and cardinal arithmetic, well-orderings, the axiom of choice, and Tarski's classes and ranks. This group contains 16 Lean files, 27,320 lines, and 1,222 public theorems, of which 370 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{ORDINAL1} & The Ordinal Numbers. Transfinite Induction and Defining by Transfinite Induction \cite{mml_ORDINAL1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ordinal1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDINAL1.lean}{Lean} & 1,168 & 68 & 16 \\[3pt]
+\texttt{WELLORD1} & The Well Ordering Relations \cite{mml_WELLORD1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/wellord1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WELLORD1.lean}{Lean} & 1,896 & 67 & 13 \\[3pt]
+\texttt{WELLORD2} & Zermelo Theorem and Axiom of Choice. The correspondence of well ordering relations and ordinal numbers \cite{mml_WELLORD2}. \newline {\footnotesize Grzegorz Bancerek, 1989} {\footnotesize Literature: \cite{Aczel1988}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/wellord2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WELLORD2.lean}{Lean} & 1,707 & 36 & 7 \\[3pt]
+\texttt{ORDINAL2} & Sequences of Ordinal Numbers. Beginnings of Ordinal Arithmetics \cite{mml_ORDINAL2}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ordinal2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDINAL2.lean}{Lean} & 2,497 & 117 & 35 \\[3pt]
+\texttt{ORDINAL3} & Ordinal Arithmetics \cite{mml_ORDINAL3}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ordinal3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDINAL3.lean}{Lean} & 1,796 & 95 & 28 \\[3pt]
+\texttt{WELLSET1} & Zermelo's Theorem \cite{mml_WELLSET1}. \newline {\footnotesize Bogdan Nowak, Sławomir Białecki, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/wellset1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WELLSET1.lean}{Lean} & 1,187 & 8 & 4 \\[3pt]
+\texttt{CARD\_1} & Cardinal Numbers \cite{mml_CARD_1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_1.lean}{Lean} & 1,563 & 126 & 41 \\[3pt]
+\texttt{CLASSES1} & Tarski's Classes and Ranks \cite{mml_CLASSES1}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/classes1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CLASSES1.lean}{Lean} & 1,958 & 109 & 32 \\[3pt]
+\texttt{CARD\_3} & König's Theorem \cite{mml_CARD_3}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_3.lean}{Lean} & 2,121 & 145 & 58 \\[3pt]
+\texttt{CARD\_2} & Cardinal Arithmetics \cite{mml_CARD_2}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_2.lean}{Lean} & 2,160 & 124 & 38 \\[3pt]
+\texttt{CLASSES2} & Universal Classes \cite{mml_CLASSES2}. \newline {\footnotesize Bogdan Nowak, Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/classes2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CLASSES2.lean}{Lean} & 1,464 & 96 & 28 \\[3pt]
+\texttt{ORDINAL4} & Increasing and Continuous Ordinal Sequences \cite{mml_ORDINAL4}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ordinal4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDINAL4.lean}{Lean} & 1,977 & 56 & 22 \\[3pt]
+\texttt{CARD\_4} & Countable Sets and Hessenberg's Theorem \cite{mml_CARD_4}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_4.lean}{Lean} & 1,255 & 27 & 9 \\[3pt]
+\texttt{CARD\_5} & On Powers of Cardinals \cite{mml_CARD_5}. \newline {\footnotesize Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_5.lean}{Lean} & 1,587 & 46 & 14 \\[3pt]
+\texttt{CARD\_FIL} & Basic facts about inaccessible and measurable cardinals \cite{mml_CARD_FIL}. \newline {\footnotesize Josef Urban, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_fil.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_FIL.lean}{Lean} & 1,399 & 52 & 12 \\[3pt]
+\texttt{CARD\_LAR} & Mahlo and inaccessible cardinals \cite{mml_CARD_LAR}. \newline {\footnotesize Josef Urban, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/card_lar.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CARD_LAR.lean}{Lean} & 1,585 & 50 & 13 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Formal logic, set-theoretic models, and discrete structures}
+\label{sec:found_LogicAndDiscreteStructures}
+Formal languages and models of set theory and logic, together with trees, graphs, circuits, and other discrete structures used elsewhere in the dependency closure. This group contains 33 Lean files, 55,103 lines, and 2,248 public theorems, of which 836 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{TREES\_1} & Introduction to Trees \cite{mml_TREES_1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_1.lean}{Lean} & 1,458 & 69 & 23 \\[3pt]
+\texttt{TREES\_2} & König's Lemma \cite{mml_TREES_2}. \newline {\footnotesize Grzegorz Bancerek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_2.lean}{Lean} & 2,254 & 61 & 33 \\[3pt]
+\texttt{REWRITE1} & Reduction Relations \cite{mml_REWRITE1}. \newline {\footnotesize Grzegorz Bancerek, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rewrite1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/REWRITE1.lean}{Lean} & 1,905 & 92 & 35 \\[3pt]
+\texttt{TREES\_A} & Replacement of Subtrees in a Tree \cite{mml_TREES_A}. \newline {\footnotesize Oleg Okhotnikov, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_a.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_A.lean}{Lean} & 605 & 25 & 8 \\[3pt]
+\texttt{PRE\_FF} & Two Programs for SCM. Part I - Preliminaries \cite{mml_PRE_FF}. \newline {\footnotesize Grzegorz Bancerek, Piotr Rudnicki, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pre_ff.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRE_FF.lean}{Lean} & 1,012 & 32 & 15 \\[3pt]
+\texttt{TREES\_3} & Sets and Functions of Trees and Joining Operations of Trees \cite{mml_TREES_3}. \newline {\footnotesize Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_3.lean}{Lean} & 2,136 & 136 & 57 \\[3pt]
+\texttt{TREES\_4} & Joining of Decorated Trees \cite{mml_TREES_4}. \newline {\footnotesize Grzegorz Bancerek, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_4.lean}{Lean} & 1,298 & 48 & 19 \\[3pt]
+\texttt{PRE\_CIRC} & Preliminaries to Circuits, I \cite{mml_PRE_CIRC}. \newline {\footnotesize Yatsuka Nakamura, Piotr Rudnicki, Andrzej Trybulec, Pauline N. Kawamoto, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pre_circ.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRE_CIRC.lean}{Lean} & 1,137 & 35 & 19 \\[3pt]
+\texttt{TREES\_9} & Subtrees \cite{mml_TREES_9}. \newline {\footnotesize Grzegorz Bancerek, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/trees_9.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREES_9.lean}{Lean} & 2,013 & 85 & 34 \\[3pt]
+\texttt{ARROW} & Arrow's Impossibility Theorem \cite{mml_ARROW}. \newline {\footnotesize Freek Wiedijk, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/arrow.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ARROW.lean}{Lean} & 1,116 & 26 & 5 \\[3pt]
+\texttt{PRE\_POLY} & Preliminaries to Polynomials \cite{mml_PRE_POLY}. \newline {\footnotesize Andrzej Trybulec, 2009} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pre_poly.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRE_POLY.lean}{Lean} & 3,578 & 140 & 53 \\[3pt]
+\texttt{ZF\_LANG} & A Model of ZF Set Theory Language \cite{mml_ZF_LANG}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zf_lang.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_LANG.lean}{Lean} & 1,897 & 136 & 28 \\[3pt]
+\texttt{ZF\_MODEL} & Models and Satisfiability. Defining by Structural Induction and Free Variables in ZF-formulae \cite{mml_ZF_MODEL}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zf_model.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_MODEL.lean}{Lean} & 1,189 & 38 & 8 \\[3pt]
+\texttt{ZFMODEL1} & Properties of ZF Models \cite{mml_ZFMODEL1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zfmodel1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZFMODEL1.lean}{Lean} & 1,194 & 23 & 12 \\[3pt]
+\texttt{ZF\_LANG1} & Replacing of Variables in Formulas of ZF Theory \cite{mml_ZF_LANG1}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zf_lang1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_LANG1.lean}{Lean} & 2,486 & 196 & 110 \\[3pt]
+\texttt{ZF\_REFLE} & The Reflection Theorem \cite{mml_ZF_REFLE}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zf_refle.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_REFLE.lean}{Lean} & 1,118 & 30 & 6 \\[3pt]
+\texttt{QC\_LANG1} & A First Order Language \cite{mml_QC_LANG1}. \newline {\footnotesize Piotr Rudnicki, Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/qc_lang1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/QC_LANG1.lean}{Lean} & 1,615 & 86 & 17 \\[3pt]
+\texttt{QC\_LANG2} & Connectives and Subformulae of the First Order Language \cite{mml_QC_LANG2}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/qc_lang2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/QC_LANG2.lean}{Lean} & 1,198 & 109 & 49 \\[3pt]
+\texttt{QC\_LANG3} & Variables in Formulae of the First Order Language \cite{mml_QC_LANG3}. \newline {\footnotesize Czesław Byliński, Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/qc_lang3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/QC_LANG3.lean}{Lean} & 849 & 87 & 29 \\[3pt]
+\texttt{CQC\_LANG} & A Classical First Order Language \cite{mml_CQC_LANG}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cqc_lang.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CQC_LANG.lean}{Lean} & 828 & 52 & 15 \\[3pt]
+\texttt{CQC\_THE1} & A First-Order Predicate Calculus. Axiomatics, the Consequence Operation and a Concept of Proof \cite{mml_CQC_THE1}. \newline {\footnotesize Agata Darmochwał, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cqc_the1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CQC_THE1.lean}{Lean} & 1,475 & 86 & 34 \\[3pt]
+\texttt{VALUAT\_1} & Interpretation and Satisfiability in the First Order Logic \cite{mml_VALUAT_1}. \newline {\footnotesize Edmund Woronowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/valuat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VALUAT_1.lean}{Lean} & 1,076 & 61 & 18 \\[3pt]
+\texttt{ZF\_FUND1} & Mostowski's Fundamental Operations - Part I \cite{mml_ZF_FUND1}. \newline {\footnotesize Andrzej Kondracki, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/zf_fund1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_FUND1.lean}{Lean} & 1,701 & 58 & 10 \\[3pt]
+\texttt{CQC\_SIM1} & Similarity of Formulae \cite{mml_CQC_SIM1}. \newline {\footnotesize Agata Darmochwał, Andrzej Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cqc_sim1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CQC_SIM1.lean}{Lean} & 1,637 & 79 & 25 \\[3pt]
+\texttt{GRAPH\_1} & Graphs \cite{mml_GRAPH_1}. \newline {\footnotesize Krzysztof Hryniewiecki, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/graph_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GRAPH_1.lean}{Lean} & 923 & 43 & 19 \\[3pt]
+\texttt{LANG1} & Context-Free Grammar - Part 1 \cite{mml_LANG1}. \newline {\footnotesize Patricia L. Carlson, Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lang1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LANG1.lean}{Lean} & 1,157 & 46 & 24 \\[3pt]
+\texttt{DTCONSTR} & On Defining Functions on Trees \cite{mml_DTCONSTR}. \newline {\footnotesize Grzegorz Bancerek, Piotr Rudnicki, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/dtconstr.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/DTCONSTR.lean}{Lean} & 1,491 & 42 & 13 \\[3pt]
+\texttt{GOBOARD1} & Introduction to Go-Board - Part I. Basic Notations \cite{mml_GOBOARD1}. \newline {\footnotesize Jarosław Kotowicz, Yatsuka Nakamura, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/goboard1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD1.lean}{Lean} & 2,580 & 44 & 21 \\[3pt]
+\texttt{GOBOARD2} & Introduction to Go-Board - Part II. Go-Board Determined by Finite Sequence of point from ℝ² \cite{mml_GOBOARD2}. \newline {\footnotesize Jarosław Kotowicz, Yatsuka Nakamura, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/goboard2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD2.lean}{Lean} & 1,944 & 25 & 16 \\[3pt]
+\texttt{GOBOARD5} & Decomposing a Go Board into Cells \cite{mml_GOBOARD5}. \newline {\footnotesize Yatsuka Nakamura, Andrzej Trybulec, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/goboard5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD5.lean}{Lean} & 1,880 & 40 & 3 \\[3pt]
+\texttt{GOBOARD6} & On the Geometry of a Go-board \cite{mml_GOBOARD6}. \newline {\footnotesize Andrzej Trybulec, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/goboard6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD6.lean}{Lean} & 3,341 & 100 & 37 \\[3pt]
+\texttt{CIRCUIT1} & Introduction to Circuits, I \cite{mml_CIRCUIT1}. \newline {\footnotesize Yatsuka Nakamura, Piotr Rudnicki, Andrzej Trybulec, Pauline N. Kawamoto, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/circuit1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CIRCUIT1.lean}{Lean} & 1,440 & 26 & 10 \\[3pt]
+\texttt{GRAPH\_2} & Vertex sequences induced by chains \cite{mml_GRAPH_2}. \newline {\footnotesize Yatsuka Nakamura, Piotr Rudnicki, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/graph_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GRAPH_2.lean}{Lean} & 3,572 & 92 & 31 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Number systems and arithmetic}
+\label{sec:found_Numbers}
+Natural numbers, integers, rational, real, extended real, and complex numbers, with their arithmetic and ordering. This group contains 32 Lean files, 43,850 lines, and 3,191 public theorems, of which 1,282 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{ARYTM\_3} & Arithmetic of Non Negative Rational Numbers \cite{mml_ARYTM_3}. \newline {\footnotesize Grzegorz Bancerek, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/arytm_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ARYTM_3.lean}{Lean} & 2,473 & 142 & 22 \\[3pt]
+\texttt{ARYTM\_2} & Non negative real numbers. Part I \cite{mml_ARYTM_2}. \newline {\footnotesize Andrzej Trybulec, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/arytm_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ARYTM_2.lean}{Lean} & 1,878 & 100 & 15 \\[3pt]
+\texttt{ARYTM\_1} & Non negative real numbers. Part II \cite{mml_ARYTM_1}. \newline {\footnotesize Andrzej Trybulec, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/arytm_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ARYTM_1.lean}{Lean} & 508 & 46 & 15 \\[3pt]
+\texttt{NUMBERS} & Subsets of Complex Numbers \cite{mml_NUMBERS}. \newline {\footnotesize Andrzej Trybulec, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/numbers.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NUMBERS.lean}{Lean} & 849 & 64 & 25 \\[3pt]
+\texttt{ARYTM\_0} & Introduction to Arithmetics \cite{mml_ARYTM_0}. \newline {\footnotesize Andrzej Trybulec, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/arytm_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ARYTM_0.lean}{Lean} & 1,149 & 58 & 6 \\[3pt]
+\texttt{XCMPLX\_0} & Complex Numbers - Basic Definitions \cite{mml_XCMPLX_0}. \newline {\footnotesize Library Committee, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xcmplx_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XCMPLX_0.lean}{Lean} & 648 & 54 & 11 \\[3pt]
+\texttt{XXREAL\_0} & Introduction to Arithmetic of Extended Real Numbers \cite{mml_XXREAL_0}. \newline {\footnotesize Library Committee, 2006} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xxreal_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XXREAL_0.lean}{Lean} & 913 & 104 & 34 \\[3pt]
+\texttt{XREAL\_0} & Introduction to Arithmetic of Real Numbers \cite{mml_XREAL_0}. \newline {\footnotesize Library Committee, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xreal_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XREAL_0.lean}{Lean} & 660 & 66 & 16 \\[3pt]
+\texttt{XCMPLX\_1} & Complex Numbers - Basic Theorems \cite{mml_XCMPLX_1}. \newline {\footnotesize Library Committee, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xcmplx_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XCMPLX_1.lean}{Lean} & 1,993 & 254 & 129 \\[3pt]
+\texttt{XREAL\_1} & Real Numbers - Basic Theorems \cite{mml_XREAL_1}. \newline {\footnotesize Library Committee, 2005} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xreal_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XREAL_1.lean}{Lean} & 2,918 & 276 & 132 \\[3pt]
+\texttt{AXIOMS} & Strong arithmetic of real numbers \cite{mml_AXIOMS}. \newline {\footnotesize Andrzej Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/axioms.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/AXIOMS.lean}{Lean} & 282 & 9 & 4 \\[3pt]
+\texttt{REAL\_1} & Basic Properties of Real Numbers \cite{mml_REAL_1}. \newline {\footnotesize Krzysztof Hryniewiecki, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/real_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/REAL_1.lean}{Lean} & 147 & 14 & 13 \\[3pt]
+\texttt{SQUARE\_1} & Some Properties of Real Numbers. Operations: min, max, square, and square root \cite{mml_SQUARE_1}. \newline {\footnotesize Andrzej Trybulec, Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/square_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SQUARE_1.lean}{Lean} & 1,207 & 81 & 32 \\[3pt]
+\texttt{NAT\_1} & The Fundamental Properties of Natural Numbers \cite{mml_NAT_1}. \newline {\footnotesize Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/nat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NAT_1.lean}{Lean} & 1,489 & 103 & 35 \\[3pt]
+\texttt{INT\_1} & Integers \cite{mml_INT_1}. \newline {\footnotesize Michał J. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/int_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/INT_1.lean}{Lean} & 1,875 & 117 & 40 \\[3pt]
+\texttt{RAT\_1} & Basic Properties of Rational Numbers \cite{mml_RAT_1}. \newline {\footnotesize Andrzej Kondracki, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RAT_1.lean}{Lean} & 1,183 & 67 & 23 \\[3pt]
+\texttt{COMPLEX1} & The Complex Numbers \cite{mml_COMPLEX1}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/complex1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COMPLEX1.lean}{Lean} & 1,429 & 132 & 41 \\[3pt]
+\texttt{ABSVALUE} & Some Properties of Functions Modul and Signum \cite{mml_ABSVALUE}. \newline {\footnotesize Jan Popiołek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/absvalue.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ABSVALUE.lean}{Lean} & 696 & 38 & 21 \\[3pt]
+\texttt{INT\_2} & The Divisibility of Integers and Integer Relatively Primes \cite{mml_INT_2}. \newline {\footnotesize Rafał Kwiatek, Grzegorz Zwara, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/int_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/INT_2.lean}{Lean} & 1,027 & 65 & 17 \\[3pt]
+\texttt{NAT\_D} & Divisibility of Natural Numbers \cite{mml_NAT_D}. \newline {\footnotesize Grzegorz Bancerek, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/nat_d.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NAT_D.lean}{Lean} & 1,307 & 85 & 43 \\[3pt]
+\texttt{XXREAL\_1} & Basic Properties of Extended Real Numbers \cite{mml_XXREAL_1}. \newline {\footnotesize Andrzej Trybulec, Yatsuka Nakamura, Artur Korniłowicz, Adam Grabowski, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xxreal_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XXREAL_1.lean}{Lean} & 2,904 & 446 & 271 \\[3pt]
+\texttt{XXREAL\_2} & Suprema and Infima of Intervals of Extended Real Numbers \cite{mml_XXREAL_2}. \newline {\footnotesize Andrzej Trybulec, 2008} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xxreal_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XXREAL_2.lean}{Lean} & 1,507 & 138 & 58 \\[3pt]
+\texttt{XXREAL\_3} & Basic Operations on Extended Real Numbers \cite{mml_XXREAL_3}. \newline {\footnotesize Andrzej Trybulec, 2008} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/xxreal_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XXREAL_3.lean}{Lean} & 2,705 & 194 & 85 \\[3pt]
+\texttt{QUIN\_1} & Quadratic Inequalities \cite{mml_QUIN_1}. \newline {\footnotesize Jan Popiołek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/quin_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/QUIN_1.lean}{Lean} & 1,110 & 31 & 19 \\[3pt]
+\texttt{REALSET1} & Group and Field Definitions \cite{mml_REALSET1}. \newline {\footnotesize Józef Białas, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/realset1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/REALSET1.lean}{Lean} & 295 & 24 & 14 \\[3pt]
+\texttt{NEWTON} & Factorial and Newton coefficients \cite{mml_NEWTON}. \newline {\footnotesize Rafał Kwiatek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/newton.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NEWTON.lean}{Lean} & 1,906 & 114 & 36 \\[3pt]
+\texttt{PREPOWER} & Integer and Rational Exponents \cite{mml_PREPOWER}. \newline {\footnotesize Konrad Raczkowski, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/prepower.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PREPOWER.lean}{Lean} & 2,618 & 121 & 20 \\[3pt]
+\texttt{POWER} & Real Exponents and Logarithms \cite{mml_POWER}. \newline {\footnotesize Konrad Raczkowski, Andrzej Nędzusiak, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/power.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/POWER.lean}{Lean} & 1,487 & 78 & 28 \\[3pt]
+\texttt{BINARITH} & Binary Arithmetics. Addition \cite{mml_BINARITH}. \newline {\footnotesize Takaya Nishiyama, Yasuho Mizuhara, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/binarith.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BINARITH.lean}{Lean} & 900 & 41 & 14 \\[3pt]
+\texttt{WSIERP\_1} & The Chinese Remainder Theorem \cite{mml_WSIERP_1}. \newline {\footnotesize Andrzej Kondracki, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/wsierp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WSIERP_1.lean}{Lean} & 2,128 & 50 & 18 \\[3pt]
+\texttt{NAT\_2} & Natural Numbers \cite{mml_NAT_2}. \newline {\footnotesize Robert Milewski, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/nat_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NAT_2.lean}{Lean} & 755 & 34 & 23 \\[3pt]
+\texttt{REALSET2} & Properties of Fields \cite{mml_REALSET2}. \newline {\footnotesize Józef Białas, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/realset2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/REALSET2.lean}{Lean} & 904 & 45 & 22 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Sequences, real functions, measure, and probability}
+\label{sec:found_Analysis}
+Sequences, series, real and complex functions, suprema and infima, measure, and probability. This group contains 24 Lean files, 38,967 lines, and 2,006 public theorems, of which 839 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{VALUED\_0} & Number-Valued Functions \cite{mml_VALUED_0}. \newline {\footnotesize Library Committee, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/valued_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VALUED_0.lean}{Lean} & 816 & 108 & 70 \\[3pt]
+\texttt{SUPINF\_1} & Infimum and Supremum of the Set of Real Numbers. Measure Theory \cite{mml_SUPINF_1}. \newline {\footnotesize Józef Białas, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/supinf_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SUPINF_1.lean}{Lean} & 276 & 24 & 12 \\[3pt]
+\texttt{VALUED\_1} & Properties of Number-Valued Functions \cite{mml_VALUED_1}. \newline {\footnotesize Library Committee, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/valued_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VALUED_1.lean}{Lean} & 1,297 & 121 & 45 \\[3pt]
+\texttt{SEQ\_1} & Real Sequences and Basic Operations on Them \cite{mml_SEQ_1}. \newline {\footnotesize Jarosław Kotowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/seq_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SEQ_1.lean}{Lean} & 861 & 77 & 31 \\[3pt]
+\texttt{COMSEQ\_1} & Complex Sequences \cite{mml_COMSEQ_1}. \newline {\footnotesize Agnieszka Banachowicz, Anna Winnicka, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/comseq_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COMSEQ_1.lean}{Lean} & 705 & 65 & 23 \\[3pt]
+\texttt{COMSEQ\_2} & Conjugate Sequences, Bounded Complex Sequences and Convergent Complex Sequences \cite{mml_COMSEQ_2}. \newline {\footnotesize Adam Naumowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/comseq_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COMSEQ_2.lean}{Lean} & 1,194 & 56 & 15 \\[3pt]
+\texttt{SEQ\_2} & Convergent Sequences and the Limit of Sequences \cite{mml_SEQ_2}. \newline {\footnotesize Jarosław Kotowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/seq_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SEQ_2.lean}{Lean} & 641 & 46 & 14 \\[3pt]
+\texttt{RFUNCT\_1} & Partial Functions from a Domain to the Set of Real Numbers \cite{mml_RFUNCT_1}. \newline {\footnotesize Jarosław Kotowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rfunct_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RFUNCT_1.lean}{Lean} & 1,927 & 111 & 47 \\[3pt]
+\texttt{RVSUM\_1} & The Sum and Product of Finite Sequences of Real Numbers \cite{mml_RVSUM_1}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rvsum_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RVSUM_1.lean}{Lean} & 2,338 & 175 & 66 \\[3pt]
+\texttt{VALUED\_2} & Arithmetic Operations on Functions from Sets into Functional Sets \cite{mml_VALUED_2}. \newline {\footnotesize Artur Korniłowicz, 2008} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/valued_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VALUED_2.lean}{Lean} & 1,646 & 148 & 57 \\[3pt]
+\texttt{SEQM\_3} & Monotone Real Sequences. Subsequences \cite{mml_SEQM_3}. \newline {\footnotesize Jarosław Kotowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/seqm_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SEQM_3.lean}{Lean} & 1,500 & 57 & 26 \\[3pt]
+\texttt{RFINSEQ} & Functions and Finite Sequences of Real Numbers \cite{mml_RFINSEQ}. \newline {\footnotesize Jarosław Kotowicz, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rfinseq.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RFINSEQ.lean}{Lean} & 2,314 & 52 & 13 \\[3pt]
+\texttt{SEQ\_4} & Convergent Real Sequences. Upper and Lower Bound of Sets of Real Numbers \cite{mml_SEQ_4}. \newline {\footnotesize Jarosław Kotowicz, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/seq_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SEQ_4.lean}{Lean} & 3,513 & 170 & 76 \\[3pt]
+\texttt{RFUNCT\_2} & Properties of Real Functions \cite{mml_RFUNCT_2}. \newline {\footnotesize Jarosław Kotowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rfunct_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RFUNCT_2.lean}{Lean} & 1,277 & 66 & 43 \\[3pt]
+\texttt{SERIES\_1} & Series \cite{mml_SERIES_1}. \newline {\footnotesize Konrad Raczkowski, Andrzej Nędzusiak, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/series_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SERIES_1.lean}{Lean} & 2,156 & 54 & 9 \\[3pt]
+\texttt{COMSEQ\_3} & Convergence and the Limit of Complex Sequences. Series \cite{mml_COMSEQ_3}. \newline {\footnotesize Yasunari Shidama, Artur Korniłowicz, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/comseq_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COMSEQ_3.lean}{Lean} & 2,224 & 105 & 58 \\[3pt]
+\texttt{SUPINF\_2} & Series of Positive Real Numbers. Measure Theory \cite{mml_SUPINF_2}. \newline {\footnotesize Józef Białas, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/supinf_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SUPINF_2.lean}{Lean} & 1,182 & 83 & 38 \\[3pt]
+\texttt{PROB\_1} & σ-Fields and Probability \cite{mml_PROB_1}. \newline {\footnotesize Andrzej Nędzusiak, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/prob_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PROB_1.lean}{Lean} & 920 & 55 & 14 \\[3pt]
+\texttt{PROB\_2} & Probability. Independence of Events and Conditional Probability \cite{mml_PROB_2}. \newline {\footnotesize Andrzej Nędzusiak, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/prob_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PROB_2.lean}{Lean} & 1,167 & 43 & 21 \\[3pt]
+\texttt{LIMFUNC1} & The Limit of a Real Function at Infinity. Halflines. Real Sequence Divergent to Infinity \cite{mml_LIMFUNC1}. \newline {\footnotesize Jarosław Kotowicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/limfunc1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LIMFUNC1.lean}{Lean} & 3,607 & 127 & 61 \\[3pt]
+\texttt{MEASURE1} & The σ-additive Measure Theory \cite{mml_MEASURE1}. \newline {\footnotesize Józef Białas, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/measure1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MEASURE1.lean}{Lean} & 1,327 & 64 & 29 \\[3pt]
+\texttt{MEASURE2} & Several Properties of the σ-additive Measure \cite{mml_MEASURE2}. \newline {\footnotesize Józef Białas, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/measure2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MEASURE2.lean}{Lean} & 997 & 31 & 15 \\[3pt]
+\texttt{RFUNCT\_3} & Properties of Partial Functions from a Domain to the Set of Real Numbers \cite{mml_RFUNCT_3}. \newline {\footnotesize Jarosław Kotowicz, Yuji Sakai, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rfunct_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RFUNCT_3.lean}{Lean} & 3,738 & 122 & 44 \\[3pt]
+\texttt{WEIERSTR} & The Theorem of Weierstrass \cite{mml_WEIERSTR}. \newline {\footnotesize Józef Białas, Yatsuka Nakamura, 1995} {\footnotesize Literature: \cite{Dieudonne1960,Kelley1955,Yosida1968}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/weierstr.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WEIERSTR.lean}{Lean} & 1,344 & 46 & 12 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Groups, monoids, and universal algebra}
+\label{sec:found_Algebra}
+Groups, monoids, universal and many-sorted algebras, closure operators, and matrices. This group contains 48 Lean files, 58,953 lines, and 3,049 public theorems, of which 1,147 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{PBOOLE} & Manysorted Sets \cite{mml_PBOOLE}. \newline {\footnotesize Andrzej Trybulec, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pboole.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PBOOLE.lean}{Lean} & 1,439 & 196 & 111 \\[3pt]
+\texttt{MBOOLEAN} & Definitions and Basic Properties of Boolean \& Union of Many Sorted Sets \cite{mml_MBOOLEAN}. \newline {\footnotesize Artur Korniłowicz, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/mboolean.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MBOOLEAN.lean}{Lean} & 624 & 44 & 35 \\[3pt]
+\texttt{PZFMISC1} & Some Basic Properties of Many Sorted Sets \cite{mml_PZFMISC1}. \newline {\footnotesize Artur Korniłowicz, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pzfmisc1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PZFMISC1.lean}{Lean} & 940 & 92 & 78 \\[3pt]
+\texttt{MSSUBFAM} & Certain Facts about Families of Subsets of Many Sorted Sets \cite{mml_MSSUBFAM}. \newline {\footnotesize Artur Korniłowicz, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/mssubfam.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSSUBFAM.lean}{Lean} & 1,150 & 83 & 41 \\[3pt]
+\texttt{ALGSTR\_0} & Basic Algebraic Structures \cite{mml_ALGSTR_0}. \newline {\footnotesize Library Committee, 2007} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/algstr_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALGSTR_0.lean}{Lean} & 525 & 40 & 15 \\[3pt]
+\texttt{GROUP\_1} & Groups \cite{mml_GROUP_1}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_1.lean}{Lean} & 1,324 & 72 & 23 \\[3pt]
+\texttt{ALGSTR\_1} & From Loops to Abelian Multiplicative Groups with Zero \cite{mml_ALGSTR_1}. \newline {\footnotesize Michał Muzalewski, Wojciech Skaba, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/algstr_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALGSTR_1.lean}{Lean} & 514 & 19 & 13 \\[3pt]
+\texttt{MIDSP\_1} & Midpoint algebras \cite{mml_MIDSP_1}. \newline {\footnotesize Michał Muzalewski, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/midsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MIDSP_1.lean}{Lean} & 853 & 80 & 11 \\[3pt]
+\texttt{GROUP\_2} & Subgroup and Cosets of Subgroups. Lagrange theorem \cite{mml_GROUP_2}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_2.lean}{Lean} & 1,990 & 171 & 68 \\[3pt]
+\texttt{GROUP\_3} & Classes of Conjugation. Normal Subgroups \cite{mml_GROUP_3}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_3.lean}{Lean} & 2,055 & 155 & 55 \\[3pt]
+\texttt{GROUP\_4} & Lattice of Subgroups of a Group. Frattini Subgroup \cite{mml_GROUP_4}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_4.lean}{Lean} & 1,971 & 93 & 36 \\[3pt]
+\texttt{GR\_CY\_1} & Cyclic Groups and Some of Their Properties - Part I \cite{mml_GR_CY_1}. \newline {\footnotesize Dariusz Surowik, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/gr_cy_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GR_CY_1.lean}{Lean} & 1,028 & 34 & 8 \\[3pt]
+\texttt{GROUP\_5} & Commutator and Center of a Group \cite{mml_GROUP_5}. \newline {\footnotesize Wojciech A. Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_5.lean}{Lean} & 1,725 & 96 & 32 \\[3pt]
+\texttt{MATRIX\_1} & Matrices. Abelian Group of Matrices \cite{mml_MATRIX_1}. \newline {\footnotesize Katarzyna Jankowska, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/matrix_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MATRIX_1.lean}{Lean} & 1,332 & 73 & 27 \\[3pt]
+\texttt{MIDSP\_2} & Atlas of Midpoint Algebra \cite{mml_MIDSP_2}. \newline {\footnotesize Michał Muzalewski, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/midsp_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MIDSP_2.lean}{Lean} & 817 & 46 & 12 \\[3pt]
+\texttt{GROUP\_6} & Homomorphisms and Isomorphisms of Groups. Quotient Group \cite{mml_GROUP_6}. \newline {\footnotesize Wojciech A. Trybulec, Michał J. Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/group_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GROUP_6.lean}{Lean} & 1,922 & 103 & 39 \\[3pt]
+\texttt{MATRIX\_2} & Transpose Matrices and Groups of Permutations \cite{mml_MATRIX_2}. \newline {\footnotesize Katarzyna Jankowska, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/matrix_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MATRIX_2.lean}{Lean} & 1,013 & 40 & 20 \\[3pt]
+\texttt{MONOID\_0} & Monoids \cite{mml_MONOID_0}. \newline {\footnotesize Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/monoid_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MONOID_0.lean}{Lean} & 1,251 & 64 & 33 \\[3pt]
+\texttt{UNIALG\_1} & Basic Notation of Universal Algebra \cite{mml_UNIALG_1}. \newline {\footnotesize Jarosław Kotowicz, Beata Madras, Małgorzata Korolkiewicz, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/unialg_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/UNIALG_1.lean}{Lean} & 244 & 14 & 10 \\[3pt]
+\texttt{UNIALG\_2} & Subalgebras of the Universal Algebra. Lattices of Subalgebras \cite{mml_UNIALG_2}. \newline {\footnotesize Ewa Burakowska, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/unialg_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/UNIALG_2.lean}{Lean} & 1,215 & 60 & 20 \\[3pt]
+\texttt{PRALG\_1} & Product of Family of Universal Algebras \cite{mml_PRALG_1}. \newline {\footnotesize Beata Madras, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pralg_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRALG_1.lean}{Lean} & 1,485 & 47 & 13 \\[3pt]
+\texttt{MSUALG\_1} & Many Sorted Algebras \cite{mml_MSUALG_1}. \newline {\footnotesize Andrzej Trybulec, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_1.lean}{Lean} & 602 & 37 & 4 \\[3pt]
+\texttt{PRALG\_2} & Products of Many Sorted Algebras \cite{mml_PRALG_2}. \newline {\footnotesize Beata Madras, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pralg_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRALG_2.lean}{Lean} & 871 & 36 & 10 \\[3pt]
+\texttt{MSUALG\_2} & Subalgebras of a Many Sorted Algebra. Lattice of Subalgebras \cite{mml_MSUALG_2}. \newline {\footnotesize Ewa Burakowska, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_2.lean}{Lean} & 1,373 & 120 & 20 \\[3pt]
+\texttt{MSUALG\_3} & Homomorphisms of Many Sorted Algebras \cite{mml_MSUALG_3}. \newline {\footnotesize Małgorzata Korolkiewicz, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_3.lean}{Lean} & 1,102 & 67 & 7 \\[3pt]
+\texttt{ALG\_1} & Homomorphisms of algebras. Quotient Universal Algebra \cite{mml_ALG_1}. \newline {\footnotesize Małgorzata Korolkiewicz, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/alg_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALG_1.lean}{Lean} & 1,057 & 41 & 10 \\[3pt]
+\texttt{MSAFREE} & Free Many Sorted Universal Algebra \cite{mml_MSAFREE}. \newline {\footnotesize Beata Perkowska, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msafree.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSAFREE.lean}{Lean} & 1,393 & 51 & 5 \\[3pt]
+\texttt{MSUALG\_4} & Many Sorted Quotient Algebra \cite{mml_MSUALG_4}. \newline {\footnotesize Małgorzata Korolkiewicz, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_4.lean}{Lean} & 791 & 32 & 6 \\[3pt]
+\texttt{MSAFREE1} & A Scheme for Extensions of Homomorphisms of Manysorted Algebras \cite{mml_MSAFREE1}. \newline {\footnotesize Andrzej Trybulec, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msafree1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSAFREE1.lean}{Lean} & 661 & 20 & 6 \\[3pt]
+\texttt{MSAFREE2} & Preliminaries to Circuits, II \cite{mml_MSAFREE2}. \newline {\footnotesize Yatsuka Nakamura, Piotr Rudnicki, Andrzej Trybulec, Pauline N. Kawamoto, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msafree2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSAFREE2.lean}{Lean} & 878 & 31 & 14 \\[3pt]
+\texttt{MSUALG\_5} & Lattice of Congruences in a Many Sorted Algebra \cite{mml_MSUALG_5}. \newline {\footnotesize Robert Milewski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_5.lean}{Lean} & 1,249 & 39 & 6 \\[3pt]
+\texttt{CLOSURE2} & On the Closure Operator and the Closure System of Many Sorted Sets \cite{mml_CLOSURE2}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/closure2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CLOSURE2.lean}{Lean} & 1,163 & 95 & 42 \\[3pt]
+\texttt{MOD\_2} & Rings and Modules - Part II \cite{mml_MOD_2}. \newline {\footnotesize Michal Muzalewski, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/mod_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MOD_2.lean}{Lean} & 1,158 & 67 & 27 \\[3pt]
+\texttt{MSUALG\_7} & More on the Lattice of Many Sorted Equivalence Relations \cite{mml_MSUALG_7}. \newline {\footnotesize Robert Milewski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_7.lean}{Lean} & 1,029 & 35 & 9 \\[3pt]
+\texttt{MONOID\_1} & Monoid of Multisets and Subsets \cite{mml_MONOID_1}. \newline {\footnotesize Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/monoid_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MONOID_1.lean}{Lean} & 1,737 & 85 & 25 \\[3pt]
+\texttt{MSATERM} & Terms over many sorted universal algebra \cite{mml_MSATERM}. \newline {\footnotesize Grzegorz Bancerek, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msaterm.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSATERM.lean}{Lean} & 1,624 & 57 & 21 \\[3pt]
+\texttt{MSUHOM\_1} & The Correspondence Between Homomorphisms of Universal Algebra \& Many Sorted Algebra \cite{mml_MSUHOM_1}. \newline {\footnotesize Adam Grabowski, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msuhom_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUHOM_1.lean}{Lean} & 578 & 29 & 7 \\[3pt]
+\texttt{AUTALG\_1} & On the Group of Automorphisms of Universal Algebra \& Many Sorted Algebra \cite{mml_AUTALG_1}. \newline {\footnotesize Artur Korniłowicz, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/autalg_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/AUTALG_1.lean}{Lean} & 788 & 48 & 16 \\[3pt]
+\texttt{PUA2MSS1} & Minimal Manysorted Signature for Partial Algebra \cite{mml_PUA2MSS1}. \newline {\footnotesize Grzegorz Bancerek, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pua2mss1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PUA2MSS1.lean}{Lean} & 2,286 & 68 & 15 \\[3pt]
+\texttt{CLOSURE1} & On the Many Sorted Closure Operator and the Many Sorted Closure System \cite{mml_CLOSURE1}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/closure1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CLOSURE1.lean}{Lean} & 1,441 & 78 & 40 \\[3pt]
+\texttt{MSUALG\_6} & Translations, Endomorphisms, and Stable Equational Theories \cite{mml_MSUALG_6}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_6.lean}{Lean} & 1,792 & 86 & 27 \\[3pt]
+\texttt{MSSCYC\_1} & The Correspondence Between Monotonic Many Sorted Signatures and Well-Founded Graphs. Part I \cite{mml_MSSCYC_1}. \newline {\footnotesize Czesław Byliński, Piotr Rudnicki, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msscyc_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSSCYC_1.lean}{Lean} & 1,706 & 42 & 19 \\[3pt]
+\texttt{MSUALG\_8} & More on the Lattice of Congruences in a Many Sorted Algebra \cite{mml_MSUALG_8}. \newline {\footnotesize Robert Milewski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_8.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_8.lean}{Lean} & 1,263 & 28 & 11 \\[3pt]
+\texttt{PRALG\_3} & More on Products of Many Sorted Algebras \cite{mml_PRALG_3}. \newline {\footnotesize Mariusz Giero, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pralg_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRALG_3.lean}{Lean} & 1,283 & 42 & 10 \\[3pt]
+\texttt{MSALIMIT} & Inverse Limits of Many Sorted Algebras \cite{mml_MSALIMIT}. \newline {\footnotesize Adam Grabowski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msalimit.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSALIMIT.lean}{Lean} & 716 & 26 & 12 \\[3pt]
+\texttt{MSUALG\_9} & On the Trivial Many Sorted Algebras and Many Sorted Congruences \cite{mml_MSUALG_9}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/msualg_9.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSUALG_9.lean}{Lean} & 1,312 & 52 & 24 \\[3pt]
+\texttt{INSTALG1} & Institution of Many-sorted Algebras, Part I : Signature Reduct of an Algebra \cite{mml_INSTALG1}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/instalg1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/INSTALG1.lean}{Lean} & 1,760 & 61 & 30 \\[3pt]
+\texttt{EQUATION} & Equations in Many Sorted Algebras \cite{mml_EQUATION}. \newline {\footnotesize Artur Korniłowicz, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/equation.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/EQUATION.lean}{Lean} & 1,923 & 54 & 24 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Linear spaces and geometry}
+\label{sec:found_LinearSpaces}
+Vector spaces, normed, Banach, and Hilbert spaces, convexity, and Euclidean geometry. This group contains 28 Lean files, 37,746 lines, and 1,744 public theorems, of which 677 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{RLVECT\_1} & Vectors in Real Linear Space \cite{mml_RLVECT_1}. \newline {\footnotesize Wojciech A. Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlvect_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_1.lean}{Lean} & 2,134 & 89 & 34 \\[3pt]
+\texttt{RLSUB\_1} & Subspaces and Cosets of Subspaces in Real Linear Space \cite{mml_RLSUB_1}. \newline {\footnotesize Wojciech A. Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlsub_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLSUB_1.lean}{Lean} & 1,065 & 90 & 26 \\[3pt]
+\texttt{VECTSP\_1} & Abelian Groups, Fields and Vector Spaces \cite{mml_VECTSP_1}. \newline {\footnotesize Eugeniusz Kusak, Wojciech Leończuk, Michał Muzalewski, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_1.lean}{Lean} & 1,253 & 64 & 29 \\[3pt]
+\texttt{RLSUB\_2} & Operations on Subspaces in Real Linear Space \cite{mml_RLSUB_2}. \newline {\footnotesize Wojciech A. Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlsub_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLSUB_2.lean}{Lean} & 1,477 & 87 & 11 \\[3pt]
+\texttt{VECTSP\_2} & Construction of Rings and Left-, Right-, and Bi-Modules over a Ring \cite{mml_VECTSP_2}. \newline {\footnotesize Michał Muzalewski, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_2.lean}{Lean} & 1,007 & 42 & 21 \\[3pt]
+\texttt{RLVECT\_2} & Linear Combinations in Real Linear Space \cite{mml_RLVECT_2}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlvect_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_2.lean}{Lean} & 2,437 & 103 & 30 \\[3pt]
+\texttt{RLVECT\_3} & Basis of Real Linear Space \cite{mml_RLVECT_3}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlvect_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_3.lean}{Lean} & 1,169 & 35 & 8 \\[3pt]
+\texttt{VECTSP\_4} & Subspaces and Cosets of Subspaces in Vector Space \cite{mml_VECTSP_4}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_4.lean}{Lean} & 1,178 & 90 & 36 \\[3pt]
+\texttt{VECTSP\_5} & Operations on Subspaces in Vector Space \cite{mml_VECTSP_5}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_5.lean}{Lean} & 1,618 & 85 & 27 \\[3pt]
+\texttt{NORMSP\_0} & Preliminaries to Normed Spaces \cite{mml_NORMSP_0}. \newline {\footnotesize Andrzej Trybulec, 2010} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/normsp_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NORMSP_0.lean}{Lean} & 227 & 16 & 5 \\[3pt]
+\texttt{NORMSP\_1} & Real Normed Space \cite{mml_NORMSP_1}. \newline {\footnotesize Jan Popiołek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/normsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NORMSP_1.lean}{Lean} & 1,012 & 42 & 14 \\[3pt]
+\texttt{VECTSP\_6} & Linear Combinations in Vector Space \cite{mml_VECTSP_6}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_6.lean}{Lean} & 1,532 & 69 & 24 \\[3pt]
+\texttt{VECTSP\_7} & Basis of Vector Space \cite{mml_VECTSP_7}. \newline {\footnotesize Wojciech A. Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_7.lean}{Lean} & 835 & 28 & 14 \\[3pt]
+\texttt{BHSP\_1} & Introduction to Banach and Hilbert spaces - Part I \cite{mml_BHSP_1}. \newline {\footnotesize Jan Popiołek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/bhsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BHSP_1.lean}{Lean} & 1,222 & 73 & 34 \\[3pt]
+\texttt{BHSP\_2} & Introduction to Banach and Hilbert spaces - Part II \cite{mml_BHSP_2}. \newline {\footnotesize Jan Popiołek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/bhsp_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BHSP_2.lean}{Lean} & 986 & 68 & 30 \\[3pt]
+\texttt{RUSUB\_1} & Subspaces and Cosets of Subspace of Real Unitary Space \cite{mml_RUSUB_1}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rusub_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RUSUB_1.lean}{Lean} & 490 & 48 & 36 \\[3pt]
+\texttt{RUSUB\_2} & Operations on Subspaces in Real Unitary Space \cite{mml_RUSUB_2}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rusub_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RUSUB_2.lean}{Lean} & 734 & 79 & 62 \\[3pt]
+\texttt{RLVECT\_4} & Subspaces of Real Linear Space Generated by One, Two, or Three Vectors and Their Cosets \cite{mml_RLVECT_4}. \newline {\footnotesize Wojciech A. Trybulec, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlvect_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_4.lean}{Lean} & 1,491 & 40 & 15 \\[3pt]
+\texttt{RUSUB\_3} & Linear Combinations in Real Unitary Space \cite{mml_RUSUB_3}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rusub_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RUSUB_3.lean}{Lean} & 721 & 47 & 28 \\[3pt]
+\texttt{RLVECT\_5} & The Steinitz Theorem and the Dimension of a Real Linear Space \cite{mml_RLVECT_5}. \newline {\footnotesize JingChao Chen, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rlvect_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_5.lean}{Lean} & 1,537 & 44 & 8 \\[3pt]
+\texttt{RUSUB\_4} & Dimension of Real Unitary Space \cite{mml_RUSUB_4}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rusub_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RUSUB_4.lean}{Lean} & 778 & 43 & 26 \\[3pt]
+\texttt{RUSUB\_5} & Topology of Real Unitary Space \cite{mml_RUSUB_5}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rusub_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RUSUB_5.lean}{Lean} & 1,213 & 64 & 28 \\[3pt]
+\texttt{CONVEX1} & Convex Sets and Convex Combinations \cite{mml_CONVEX1}. \newline {\footnotesize Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/convex1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CONVEX1.lean}{Lean} & 1,726 & 61 & 29 \\[3pt]
+\texttt{RSSPACE} & Real Linear Space of Real Sequences \cite{mml_RSSPACE}. \newline {\footnotesize Noboru Endou, Yasumasa Suzuki, Yasunari Shidama, 2003} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rsspace.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RSSPACE.lean}{Lean} & 1,039 & 42 & 6 \\[3pt]
+\texttt{EUCLID} & The Euclidean Space \cite{mml_EUCLID}. \newline {\footnotesize Agata Darmochwał, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/euclid.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/EUCLID.lean}{Lean} & 1,510 & 106 & 32 \\[3pt]
+\texttt{SPPOL\_1} & Extremal Properties of Vertices on Special Polygons I \cite{mml_SPPOL_1}. \newline {\footnotesize Yatsuka Nakamura, Czesław Byliński, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/sppol_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_1.lean}{Lean} & 2,424 & 54 & 25 \\[3pt]
+\texttt{SPPOL\_2} & Special Polygons \cite{mml_SPPOL_2}. \newline {\footnotesize Czesław Byliński, Yatsuka Nakamura, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/sppol_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_2.lean}{Lean} & 4,310 & 104 & 27 \\[3pt]
+\texttt{VECTSP\_8} & On the Lattice of Subspaces of Vector Space \cite{mml_VECTSP_8}. \newline {\footnotesize Andrzej Iwaniuk, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/vectsp_8.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/VECTSP_8.lean}{Lean} & 621 & 31 & 12 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Orders, lattices, and filters}
+\label{sec:found_Orders}
+Orders, lattices, filters, and related algebraic structures that precede the theory of continuous lattices. This group contains 15 Lean files, 20,689 lines, and 931 public theorems, of which 322 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{ORDERS\_1} & Partially Ordered Sets \cite{mml_ORDERS_1}. \newline {\footnotesize Wojciech A. Trybulec, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/orders_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDERS_1.lean}{Lean} & 2,188 & 113 & 68 \\[3pt]
+\texttt{ABIAN} & Abian's Fixed Point Theorem \cite{mml_ABIAN}. \newline {\footnotesize Piotr Rudnicki, Andrzej Trybulec, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/abian.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ABIAN.lean}{Lean} & 1,174 & 47 & 24 \\[3pt]
+\texttt{ORDERS\_2} & Kuratowski - Zorn Lemma \cite{mml_ORDERS_2}. \newline {\footnotesize Wojciech A. Trybulec, Grzegorz Bancerek, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/orders_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDERS_2.lean}{Lean} & 1,011 & 61 & 28 \\[3pt]
+\texttt{LATTICES} & Introduction to Lattice Theory \cite{mml_LATTICES}. \newline {\footnotesize Stanisław Żukowski, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattices.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICES.lean}{Lean} & 926 & 45 & 10 \\[3pt]
+\texttt{FILTER\_0} & Filters - Part I. Implicative Lattices \cite{mml_FILTER_0}. \newline {\footnotesize Grzegorz Bancerek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/filter_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FILTER_0.lean}{Lean} & 1,678 & 93 & 20 \\[3pt]
+\texttt{LATTICE2} & Finite Join and Finite Meet, and Dual Lattices \cite{mml_LATTICE2}. \newline {\footnotesize Andrzej Trybulec, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattice2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICE2.lean}{Lean} & 1,254 & 78 & 33 \\[3pt]
+\texttt{REAL\_LAT} & The Lattice of Real Numbers. The Lattice of Real Functions \cite{mml_REAL_LAT}. \newline {\footnotesize Marek Chmur, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/real_lat.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/REAL_LAT.lean}{Lean} & 652 & 38 & 9 \\[3pt]
+\texttt{FILTER\_1} & Filters - Part II. Quotient Lattices Modulo Filters and Direct Product of Two Lattices \cite{mml_FILTER_1}. \newline {\footnotesize Grzegorz Bancerek, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/filter_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FILTER_1.lean}{Lean} & 2,308 & 81 & 28 \\[3pt]
+\texttt{NAT\_LAT} & The Lattice of Natural Numbers and The Sublattice of it. The Set of Prime Numbers \cite{mml_NAT_LAT}. \newline {\footnotesize Marek Chmur, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/nat_lat.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NAT_LAT.lean}{Lean} & 549 & 36 & 9 \\[3pt]
+\texttt{LATTICE3} & Complete Lattices \cite{mml_LATTICE3}. \newline {\footnotesize Grzegorz Bancerek, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattice3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICE3.lean}{Lean} & 1,639 & 73 & 27 \\[3pt]
+\texttt{ORDERS\_3} & On the Category of Posets \cite{mml_ORDERS_3}. \newline {\footnotesize Adam Grabowski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/orders_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ORDERS_3.lean}{Lean} & 677 & 42 & 13 \\[3pt]
+\texttt{QUANTAL1} & Quantales \cite{mml_QUANTAL1}. \newline {\footnotesize Grzegorz Bancerek, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/quantal1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/QUANTAL1.lean}{Lean} & 1,172 & 58 & 18 \\[3pt]
+\texttt{LATTICE4} & Homomorphisms of Lattices Finite Join and Finite Meet \cite{mml_LATTICE4}. \newline {\footnotesize Jolanta Kamieńska, Jarosław Stanisław Walijewski, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattice4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICE4.lean}{Lean} & 1,393 & 61 & 17 \\[3pt]
+\texttt{LATTICE5} & Jónsson Theorem \cite{mml_LATTICE5}. \newline {\footnotesize Jarosław Gryko, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattice5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICE5.lean}{Lean} & 3,189 & 75 & 10 \\[3pt]
+\texttt{LATTICE7} & Representation Theorem For Finite Distributive Lattices \cite{mml_LATTICE7}. \newline {\footnotesize Marek Dudzicz, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/lattice7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/LATTICE7.lean}{Lean} & 879 & 30 & 8 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Supporting domain theory and coherent spaces}
+\label{sec:found_ContinuousLattices}
+Supporting articles on domains of topological spaces and coherent spaces, classified outside the 58 core articles. This group contains 5 Lean files, 8,852 lines, and 504 public theorems, of which 157 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{TDLAT\_1} & The Lattice of Domains\_of of a Topological Space \cite{mml_TDLAT_1}. \newline {\footnotesize Toshihiko Watanabe, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tdlat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TDLAT_1.lean}{Lean} & 1,533 & 62 & 4 \\[3pt]
+\texttt{TDLAT\_2} & Completeness of the Lattices of Domains of a Topological Space \cite{mml_TDLAT_2}. \newline {\footnotesize Zbigniew Karno, Toshihiko Watanabe, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tdlat_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TDLAT_2.lean}{Lean} & 1,637 & 112 & 48 \\[3pt]
+\texttt{TDLAT\_3} & The Lattice of Domains of an Extremally Disconnected Space \cite{mml_TDLAT_3}. \newline {\footnotesize Zbigniew Karno, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tdlat_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TDLAT_3.lean}{Lean} & 1,227 & 64 & 29 \\[3pt]
+\texttt{COH\_SP} & Coherent Space \cite{mml_COH_SP}. \newline {\footnotesize Jarosław Kotowicz, Konrad Raczkowski, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/coh_sp.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COH_SP.lean}{Lean} & 1,512 & 120 & 25 \\[3pt]
+\texttt{COHSP\_1} & Continuous, Stable, and Linear Maps of Coherence Spaces \cite{mml_COHSP_1}. \newline {\footnotesize Grzegorz Bancerek, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cohsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COHSP_1.lean}{Lean} & 2,943 & 146 & 51 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{General topology}
+\label{sec:found_GeneralTopology}
+Topological spaces, continuous maps, separation axioms, compactness, connectedness, and convergence. This group contains 23 Lean files, 29,301 lines, and 1,319 public theorems, of which 522 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{PRE\_TOPC} & Topological Spaces and Continuous Functions \cite{mml_PRE_TOPC}. \newline {\footnotesize Beata Padlewska, Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pre_topc.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRE_TOPC.lean}{Lean} & 904 & 55 & 24 \\[3pt]
+\texttt{TOPS\_1} & Subsets of Topological Spaces \cite{mml_TOPS_1}. \newline {\footnotesize Mirosław Wysocki, Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tops_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPS_1.lean}{Lean} & 1,095 & 77 & 25 \\[3pt]
+\texttt{CONNSP\_1} & Connected Spaces \cite{mml_CONNSP_1}. \newline {\footnotesize Beata Padlewska, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/connsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CONNSP_1.lean}{Lean} & 1,230 & 51 & 15 \\[3pt]
+\texttt{TOPS\_2} & Families of Subsets, Subspaces and Mappings in Topological Spaces \cite{mml_TOPS_2}. \newline {\footnotesize Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tops_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPS_2.lean}{Lean} & 1,196 & 67 & 39 \\[3pt]
+\texttt{COMPTS\_1} & Compact Spaces \cite{mml_COMPTS_1}. \newline {\footnotesize Agata Darmochwał, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/compts_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/COMPTS_1.lean}{Lean} & 1,168 & 25 & 5 \\[3pt]
+\texttt{CONNSP\_2} & Locally Connected Spaces \cite{mml_CONNSP_2}. \newline {\footnotesize Beata Padlewska, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/connsp_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CONNSP_2.lean}{Lean} & 761 & 39 & 20 \\[3pt]
+\texttt{PCOMPS\_1} & Paracompact and Metrizable Spaces \cite{mml_PCOMPS_1}. \newline {\footnotesize Leszek Borys, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/pcomps_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PCOMPS_1.lean}{Lean} & 842 & 47 & 15 \\[3pt]
+\texttt{ALI2} & Fix Point Theorem for Compact Spaces \cite{mml_ALI2}. \newline {\footnotesize Alicia de la Cruz, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ali2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALI2.lean}{Lean} & 675 & 2 & 2 \\[3pt]
+\texttt{BORSUK\_1} & A Borsuk Theorem on Homotopy Types \cite{mml_BORSUK_1}. \newline {\footnotesize Andrzej Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/borsuk_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BORSUK_1.lean}{Lean} & 1,871 & 67 & 12 \\[3pt]
+\texttt{T\_0TOPSP} & T₀ Topological Spaces \cite{mml_T_0TOPSP}. \newline {\footnotesize Mariusz Żynel, Adam Guzowski, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/t_0topsp.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/T_0TOPSP.lean}{Lean} & 704 & 23 & 5 \\[3pt]
+\texttt{CANTOR\_1} & The Cantor Set \cite{mml_CANTOR_1}. \newline {\footnotesize Alexander Yu. Shibakov, Andrzej Trybulec, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cantor_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CANTOR_1.lean}{Lean} & 467 & 27 & 8 \\[3pt]
+\texttt{TSEP\_1} & Separated and Weakly Separated Subspaces of Topological Spaces \cite{mml_TSEP_1}. \newline {\footnotesize Zbigniew Karno, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tsep_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TSEP_1.lean}{Lean} & 2,040 & 108 & 45 \\[3pt]
+\texttt{TOPS\_3} & Remarks on Special Subsets of Topological Spaces \cite{mml_TOPS_3}. \newline {\footnotesize Zbigniew Karno, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tops_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPS_3.lean}{Lean} & 1,218 & 88 & 48 \\[3pt]
+\texttt{URYSOHN1} & Dyadic Numbers and T₄ Topological Spaces \cite{mml_URYSOHN1}. \newline {\footnotesize Józef Białas, Yatsuka Nakamura, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/urysohn1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/URYSOHN1.lean}{Lean} & 1,176 & 33 & 14 \\[3pt]
+\texttt{TMAP\_1} & Continuity of Mappings over the Union of Subspaces \cite{mml_TMAP_1}. \newline {\footnotesize Zbigniew Karno, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tmap_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TMAP_1.lean}{Lean} & 2,886 & 153 & 71 \\[3pt]
+\texttt{TEX\_1} & On Discrete and Almost Discrete Topological Spaces \cite{mml_TEX_1}. \newline {\footnotesize Zbigniew Karno, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tex_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TEX_1.lean}{Lean} & 1,165 & 48 & 23 \\[3pt]
+\texttt{TEX\_2} & Maximal Discrete Subspaces of Almost Discrete Topological Spaces \cite{mml_TEX_2}. \newline {\footnotesize Zbigniew Karno, 1993} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tex_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TEX_2.lean}{Lean} & 1,794 & 91 & 38 \\[3pt]
+\texttt{TEX\_4} & Maximal Anti-Discrete Subspaces of Topological Spaces \cite{mml_TEX_4}. \newline {\footnotesize Zbigniew Karno, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tex_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TEX_4.lean}{Lean} & 1,375 & 106 & 41 \\[3pt]
+\texttt{TSP\_1} & On Kolmogorov Topological Spaces \cite{mml_TSP_1}. \newline {\footnotesize Zbigniew Karno, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TSP_1.lean}{Lean} & 683 & 34 & 15 \\[3pt]
+\texttt{BORSUK\_2} & Introduction to Homotopy Theory \cite{mml_BORSUK_2}. \newline {\footnotesize Adam Grabowski, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/borsuk_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BORSUK_2.lean}{Lean} & 1,280 & 36 & 20 \\[3pt]
+\texttt{BORSUK\_3} & Properties of the Product of Compact Topological Spaces \cite{mml_BORSUK_3}. \newline {\footnotesize Adam Grabowski, 1999} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/borsuk_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BORSUK_3.lean}{Lean} & 1,176 & 36 & 12 \\[3pt]
+\texttt{FRECHET} & First-countable, Sequential, and Frechet Spaces \cite{mml_FRECHET}. \newline {\footnotesize Bartłomiej Skorulski, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/frechet.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FRECHET.lean}{Lean} & 1,805 & 50 & 7 \\[3pt]
+\texttt{FRECHET2} & The Sequential Closure Operator In Sequential and Frechet Spaces \cite{mml_FRECHET2}. \newline {\footnotesize Bartłomiej Skorulski, 1999} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/frechet2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FRECHET2.lean}{Lean} & 1,790 & 56 & 18 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Metric spaces and topology of real spaces}
+\label{sec:found_MetricAndRealTopology}
+Metric spaces, the topology of the real numbers and real spaces, and topological groups. This group contains 15 Lean files, 23,055 lines, and 643 public theorems, of which 232 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{RCOMP\_1} & Topological Properties of Subsets in Real Numbers \cite{mml_RCOMP_1}. \newline {\footnotesize Konrad Raczkowski, Paweł Sadowski, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rcomp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RCOMP_1.lean}{Lean} & 1,137 & 32 & 16 \\[3pt]
+\texttt{METRIC\_1} & Metric Spaces \cite{mml_METRIC_1}. \newline {\footnotesize Stanisława Kanas, Adam Lecko, Mariusz Startek, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/metric_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/METRIC_1.lean}{Lean} & 999 & 57 & 24 \\[3pt]
+\texttt{METRIC\_3} & Metrics in Cartesian Product \cite{mml_METRIC_3}. \newline {\footnotesize Stanisława Kanas, Jan Stankiewicz, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/metric_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/METRIC_3.lean}{Lean} & 1,723 & 65 & 25 \\[3pt]
+\texttt{TBSP\_1} & Totally Bounded Metric Spaces \cite{mml_TBSP_1}. \newline {\footnotesize Alicia de la Cruz, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/tbsp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TBSP_1.lean}{Lean} & 1,356 & 34 & 13 \\[3pt]
+\texttt{TOPMETR} & Metric Spaces as Topological Spaces - Fundamental Concepts \cite{mml_TOPMETR}. \newline {\footnotesize Agata Darmochwał, Yatsuka Nakamura, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topmetr.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPMETR.lean}{Lean} & 928 & 44 & 19 \\[3pt]
+\texttt{HEINE} & Heine--Borel's Covering Theorem \cite{mml_HEINE}. \newline {\footnotesize Agata Darmochwał, Yatsuka Nakamura, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/heine.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HEINE.lean}{Lean} & 567 & 6 & 3 \\[3pt]
+\texttt{TREAL\_1} & The Brouwer Fixed Point Theorem for Intervals \cite{mml_TREAL_1}. \newline {\footnotesize Toshihiko Watanabe, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/treal_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TREAL_1.lean}{Lean} & 1,778 & 32 & 8 \\[3pt]
+\texttt{TOPGRP\_1} & The Definition and Basic Properties of Topological Groups \cite{mml_TOPGRP_1}. \newline {\footnotesize Artur Korniłowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topgrp_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPGRP_1.lean}{Lean} & 1,920 & 74 & 27 \\[3pt]
+\texttt{RLTOPSP1} & Introduction to Real Linear Topological Spaces \cite{mml_RLTOPSP1}. \newline {\footnotesize Czesław Byliński, 2004} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/rltopsp1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLTOPSP1.lean}{Lean} & 2,583 & 105 & 39 \\[3pt]
+\texttt{TOPMETR2} & Some Facts about Union of Two Functions and Continuity of Union of Functions \cite{mml_TOPMETR2}. \newline {\footnotesize Yatsuka Nakamura, Agata Darmochwał, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topmetr2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPMETR2.lean}{Lean} & 688 & 3 & 0 \\[3pt]
+\texttt{TOPREAL1} & The Topological Space ℝ². Arcs, Line Segments and Special Polygonal Arcs \cite{mml_TOPREAL1}. \newline {\footnotesize Agata Darmochwał, Yatsuka Nakamura, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topreal1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL1.lean}{Lean} & 2,148 & 60 & 23 \\[3pt]
+\texttt{TOPREAL3} & Basic Properties of Connecting Points with Line Segments in ℝ² \cite{mml_TOPREAL3}. \newline {\footnotesize Yatsuka Nakamura, Jarosław Kotowicz, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topreal3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL3.lean}{Lean} & 2,152 & 46 & 8 \\[3pt]
+\texttt{TOPREAL2} & The Topological Space ℝ². Simple Closed Curves \cite{mml_TOPREAL2}. \newline {\footnotesize Agata Darmochwał, Yatsuka Nakamura, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topreal2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL2.lean}{Lean} & 1,748 & 9 & 2 \\[3pt]
+\texttt{TOPREAL4} & Connectedness Conditions Using Polygonal Arcs \cite{mml_TOPREAL4}. \newline {\footnotesize Yatsuka Nakamura, Jarosław Kotowicz, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/topreal4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL4.lean}{Lean} & 2,246 & 30 & 4 \\[3pt]
+\texttt{METRIC\_6} & Sequences in Metric Spaces \cite{mml_METRIC_6}. \newline {\footnotesize Stanisława Kanas, Adam Lecko, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/metric_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/METRIC_6.lean}{Lean} & 1,082 & 46 & 21 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Categories, functors, and natural transformations}
+\label{sec:found_Categories}
+Categories, functors, natural transformations, and opposite categories. This group contains 17 Lean files, 26,245 lines, and 1,265 public theorems, of which 442 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{CAT\_1} & Introduction to Categories and Functors \cite{mml_CAT_1}. \newline {\footnotesize Czesław Byliński, 1989} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CAT_1.lean}{Lean} & 1,507 & 118 & 37 \\[3pt]
+\texttt{CAT\_2} & Subcategories and Products of Categories \cite{mml_CAT_2}. \newline {\footnotesize Czesław Byliński, 1990} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cat_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CAT_2.lean}{Lean} & 1,601 & 51 & 18 \\[3pt]
+\texttt{OPPCAT\_1} & Opposite Categories and Contravariant Functors \cite{mml_OPPCAT_1}. \newline {\footnotesize Czesław Byliński, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/oppcat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/OPPCAT_1.lean}{Lean} & 1,124 & 89 & 58 \\[3pt]
+\texttt{CAT\_3} & Products and Coproducts in Categories \cite{mml_CAT_3}. \newline {\footnotesize Czesław Byliński, 1992} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cat_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CAT_3.lean}{Lean} & 1,838 & 104 & 52 \\[3pt]
+\texttt{NATTRA\_1} & Natural Transformations. Discrete Categories \cite{mml_NATTRA_1}. \newline {\footnotesize Andrzej Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/nattra_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NATTRA_1.lean}{Lean} & 1,666 & 76 & 18 \\[3pt]
+\texttt{ENS\_1} & Category Ens \cite{mml_ENS_1}. \newline {\footnotesize Czesław Byliński, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/ens_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ENS_1.lean}{Lean} & 1,676 & 96 & 30 \\[3pt]
+\texttt{GRCAT\_1} & Categories of Groups \cite{mml_GRCAT_1}. \newline {\footnotesize Michal Muzalewski, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/grcat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GRCAT_1.lean}{Lean} & 1,160 & 69 & 25 \\[3pt]
+\texttt{CAT\_5} & Categorial Categories and Slice Categories \cite{mml_CAT_5}. \newline {\footnotesize Grzegorz Bancerek, 1994} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/cat_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/CAT_5.lean}{Lean} & 3,338 & 111 & 26 \\[3pt]
+\texttt{ALTCAT\_1} & Categories without Uniqueness of cod and dom \cite{mml_ALTCAT_1}. \newline {\footnotesize Andrzej Trybulec, 1995} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/altcat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALTCAT_1.lean}{Lean} & 1,376 & 71 & 17 \\[3pt]
+\texttt{ISOCAT\_1} & Isomorphisms of Categories \cite{mml_ISOCAT_1}. \newline {\footnotesize Andrzej Trybulec, 1991} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/isocat_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ISOCAT_1.lean}{Lean} & 1,531 & 66 & 26 \\[3pt]
+\texttt{ALTCAT\_2} & Examples of Category Structures.Subcategories \cite{mml_ALTCAT_2}. \newline {\footnotesize Andrzej Trybulec, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/altcat_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALTCAT_2.lean}{Lean} & 1,007 & 63 & 21 \\[3pt]
+\texttt{FUNCTOR0} & Functors for Alternative Categories \cite{mml_FUNCTOR0}. \newline {\footnotesize Andrzej Trybulec, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/functor0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCTOR0.lean}{Lean} & 2,496 & 97 & 11 \\[3pt]
+\texttt{FUNCTOR1} & Basic Properties of Functor Structures \cite{mml_FUNCTOR1}. \newline {\footnotesize Claus Zinn, Wolfgang Jaksch, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/functor1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCTOR1.lean}{Lean} & 968 & 26 & 15 \\[3pt]
+\texttt{ALTCAT\_3} & Basic properties of objects and morphisms. In categories without uniqueness of cod and dom \cite{mml_ALTCAT_3}. \newline {\footnotesize Beata Madras, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/altcat_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALTCAT_3.lean}{Lean} & 760 & 43 & 23 \\[3pt]
+\texttt{FUNCTOR2} & Category of Functors between Alternative Categories \cite{mml_FUNCTOR2}. \newline {\footnotesize Robert Nieszczerzewski, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/functor2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCTOR2.lean}{Lean} & 754 & 35 & 10 \\[3pt]
+\texttt{ALTCAT\_4} & On the Categories Without Uniqueness of cod and dom. Some Properties of the Morphisms and the Functors \cite{mml_ALTCAT_4}. \newline {\footnotesize Artur Korniłowicz, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/altcat_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ALTCAT_4.lean}{Lean} & 1,448 & 83 & 29 \\[3pt]
+\texttt{FUNCTOR3} & The Composition of Functors and Transformations in Alternative Categories \cite{mml_FUNCTOR3}. \newline {\footnotesize Artur Korniłowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/functor3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCTOR3.lean}{Lean} & 1,995 & 67 & 26 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\section{Compendium of Continuous Lattices core}
+The core consists of the 36 \texttt{WAYBEL} articles and the 22 \texttt{YELLOW} articles selected as the seeds of the translation. These articles formalize the theory of continuous lattices and its topological and categorical aspects \cite{Gierz1980}. The thematic grouping below is used only to organize this report.
+
+\subsection{Ordered structures and the way-below relation}
+\label{sec:ccl_ordered}
+Partially ordered and relational structures, directed sets, ideals, filters, bounds, products, and the way-below and auxiliary relations. This group contains 11 Lean files, 15,598 lines, and 863 public theorems, of which 350 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{YELLOW\_0} & Bounds in Posets and Relational Substructures \cite{mml_YELLOW_0}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_0.lean}{Lean} & 973 & 86 & 21 \\[3pt]
+\texttt{YELLOW\_1} & Boolean Posets, Posets under Inclusion and Products of Relational Structures \cite{mml_YELLOW_1}. \newline {\footnotesize Adam Grabowski, Robert Milewski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_1.lean}{Lean} & 1,157 & 70 & 29 \\[3pt]
+\texttt{WAYBEL\_0} & Directed Sets, Nets, Ideals, Filters, and Maps \cite{mml_WAYBEL_0}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_0.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_0.lean}{Lean} & 1,811 & 121 & 41 \\[3pt]
+\texttt{YELLOW\_2} & Properties of Relational Structures, Posets, Lattices and Maps \cite{mml_YELLOW_2}. \newline {\footnotesize Mariusz Żynel, Czesław Byliński, 1996} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_2.lean}{Lean} & 1,437 & 65 & 10 \\[3pt]
+\texttt{YELLOW\_3} & Cartesian Products of Relations and Relational Structures \cite{mml_YELLOW_3}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_3.lean}{Lean} & 1,228 & 74 & 43 \\[3pt]
+\texttt{YELLOW\_4} & Definitions and Properties of the Join and Meet of Subsets \cite{mml_YELLOW_4}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_4.lean}{Lean} & 1,278 & 92 & 52 \\[3pt]
+\texttt{WAYBEL\_3} & The "Way-Below" Relation \cite{mml_WAYBEL_3}. \newline {\footnotesize Grzegorz Bancerek, 1996} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_3.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_3.lean}{Lean} & 1,787 & 61 & 15 \\[3pt]
+\texttt{YELLOW\_5} & Miscellaneous Facts about Relation Structure \cite{mml_YELLOW_5}. \newline {\footnotesize Agnieszka Julia Marasik, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_5.lean}{Lean} & 824 & 72 & 37 \\[3pt]
+\texttt{WAYBEL\_4} & Auxiliary and Approximating Relations \cite{mml_WAYBEL_4}. \newline {\footnotesize Adam Grabowski, 1996} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_4.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_4.lean}{Lean} & 1,800 & 86 & 26 \\[3pt]
+\texttt{YELLOW10} & The Properties of Product of Relational Structures \cite{mml_YELLOW10}. \newline {\footnotesize Artur Korniłowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow10.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW10.lean}{Lean} & 2,253 & 84 & 45 \\[3pt]
+\texttt{YELLOW14} & Some Properties of Isomorphism between Relational Structures. On the Product of Topological Spaces \cite{mml_YELLOW14}. \newline {\footnotesize Jarosław Gryko, Artur Korniłowicz, 1999} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow14.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW14.lean}{Lean} & 1,050 & 52 & 31 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Continuous, algebraic, and meet-continuous lattices}
+\label{sec:ccl_lattices}
+Continuous, algebraic, arithmetic, distributive, and meet-continuous lattices, including prime elements, closure operators, quotients, and free continuous lattices. This group contains 16 Lean files, 27,916 lines, and 874 public theorems, of which 298 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{WAYBEL\_2} & Meet-continuous Lattices \cite{mml_WAYBEL_2}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_2.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_2.lean}{Lean} & 2,791 & 88 & 28 \\[3pt]
+\texttt{WAYBEL\_5} & The Equational Characterization of Continuous Lattices \cite{mml_WAYBEL_5}. \newline {\footnotesize Mariusz Żynel, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_5.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_5.lean}{Lean} & 2,543 & 80 & 14 \\[3pt]
+\texttt{WAYBEL\_6} & Irreducible and Prime Elements \cite{mml_WAYBEL_6}. \newline {\footnotesize Beata Madras, 1996} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_6.lean}{Lean} & 1,688 & 43 & 12 \\[3pt]
+\texttt{WAYBEL\_7} & Prime Ideals and Filters \cite{mml_WAYBEL_7}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_7.lean}{Lean} & 2,401 & 58 & 22 \\[3pt]
+\texttt{WAYBEL\_8} & Algebraic Lattices \cite{mml_WAYBEL_8}. \newline {\footnotesize Robert Milewski, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_8.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_8.lean}{Lean} & 1,030 & 40 & 13 \\[3pt]
+\texttt{WAYBEL\_9} & On The Topological Properties of Meet-Continuous Lattices \cite{mml_WAYBEL_9}. \newline {\footnotesize Artur Korniłowicz, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_9.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_9.lean}{Lean} & 1,312 & 50 & 19 \\[3pt]
+\texttt{YELLOW11} & On the Characterization of Modular and Distributive Lattices \cite{mml_YELLOW11}. \newline {\footnotesize Adam Naumowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow11.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW11.lean}{Lean} & 1,732 & 35 & 13 \\[3pt]
+\texttt{YELLOW13} & Introduction to Meet-Continuous Topological Lattices \cite{mml_YELLOW13}. \newline {\footnotesize Artur Korniłowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow13.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW13.lean}{Lean} & 803 & 38 & 24 \\[3pt]
+\texttt{WAYBEL10} & Closure Operators and Subalgebras \cite{mml_WAYBEL10}. \newline {\footnotesize Grzegorz Bancerek, 1997} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel10.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL10.lean}{Lean} & 1,448 & 63 & 19 \\[3pt]
+\texttt{WAYBEL13} & Algebraic and Arithmetic Lattices \cite{mml_WAYBEL13}. \newline {\footnotesize Robert Milewski, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel13.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL13.lean}{Lean} & 1,541 & 42 & 8 \\[3pt]
+\texttt{WAYBEL15} & More on the Algebraic and Arithmetic Lattices \cite{mml_WAYBEL15}. \newline {\footnotesize Robert Milewski, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel15.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL15.lean}{Lean} & 1,631 & 42 & 11 \\[3pt]
+\texttt{WAYBEL16} & Completely-Irreducible Elements \cite{mml_WAYBEL16}. \newline {\footnotesize Robert Milewski, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel16.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL16.lean}{Lean} & 997 & 41 & 11 \\[3pt]
+\texttt{WAYBEL20} & Kernel Projections and Quotient Lattices \cite{mml_WAYBEL20}. \newline {\footnotesize Piotr Rudnicki, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel20.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL20.lean}{Lean} & 2,240 & 52 & 20 \\[3pt]
+\texttt{WAYBEL22} & Representation theorem for free continuous lattices \cite{mml_WAYBEL22}. \newline {\footnotesize Piotr Rudnicki, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel22.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL22.lean}{Lean} & 1,427 & 27 & 2 \\[3pt]
+\texttt{WAYBEL23} & Bases of Continuous Lattices \cite{mml_WAYBEL23}. \newline {\footnotesize Robert Milewski, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel23.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL23.lean}{Lean} & 2,496 & 106 & 52 \\[3pt]
+\texttt{WAYBEL30} & Meet Continuous Lattices Revisited \cite{mml_WAYBEL30}. \newline {\footnotesize Artur Korniłowicz, 2000} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel30.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL30.lean}{Lean} & 1,836 & 69 & 30 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Scott and Lawson topologies}
+\label{sec:ccl_topologies}
+The Scott and Lawson topologies, convergence, sober and Baire spaces, and topologies consistent with an ordering. This group contains 13 Lean files, 20,420 lines, and 707 public theorems, of which 264 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{YELLOW\_8} & Baire Spaces, Sober Spaces \cite{mml_YELLOW_8}. \newline {\footnotesize Andrzej Trybulec, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_8.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_8.lean}{Lean} & 898 & 39 & 12 \\[3pt]
+\texttt{YELLOW\_6} & Moore-Smith Convergence \cite{mml_YELLOW_6}. \newline {\footnotesize Andrzej Trybulec, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_6.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_6.lean}{Lean} & 1,547 & 76 & 11 \\[3pt]
+\texttt{WAYBEL11} & Scott Topology \cite{mml_WAYBEL11}. \newline {\footnotesize Andrzej Trybulec, 1997} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel11.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL11.lean}{Lean} & 1,409 & 52 & 10 \\[3pt]
+\texttt{YELLOW\_9} & Bases and Refinements of Topologies \cite{mml_YELLOW_9}. \newline {\footnotesize Grzegorz Bancerek, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_9.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_9.lean}{Lean} & 1,646 & 63 & 32 \\[3pt]
+\texttt{WAYBEL12} & On the Baire Category Theorem \cite{mml_WAYBEL12}. \newline {\footnotesize Artur Korniłowicz, 1997} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel12.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL12.lean}{Lean} & 1,623 & 56 & 20 \\[3pt]
+\texttt{WAYBEL14} & The Scott Topology, Part II \cite{mml_WAYBEL14}. \newline {\footnotesize Czesław Byliński, Piotr Rudnicki, 1997} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel14.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL14.lean}{Lean} & 1,969 & 48 & 16 \\[3pt]
+\texttt{YELLOW12} & On the Characterization of Hausdorff Spaces \cite{mml_YELLOW12}. \newline {\footnotesize Artur Korniłowicz, 1998} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow12.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW12.lean}{Lean} & 1,175 & 55 & 33 \\[3pt]
+\texttt{WAYBEL19} & The Lawson Topology \cite{mml_WAYBEL19}. \newline {\footnotesize Grzegorz Bancerek, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel19.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL19.lean}{Lean} & 2,205 & 62 & 20 \\[3pt]
+\texttt{WAYBEL21} & Lawson Topology in Continuous Lattices \cite{mml_WAYBEL21}. \newline {\footnotesize Grzegorz Bancerek, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel21.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL21.lean}{Lean} & 2,559 & 64 & 22 \\[3pt]
+\texttt{YELLOW15} & Components and Basis of Topological Spaces \cite{mml_YELLOW15}. \newline {\footnotesize Robert Milewski, 1999} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow15.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW15.lean}{Lean} & 1,003 & 37 & 18 \\[3pt]
+\texttt{WAYBEL28} & Lim-inf Convergence \cite{mml_WAYBEL28}. \newline {\footnotesize Bartłomiej Skorulski, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel28.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL28.lean}{Lean} & 714 & 41 & 17 \\[3pt]
+\texttt{WAYBEL29} & The Characterization of Continuity of Topologies \cite{mml_WAYBEL29}. \newline {\footnotesize Grzegorz Bancerek, Adam Naumowicz, 2000} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel29.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL29.lean}{Lean} & 2,477 & 66 & 26 \\[3pt]
+\texttt{WAYBEL32} & On the Order-consistent Topology of Complete and Uncomplete Lattices \cite{mml_WAYBEL32}. \newline {\footnotesize Ewa Grądzka, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel32.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL32.lean}{Lean} & 1,195 & 48 & 27 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Injective spaces and retracts}
+\label{sec:ccl_injective}
+Injective topological spaces, retracts, and the relationship between continuous lattices and topological spaces. This group contains 4 Lean files, 8,947 lines, and 263 public theorems, of which 71 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{WAYBEL18} & Injective Spaces \cite{mml_WAYBEL18}. \newline {\footnotesize Jarosław Gryko, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel18.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL18.lean}{Lean} & 2,283 & 52 & 10 \\[3pt]
+\texttt{WAYBEL25} & Injective Spaces, Part II \cite{mml_WAYBEL25}. \newline {\footnotesize Artur Korniłowicz, Jarosław Gryko, 1999} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel25.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL25.lean}{Lean} & 2,327 & 70 & 29 \\[3pt]
+\texttt{YELLOW16} & Retracts and Inheritance \cite{mml_YELLOW16}. \newline {\footnotesize Grzegorz Bancerek, 1999} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow16.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW16.lean}{Lean} & 2,109 & 71 & 23 \\[3pt]
+\texttt{WAYBEL26} & Continuous Lattices between T₀ Spaces \cite{mml_WAYBEL26}. \newline {\footnotesize Grzegorz Bancerek, 1999} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel26.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL26.lean}{Lean} & 2,228 & 70 & 9 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Scott-continuous maps and function spaces}
+\label{sec:ccl_functions}
+Scott-continuous functions and spaces of maps preserving directed suprema. This group contains 3 Lean files, 5,964 lines, and 193 public theorems, of which 62 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{WAYBEL17} & Scott-Continuous Functions \cite{mml_WAYBEL17}. \newline {\footnotesize Adam Grabowski, 1998} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel17.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL17.lean}{Lean} & 1,793 & 67 & 13 \\[3pt]
+\texttt{WAYBEL24} & Scott-Continuous Functions, Part II \cite{mml_WAYBEL24}. \newline {\footnotesize Adam Grabowski, 1999} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel24.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL24.lean}{Lean} & 1,654 & 60 & 25 \\[3pt]
+\texttt{WAYBEL27} & Function Spaces in the Category of Directed Suprema Preserving Maps \cite{mml_WAYBEL27}. \newline {\footnotesize Grzegorz Bancerek, Adam Naumowicz, 1999} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel27.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL27.lean}{Lean} & 2,517 & 66 & 24 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Galois connections, categories, and duality}
+\label{sec:ccl_duality}
+Galois connections, categorical constructions, duality, and morphisms into chains. This group contains 7 Lean files, 14,412 lines, and 634 public theorems, of which 192 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{WAYBEL\_1} & Galois Connections \cite{mml_WAYBEL_1}. \newline {\footnotesize Czesław Byliński, 1996} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel_1.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL_1.lean}{Lean} & 2,562 & 112 & 13 \\[3pt]
+\texttt{YELLOW\_7} & Duality in Relation Structures \cite{mml_YELLOW_7}. \newline {\footnotesize Grzegorz Bancerek, 1996} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow_7.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW_7.lean}{Lean} & 704 & 60 & 16 \\[3pt]
+\texttt{YELLOW18} & Concrete Categories \cite{mml_YELLOW18}. \newline {\footnotesize Grzegorz Bancerek, 2001} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow18.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW18.lean}{Lean} & 3,619 & 98 & 21 \\[3pt]
+\texttt{YELLOW20} & Miscellaneous Facts about Functors \cite{mml_YELLOW20}. \newline {\footnotesize Grzegorz Bancerek, 2001} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow20.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW20.lean}{Lean} & 2,283 & 68 & 32 \\[3pt]
+\texttt{YELLOW21} & Categorial Background for Duality Theory \cite{mml_YELLOW21}. \newline {\footnotesize Grzegorz Bancerek, 2001} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow21.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW21.lean}{Lean} & 1,548 & 66 & 29 \\[3pt]
+\texttt{WAYBEL34} & Duality Based on Galois Connection. Part I \cite{mml_WAYBEL34}. \newline {\footnotesize Grzegorz Bancerek, 2001} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel34.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL34.lean}{Lean} & 2,690 & 175 & 52 \\[3pt]
+\texttt{WAYBEL35} & Morphisms Into Chains, Part I \cite{mml_WAYBEL35}. \newline {\footnotesize Artur Korniłowicz, 2003} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel35.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL35.lean}{Lean} & 1,006 & 55 & 29 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\subsection{Weights and compactness}
+\label{sec:ccl_compactness}
+Weights of continuous lattices, characterizations of compactness, Tychonoff's theorem, and compactness of the lim-inf topology. This group contains 4 Lean files, 4,099 lines, and 153 public theorems, of which 57 are frontier theorems.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.425\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}rrr}
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endfirsthead
+\toprule
+Article & Title and original authors & Sources & Lines & Thms. & Front. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{WAYBEL31} & Weights of Continuous Lattices \cite{mml_WAYBEL31}. \newline {\footnotesize Robert Milewski, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel31.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL31.lean}{Lean} & 1,331 & 40 & 12 \\[3pt]
+\texttt{YELLOW17} & The Tichonov Theorem \cite{mml_YELLOW17}. \newline {\footnotesize Bartłomiej Skorulski, 2000} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow17.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW17.lean}{Lean} & 534 & 25 & 4 \\[3pt]
+\texttt{YELLOW19} & On the characterizations of compactness \cite{mml_YELLOW19}. \newline {\footnotesize Grzegorz Bancerek, Noboru Endou, Yuji Sakai, 2001} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/yellow19.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/YELLOW19.lean}{Lean} & 1,250 & 48 & 18 \\[3pt]
+\texttt{WAYBEL33} & Compactness of Lim-inf Topology \cite{mml_WAYBEL33}. \newline {\footnotesize Grzegorz Bancerek, Noboru Endou, 2001} {\footnotesize Literature: \cite{Gierz1980}} & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/vendor/mml/waybel33.miz}{Mizar} / \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WAYBEL33.lean}{Lean} & 984 & 40 & 23 \\[3pt]
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+\section{Theorem dependency graph}
+The theorem dependency graph has one node for each of the 27,050 public theorems in the 369 translated files. An edge runs from a theorem to a theorem on which it depends. The direct graph records immediate references between public theorems. The effective graph also follows paths through definitions and private or compiler-generated auxiliary declarations. The analysis closes through 10,262 private or auxiliary theorems; the library additionally contains 12,261 non-theorem constants.
+
+A frontier theorem is one that no other public theorem uses. Collectively, the frontier theorems cover all 27,050 public theorems. Both graphs are acyclic.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Statistic & Effective graph & Direct graph \\
+\midrule
+Public theorems & 27,050 & 27,050 \\
+Dependency edges & 659,130 & 120,058 \\
+Mean dependencies per theorem & 24.37 & 4.44 \\
+Weakly connected components & 2 & 1,191 \\
+Largest weakly connected component & 27,049 & 25,765 \\
+Isolated theorems & 1 & 1,136 \\
+Frontier theorems & 10,494 & 10,756 \\
+Maximum depth (edges) & 127 & 119 \\
+\bottomrule
+\end{tabular}
+\caption{Statistics of the effective and direct theorem dependency graphs.}
+\label{tab:graph}
+\end{table}
+
+The effective graph is almost entirely connected: one component contains 27,049 theorems, and the only isolated theorem is \texttt{PreSet.equiv\_iff} in \texttt{HIDDEN}. A longest effective chain ends at \texttt{PRE\_FF.th14} and has 127 edges; a longest direct chain ends at \texttt{SERIES\_1.th37} and has 119 edges.
+
+Of the 10,494 effective frontier theorems (38.79\% of all public theorems), 9,197 belong to supporting articles, 3 to \texttt{HIDDEN}, and 1,294 to the Compendium core.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/theorem_depgraph_stats.png}
+\caption{Public theorems, Lean lines, and the proportion of frontier theorems in each domain, with foundations and the Compendium core distinguished by color.}
+\label{fig:stats}
+\end{figure}
+
+\subsection{Composition of the frontier}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Kind of frontier theorem & Count \\
+\midrule
+Numbered Mizar theorems & 7,770 \\
+Auxiliary and named theorems & 2,024 \\
+Definitional theorems & 362 \\
+Registrations and clusters & 236 \\
+Mizar lemmas & 98 \\
+Schemes & 4 \\
+\midrule
+Total & 10,494 \\
+\bottomrule
+\end{tabular}
+\caption{Effective frontier theorems classified by their Lean names.}
+\end{table}
+
+\subsection{Theorems of highest degree}
+Out-degree is the number of theorems on which a theorem depends. In-degree is the number of theorems that depend on it. Table~\ref{tab:degrees} lists the ten highest-degree theorems in each direction for the effective graph, and Table~\ref{tab:directdegrees} gives the corresponding results for the direct graph.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr@{\hspace{1.2em}}lr}
+\toprule
+Theorem & Out-degree & Theorem & In-degree \\
+\midrule
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_2.lean}{\texttt{SPPOL\_2.lm16}} & 157 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{\texttt{PreSet.equiv\_symm}} & 27,033 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_1.lean}{\texttt{SPPOL\_1.th38}} & 146 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{\texttt{PreSet.equiv\_refl}} & 27,031 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_1.lean}{\texttt{SPPOL\_1.th37}} & 145 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{\texttt{PreSet.equiv\_trans}} & 27,031 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL2.lean}{\texttt{TOPREAL2.th5}} & 138 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HIDDEN.lean}{\texttt{TarskiSet.sound}} & 26,421 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/PRE_POLY.lean}{\texttt{PRE\_POLY.th63}} & 133 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{\texttt{XBOOLE\_0.sch\_separation}} & 25,739 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_2.lean}{\texttt{SPPOL\_2.th55}} & 128 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{\texttt{TARSKI.upairPre\_equiv}} & 25,484 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD2.lean}{\texttt{GOBOARD2.th12}} & 126 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{\texttt{TARSKI.singletonPre\_equiv}} & 25,273 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL2.lean}{\texttt{TOPREAL2.th6}} & 126 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{\texttt{TARSKI.unionPre\_equiv}} & 25,210 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/GOBOARD5.lean}{\texttt{GOBOARD5.exists\_special\_circular\_standard}} & 125 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{\texttt{XBOOLE\_0.empty\_exists}} & 24,591 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_2.lean}{\texttt{SPPOL\_2.th32}} & 125 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZFMISC_1.lean}{\texttt{ZFMISC\_1.boolPre\_equiv}} & 22,000 \\
+\bottomrule
+\end{tabular}
+\caption{Highest out-degrees and in-degrees in the effective theorem graph.}
+\label{tab:degrees}
+\end{table}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr@{\hspace{1.2em}}lr}
+\toprule
+Theorem & Out-degree & Theorem & In-degree \\
+\midrule
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZF_REFLE.lean}{\texttt{ZF\_REFLE.th20}} & 74 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_1.lean}{\texttt{FUNCT\_1.def3}} & 1,545 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/SPPOL_2.lean}{\texttt{SPPOL\_2.lm16}} & 72 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{\texttt{XBOOLE\_0.def4}} & 1,435 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPMETR2.lean}{\texttt{TOPMETR2.th3}} & 71 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{\texttt{TARSKI.def1}} & 1,289 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/WSIERP_1.lean}{\texttt{WSIERP\_1.th38}} & 70 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/ZFMISC_1.lean}{\texttt{ZFMISC\_1.th87}} & 1,256 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/HEINE.lean}{\texttt{HEINE.th4}} & 66 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{\texttt{XBOOLE\_0.empty\_iff}} & 1,247 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TOPREAL1.lean}{\texttt{TOPREAL1.th9}} & 64 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/TARSKI.lean}{\texttt{TARSKI.extensionality}} & 1,216 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/MSAFREE.lean}{\texttt{MSAFREE.th16}} & 60 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/AXIOMS.lean}{\texttt{AXIOMS.sep\_iff}} & 1,122 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/NUMBERS.lean}{\texttt{NUMBERS.th2}} & 58 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/XBOOLE_0.lean}{\texttt{XBOOLE\_0.def3}} & 1,077 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/BORSUK_2.lean}{\texttt{BORSUK\_2.pathAdd\_isPath}} & 57 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FINSEQ_1.lean}{\texttt{FINSEQ\_1.len\_isNatural}} & 765 \\
+\href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/RLVECT_5.lean}{\texttt{RLVECT\_5.th6}} & 57 & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/FUNCT_1.lean}{\texttt{FUNCT\_1.th2}} & 743 \\
+\bottomrule
+\end{tabular}
+\caption{Highest out-degrees and in-degrees in the direct theorem graph.}
+\label{tab:directdegrees}
+\end{table}
+\section{Capstone pyramid}
+The capstone pyramid packages the frontier into successively larger conjunctions. At the first level, each of the 368 translated files that has frontier theorems contributes one article capstone, including \texttt{HIDDEN}. \texttt{TOPMETR2} has no frontier theorems of its own, because its public theorems are used by other theorems; its results are therefore covered through those theorems. The second level combines articles into 176 families, and the third combines families into 15 mathematical domains. The 15 domain capstones together cover all 27,050 public theorems.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio]{figures/capstone_pyramid.png}
+\caption{Aggregation of the public theorems into frontier theorems and the three levels of capstone theorems.}
+\label{fig:pyramid}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Mathematical content & Lean file & Level & Lines \\
+\midrule
+Article capstones, first part & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Articles1.lean}{\texttt{Articles1.lean}} & 1 & 3,737 \\
+Article capstones, second part & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Articles2.lean}{\texttt{Articles2.lean}} & 1 & 2,622 \\
+Article capstones, third part & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Articles3.lean}{\texttt{Articles3.lean}} & 1 & 2,182 \\
+Article capstones, fourth part & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Articles4.lean}{\texttt{Articles4.lean}} & 1 & 2,142 \\
+Article-family capstones & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Families.lean}{\texttt{Families.lean}} & 2 & 844 \\
+Mathematical-domain capstones & \href{https://github.com/catskillsresearch/MizarCCL/blob/main/MizarCCL/Capstone/Domains.lean}{\texttt{Domains.lean}} & 3 & 201 \\
+\midrule
+Total & & & 11,728 \\
+\bottomrule
+\end{tabular}
+\caption{Files of the capstone pyramid.}
+\end{table}
+
+The capstone domains group related article families and therefore differ slightly from the two-layer classification of this report: the continuous-lattices domain capstone includes the five supporting articles separated out above.
+
+{\small
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.58\linewidth}rr}
+\toprule
+Domain capstone & Family capstones & Article capstones \\
+\midrule
+\endfirsthead
+\toprule
+Domain capstone & Family capstones & Article capstones \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sets and finite sets & 13 & 14 \\
+Relations and functions & 20 & 29 \\
+Finite sequences and finite operations & 5 & 12 \\
+Ordinals, cardinals, and well-orderings & 5 & 16 \\
+Formal logic, set-theoretic models, and discrete structures & 21 & 33 \\
+Number systems and arithmetic & 21 & 32 \\
+Sequences, real functions, measure, and probability & 13 & 24 \\
+Groups, monoids, and universal algebra & 25 & 48 \\
+Linear spaces and geometry & 10 & 28 \\
+Orders, lattices, and filters & 7 & 15 \\
+The way-below relation & 1 & 36 \\
+Continuous lattices and domain theory & 3 & 27 \\
+General topology & 15 & 23 \\
+Metric spaces and topology of real spaces & 9 & 14 \\
+Categories, functors, and natural transformations & 8 & 17 \\
+\midrule
+Total & 176 & 368 \\
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+
+\section{Conclusion}
+The MizarCCL library provides a Lean~4 translation of the 368 Mizar articles in the dependency closure of the Compendium of Continuous Lattices, together with \texttt{HIDDEN}. Its foundations and support layer and its Compendium core are linked article by article to the original Mizar sources, and its capstone pyramid collects the translated results into 15 domain theorems. The mathematical results are those of the original Mizar articles and the Compendium; this work is a formalization of that existing body of mathematics.
+
+\clearpage
+\section{References}
+{\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+\end{document}
