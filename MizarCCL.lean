@@ -360,6 +360,7 @@ public import MizarCCL.WAYBEL27
 public import MizarCCL.WAYBEL28
 public import MizarCCL.WAYBEL29
 public import MizarCCL.WAYBEL30
+public import MizarCCL.WAYBEL31
 
 /-
 Copyright (c) 1990-2012 Association of Mizar Users
