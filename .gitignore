@@ -37,3 +37,7 @@ dist/
 *.lof
 *.synctex.gz
 texput.log
+
+# Figures for the formalization report
+!/report/figures/
+!/report/figures/*.png
