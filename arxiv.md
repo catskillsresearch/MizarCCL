@@ -1987,3 +1987,4 @@ Translated *Real Linear Topological Spaces* (`MizarCCL/RLTOPSP1.lean`, 2583 line
 - `WAYBEL21` (344/368): 4 definitions/modes, 9 cluster registrations, 54 theorems (`MizarCCL/WAYBEL21.lean`, 2,559 lines).
 - **WAYBEL22** (article 345/368, 1,427 lines): Representation Theorem for Free Continuous Lattices (`MizarCCL/WAYBEL22.lean`, 2 lemmas, 3 definitions, 4 cluster registrations, 18 theorems).
 - **WAYBEL23** (article 346/368, 2,497 lines): Bases of Continuous Lattices (`MizarCCL/WAYBEL23.lean`, 12 definitions, 5 lemmas, cluster registrations, 75 theorems).
+- **YELLOW15** (article 347/368, 1004 lines): Components and Basis of Topological Spaces (`MizarCCL/YELLOW15.lean`, 1 scheme, 3 definitions, 3 cluster registrations, 28 theorems).

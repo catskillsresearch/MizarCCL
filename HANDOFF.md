@@ -2630,3 +2630,8 @@ Tychonoff may use `Classical.choice`; call it out in the proof note.
 - Translated `vendor/mml/waybel23.miz` into `MizarCCL/WAYBEL23.lean` (2,497 lines).
 - Coverage: 12 definitions (`Def1`–`Def12`: `isMeetClosed`, `isJoinClosed`, `isInfsClosed`, `isSupsClosed`, `weight`, `isSecondCountable`, `isCLBasis`, `isWithBottom`, `isWithTop`, `supMap`, `idsMap`, `baseMapFn`), 5 lemmas (`lm1`–`lm5`), cluster registrations (infs/sups/meet/join-closed, filtered/directed, with_bottom/top non-empty, `CLbasis` existence/non-empty, `subrelstr` poset/infima/suprema, monotone/infs-/sups-preserving ideal maps), and all 75 theorems (`union_Ids_subset`, `th1`–`th74`, including Propositions 4.2, 4.3, and 4.4 on bases of continuous lattices and topological weight).
 - Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
+
+### Article 347/368: YELLOW15
+- Translated `vendor/mml/yellow15.miz` into `MizarCCL/YELLOW15.lean` (1004 lines).
+- Coverage: 1 scheme (`sch_SeqLambda1C`), 3 definitions (`Def1`–`Def3`: `MergeSequence`, `Components`, `isInGeneralPosition`), 3 cluster registrations (`reg_finseq_boolean_valued`, `reg_Components_finite`, `reg_carrier_closed_bounded`), and all 28 non-canceled theorems (`th4`–`th31`, `Th1`–`Th3` canceled in MML) covering merge sequences, topological components, general position partitions, `card B = card (finsups L B)` for infinite `B`, `card T.carrier ≤ card T.topology` for `T_0` spaces, and finite/infinite basis characterizations.
+- Verified: `lake build MizarCCL` passes with zero warnings/errors; `#print axioms` uses only `[propext, Classical.choice, Quot.sound]`.
