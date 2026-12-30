@@ -1,5 +1,7 @@
+module
+
 import Lean
-import MizarCCL.Capstone.Domains
+import all MizarCCL.Capstone.Domains
 
 open Lean Elab Command
 

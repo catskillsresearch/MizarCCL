@@ -31,12 +31,12 @@ namespace PreSet
 /-- Extensional equivalence of pre-sets. -/
 def Equiv : PreSet.{u} → PreSet.{u} → Prop
   | mk _ A, mk _ B => (∀ a, ∃ b, Equiv (A a) (B b)) ∧ (∀ b, ∃ a, Equiv (A a) (B b))
-/-- `HIDDEN`: reflexivity of extensional equivalence on Aczel pre-sets. -/
-theorem equiv_refl (x : PreSet.{u}) : Equiv x x := sorry
-/-- `HIDDEN`: symmetry of extensional equivalence on Aczel pre-sets. -/
-theorem equiv_symm {x y : PreSet.{u}} (h : Equiv x y) : Equiv y x := sorry
-/-- `HIDDEN`: transitivity of extensional equivalence on Aczel pre-sets. -/
-theorem equiv_trans {x y z : PreSet.{u}} (hxy : Equiv x y) (hyz : Equiv y z) : Equiv x z := sorry
+/-- `HIDDEN`: every Aczel pre-set is extensionally equivalent to itself. -/
+theorem equiv_refl (x : PreSet.{u}) : Equiv x x := by sorry
+/-- `HIDDEN`: if a pre-set `x` is extensionally equivalent to `y`, then `y` is extensionally equivalent to `x`. -/
+theorem equiv_symm {x y : PreSet.{u}} (h : Equiv x y) : Equiv y x := by sorry
+/-- `HIDDEN`: if pre-sets `x` and `y` are extensionally equivalent and `y` and `z` are extensionally equivalent, then `x` and `z` are extensionally equivalent. -/
+theorem equiv_trans {x y z : PreSet.{u}} (hxy : Equiv x y) (hyz : Equiv y z) : Equiv x z := by sorry
 /-- Setoid structure on `PreSet` induced by extensional equivalence. -/
 def instSetoid : Setoid PreSet.{u} where
   r := Equiv
@@ -54,8 +54,8 @@ def TarskiSet : Type (u + 1) := Quotient PreSet.instSetoid.{u}
 namespace TarskiSet
 /-- Quotient constructor mapping an Aczel pre-set to a `TarskiSet`. -/
 def mk (p : PreSet.{u}) : TarskiSet.{u} := Quotient.mk PreSet.instSetoid p
-/-- `HIDDEN`: quotient soundness mapping extensional pre-set equivalence to `TarskiSet` equality. -/
-theorem sound {p q : PreSet.{u}} (h : PreSet.Equiv p q) : mk p = mk q := sorry
+/-- `HIDDEN`: extensionally equivalent pre-sets represent the same set. -/
+theorem sound {p q : PreSet.{u}} (h : PreSet.Equiv p q) : mk p = mk q := by sorry
 /-- Set membership (`x ∈ y`) on `TarskiSet`. -/
 def mem (x y : TarskiSet.{u}) : Prop := ∃ p q : PreSet.{u}, mk p = x ∧ mk q = y ∧ PreSet.Mem p q
 end TarskiSet
@@ -66,19 +66,19 @@ namespace TARSKI
 open TarskiSet
 /-- Pre-set singleton `{p}`: the one-element family pointing to `p`. -/
 def singletonPre (p : PreSet.{u}) : PreSet.{u} := PreSet.mk PUnit.{u + 1} fun _ => p
-/-- `TARSKI`: extensional congruence for pre-set singletons. -/
+/-- `TARSKI`: the singletons formed from extensionally equivalent pre-sets are extensionally equivalent. -/
 theorem singletonPre_equiv {p q : PreSet.{u}} (h : PreSet.Equiv p q) :
-    PreSet.Equiv (singletonPre p) (singletonPre q) := sorry
+    PreSet.Equiv (singletonPre p) (singletonPre q) := by sorry
 /-- `TARSKI:def 1`: singleton set `{y}`. -/
 def singleton (y : TarskiSet.{u}) : TarskiSet.{u} :=
   Quotient.liftOn y (fun p => mk (singletonPre p)) fun _ _ h =>
     sound (singletonPre_equiv h)
 /-- Pre-set unordered pair `{p, q}`: the two-element family pointing to `p` and `q`. -/
 def upairPre (p q : PreSet.{u}) : PreSet.{u} := PreSet.mk (ULift.{u} Bool) fun b => if b.down then p else q
-/-- `TARSKI`: extensional congruence for pre-set unordered pairs. -/
+/-- `TARSKI`: replacing either pre-set in an unordered pair by an extensionally equivalent pre-set gives an extensionally equivalent unordered pair. -/
 theorem upairPre_equiv {p p' q q' : PreSet.{u}}
     (hp : PreSet.Equiv p p') (hq : PreSet.Equiv q q') :
-    PreSet.Equiv (upairPre p q) (upairPre p' q') := sorry
+    PreSet.Equiv (upairPre p q) (upairPre p' q') := by sorry
 /-- `TARSKI:def 2`: unordered pair `{y, z}`. -/
 def upair (y z : TarskiSet.{u}) : TarskiSet.{u} :=
   Quotient.liftOn₂ y z (fun p q => mk (upairPre p q)) fun _ _ _ _ hp hq =>
@@ -87,17 +87,12 @@ def upair (y z : TarskiSet.{u}) : TarskiSet.{u} :=
 def subset (X Y : TarskiSet.{u}) : Prop := ∀ x, x ∈ X → x ∈ Y
 /-- Lean `HasSubset` instance exposing `X ⊆ Y` as `TARSKI.subset X Y`. -/
 instance instHasSubset : HasSubset TarskiSet.{u} where Subset := subset
-/-- Match auxiliary for `TARSKI.unionPre` (matches the library elaborator's module-local matcher). -/
-abbrev unionPre.match_3.{u_1, u_2} (motive : PreSet.{u_1} → Sort u_2) (x : PreSet.{u_1})
-    (h_1 : (α : Type u_1) → (A : α → PreSet.{u_1}) → motive (PreSet.mk α A)) : motive x :=
-  PreSet.casesOn (motive := fun x => motive x) x (fun α a => h_1 α a)
 /-- Pre-set union: combines all elements of elements of a pre-set. -/
 def unionPre : PreSet.{u} → PreSet.{u} := fun x =>
-  unionPre.match_3 (fun _ => PreSet.{u}) x fun α A =>
-    .mk (Σ a : α, (A a).idx) fun ⟨a, i⟩ => (A a).fam i
-/-- `TARSKI`: extensional congruence for pre-set union. -/
+  .mk (Σ a : x.idx, (x.fam a).idx) fun p => (x.fam p.1).fam p.2
+/-- `TARSKI`: the unions of extensionally equivalent pre-sets are extensionally equivalent. -/
 theorem unionPre_equiv {p q : PreSet.{u}} (h : PreSet.Equiv p q) :
-    PreSet.Equiv (unionPre p) (unionPre q) := sorry
+    PreSet.Equiv (unionPre p) (unionPre q) := by sorry
 /-- `TARSKI:def 4`: big union `⋃ X` of a family of sets. -/
 def union (X : TarskiSet.{u}) : TarskiSet.{u} :=
   Quotient.liftOn X (fun p => mk (unionPre p)) fun _ _ h =>
@@ -115,13 +110,13 @@ namespace XBOOLE_0
 open TarskiSet TARSKI
 /-- Mizar `the set`: an arbitrary inhabitant used only to feed Separation when constructing the empty set. -/
 def theSet : TarskiSet.{u} := TARSKI.singleton (mk (.mk PEmpty fun e => nomatch e))
-/-- `XBOOLE_0:sch Separation`. Fraenkel with `Q[x,y] := x = y ∧ P[y]`. -/
+/-- `XBOOLE_0:sch Separation`: for any set `A` and property `P`, there is a set whose elements are exactly the elements of `A` satisfying `P`. -/
 theorem sch_separation (A : TarskiSet.{u}) (P : TarskiSet.{u} → Prop) :
-    ∃ X : TarskiSet.{u}, ∀ x, x ∈ X ↔ x ∈ A ∧ P x := sorry
+    ∃ X : TarskiSet.{u}, ∀ x, x ∈ X ↔ x ∈ A ∧ P x := by sorry
 /-- `XBOOLE_0:def 1`: predicate `X is empty` (`¬ ∃ x, x ∈ X`). -/
 def isEmpty (X : TarskiSet.{u}) : Prop := ¬ ∃ x, x ∈ X
-/-- Existence of an empty set: Separation from `theSet` with `False`. -/
-theorem empty_exists : ∃ Y : TarskiSet.{u}, isEmpty Y := sorry
+/-- `XBOOLE_0`: there exists a set with no elements. -/
+theorem empty_exists : ∃ Y : TarskiSet.{u}, isEmpty Y := by sorry
 /-- `XBOOLE_0:def 2`: the empty set `∅`. -/
 noncomputable def emptySet : TarskiSet.{u} := Classical.choose empty_exists
 /-- Lean `EmptyCollection` instance exposing `∅` as `XBOOLE_0.emptySet`. -/
@@ -134,8 +129,8 @@ noncomputable instance : Union TarskiSet.{u} where union := unionSet
 noncomputable def interSet (X Y : TarskiSet.{u}) : TarskiSet.{u} := Classical.choose (sch_separation X (fun x => x ∈ Y))
 /-- Lean `Inter` instance exposing `X ∩ Y` as `XBOOLE_0.interSet X Y`. -/
 noncomputable instance : Inter TarskiSet.{u} where inter := interSet
-/-- `XBOOLE_0:def 4` characteristic property: `x ∈ X ∩ Y ↔ x ∈ X ∧ x ∈ Y`. -/
-theorem def4 (X Y x : TarskiSet.{u}) : x ∈ X ∩ Y ↔ x ∈ X ∧ x ∈ Y := sorry
+/-- `XBOOLE_0:def 4`: an element belongs to the intersection of `X` and `Y` if and only if it belongs to both `X` and `Y`. -/
+theorem def4 (X Y x : TarskiSet.{u}) : x ∈ X ∩ Y ↔ x ∈ X ∧ x ∈ Y := by sorry
 /-- `XBOOLE_0:def 5`: set difference `X \ Y = {x ∈ X | x ∉ Y}`. -/
 noncomputable def sdiffSet (X Y : TarskiSet.{u}) : TarskiSet.{u} := Classical.choose (sch_separation X (fun x => x ∉ Y))
 /-- Lean `SDiff` instance exposing `X \ Y` as `XBOOLE_0.sdiffSet X Y`. -/
@@ -164,18 +159,13 @@ noncomputable def proj2 (X : TarskiSet.{u}) : TarskiSet.{u} :=
 end XTUPLE_0
 namespace ZFMISC_1
 open TarskiSet TARSKI
-/-- Match auxiliary for `ZFMISC_1.boolPre` (matches the library elaborator's module-local matcher). -/
-abbrev boolPre.match_3.{u_1, u_2} (motive : PreSet.{u_1} → Sort u_2) (x : PreSet.{u_1})
-    (h_1 : (α : Type u_1) → (A : α → PreSet.{u_1}) → motive (PreSet.mk α A)) : motive x :=
-  PreSet.casesOn (motive := fun x => motive x) x (fun α a => h_1 α a)
 /-- Pre-set power set: forms all subfamilies of a pre-set. -/
 def boolPre : PreSet.{u} → PreSet.{u} := fun x =>
-  boolPre.match_3 (fun _ => PreSet.{u}) x fun α A =>
-    .mk (α → Prop) fun P =>
-      .mk { a : α // P a } fun ⟨a, _⟩ => A a
-/-- `ZFMISC_1`: extensional congruence for pre-set power sets. -/
+  .mk (x.idx → Prop) fun P =>
+    .mk { a : x.idx // P a } fun p => x.fam p.1
+/-- `ZFMISC_1`: the power sets of extensionally equivalent pre-sets are extensionally equivalent. -/
 theorem boolPre_equiv {p q : PreSet.{u}} (h : PreSet.Equiv p q) :
-    PreSet.Equiv (boolPre p) (boolPre q) := sorry
+    PreSet.Equiv (boolPre p) (boolPre q) := by sorry
 /-- `ZFMISC_1:def 1`: power set `𝒫(X)` of all subsets of `X`. -/
 def bool (X : TarskiSet.{u}) : TarskiSet.{u} :=
   Quotient.liftOn X (fun p => mk (boolPre p)) fun _ _ h =>
@@ -198,18 +188,18 @@ namespace RELAT_1
 open TarskiSet TARSKI
 /-- `RELAT_1:def 1`: predicate that every element of `IT` is an ordered pair. -/
 def isRelation (IT : TarskiSet.{u}) : Prop := ∀ x, x ∈ IT → ∃ y z, x = TARSKI.pair y z
-/-- `RELAT_1:sch RelExistence`: existence of the relation `{⟨x, y⟩ ∈ A × B | P x y}`. -/
+/-- `RELAT_1:sch RelExistence`: for any sets `A` and `B` and condition `P`, there is a relation consisting exactly of the ordered pairs whose first component is in `A`, whose second component is in `B`, and which satisfy `P`. -/
 theorem sch_RelExistence (A B : TarskiSet.{u})
     (P : TarskiSet.{u} → TarskiSet.{u} → Prop) :
     ∃ R, isRelation R ∧
-      ∀ x y, TARSKI.pair x y ∈ R ↔ x ∈ A ∧ y ∈ B ∧ P x y := sorry
+      ∀ x y, TARSKI.pair x y ∈ R ↔ x ∈ A ∧ y ∈ B ∧ P x y := by sorry
 /-- `RELAT_1` (synonym for `XTUPLE_0:def 4`): domain `{x | ∃ y, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
 noncomputable def dom (R : TarskiSet.{u}) : TarskiSet.{u} := XTUPLE_0.proj1 R
 /-- `RELAT_1` (synonym for `XTUPLE_0:def 5`): range `{y | ∃ x, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
 noncomputable def rng (R : TarskiSet.{u}) : TarskiSet.{u} := XTUPLE_0.proj2 R
-/-- `RELAT_1` domain characteristic property: `x ∈ dom R ↔ ∃ y, ⟨x, y⟩ ∈ R`. -/
+/-- `RELAT_1`: an element `x` is in the domain of `R` if and only if some ordered pair starting with `x` belongs to `R`. -/
 theorem dom_iff (R x : TarskiSet.{u}) :
-    x ∈ dom R ↔ ∃ y, TARSKI.pair x y ∈ R := sorry
+    x ∈ dom R ↔ ∃ y, TARSKI.pair x y ∈ R := by sorry
 /-- `RELAT_1:def 11`: domain restriction `R |_ X = {⟨x, y⟩ ∈ R | x ∈ X}`. -/
 noncomputable def restrict (R X : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose
@@ -272,9 +262,9 @@ def isFunction (IT : TarskiSet.{u}) : Prop := isRelation IT ∧ isFunctionLike I
 noncomputable def apply (f x : TarskiSet.{u}) : TarskiSet.{u} :=
   have := Classical.propDecidable (x ∈ dom f)
   if h : x ∈ dom f then Classical.choose ((dom_iff f x).mp h) else ∅
-/-- `FUNCT_1:sch Lambda`: existence of the graph `{⟨x, F x⟩ | x ∈ A}` of a meta-level map `F`. -/
+/-- `FUNCT_1:sch Lambda`: for any set `A` and rule `F` assigning a set to each set, there is a function with domain `A` that sends each element `x` of `A` to `F x`. -/
 theorem sch_Lambda (A : TarskiSet.{u}) (F : TarskiSet.{u} → TarskiSet.{u}) :
-    ∃ f, isFunction f ∧ dom f = A ∧ ∀ x, x ∈ A → apply f x = F x := sorry
+    ∃ f, isFunction f ∧ dom f = A ∧ ∀ x, x ∈ A → apply f x = F x := by sorry
 end FUNCT_1
 namespace ORDINAL1
 open TarskiSet TARSKI
@@ -286,16 +276,16 @@ def isEpsilonTransitive (X : TarskiSet.{u}) : Prop := ∀ x, x ∈ X → x ⊆ X
 def isEpsilonConnected (X : TarskiSet.{u}) : Prop := ∀ x y, x ∈ X → y ∈ X → x ∈ y ∨ x = y ∨ y ∈ x
 /-- `ORDINAL1:def 4` -/
 def isOrdinal (IT : TarskiSet.{u}) : Prop := isEpsilonTransitive IT ∧ isEpsilonConnected IT
-/-- `ORDINAL1:sch OrdinalMin` -/
+/-- `ORDINAL1:sch OrdinalMin`: if some ordinal satisfies a property `P`, there is a least such ordinal, contained in every ordinal satisfying `P`. -/
 theorem sch_OrdinalMin (P : TarskiSet.{u} → Prop)
     (hex : ∃ A, isOrdinal A ∧ P A) :
-    ∃ A, isOrdinal A ∧ P A ∧ ∀ B, isOrdinal B → P B → A ⊆ B := sorry
+    ∃ A, isOrdinal A ∧ P A ∧ ∀ B, isOrdinal B → P B → A ⊆ B := by sorry
 /-- `ORDINAL1:def 6` -/
 def isLimitOrdinal (A : TarskiSet.{u}) : Prop := A = TARSKI.union A
-/-- `ORDINAL1`: existence of a limit ordinal containing the empty set. -/
+/-- `ORDINAL1`: there exists a limit ordinal that contains the empty set. -/
 theorem omega_hex :
     ∃ A, isOrdinal A ∧
-      ((∅ : TarskiSet.{u}) ∈ A ∧ isLimitOrdinal A) := sorry
+      ((∅ : TarskiSet.{u}) ∈ A ∧ isLimitOrdinal A) := by sorry
 /-- `ORDINAL1:def 11` -/
 noncomputable def omega : TarskiSet.{u} :=
   Classical.choose (sch_OrdinalMin
@@ -346,9 +336,9 @@ open TarskiSet TARSKI XBOOLE_0
 def isCardinal (IT : TarskiSet.{u}) : Prop :=
   ∃ B, ORDINAL1.isOrdinal B ∧ IT = B ∧
     ∀ A, ORDINAL1.isOrdinal A → TARSKI.are_equipotent A B → B ⊆ A
-/-- `CARD_1:def 2`: existence of an equipotent cardinal for every set `X`. -/
+/-- `CARD_1:def 2`: for every set `X`, there is a cardinal with a one-to-one correspondence between its elements and those of `X`. -/
 theorem card_exists (X : TarskiSet.{u}) :
-    ∃ M, isCardinal M ∧ TARSKI.are_equipotent X M := sorry
+    ∃ M, isCardinal M ∧ TARSKI.are_equipotent X M := by sorry
 /-- `CARD_1:def 2` — cardinality of a set `X`. -/
 noncomputable def card (X : TarskiSet.{u}) : TarskiSet.{u} := Classical.choose (card_exists X)
 end CARD_1
@@ -358,16 +348,16 @@ open TarskiSet TARSKI
 /-- Separation helper `{ x ∈ A | P x }` via `XBOOLE_0.sch_separation`. -/
 noncomputable def sep (A : TarskiSet.{u}) (P : TarskiSet.{u} → Prop) : TarskiSet.{u} :=
   Classical.choose (XBOOLE_0.sch_separation A P)
-/-- `AXIOMS`: characteristic property `x ∈ sep A P ↔ x ∈ A ∧ P x` of separation. -/
+/-- `AXIOMS`: an element belongs to the separated subset chosen from `A` and `P` if and only if it belongs to `A` and satisfies `P`. -/
 theorem sep_iff (A : TarskiSet.{u}) (P : TarskiSet.{u} → Prop) (x : TarskiSet.{u}) :
-    x ∈ sep A P ↔ x ∈ A ∧ P x := sorry
+    x ∈ sep A P ↔ x ∈ A ∧ P x := by sorry
 end AXIOMS
 namespace CLASSES1
 attribute [local instance] Classical.propDecidable
 open TarskiSet TARSKI
-/-- `CLASSES1`: existence of the subset `{x ∈ X | P x}` by separation. -/
+/-- `CLASSES1`: for any set `X` and property `P`, the set of elements of `X` satisfying `P` exists; this constructs the separated subsets used to define classes. -/
 theorem sep_exists (X : TarskiSet.{u}) (P : TarskiSet.{u} → Prop) :
-    ∃ Y : TarskiSet.{u}, ∀ x, x ∈ Y ↔ x ∈ X ∧ P x := sorry
+    ∃ Y : TarskiSet.{u}, ∀ x, x ∈ Y ↔ x ∈ X ∧ P x := by sorry
 /-- `CLASSES1`: subset comprehension `{x ∈ X | P x}` chosen by `Classical.choose`. -/
 noncomputable def sep (X : TarskiSet.{u}) (P : TarskiSet.{u} → Prop) :
     TarskiSet.{u} :=
@@ -392,13 +382,13 @@ noncomputable def TarskiClass (A : TarskiSet.{u}) : TarskiSet.{u} :=
     SETFAM_1.meet (sep (ZFMISC_1.bool B0) (fun D => isTarskiClassOf D A))
   else
     (∅ : TarskiSet.{u})
-/-- `CLASSES1`: existence of the iterated-union sequence `k ↦ ⋃^k X` on `ω`. -/
+/-- `CLASSES1`: for every set `X`, there is a sequence indexed by the natural numbers that starts at `X` and whose next term is the union of the previous term. -/
 theorem tcSeq_exists (X : TarskiSet.{u}) :
     ∃ f : TarskiSet.{u},
       FUNCT_1.isFunction f ∧ RELAT_1.dom f = ORDINAL1.omega ∧
       FUNCT_1.apply f (∅ : TarskiSet.{u}) = X ∧
       ∀ k, ORDINAL1.isNatural k →
-        FUNCT_1.apply f (ORDINAL1.succ k) = TARSKI.union (FUNCT_1.apply f k) := sorry
+        FUNCT_1.apply f (ORDINAL1.succ k) = TARSKI.union (FUNCT_1.apply f k) := by sorry
 /-- `CLASSES1:def 7` (`Def7`): transitive closure `the_transitive-closure_of X`. -/
 noncomputable def theTransitiveClosureOf (X : TarskiSet.{u}) : TarskiSet.{u} :=
   TARSKI.union (RELAT_1.rng (Classical.choose (tcSeq_exists X)))
@@ -752,7 +742,7 @@ local notation:50 x:51 " ≪[" L "] " y:51 => WAYBEL_3.isWayBelow L x y
 theorem th52 {L : RelStr.{u}} (hL : WAYBEL_0.isLATTICE L) (hC : LATTICE3.isCompletePoset L)
     (hcont : WAYBEL_3.isContinuous L) {x y : TarskiSet.{u}} (hx : x ∈ L.carrier) (hy : y ∈ L.carrier)
     (hxy : x ≪[L] y) :
-    ∃ x', x' ∈ L.carrier ∧ x ≪[L] x' ∧ x' ≪[L] y := sorry
+    ∃ x', x' ∈ L.carrier ∧ x ≪[L] x' ∧ x' ≪[L] y := by sorry
 end WAYBEL_4
 namespace YELLOW_6
 /-- Mizar YELLOW_6:def 1: the_universe_of X = Tarski-Class (the_transitive-closure_of X). -/
@@ -871,7 +861,7 @@ theorem Lawson_isHausdorff {T : WAYBEL_9.TopRelStr.{u}}
     (hTtop : PRE_TOPC.isTopSpace T.toTopStruct)
     (hTlat : WAYBEL_0.isLATTICE T.toRelStr) (hTc : LATTICE3.isCompletePoset T.toRelStr)
     (hCont : WAYBEL_3.isContinuous T.toRelStr) (hLaw : isLawson T) :
-    PRE_TOPC.isT2 T.toTopStruct := sorry
+    PRE_TOPC.isT2 T.toTopStruct := by sorry
 end WAYBEL19
 namespace YELLOW_8
 open PRE_TOPC
@@ -907,14 +897,14 @@ theorem th32 {L : WAYBEL_9.TopRelStr.{u}}
     COMPTS_1.isCompact L.toTopStruct ∧
       WAYBEL_3.isLocallyCompact L.toTopStruct ∧
       YELLOW_8.isSober L.toTopStruct ∧
-      YELLOW_8.isBaire L.toTopStruct := sorry
+      YELLOW_8.isBaire L.toTopStruct := by sorry
 end WAYBEL14
 namespace WAYBEL15
 open ORDERS_2
 /-- `WAYBEL15:29` (Compendium Theorem 4.18 (2) ↔ (4)): a Boolean lattice is arithmetic iff it is continuous. -/
 theorem th29 {L : RelStr.{u}} (hLne : ¬ STRUCT_0.isEmpty L.toOneSorted)
     (hB : WAYBEL_1.isBoolean L) :
-    WAYBEL_8.isArithmetic L ↔ WAYBEL_3.isContinuous L := sorry
+    WAYBEL_8.isArithmetic L ↔ WAYBEL_3.isContinuous L := by sorry
 end WAYBEL15
 namespace WAYBEL25
 /-- `WAYBEL25:def 2` (p. 124 Definition 3.6) — `Omega T`, the specialization order on a `TopStruct`:
@@ -930,7 +920,7 @@ noncomputable def Omega (T : PRE_TOPC.TopStruct.{u}) : WAYBEL_9.TopRelStr.{u} wh
 theorem th38 {T : PRE_TOPC.TopStruct.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hT0 : T_0TOPSP.isT0TopSpace T) (hTinj : WAYBEL18.isInjective T) :
-    COMPTS_1.isCompact T ∧ WAYBEL_3.isLocallyCompact T ∧ YELLOW_8.isSober T := sorry
+    COMPTS_1.isCompact T ∧ WAYBEL_3.isLocallyCompact T ∧ YELLOW_8.isSober T := by sorry
 end WAYBEL25
 namespace WAYBEL27
 /-- WAYBEL27:def 4 — the full subposet of directed-suprema-preserving functions. -/
@@ -945,7 +935,7 @@ theorem th43 {S T : ORDERS_2.RelStr.{u}}
     (hScont : WAYBEL_3.isContinuous S)
     (hTL : WAYBEL_0.isLATTICE T) (hTC : LATTICE3.isCompletePoset T)
     (hTcont : WAYBEL_3.isContinuous T) :
-    WAYBEL_3.isContinuous (UPS S T) := sorry
+    WAYBEL_3.isContinuous (UPS S T) := by sorry
 end WAYBEL27
 namespace WAYBEL29
 /-- `WAYBEL29` cluster registration (Compendium Theorem 3.8(i, part a), p. 124; see `WAYBEL25:12`): every complete continuous Scott topological lattice is injective and `T_0`. -/
@@ -953,9 +943,9 @@ theorem reg_Scott_injective_T0 {T : WAYBEL_9.TopRelStr.{u}}
     (hne : T.carrier ≠ (∅ : TarskiSet.{u}))
     (hLat : WAYBEL_0.isLATTICE T.toRelStr) (hC : LATTICE3.isCompletePoset T.toRelStr)
     (hcont : WAYBEL_3.isContinuous T.toRelStr) (hSc : WAYBEL11.isScott T) :
-    WAYBEL18.isInjective T.toTopStruct ∧ PRE_TOPC.isT0 T.toTopStruct := sorry
+    WAYBEL18.isInjective T.toTopStruct ∧ PRE_TOPC.isT0 T.toTopStruct := by sorry
 /-- `WAYBEL29` cluster registration (stronger form of `WAYBEL25:37`, Compendium Theorem 3.8(ii, part b), p. 124): the specialization order `Omega S` of an injective `T_0` space carries the Scott topology. -/
 theorem reg_Omega_injective_Scott {S : PRE_TOPC.TopStruct.{u}}
     (hS : T_0TOPSP.isT0TopSpace S) (hi : WAYBEL18.isInjective S) :
-    WAYBEL11.isScott (WAYBEL25.Omega S) := sorry
+    WAYBEL11.isScott (WAYBEL25.Omega S) := by sorry
 end WAYBEL29

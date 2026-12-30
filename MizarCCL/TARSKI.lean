@@ -213,8 +213,8 @@ theorem subset_refl (X : TarskiSet.{u}) : X ⊆ X := fun _ hx => hx
 
 /-! ## TARSKI:def 4 — `union X` -/
 
-def unionPre : PreSet.{u} → PreSet.{u}
-  | .mk α A => .mk (Σ a : α, (A a).idx) fun ⟨a, i⟩ => (A a).fam i
+def unionPre : PreSet.{u} → PreSet.{u} := fun x =>
+  .mk (Σ a : x.idx, (x.fam a).idx) fun p => (x.fam p.1).fam p.2
 
 theorem mem_unionPre (r X : PreSet.{u}) :
     PreSet.Mem r (unionPre X) ↔ ∃ y, PreSet.Mem r y ∧ PreSet.Mem y X := by

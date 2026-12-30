@@ -64,6 +64,36 @@ proofs' dependencies. Listing the supporting theorems lets Challenge omit
 their proofs while still checking their statements against the library
 proofs in Solution.
 
+### Supporting theorems
+
+An Aczel pre-set is a rooted tree representing a set; extensional equivalence
+identifies two pre-sets when they describe the same set. These 20 theorems
+justify the definitions in the Challenge. `status.main_results` in
+`formalization.yaml` lists only the eight headline theorems.
+
+| Supporting theorem | Meaning |
+| --- | --- |
+| `PreSet.equiv_refl` | Every Aczel pre-set is extensionally equivalent to itself. |
+| `PreSet.equiv_symm` | If a pre-set `x` is extensionally equivalent to `y`, then `y` is extensionally equivalent to `x`. |
+| `PreSet.equiv_trans` | If pre-sets `x` and `y` are extensionally equivalent and `y` and `z` are extensionally equivalent, then `x` and `z` are extensionally equivalent. |
+| `TarskiSet.sound` | Extensionally equivalent pre-sets represent the same set. |
+| `TARSKI.singletonPre_equiv` | The singletons formed from extensionally equivalent pre-sets are extensionally equivalent. |
+| `TARSKI.upairPre_equiv` | Replacing either pre-set in an unordered pair by an extensionally equivalent pre-set gives an extensionally equivalent unordered pair. |
+| `TARSKI.unionPre_equiv` | The unions of extensionally equivalent pre-sets are extensionally equivalent. |
+| `XBOOLE_0.sch_separation` | For any set `A` and property `P`, there is a set whose elements are exactly the elements of `A` satisfying `P`. |
+| `XBOOLE_0.empty_exists` | There exists a set with no elements. |
+| `XBOOLE_0.def4` | An element belongs to the intersection of `X` and `Y` if and only if it belongs to both `X` and `Y`. |
+| `ZFMISC_1.boolPre_equiv` | The power sets of extensionally equivalent pre-sets are extensionally equivalent. |
+| `RELAT_1.sch_RelExistence` | For any sets `A` and `B` and condition `P`, there is a relation consisting exactly of the ordered pairs whose first component is in `A`, whose second component is in `B`, and which satisfy `P`. |
+| `RELAT_1.dom_iff` | An element `x` is in the domain of `R` if and only if some ordered pair starting with `x` belongs to `R`. |
+| `FUNCT_1.sch_Lambda` | For any set `A` and rule `F` assigning a set to each set, there is a function with domain `A` that sends each element `x` of `A` to `F x`. |
+| `ORDINAL1.sch_OrdinalMin` | If some ordinal satisfies a property `P`, there is a least such ordinal, contained in every ordinal satisfying `P`. |
+| `ORDINAL1.omega_hex` | There exists a limit ordinal that contains the empty set. |
+| `CARD_1.card_exists` | For every set `X`, there is a cardinal with a one-to-one correspondence between its elements and those of `X`. |
+| `AXIOMS.sep_iff` | An element belongs to the separated subset chosen from `A` and `P` if and only if it belongs to `A` and satisfies `P`. |
+| `CLASSES1.sep_exists` | For any set `X` and property `P`, the set of elements of `X` satisfying `P` exists; this constructs the separated subsets used to define classes. |
+| `CLASSES1.tcSeq_exists` | For every set `X`, there is a sequence indexed by the natural numbers that starts at `X` and whose next term is the union of the previous term. |
+
 Packaging rules and workflow: `docs/PALOMAR_EDITORIAL_AUDIT.md`.
 
 ## Setup

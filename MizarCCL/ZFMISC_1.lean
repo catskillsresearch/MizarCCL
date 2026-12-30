@@ -81,9 +81,9 @@ theorem lm3 : Y ⊆ TARSKI.singleton x ↔
 
 /-! ## bool X (`ZFMISC_1:def 1`) -/
 
-def boolPre : PreSet.{u} → PreSet.{u}
-  | .mk α A => .mk (α → Prop) fun P =>
-      .mk { a : α // P a } fun ⟨a, _⟩ => A a
+def boolPre : PreSet.{u} → PreSet.{u} := fun x =>
+  .mk (x.idx → Prop) fun P =>
+    .mk { a : x.idx // P a } fun p => x.fam p.1
 
 theorem boolPre_equiv {p q : PreSet.{u}} (h : PreSet.Equiv p q) :
     PreSet.Equiv (boolPre p) (boolPre q) := by
