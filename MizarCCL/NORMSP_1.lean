@@ -663,13 +663,13 @@ noncomputable def lim (X : NORMSTR.{u}) (S : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem lim_mem {X : NORMSTR.{u}} (_hX : isRealNormSpace X) {S : TarskiSet.{u}}
     (hc : isConvergent X S) : lim X S ∈ X.carrier := by
-  unfold lim; rw [dif_pos hc]; exact (Classical.choose_spec hc).1
+  unfold lim; rw [dite_eq_left hc]; exact (Classical.choose_spec hc).1
 
 theorem lim_spec {X : NORMSTR.{u}} {S : TarskiSet.{u}} (hc : isConvergent X S) :
     ∀ r, XREAL_0.isReal r → (∅ : TarskiSet.{u}) <ᵉ r →
       ∃ m, m ∈ NUMBERS.NAT ∧ ∀ n, n ∈ NUMBERS.NAT → m ≤ᵉ n →
         NORMSP_0.norm X.toNStr (ALGSTR_0.sub X.toAddLoopStr (FUNCT_1.apply S n) (lim X S)) <ᵉ r := by
-  unfold lim; rw [dif_pos hc]; exact (Classical.choose_spec hc).2
+  unfold lim; rw [dite_eq_left hc]; exact (Classical.choose_spec hc).2
 
 theorem lim_eq_of_spec {X : NORMSTR.{u}} (hX : isRealNormSpace X) {S g : TarskiSet.{u}}
     (hS : isSequenceOf S X.toOneSorted) (hc : isConvergent X S) (hg : g ∈ X.carrier)

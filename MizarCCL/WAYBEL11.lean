@@ -1160,7 +1160,7 @@ theorem th39 {L : ORDERS_2.RelStr.{u}}
     (YELLOW_6.th24 ⟨(YELLOW_6.mkFunc_spec I _).1, (YELLOW_6.mkFunc_spec I _).2.1⟩).mpr fun D hDI => by
       have hDsub : D ⊆ L.carrier := mem_bool_iff.mp ((AXIOMS.sep_iff _ _ D).mp hDI).1
       have ⟨hDne, hDdir, _⟩ := ((AXIOMS.sep_iff _ _ D).mp hDI).2
-      rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dif_pos hDsub]
+      rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dite_eq_left hDsub]
       exact ⟨netStrOf (R := L) D (RELAT_1.id D) (hIdFn D hDsub),
         th20 hLne hP.2.1 hDne (hIdFn D hDsub) ((RELAT_1.id_rng D).symm ▸ hDdir), rfl⟩
   have hJlim : ∀ D, D ∈ I → TARSKI.pair (FUNCT_1.apply J D) (WAYBEL_0.netApply X D) ∈ ScottConvergence L := fun D hDI => by
@@ -1174,7 +1174,7 @@ theorem th39 {L : ORDERS_2.RelStr.{u}}
     have hXD : WAYBEL_0.netApply X D = YELLOW_0.sup D L := WAYBEL_2.mkFunc_apply hXmem hDI
     have hLimND : limInf ND = YELLOW_0.sup D L := by
       rw [th22 hLne hP hc hNDref hNDmon]; change YELLOW_0.sup (RELAT_1.rng (RELAT_1.id D)) L = _; rw [RELAT_1.id_rng D]
-    rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dif_pos hDsub, hXD]
+    rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dite_eq_left hDsub, hXD]
     exact (def8 (hXmem D hDI)).mpr ⟨hNDU, by rw [isSLimitOf, hLimND]; exact hP.1 _ (hXmem D hDI)⟩
   have hItLimRes := hItLim X hXnet x hx ((def8 hx).mpr ⟨hXU, hSlimX⟩) J hJ hJlim
   have hSlimIt : isSLimitOf x (YELLOW_6.Iterated X J hLne hJ) := ((def8 hx).mp hItLimRes).2
@@ -1190,7 +1190,7 @@ theorem th39 {L : ORDERS_2.RelStr.{u}}
     have hDI : D ∈ I := (AXIOMS.sep_iff _ _ D).mpr ⟨mem_bool_iff.mpr hDsub, hDne, hDdir, hxD⟩
     let ND := netStrOf (R := L) D (RELAT_1.id D) (hIdFn D hDsub)
     have hJDeq : YELLOW_6.encodeNetStr ND = FUNCT_1.apply J D := by
-      rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dif_pos hDsub]
+      rw [(YELLOW_6.mkFunc_spec I _).2.2 D hDI, dite_eq_left hDsub]
     have hC := PRALG_1.def13 hJ.1 (YELLOW_6.isNetSet_isOneSortedYielding hJ)
     have hf' : f ∈ CARD_3.product (PRALG_1.Carrier I J) := YELLOW_6.productNetSet_carrier hJ ▸ hf
     rcases (CARD_3.def5 hC.1.1 f).mp hf' with ⟨_, hf_fn, rfl, _, hfval⟩
@@ -1207,7 +1207,7 @@ theorem th39 {L : ORDERS_2.RelStr.{u}}
       have hD'sub : D' ⊆ L.carrier := mem_bool_iff.mp ((AXIOMS.sep_iff _ _ D').mp hD'I).1
       let ND' := netStrOf (R := L) D' (RELAT_1.id D') (hIdFn D' hD'sub)
       have hJD'eq : YELLOW_6.encodeNetStr ND' = FUNCT_1.apply J D' := by
-        rw [(YELLOW_6.mkFunc_spec I _).2.2 D' hD'I, dif_pos hD'sub]
+        rw [(YELLOW_6.mkFunc_spec I _).2.2 D' hD'I, dite_eq_left hD'sub]
       have hfD' : FUNCT_1.apply f D' ∈ ND'.carrier := by
         have h1 := hfval D' (hC.1.2.symm ▸ hD'I)
         rw [YELLOW_6.th2 hJ.1 (YELLOW_6.isNetSet_isOneSortedYielding hJ) hD'I hJD'eq.symm] at h1

@@ -80,18 +80,18 @@ theorem subst_exists {A l f : TarskiSet.{u}}
     have hkseg : k ∈ FINSEQ_1.Seg (FINSEQ_1.len l) := hsdom ▸ hkdom
     rw [hsapp k hkseg]; dsimp only [val]
     by_cases hdom : FUNCT_1.apply l k ∈ RELAT_1.dom f
-    · rw [if_pos hdom]
+    · rw [ite_eq_left hdom]
       have hpair : TARSKI.pair (FUNCT_1.apply l k) (FUNCT_1.apply f (FUNCT_1.apply l k)) ∈ f :=
         (FUNCT_1.def2 (f := f) (x := FUNCT_1.apply l k)).1 hdom
       obtain ⟨a, b, _, hb, hab⟩ := (ZFMISC_1.def2 _ _ _).mp (hf.2 _ hpair)
       exact (XTUPLE_0.th1 hab).2 ▸ hb
-    · rw [if_neg hdom]
+    · rw [ite_eq_right hdom]
       have hkdom_l : k ∈ RELAT_1.dom l := (FINSEQ_1.def3 hl.1) ▸ hkseg
       exact hl.2 _ ((FUNCT_1.def3 hl.1.1.2).mpr ⟨_, hkdom_l, rfl⟩)
   refine ⟨s, ⟨hsfs, hsrng⟩, hslen, fun k hk h1 h2 => ?_⟩
   have hkseg : k ∈ FINSEQ_1.Seg (FINSEQ_1.len l) := (FINSEQ_1.th1 hk).mpr ⟨h1, h2⟩
   rw [hsapp k hkseg]; dsimp only [val]
-  exact ⟨fun h => if_pos h, fun h => if_neg h⟩
+  exact ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
 
 /-- `CQC_LANG:def 1` (`Def1`): `Subst(l, f)` on a `FinSequence of QC-variables(A)`. -/
 noncomputable def Subst (A l f : TarskiSet.{u}) : TarskiSet.{u} := by
@@ -109,7 +109,7 @@ theorem def1 {A l f : TarskiSet.{u}}
       (FUNCT_1.apply l k ∈ RELAT_1.dom f → FUNCT_1.apply (Subst A l f) k = FUNCT_1.apply f (FUNCT_1.apply l k)) ∧
       (FUNCT_1.apply l k ∉ RELAT_1.dom f → FUNCT_1.apply (Subst A l f) k = FUNCT_1.apply l k) := by
   classical
-  unfold Subst; rw [dif_pos ⟨hl, hf⟩]
+  unfold Subst; rw [dite_eq_left ⟨hl, hf⟩]
   exact Classical.choose_spec (subst_exists hl hf)
 
 theorem Subst_isQCVariableList {A k l f : TarskiSet.{u}}
@@ -360,16 +360,16 @@ theorem sch_CQCFuncEx {Al D V : TarskiSet.{u}}
   have hAt' : ∀ q, q ∈ QC_LANG1.QCWFF Al → At' q ∈ D := fun q _ => by
     dsimp only [At']
     by_cases h : q ∈ CQCWFF Al ∧ QC_LANG1.isAtomic Al q
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       obtain ⟨k, ll, P, hk, hP, hll, hPS, rfl⟩ := QC_LANG1.def22 h.2
       rw [hPS, QC_LANG1.th11 hP, QC_LANG1.def23_uniq hk hP hll]
       exact hAt k P ll hk hP ((th5 hll).mpr ((th7 hA hk hP hll).mp h.1))
-    · rw [dif_neg h]; exact hV
+    · rw [dite_eq_right h]; exact hV
   have hQuant' : ∀ q y, q ∈ QC_LANG1.QCWFF Al → y ∈ D → Quant' q y ∈ D := fun q y _ hy => by
     dsimp only [Quant']
     by_cases h : QC_LANG1.isUniversal Al q
-    · rw [if_pos h]; exact hQuant _ y (QC_LANG1.def27_28 h).1 hy
-    · rw [if_neg h]; exact hV
+    · rw [ite_eq_left h]; exact hQuant _ y (QC_LANG1.def27_28 h).1 hy
+    · rw [ite_eq_right h]; exact hV
   obtain ⟨G, hGof, hGV, hGreq⟩ := QC_LANG1.sch_QCFuncEx hA hD hV At' Neg Conj Quant' hAt' hNeg hConj hQuant'
   have hGmem := FUNCT_2.th8 hGof (fun h => False.elim (hD h))
   obtain ⟨_, hGfun, rfl, hGdom, hGrng⟩ := (FUNCT_2.def2 _ _ _).mp hGmem
@@ -395,7 +395,7 @@ theorem sch_CQCFuncEx {Al D V : TarskiSet.{u}}
     have hCQC := predApp_CQCWFF hA hk hP hl
     have hAtq : QC_LANG1.isAtomic Al (QC_LANG1.predApp P l) := ⟨k, P, l, hk, hP, hl.1, rfl⟩
     rw [hFapp _ hCQC, (hGreq _ (CQCWFF_subset Al _ hCQC)).1 hAtq]
-    dsimp only [At']; rw [dif_pos ⟨hCQC, hAtq⟩]
+    dsimp only [At']; rw [dite_eq_left ⟨hCQC, hAtq⟩]
     have hPS : QC_LANG1.thePredSymbolOf (QC_LANG1.predApp P l) = P := by
       unfold QC_LANG1.thePredSymbolOf QC_LANG1.predApp
       rw [(FINSEQ_1.def7 (FINSEQ_1.singletonSeq_isFinSequence P) hl.1.1.1).2.1 QC_LANG1.num1
@@ -416,7 +416,7 @@ theorem sch_CQCFuncEx {Al D V : TarskiSet.{u}}
     have huCQC := (th13 hA hx hrW).mpr hr
     have ⟨hb, hsc⟩ := QC_LANG2.th7 hA hx hrW
     rw [hFapp _ huCQC, (hGreq _ (CQCWFF_subset Al _ huCQC)).2.2.2 ⟨x, r, hx, hrW, rfl⟩]
-    dsimp only [Quant']; rw [if_pos ⟨x, r, hx, hrW, rfl⟩, hb, hsc, hFapp r hr]
+    dsimp only [Quant']; rw [ite_eq_left ⟨x, r, hx, hrW, rfl⟩, hb, hsc, hFapp r hr]
 
 /-- `CQC_LANG:sch 3` (`CQCFuncUniq`): uniqueness of a structurally recursive function on `CQC-WFF(Al)`. -/
 theorem sch_CQCFuncUniq {Al D V F1 F2 : TarskiSet.{u}}
@@ -594,24 +594,24 @@ theorem subst0_func_exists {A x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (fun q _ => by
       dsimp only [AtG]
       by_cases hAtq : QC_LANG1.isAtomic A q
-      · rw [if_pos hAtq]
+      · rw [ite_eq_left hAtq]
         obtain ⟨k, ll, P, hk, hP, hll, hPS, rfl⟩ := QC_LANG1.def22 hAtq
         rw [hPS, QC_LANG1.def23_uniq hk hP hll]
         exact (QC_LANG1.th7 hA).2.1 k P _ hk hP (Subst_isQCVariableList hll hf)
-      · rw [if_neg hAtq]; exact QC_LANG1.VERUM_mem hA)
+      · rw [ite_eq_right hAtq]; exact QC_LANG1.VERUM_mem hA)
     (fun _ hd => QC_LANG1.negForm_mem hA hd)
     (fun _ _ h1 h2 => QC_LANG1.conjForm_mem hA h1 h2)
     (fun q d hq hd => by
       dsimp only [QuantG]
       by_cases hUq : QC_LANG1.isUniversal A q
-      · rw [if_pos hUq]
+      · rw [ite_eq_left hUq]
         by_cases hbx : QC_LANG1.boundIn A q = x
-        · rw [if_pos hbx]; exact hq
-        · rw [if_neg hbx]; exact QC_LANG1.allForm_mem hA (QC_LANG1.def27_28 hUq).1 hd
-      · rw [if_neg hUq]; exact QC_LANG1.VERUM_mem hA)
+        · rw [ite_eq_left hbx]; exact hq
+        · rw [ite_eq_right hbx]; exact QC_LANG1.allForm_mem hA (QC_LANG1.def27_28 hUq).1 hd
+      · rw [ite_eq_right hUq]; exact QC_LANG1.VERUM_mem hA)
   refine ⟨F, hFof, fun q hq => ⟨fun heq => heq ▸ hFV, ?_, (hFreq q hq).2.1, (hFreq q hq).2.2.1, ?_⟩⟩
-  · intro hAtq; have h := (hFreq q hq).1 hAtq; dsimp only [AtG] at h; rwa [if_pos hAtq] at h
-  · intro hUq; have h := (hFreq q hq).2.2.2 hUq; dsimp only [QuantG] at h; rwa [if_pos hUq] at h
+  · intro hAtq; have h := (hFreq q hq).1 hAtq; dsimp only [AtG] at h; rwa [ite_eq_left hAtq] at h
+  · intro hUq; have h := (hFreq q hq).2.2.2 hUq; dsimp only [QuantG] at h; rwa [ite_eq_left hUq] at h
 
 /-- `CQC_LANG:def 3` (`Def3`): `p.x`, substitution of bound variable `x` for free variable `a.0` in `p`. -/
 noncomputable def subst0 (A p x : TarskiSet.{u}) : TarskiSet.{u} := by
@@ -624,7 +624,7 @@ theorem subst0_mem {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hx : x ∈ QC_LANG1.boundQCVariables A) (hp : p ∈ QC_LANG1.QCWFF A) :
     subst0 A p x ∈ QC_LANG1.QCWFF A := by
   classical
-  unfold subst0; rw [dif_pos ⟨hA, hx⟩]
+  unfold subst0; rw [dite_eq_left ⟨hA, hx⟩]
   have hspec := Classical.choose_spec (subst0_func_exists hA hx)
   have hDne : QC_LANG1.QCWFF A ≠ ∅ := fun h0 => (XBOOLE_0.empty_iff _).mp (h0 ▸ QC_LANG1.VERUM_mem hA)
   have hmem := FUNCT_2.th8 hspec.1 (fun h => False.elim (hDne h))
@@ -636,7 +636,7 @@ theorem th15 {A x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hx : x ∈ QC_LANG1.boundQCVariables A) :
     subst0 A (QC_LANG1.VERUM A) x = QC_LANG1.VERUM A := by
   classical
-  unfold subst0; rw [dif_pos ⟨hA, hx⟩]
+  unfold subst0; rw [dite_eq_left ⟨hA, hx⟩]
   exact ((Classical.choose_spec (subst0_func_exists hA hx)).2 _ (QC_LANG1.VERUM_mem hA)).1 rfl
 
 /-- `CQC_LANG:16` (`Th16`): `p is atomic → p.x = (the_pred_symbol_of p)!Subst(the_arguments_of p, (A)a.0 .--> x)`. -/
@@ -645,7 +645,7 @@ theorem th16 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     subst0 A p x = QC_LANG1.predApp (QC_LANG1.thePredSymbolOf p)
       (Subst A (QC_LANG1.theArgumentsOf A p) (FUNCOP_1.dotArrow (QC_LANG3.freeVarOfNat QC_LANG1.num0) x)) := by
   classical
-  unfold subst0; rw [dif_pos ⟨hA, hx⟩]
+  unfold subst0; rw [dite_eq_left ⟨hA, hx⟩]
   exact ((Classical.choose_spec (subst0_func_exists hA hx)).2 p hp).2.1 hAt
 
 /-- `CQC_LANG:17` (`Th17`): `(P!l).x = P!Subst(l, (A)a.0 .--> x)`. -/
@@ -667,7 +667,7 @@ theorem th18 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hx : x ∈ QC_LANG1.boundQCVariables A) (hp : p ∈ QC_LANG1.QCWFF A) (hN : QC_LANG1.isNegative A p) :
     subst0 A p x = QC_LANG1.negForm (subst0 A (QC_LANG1.theArgumentOf A p) x) := by
   classical
-  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dif_pos hAx]
+  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dite_eq_left hAx]
   exact ((Classical.choose_spec (subst0_func_exists hA hx)).2 p hp).2.2.1 hN
 
 /-- `CQC_LANG:19` (`Th19`): `('not' p).x = 'not' (p.x)`. -/
@@ -682,7 +682,7 @@ theorem th20 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     subst0 A p x = QC_LANG1.conjForm (subst0 A (QC_LANG1.theLeftArgumentOf A p) x)
                                      (subst0 A (QC_LANG1.theRightArgumentOf A p) x) := by
   classical
-  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dif_pos hAx]
+  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dite_eq_left hAx]
   exact ((Classical.choose_spec (subst0_func_exists hA hx)).2 p hp).2.2.2.1 hC
 
 /-- `CQC_LANG:21` (`Th21`): `(p '&' q).x = (p.x) '&' (q.x)`. -/
@@ -698,9 +698,9 @@ theorem th22 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hU : QC_LANG1.isUniversal A p) (hb : QC_LANG1.boundIn A p = x) :
     subst0 A p x = p := by
   classical
-  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dif_pos hAx]
+  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dite_eq_left hAx]
   have h := ((Classical.choose_spec (subst0_func_exists hA hx)).2 p hp).2.2.2.2 hU
-  dsimp only at h; rwa [if_pos hb] at h
+  dsimp only at h; rwa [ite_eq_left hb] at h
 
 /-- `CQC_LANG:23` (`Th23`): `p is universal ∧ bound_in p ≠ x → p.x = All(bound_in p, (the_scope_of p).x)`. -/
 theorem th23 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
@@ -708,9 +708,9 @@ theorem th23 {A p x : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hU : QC_LANG1.isUniversal A p) (hb : QC_LANG1.boundIn A p ≠ x) :
     subst0 A p x = QC_LANG1.allForm (QC_LANG1.boundIn A p) (subst0 A (QC_LANG1.theScopeOf A p) x) := by
   classical
-  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dif_pos hAx]
+  have hAx : QC_LANG1.isQCAlphabet A ∧ x ∈ QC_LANG1.boundQCVariables A := ⟨hA, hx⟩; unfold subst0; simp only [dite_eq_left hAx]
   have h := ((Classical.choose_spec (subst0_func_exists hA hx)).2 p hp).2.2.2.2 hU
-  dsimp only at h; rwa [if_neg hb] at h
+  dsimp only at h; rwa [ite_eq_right hb] at h
 
 /-- `CQC_LANG:24` (`Th24`): `(All(x, p)).x = All(x, p)`. -/
 theorem th24 {A x p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)

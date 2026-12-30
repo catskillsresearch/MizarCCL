@@ -1210,11 +1210,11 @@ theorem def5 {A B : TarskiSet.{u}}
   constructor
   · intro hBA
     unfold ordinalSub
-    rw [dif_pos ⟨hA, hB, hBA⟩]
+    rw [dite_eq_left ⟨hA, hB, hBA⟩]
     exact (Classical.choose_spec (sub_exists hA hB hBA)).2
   · intro hn
     unfold ordinalSub
-    rw [dif_neg (fun h => hn h.2.2)]
+    rw [dite_eq_right (fun h => hn h.2.2)]
 
 theorem div_exists {A B : TarskiSet.{u}}
     (hA : ORDINAL1.isOrdinal A) (hB : ORDINAL1.isOrdinal B)
@@ -1252,11 +1252,11 @@ theorem def6 {A B : TarskiSet.{u}}
   constructor
   · intro hne
     unfold ordinalDiv
-    rw [dif_pos ⟨hA, hB, hne⟩]
+    rw [dite_eq_left ⟨hA, hB, hne⟩]
     exact (Classical.choose_spec (div_exists hA hB hne)).2
   · intro he
     unfold ordinalDiv
-    rw [dif_neg (fun h => h.2.2 he)]
+    rw [dite_eq_right (fun h => h.2.2 he)]
 
 /-- `ORDINAL3:def 7` — ordinal remainder `A mod^ B`. -/
 noncomputable def ordinalMod (A B : TarskiSet.{u}) : TarskiSet.{u} :=

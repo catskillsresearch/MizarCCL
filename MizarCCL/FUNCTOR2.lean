@@ -120,7 +120,7 @@ theorem exists_transformation {A B : ALTCAT_1.AltCatStr.{u}}
   let t := PBOOLE.msLambda A.carrier (fun a =>
     if ha : a ∈ A.carrier then (XBOOLE_0.th7 (htr a ha)).choose else (∅ : TarskiSet.{u}))
   refine ⟨t, PBOOLE.msLambda_isManySortedSet _ _, fun a ha => ?_⟩
-  rw [PBOOLE.msLambda_apply _ ha, dif_pos ha]
+  rw [PBOOLE.msLambda_apply _ ha, dite_eq_left ha]
   exact (XBOOLE_0.th7 (htr a ha)).choose_spec
 
 /-- `FUNCTOR2:def 3` (`Def3`) — identity transformation `idt F`. -/
@@ -425,7 +425,7 @@ theorem def9 {I A B : TarskiSet.{u}}
     (x : TarskiSet.{u}) :
     x ∈ msFuncsSet I A B ↔ PBOOLE.isManySortedFunctionOf I A B x := by
   unfold msFuncsSet
-  rw [if_pos hcond]
+  rw [ite_eq_left hcond]
   let F := PBOOLE.msLambda I (fun i => FUNCT_2.Funcs (FUNCT_1.apply A i) (FUNCT_1.apply B i))
   have hFms := PBOOLE.msLambda_isManySortedSet I (fun i => FUNCT_2.Funcs (FUNCT_1.apply A i) (FUNCT_1.apply B i))
   rw [CARD_3.def5 hFms.1]
@@ -447,7 +447,7 @@ theorem def9_otherwise {I A B : TarskiSet.{u}}
     (hcond : ¬ ∀ i, i ∈ I → FUNCT_1.apply B i = (∅ : TarskiSet.{u}) → FUNCT_1.apply A i = (∅ : TarskiSet.{u})) :
     msFuncsSet I A B = (∅ : TarskiSet.{u}) := by
   unfold msFuncsSet
-  exact if_neg hcond
+  exact ite_eq_right hcond
 
 /-- Canonical encoding of a `FunctorStr` as a `TarskiSet`. -/
 def encodeFunctorStr {C1 C2 : ALTCAT_1.AltGraph.{u}} (F : FUNCTOR0.FunctorStr C1 C2) : TarskiSet.{u} :=
@@ -624,7 +624,7 @@ noncomputable def Functors (A B : ALTCAT_1.AltCatStr.{u})
     intro x y hx hy
     dsimp only [Arr]
     rw [PBOOLE.msLambda_apply _ (ZFMISC_1.th87.mpr ⟨hx, hy⟩),
-        XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_pos hx, dif_pos hy]
+        XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_left hx, dite_eq_left hy]
   have hCmp_bin : ALTCAT_1.isBinComp Ob Arr Cmp := by
     refine ⟨PBOOLE.msLambda_isManySortedSet _ _, fun q hq => ?_⟩
     rcases (ZFMISC_1.def2 _ _ _).mp hq with ⟨ab, c, hab, hc, rfl⟩
@@ -640,7 +640,7 @@ noncomputable def Functors (A B : ALTCAT_1.AltCatStr.{u})
       simp [XTUPLE_0.snd3, XTUPLE_0.triple, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     have h3 : XTUPLE_0.thd3 (XTUPLE_0.triple a b c) = c := by
       simp [XTUPLE_0.thd3, XTUPLE_0.triple, XTUPLE_0.snd_pair]
-    rw [dif_pos (h1.symm ▸ ha), dif_pos (h2.symm ▸ hb), dif_pos (h3.symm ▸ hc)]
+    rw [dite_eq_left (h1.symm ▸ ha), dite_eq_left (h2.symm ▸ hb), dite_eq_left (h3.symm ▸ hc)]
     have hF : decodeFunctor hB.1 (h1.symm ▸ ha) = decodeFunctor hB.1 ha := by congr 1
     have hG : decodeFunctor hB.1 (h2.symm ▸ hb) = decodeFunctor hB.1 hb := by congr 1
     have hH : decodeFunctor hB.1 (h3.symm ▸ hc) = decodeFunctor hB.1 hc := by congr 1
@@ -702,7 +702,7 @@ theorem def11 {A B : ALTCAT_1.AltCatStr.{u}}
     have hGm : encodeFunctorStr G ∈ Funct A B := (def10 hB.1 _).mpr ⟨G, hG, hcovG, rfl⟩
     unfold ALTCAT_1.homSet Functors; dsimp only
     rw [PBOOLE.msLambda_apply _ (ZFMISC_1.th87.mpr ⟨hFm, hGm⟩),
-        XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_pos hFm, dif_pos hGm,
+        XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_left hFm, dite_eq_left hGm,
         decodeFunctor_encode hB.1 hFm, decodeFunctor_encode hB.1 hGm]
   refine ⟨rfl, Funct_nonEmpty hA.1 hB.1 hA.2.1 hA.2.2.2 hB.2.2.2, ?_, ?_, ?_⟩
   · intro x y z hx hy hz hxy hyz
@@ -738,7 +738,7 @@ theorem def11 {A B : ALTCAT_1.AltCatStr.{u}}
         encodeFunctorStr G := by simp [XTUPLE_0.snd3, XTUPLE_0.triple, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     have h3 : XTUPLE_0.thd3 (XTUPLE_0.triple (encodeFunctorStr F) (encodeFunctorStr G) (encodeFunctorStr H)) =
         encodeFunctorStr H := by simp [XTUPLE_0.thd3, XTUPLE_0.triple, XTUPLE_0.snd_pair]
-    rw [dif_pos (h1.symm ▸ hFm), dif_pos (h2.symm ▸ hGm), dif_pos (h3.symm ▸ hHm)]
+    rw [dite_eq_left (h1.symm ▸ hFm), dite_eq_left (h2.symm ▸ hGm), dite_eq_left (h3.symm ▸ hHm)]
     have hF' : decodeFunctor hB.1 (h1.symm ▸ hFm) = F := by
       have : decodeFunctor hB.1 (h1.symm ▸ hFm) = decodeFunctor hB.1 hFm := by congr 1
       exact this.trans (decodeFunctor_encode hB.1 hFm)

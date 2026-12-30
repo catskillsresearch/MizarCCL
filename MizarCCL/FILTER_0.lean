@@ -512,7 +512,7 @@ theorem def4 {L : LATTICES.LattStr.{u}} (hL : LATTICES.isLattice L)
   classical
   have hex := filterGen_exists hL hDsub hDne
   unfold filterGen
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem filterGen_unique {L : LATTICES.LattStr.{u}} (hL : LATTICES.isLattice L)
@@ -664,7 +664,7 @@ theorem def7 {L : LATTICES.LattStr.{u}} (hI : isILattice L)
       LATTICES.le L.toJoinSemiLattStr r (impl L p q) := by
   classical
   have hex := hI.2 p q hp hq
-  unfold impl; rw [dif_pos hex]
+  unfold impl; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem impl_unique {L : LATTICES.LattStr.{u}} (hI : isILattice L)

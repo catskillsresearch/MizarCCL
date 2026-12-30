@@ -258,7 +258,7 @@ theorem th6 {X : TarskiSet.{u}} (_hX : X ≠ (∅ : TarskiSet.{u}))
   have hch := hex.choose_spec
   have heq : LATTICE3.posetJoin (InclPoset X) x y = hex.choose := by
     unfold LATTICE3.posetJoin
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
   rw [heq]
   intro w hw
   rcases (XBOOLE_0.def3 x y w).mp hw with h | h
@@ -274,7 +274,7 @@ theorem th7 {X : TarskiSet.{u}} (_hX : X ≠ (∅ : TarskiSet.{u}))
   have hch := hex.choose_spec
   have heq : LATTICE3.posetMeet (InclPoset X) x y = hex.choose := by
     unfold LATTICE3.posetMeet
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
   rw [heq]
   intro w hw
   exact (XBOOLE_0.def4 x y w).mpr
@@ -301,7 +301,7 @@ theorem posetJoin_eq_union {X x y : TarskiSet.{u}}
       · exact s2 _ h
   have hch := hex.choose_spec
   unfold LATTICE3.posetJoin
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have hanti := (InclPoset_poset X).2.2
   exact hanti _ _ hch.1 hu
     (hch.2.2.2 _ hu
@@ -335,7 +335,7 @@ theorem posetMeet_eq_inter {X x y : TarskiSet.{u}}
         ⟨(InclPoset_le.mp hcx).2.2 _ hw, (InclPoset_le.mp hcy).2.2 _ hw⟩⟩
   have hch := hex.choose_spec
   unfold LATTICE3.posetMeet
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (InclPoset_poset X).2.2 _ _ hch.1 hi
     (InclPoset_le.mpr ⟨hch.1, hi, fun w hw => (XBOOLE_0.def4 x y w).mpr
       ⟨(InclPoset_le.mp hch.2.1).2.2 _ hw, (InclPoset_le.mp hch.2.2.1).2.2 _ hw⟩⟩)
@@ -1043,7 +1043,7 @@ theorem powerRelStr_withInfima {X : TarskiSet.{u}} (_hX : X ≠ (∅ : TarskiSet
     have hex := hI.2 _ _ hxi hyi
     have hch := hex.choose_spec
     have heq : LATTICE3.posetMeet Y (FUNCT_1.apply x i) (FUNCT_1.apply y i) = hex.choose := by
-      unfold LATTICE3.posetMeet; rw [dif_pos hex]
+      unfold LATTICE3.posetMeet; rw [dite_eq_left hex]
     rw [heq]
     exact hch
   have hz_mem : z ∈ (powerRelStr X Y).carrier := by
@@ -1094,7 +1094,7 @@ theorem powerRelStr_withSuprema {X : TarskiSet.{u}} (_hX : X ≠ (∅ : TarskiSe
     have hex := hS.2 _ _ hxi hyi
     have hch := hex.choose_spec
     have heq : LATTICE3.posetJoin Y (FUNCT_1.apply x i) (FUNCT_1.apply y i) = hex.choose := by
-      unfold LATTICE3.posetJoin; rw [dif_pos hex]
+      unfold LATTICE3.posetJoin; rw [dite_eq_left hex]
     rw [heq]
     exact hch
   have hz_mem : z ∈ (powerRelStr X Y).carrier := by

@@ -477,7 +477,7 @@ theorem def1_pos {p m n : TarskiSet.{u}}
     XCMPLX_0.add (FINSEQ_1.len (cut m n p)) m = XCMPLX_0.add n FUNCT_3.one ∧
     ∀ i, ORDINAL1.isNatural i → XXREAL_0.lt i (FINSEQ_1.len (cut m n p)) →
       FUNCT_1.apply (cut m n p) (XCMPLX_0.add i FUNCT_3.one) = FUNCT_1.apply p (XCMPLX_0.add m i) := by
-  unfold cut; rw [dif_pos ⟨hm, hn, h1m, hmn, hnp⟩]
+  unfold cut; rw [dite_eq_left ⟨hm, hn, h1m, hmn, hnp⟩]
   exact Classical.choose_spec (cut_exists (p := p) hm hn h1m hmn)
 
 /-- Out-of-bounds case of `GRAPH_2:def 1`. -/
@@ -485,7 +485,7 @@ theorem def1_neg {p m n : TarskiSet.{u}}
     (h : ¬ (ORDINAL1.isNatural m ∧ ORDINAL1.isNatural n ∧
             XXREAL_0.le FUNCT_3.one m ∧ XXREAL_0.le m n ∧ XXREAL_0.le n (FINSEQ_1.len p))) :
     cut m n p = ∅ := by
-  unfold cut; rw [dif_neg h]
+  unfold cut; rw [dite_eq_right h]
 
 theorem cut_isFinSequence (m n p : TarskiSet.{u}) : FINSEQ_1.isFinSequence (cut m n p) := by
   by_cases h : ORDINAL1.isNatural m ∧ ORDINAL1.isNatural n ∧
@@ -1867,7 +1867,7 @@ noncomputable def vertexSeq (G : GRAPH_1.MultiGraphStruct.{u}) (c : TarskiSet.{u
 theorem vertexSeq_spec {G : GRAPH_1.MultiGraphStruct.{u}} {c : TarskiSet.{u}}
     (hc : GRAPH_1.isChain G c) :
     isVertexSeqOf G (vertexSeq G c) c := by
-  unfold vertexSeq; rw [dif_pos hc]; exact Classical.choose_spec (th33 hc)
+  unfold vertexSeq; rw [dite_eq_left hc]; exact Classical.choose_spec (th33 hc)
 
 theorem vertexSeq_unique {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G) {c vs : TarskiSet.{u}}
     (hc : GRAPH_1.isChain G c)
@@ -2459,10 +2459,10 @@ private theorem sgm_split_seg {a b d : TarskiSet.{u}}
       rw [hgval k (hgdom ▸ hkd)] at hky
       rw [hky]
       by_cases hka : XXREAL_0.le k a
-      · rw [if_pos hka]
+      · rw [ite_eq_left hka]
         refine (AXIOMS.sep_iff _ _ _).mpr ⟨(FINSEQ_1.th1 hk).mpr ⟨h1k,
           le_trans_nat hk ha hd hka (le_trans_nat ha hb1 hd ha_le_b1 hb1_le_d)⟩, Or.inl hka⟩
-      · rw [if_neg hka]
+      · rw [ite_eq_right hka]
         have haltk : XXREAL_0.lt a k :=
           ⟨(XXREAL_0.le_connected (nat_isExtReal hk) (nat_isExtReal ha)).resolve_left hka,
            fun h => hka (h ▸ XXREAL_0.le_refl (nat_isExtReal ha))⟩
@@ -2485,7 +2485,7 @@ private theorem sgm_split_seg {a b d : TarskiSet.{u}}
       rcases hycond with hya | hby
       · have hyL : XXREAL_0.le y L := le_trans_nat hyn ha hL hya ha_le_L
         have hydom : y ∈ RELAT_1.dom g := hgdom.symm ▸ (FINSEQ_1.th1 hyn).mpr ⟨h1y, hyL⟩
-        exact (FUNCT_1.def3 hgf.2).mpr ⟨y, hydom, by rw [hgval y (hgdom ▸ hydom), if_pos hya]⟩
+        exact (FUNCT_1.def3 hgf.2).mpr ⟨y, hydom, by rw [hgval y (hgdom ▸ hydom), ite_eq_left hya]⟩
       · have hb1_le_b : XXREAL_0.le (XCMPLX_0.sub b FUNCT_3.one) b := by
           have h := NAT_1.th11 hb1 one_isNat; rwa [sub_add_cancel_nat hb one_isNat] at h
         have hgap_le_y : XXREAL_0.le gap y :=
@@ -2506,7 +2506,7 @@ private theorem sgm_split_seg {a b d : TarskiSet.{u}}
         have hkL : XXREAL_0.le k L := (XREAL_1.th9 (nat_isReal hyn) (nat_isReal hd) (nat_isReal hgap)).mp hyd_le
         have hkdom : k ∈ RELAT_1.dom g := hgdom.symm ▸ (FINSEQ_1.th1 hk).mpr ⟨h1k, hkL⟩
         have hnotka : ¬ XXREAL_0.le k a := fun h => haltk.2 (XXREAL_0.th1 (nat_isExtReal ha) (nat_isExtReal hk) haltk.1 h)
-        exact (FUNCT_1.def3 hgf.2).mpr ⟨k, hkdom, by rw [hgval k (hgdom ▸ hkdom), if_neg hnotka, sub_add_cancel_nat hyn hgap]⟩
+        exact (FUNCT_1.def3 hgf.2).mpr ⟨k, hkdom, by rw [hgval k (hgdom ▸ hkdom), ite_eq_right hnotka, sub_add_cancel_nat hyn hgap]⟩
   have hg_of_nat : FINSEQ_1.isFinSequenceOf NUMBERS.NAT g :=
     ⟨hg_fs, fun z hz => by
       have hzX : z ∈ X := by rwa [← hg_rng]
@@ -2523,14 +2523,14 @@ private theorem sgm_split_seg {a b d : TarskiSet.{u}}
     rw [hgval m (hgdom ▸ hmd)] at hk2e
     rw [hk1e, hk2e]
     by_cases hla : XXREAL_0.le l a
-    · rw [if_pos hla]
+    · rw [ite_eq_left hla]
       by_cases hma : XXREAL_0.le m a
-      · rw [if_pos hma]; exact hlm
-      · rw [if_neg hma]
+      · rw [ite_eq_left hma]; exact hlm
+      · rw [ite_eq_right hma]
         exact lt_le_trans_nat hl hm (NAT_1.add_isNatural hm hgap) hlm (NAT_1.th11 hm hgap)
-    · rw [if_neg hla]
+    · rw [ite_eq_right hla]
       have hma : ¬ XXREAL_0.le m a := fun h => hla (le_trans_nat hl hm ha hlm.1 h)
-      rw [if_neg hma]
+      rw [ite_eq_right hma]
       exact add_lt_add_right_nat hl hm hgap hlm
   have hsgm_eq : FINSEQ_1.Sgm X = g :=
     (FINSEQ_1.def13_unique ⟨d, hd, hX_sub⟩ hg_of_nat hg_rng hg_inc).symm
@@ -2716,10 +2716,10 @@ theorem th48 {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G)
       have hk1n : XXREAL_0.le (XCMPLX_0.add k FUNCT_3.one) n := by
         have h := (XREAL_1.th6 (nat_isReal hk) (nat_isReal hn1) (nat_isReal one_isNat)).mp hkn1
         rwa [sub_add_cancel_nat hn one_isNat] at h
-      rw [if_pos hkn1, if_pos hkn, if_pos hk1n]
+      rw [ite_eq_left hkn1, ite_eq_left hkn, ite_eq_left hk1n]
       have hklc : XXREAL_0.le k (FINSEQ_1.len c) := le_trans_nat hk hlc1 hlc hklc1 hc1_lt.1
       exact hvs.2.2 k hk h1k hklc
-    · rw [if_neg hkn1]
+    · rw [ite_eq_right hkn1]
       have hn1ltk : XXREAL_0.lt n1 k :=
         ⟨(XXREAL_0.le_connected (nat_isExtReal hk) (nat_isExtReal hn1)).resolve_left hkn1,
          fun h => hkn1 (h ▸ XXREAL_0.le_refl (nat_isExtReal hn1))⟩
@@ -2729,7 +2729,7 @@ theorem th48 {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G)
       have hnotk1n : ¬ XXREAL_0.le (XCMPLX_0.add k FUNCT_3.one) n := fun h => by
         have hklt : XXREAL_0.lt k n := (add_one_le_iff_lt hk hn).mp h
         exact hklt.2 (XXREAL_0.th1 (nat_isExtReal hk) (nat_isExtReal hn) hklt.1 hnlek)
-      rw [if_neg hnotk1n]
+      rw [ite_eq_right hnotk1n]
       have hkgap_le_c : XXREAL_0.le (XCMPLX_0.add k gap) (FINSEQ_1.len c) := by
         have h := (XREAL_1.th6 (nat_isReal hk) (nat_isReal hlc1) (nat_isReal hgap)).mp hklc1
         rwa [hlen_c1, sub_add_cancel_nat hlc hgap] at h
@@ -2741,12 +2741,12 @@ theorem th48 {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G)
         rw [add_assoc_nat hk one_isNat hgap, add_comm_nat one_isNat hgap, ← add_assoc_nat hk hgap one_isNat]
       rw [hadd_eq]
       by_cases hkn : XXREAL_0.le k n
-      · rw [if_pos hkn]
+      · rw [ite_eq_left hkn]
         have hkeqn : k = n := XXREAL_0.th1 (nat_isExtReal hk) (nat_isExtReal hn) hkn hnlek
         rw [hkeqn, add_comm_nat hn hgap, sub_add_cancel_nat hm hn, hvseq]
         have hkeqn' : XCMPLX_0.add k gap = m := by rw [hkeqn, add_comm_nat hn hgap, sub_add_cancel_nat hm hn]
         rwa [hkeqn'] at hj
-      · rw [if_neg hkn]; exact hj
+      · rw [ite_eq_right hkn]; exact hj
   have hc1_edges : ∀ k, k ∈ FINSEQ_1.Seg (FINSEQ_1.len c1) → FUNCT_1.apply c1 k ∈ G.carrier' := by
     intro k hk
     have hkn := FINSEQ_1.seg_subset_NAT _ k hk
@@ -2765,11 +2765,11 @@ theorem th48 {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G)
   have h1_le_v1 : XXREAL_0.le FUNCT_3.one (FINSEQ_1.len vs1) := by
     rw [hlen_vs1_eq, add_comm_nat hlc1 one_isNat]; exact NAT_1.th11 one_isNat hlc1
   have hv1_start : FUNCT_1.apply vs FUNCT_3.one = FUNCT_1.apply vs1 FUNCT_3.one := by
-    rw [hvs1_val FUNCT_3.one one_isNat (XXREAL_0.le_refl (nat_isExtReal one_isNat)) h1_le_v1, if_pos h1n]
+    rw [hvs1_val FUNCT_3.one one_isNat (XXREAL_0.le_refl (nat_isExtReal one_isNat)) h1_le_v1, ite_eq_left h1n]
   have hv1_end : FUNCT_1.apply vs (FINSEQ_1.len vs) = FUNCT_1.apply vs1 (FINSEQ_1.len vs1) := by
     rw [hvs1_val (FINSEQ_1.len vs1) hlv1 h1_le_v1 (XXREAL_0.le_refl (nat_isExtReal hlv1))]
     by_cases hlv1n : XXREAL_0.le (FINSEQ_1.len vs1) n
-    · rw [if_pos hlv1n]
+    · rw [ite_eq_left hlv1n]
       have hle_m : XXREAL_0.le (FINSEQ_1.len vs) m := by
         have h1 := (XREAL_1.th6 (nat_isReal hlv1) (nat_isReal hn) (nat_isReal hgap)).mp hlv1n
         rwa [hlen_vs1, sub_add_cancel_nat hlvs hgap, add_comm_nat hn hgap, sub_add_cancel_nat hm hn] at h1
@@ -2779,7 +2779,7 @@ theorem th48 {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.isGraph G)
         have h1 : XCMPLX_0.add n gap = m := by rw [add_comm_nat hn hgap, sub_add_cancel_nat hm hn]
         rw [← h1, add_sub_cancel_nat hn hgap]
       rw [hlv1eq, hvseq, hmeq]
-    · rw [if_neg hlv1n, hlen_vs1, sub_add_cancel_nat hlvs hgap]
+    · rw [ite_eq_right hlv1n, hlen_vs1, sub_add_cancel_nat hlvs hgap]
   exact ⟨fc, fvs, c1, vs1, hfc_sub, hfvs_sub, hc1_chain, hc1_lt, hvs1_vseq, hvs1_lt, hv1_start, hv1_end, rfl, rfl⟩
 
 /-- `GRAPH_2:49` (`Th49`) — every chain contains a simple subchain with the same endpoints. -/
@@ -3063,7 +3063,7 @@ theorem orientedVertexSeq_spec {G : GRAPH_1.MultiGraphStruct.{u}} (hG : GRAPH_1.
     isVertexSeqOf G (orientedVertexSeq G oc) oc ∧
     FUNCT_1.apply (orientedVertexSeq G oc) FUNCT_3.one = FUNCT_1.apply G.Source (FUNCT_1.apply oc FUNCT_3.one) := by
   unfold orientedVertexSeq
-  rw [dif_pos ⟨hG, hoc, hor, hne⟩]
+  rw [dite_eq_left ⟨hG, hoc, hor, hne⟩]
   exact Classical.choose_spec (orientedVertexSeq_exists hG hoc hor hne)
 
 theorem orientedVertexSeq_unique {G : GRAPH_1.MultiGraphStruct.{u}}
@@ -3238,7 +3238,7 @@ theorem minAt_spec {F m n : TarskiSet.{u}}
       X = RELAT_1.rng (cut m n F) ∧
       XCMPLX_0.add (minAt F m n) FUNCT_3.one = XCMPLX_0.add (FINSEQ_4.indexOf (XXREAL_2.min X) (cut m n F)) m := by
   unfold minAt
-  rw [dif_pos ⟨hF, hm, hn, h1m, hmn, hnF⟩]
+  rw [dite_eq_left ⟨hF, hm, hn, h1m, hmn, hnF⟩]
   exact Classical.choose_spec (minAt_exists hF hm hn h1m hmn hnF)
 
 theorem minAt_unique {F m n ma1 ma2 : TarskiSet.{u}}

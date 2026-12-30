@@ -861,7 +861,7 @@ theorem def23 {A F : TarskiSet.{u}} (hAt : isAtomic A F) :
     ∃ k P ll, ORDINAL1.isNatural k ∧ P ∈ karyQCPredSymbols k A ∧ isQCVariableList k A ll ∧
       theArgumentsOf A F = ll ∧ F = predApp P ll := by
   classical
-  unfold theArgumentsOf; rw [dif_pos hAt]
+  unfold theArgumentsOf; rw [dite_eq_left hAt]
   let k := Classical.choose hAt
   let P := Classical.choose (Classical.choose_spec hAt)
   let ll := Classical.choose (Classical.choose_spec (Classical.choose_spec hAt))
@@ -887,7 +887,7 @@ noncomputable def theArgumentOf (A F : TarskiSet.{u}) : TarskiSet.{u} := by
 theorem def24 {A F : TarskiSet.{u}} (hNeg : isNegative A F) :
     theArgumentOf A F ∈ QCWFF A ∧ F = negForm (theArgumentOf A F) := by
   classical
-  unfold theArgumentOf; rw [dif_pos hNeg]
+  unfold theArgumentOf; rw [dite_eq_left hNeg]
   exact Classical.choose_spec hNeg
 
 theorem def24_uniq {A p : TarskiSet.{u}} (hA : isQCAlphabet A) (hp : p ∈ QCWFF A) :
@@ -910,7 +910,7 @@ theorem def25_26 {A F : TarskiSet.{u}} (hConj : isConjunctive A F) :
     theLeftArgumentOf A F ∈ QCWFF A ∧ theRightArgumentOf A F ∈ QCWFF A ∧
     F = conjForm (theLeftArgumentOf A F) (theRightArgumentOf A F) := by
   classical
-  unfold theLeftArgumentOf theRightArgumentOf; rw [dif_pos hConj, dif_pos hConj]
+  unfold theLeftArgumentOf theRightArgumentOf; rw [dite_eq_left hConj, dite_eq_left hConj]
   exact Classical.choose_spec (Classical.choose_spec hConj)
 
 theorem conjForm_inj {A p1 q1 p2 q2 : TarskiSet.{u}} (hA : isQCAlphabet A)
@@ -949,7 +949,7 @@ theorem def27_28 {A F : TarskiSet.{u}} (hUniv : isUniversal A F) :
     boundIn A F ∈ boundQCVariables A ∧ theScopeOf A F ∈ QCWFF A ∧
     F = allForm (boundIn A F) (theScopeOf A F) := by
   classical
-  unfold boundIn theScopeOf; rw [dif_pos hUniv, dif_pos hUniv]
+  unfold boundIn theScopeOf; rw [dite_eq_left hUniv, dite_eq_left hUniv]
   exact Classical.choose_spec (Classical.choose_spec hUniv)
 
 theorem allForm_inj {A x1 p1 x2 p2 : TarskiSet.{u}} (hA : isQCAlphabet A)
@@ -1141,24 +1141,24 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
       by_cases hpin : p ∈ RELAT_1.dom g1
       · exact ⟨FUNCT_1.apply g1 p, (hg1ok p hpin).2.1, g1, hg1fun, hpin, rfl, hg1ok⟩
       · refine ⟨Neg y1, hNeg y1 hy1D, g, hgfun, hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)),
-          by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [if_neg hpin], fun q hq => ?_⟩
+          by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [ite_eq_right hpin], fun q hq => ?_⟩
         have hqdom : q ∈ dom' := hgdom ▸ hq
         rw [hgapp q hqdom]
         by_cases hq1 : q ∈ RELAT_1.dom g1
-        · dsimp only [fval]; rw [if_pos hq1]
+        · dsimp only [fval]; rw [ite_eq_left hq1]
           have hok := hg1ok q hq1
           have hlift : ∀ r, r ∈ RELAT_1.dom g1 → r ∈ RELAT_1.dom g ∧ FUNCT_1.apply g r = FUNCT_1.apply g1 r := fun r hr =>
             ⟨hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr),
-             by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))]; dsimp only [fval]; rw [if_pos hr]⟩
+             by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))]; dsimp only [fval]; rw [ite_eq_left hr]⟩
           refine ⟨hok.1, hok.2.1, hok.2.2.1, hok.2.2.2.1,
             fun h => let ⟨hd, he⟩ := hok.2.2.2.2.1 h; ⟨(hlift _ hd).1, he.trans (congrArg Neg (hlift _ hd).2.symm)⟩,
             fun h => let ⟨hl, hr, he⟩ := hok.2.2.2.2.2.1 h; ⟨(hlift _ hl).1, (hlift _ hr).1, he.trans (by rw [(hlift _ hl).2, (hlift _ hr).2])⟩,
             fun h => let ⟨hd, he⟩ := hok.2.2.2.2.2.2 h; ⟨(hlift _ hd).1, he.trans (congrArg (Quant q) (hlift _ hd).2.symm)⟩⟩
         · have hqp : q = p := (TARSKI.def1 _ _).mp ((XBOOLE_0.unionSet_iff _ _ _).mp hqdom |>.resolve_left hq1)
-          subst hqp; dsimp only [fval]; rw [if_neg hpin]
+          subst hqp; dsimp only [fval]; rw [ite_eq_right hpin]
           have harg_in : theArgumentOf A q ∈ RELAT_1.dom g := hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hg1in)
           have harg_val : FUNCT_1.apply g (theArgumentOf A q) = y1 := by
-            rw [hgapp _ ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hg1in))]; dsimp only [fval]; rw [if_pos hg1in, hg1val]
+            rw [hgapp _ ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hg1in))]; dsimp only [fval]; rw [ite_eq_left hg1in, hg1val]
           exact ⟨hp, hNeg y1 hy1D, fun h => False.elim (hdisj.1 (Or.inr (Or.inl (h ▸ hNeg')))),
             fun h => False.elim (hdisj.2 ⟨q, hp, Or.inl ⟨h, hNeg'⟩⟩),
             fun _ => ⟨harg_in, by rw [harg_val]⟩,
@@ -1174,20 +1174,20 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
       obtain ⟨g, hgfun, hgdom, hgapp⟩ := FUNCT_1.sch_Lambda dom' fval
       have hlift1 : ∀ r, r ∈ RELAT_1.dom g1 → r ∈ RELAT_1.dom g ∧ FUNCT_1.apply g r = FUNCT_1.apply g1 r := fun r hr =>
         ⟨hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))),
-         by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))))]; dsimp only [fval]; rw [if_pos hr]⟩
+         by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))))]; dsimp only [fval]; rw [ite_eq_left hr]⟩
       have hlift2 : ∀ r, r ∈ RELAT_1.dom g2 → r ∈ RELAT_1.dom g ∧ FUNCT_1.apply g r = FUNCT_1.apply g2 r := fun r hr =>
         ⟨hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr hr))),
          by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr hr))))]; dsimp only [fval]
             by_cases hr1 : r ∈ RELAT_1.dom g1
-            · rw [if_pos hr1]; exact huniq_g g1 g2 hg1fun hg2fun hg1ok hg2ok r hr1 hr
-            · rw [if_neg hr1, if_pos hr]⟩
+            · rw [ite_eq_left hr1]; exact huniq_g g1 g2 hg1fun hg2fun hg1ok hg2ok r hr1 hr
+            · rw [ite_eq_right hr1, ite_eq_left hr]⟩
       by_cases hpin1 : p ∈ RELAT_1.dom g1
       · exact ⟨FUNCT_1.apply g1 p, (hg1ok p hpin1).2.1, g1, hg1fun, hpin1, rfl, hg1ok⟩
       · by_cases hpin2 : p ∈ RELAT_1.dom g2
         · exact ⟨FUNCT_1.apply g2 p, (hg2ok p hpin2).2.1, g2, hg2fun, hpin2, rfl, hg2ok⟩
         · refine ⟨Conj y1 y2, hConj y1 y2 hy1D hy2D, g, hgfun,
             hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)),
-            by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [if_neg hpin1, if_neg hpin2], fun q hq => ?_⟩
+            by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [ite_eq_right hpin1, ite_eq_right hpin2], fun q hq => ?_⟩
           have hqdom : q ∈ dom' := hgdom ▸ hq
           by_cases hq1 : q ∈ RELAT_1.dom g1
           · have hok := hg1ok q hq1; rw [(hlift1 q hq1).2]
@@ -1204,7 +1204,7 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
             · have hqp : q = p := (TARSKI.def1 _ _).mp ((XBOOLE_0.unionSet_iff _ _ _).mp hqdom |>.resolve_left
                 (fun h12 => ((XBOOLE_0.unionSet_iff _ _ _).mp h12).elim hq1 hq2))
               subst hqp
-              rw [hgapp q hqdom]; dsimp only [fval]; rw [if_neg hpin1, if_neg hpin2]
+              rw [hgapp q hqdom]; dsimp only [fval]; rw [ite_eq_right hpin1, ite_eq_right hpin2]
               exact ⟨hp, hConj y1 y2 hy1D hy2D, fun h => False.elim (hdisj.1 (Or.inr (Or.inr (Or.inl (h ▸ hConj'))))),
                 fun h => False.elim (hdisj.2 ⟨q, hp, Or.inr (Or.inl ⟨h, hConj'⟩)⟩),
                 fun h => False.elim (hdisj.2 ⟨q, hp, Or.inr (Or.inr (Or.inr (Or.inl ⟨h, hConj'⟩)))⟩),
@@ -1218,10 +1218,10 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
         obtain ⟨g, hgfun, hgdom, hgapp⟩ := FUNCT_1.sch_Lambda dom' fval
         have hlift : ∀ r, r ∈ RELAT_1.dom g1 → r ∈ RELAT_1.dom g ∧ FUNCT_1.apply g r = FUNCT_1.apply g1 r := fun r hr =>
           ⟨hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr),
-           by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))]; dsimp only [fval]; rw [if_pos hr]⟩
+           by rw [hgapp r ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inl hr))]; dsimp only [fval]; rw [ite_eq_left hr]⟩
         refine ⟨Quant p y1, hQuant p y1 hp hy1D, g, hgfun,
           hgdom.symm ▸ (XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)),
-          by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [if_neg hpin], fun q hq => ?_⟩
+          by rw [hgapp p ((XBOOLE_0.unionSet_iff _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl)))]; dsimp only [fval]; rw [ite_eq_right hpin], fun q hq => ?_⟩
         have hqdom : q ∈ dom' := hgdom ▸ hq
         by_cases hq1 : q ∈ RELAT_1.dom g1
         · have hok := hg1ok q hq1; rw [(hlift q hq1).2]
@@ -1230,7 +1230,7 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
             fun h => let ⟨hl, hr, he⟩ := hok.2.2.2.2.2.1 h; ⟨(hlift _ hl).1, (hlift _ hr).1, he.trans (by rw [(hlift _ hl).2, (hlift _ hr).2])⟩,
             fun h => let ⟨hd, he⟩ := hok.2.2.2.2.2.2 h; ⟨(hlift _ hd).1, he.trans (congrArg (Quant q) (hlift _ hd).2.symm)⟩⟩
         · have hqp : q = p := (TARSKI.def1 _ _).mp ((XBOOLE_0.unionSet_iff _ _ _).mp hqdom |>.resolve_left hq1)
-          subst hqp; rw [hgapp q hqdom]; dsimp only [fval]; rw [if_neg hpin]
+          subst hqp; rw [hgapp q hqdom]; dsimp only [fval]; rw [ite_eq_right hpin]
           exact ⟨hp, hQuant q y1 hp hy1D, fun h => False.elim (hdisj.1 (Or.inr (Or.inr (Or.inr (h ▸ hUniv'))))),
             fun h => False.elim (hdisj.2 ⟨q, hp, Or.inr (Or.inr (Or.inl ⟨h, hUniv'⟩))⟩),
             fun h => False.elim (hdisj.2 ⟨q, hp, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h, hUniv'⟩))))⟩),
@@ -1243,12 +1243,12 @@ theorem sch_QCFuncEx {A D V : TarskiSet.{u}} (hA : isQCAlphabet A) (_hD : D ≠ 
     intro y hy
     obtain ⟨p, hp, rfl⟩ := (FUNCT_1.def3 hFfun.2).mp hy
     have hpW : p ∈ QCWFF A := hFdom ▸ hp
-    rw [hFapp p hpW]; dsimp only [Fval]; rw [dif_pos hpW]
+    rw [hFapp p hpW]; dsimp only [Fval]; rw [dite_eq_left hpW]
     exact (Classical.choose_spec (hex_val p hpW)).1
   have hFof : FUNCT_2.isFunctionOf F (QCWFF A) D :=
     FUNCT_2.th66 ((FUNCT_2.def2 _ _ _).mpr ⟨F, hFfun, rfl, hFdom, hFrng⟩)
   have hFspec : ∀ p, (hp : p ∈ QCWFF A) → isVal p (FUNCT_1.apply F p) := fun p hp => by
-    rw [hFapp p hp]; dsimp only [Fval]; rw [dif_pos hp]
+    rw [hFapp p hp]; dsimp only [Fval]; rw [dite_eq_left hp]
     exact (Classical.choose_spec (hex_val p hp)).2
   have hval_uniq : ∀ p y1 y2, isVal p y1 → isVal p y2 → y1 = y2 := fun p y1 y2 ⟨g1, hf1, hd1, hv1, hk1⟩ ⟨g2, hf2, hd2, hv2, hk2⟩ =>
     hv1.symm.trans ((huniq_g g1 g2 hf1 hf2 hk1 hk2 p hd1 hd2).trans hv2)
@@ -1328,7 +1328,7 @@ theorem def30 {A : TarskiSet.{u}} (hA : isQCAlphabet A) :
   have hmem := FUNCT_2.th8 hspec.1 (fun h => False.elim (hDne h))
   obtain ⟨_, hFfun, rfl, hFdom, hFrng⟩ := (FUNCT_2.def2 _ _ _).mp hmem
   have hEq : ∀ q, stillNotBoundIn A q = FUNCT_1.apply (Classical.choose (stillNotBoundIn_func_exists hA)) q := fun q => by
-    unfold stillNotBoundIn; exact dif_pos hA
+    unfold stillNotBoundIn; exact dite_eq_left hA
   refine ⟨(hEq _).trans hspec.2.1, fun p hp => ?_⟩
   have hsub : stillNotBoundIn A p ⊆ boundQCVariables A := by
     rw [hEq p]
@@ -1481,7 +1481,7 @@ noncomputable def symMin (A Y : TarskiSet.{u}) : TarskiSet.{u} := by
 theorem def35 {A Y : TarskiSet.{u}} (hYne : Y ≠ ∅) (hYsub : Y ⊆ QCSymbols A) :
     symMin A Y ∈ Y ∧ ∀ t, t ∈ Y → symLE A (symMin A Y) t := by
   classical
-  unfold symMin; rw [dif_pos ⟨hYne, hYsub⟩]
+  unfold symMin; rw [dite_eq_left ⟨hYne, hYsub⟩]
   exact Classical.choose_spec (symMin_exists hYne hYsub)
 
 theorem def35_uniq {A Y m : TarskiSet.{u}} (hYne : Y ≠ ∅) (hYsub : Y ⊆ QCSymbols A)
@@ -1565,7 +1565,7 @@ theorem symAdd_func_exists {A t : TarskiSet.{u}} (hA : isQCAlphabet A) (ht : t �
   have hmem := FUNCT_2.th8 hfun (fun h => False.elim (QCSymbols_nonempty hA h))
   obtain ⟨_, hff, rfl, hfdom, hfrng⟩ := (FUNCT_2.def2 _ _ _).mp hmem
   have hfk : FUNCT_1.apply f k ∈ QCSymbols A := hfrng _ (FUNCT_1.th3 hff.2 (hfdom.symm ▸ (ORDINAL1.def12 k).mp hk))
-  unfold symCast; rw [if_pos hfk]
+  unfold symCast; rw [ite_eq_left hfk]
 
 /-- `QC_LANG1:def 40` (`Def40`): `t + n` on `QC-symbols(A)`. -/
 noncomputable def symAdd (A t n : TarskiSet.{u}) : TarskiSet.{u} := by
@@ -1581,7 +1581,7 @@ theorem def40 {A t : TarskiSet.{u}} (hA : isQCAlphabet A) (ht : t ∈ QCSymbols 
   have hmem := FUNCT_2.th8 hspec.1 (fun h => False.elim (QCSymbols_nonempty hA h))
   obtain ⟨_, hff, rfl, hfdom, hfrng⟩ := (FUNCT_2.def2 _ _ _).mp hmem
   have hEq : ∀ n, symAdd A t n = FUNCT_1.apply (Classical.choose (symAdd_func_exists hA ht)) n := fun n => by
-    unfold symAdd; exact dif_pos ⟨hA, ht⟩
+    unfold symAdd; exact dite_eq_left ⟨hA, ht⟩
   refine ⟨(hEq num0).trans hspec.2.1, fun k hk => ⟨?_, ?_⟩⟩
   · rw [hEq k]; exact hfrng _ (FUNCT_1.th3 hff.2 (hfdom.symm ▸ (ORDINAL1.def12 k).mp hk))
   · rw [hEq (k +ᶜ num1), hEq k]; exact hspec.2.2 k hk
@@ -1606,10 +1606,10 @@ theorem def41 {A Y : TarskiSet.{u}} (hA : isQCAlphabet A) :
   classical
   unfold oneIn
   by_cases h : Y ≠ ∅ ∧ Y ⊆ QCSymbols A
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     have hmem := Classical.choose_spec (XBOOLE_0.th7 h.1)
     exact ⟨h.2 _ hmem, fun _ _ => hmem⟩
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     exact ⟨(def36 hA).1, fun h1 h2 => False.elim (h ⟨h1, h2⟩)⟩
 
 end QC_LANG1

@@ -64,7 +64,7 @@ theorem fst_pair (x1 x2 : TarskiSet.{u}) : fst (pair x1 x2) = x1 := by
   have h : isPair (pair x1 x2) := pair_isPair x1 x2
   obtain ⟨y2, heq⟩ := Classical.choose_spec h
   change (if h : isPair (pair x1 x2) then Classical.choose h else XBOOLE_0.theSet) = x1
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (th1 heq.symm).1
 
 theorem snd_pair (x1 x2 : TarskiSet.{u}) : snd (pair x1 x2) = x2 := by
@@ -73,7 +73,7 @@ theorem snd_pair (x1 x2 : TarskiSet.{u}) : snd (pair x1 x2) = x2 := by
   have heq := Classical.choose_spec (Classical.choose_spec h)
   change (if h : isPair (pair x1 x2) then
       Classical.choose (Classical.choose_spec h) else XBOOLE_0.theSet) = x2
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (th1 heq.symm).2
 
 /-- `XTUPLE_0:def 1`. -/

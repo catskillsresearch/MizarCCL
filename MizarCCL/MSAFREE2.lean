@@ -256,7 +256,7 @@ theorem exists_InputValues {S : MSUALG_1.ManySortedSign.{u}} (MSA : MSUALG_1.MSA
   rw [hspec.2.2 v hv]
   have hne := sort_nonEmpty_of_nonEmptyAlg hMSAne (InputVertices_subset S v hv)
   have hex : ∃ x, x ∈ FUNCT_1.apply MSA.Sorts v := nonempty_exists hne
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- MSAFREE2:def 6 (Def6): `S is Circuit-like` means `ResultSort` is injective on `S.carrier'`. -/
@@ -538,7 +538,7 @@ theorem exists_nonVoid_finite_monotonic_CircuitLike_Sign :
   · -- Monotonicity: any finitely-generated algebra over S has Sorts.0 = G.0 ∪ {Den(op, A).0}
     intro A hAne hFG
     unfold isFinitelyGenerated at hFG
-    rw [if_pos hvoid] at hFG
+    rw [ite_eq_left hvoid] at hFG
     obtain ⟨G, ⟨hGsub, hGenEq⟩, hGfin⟩ := hFG
     have hArgsOp : MSUALG_1.Args op A = TARSKI.singleton zero := by
       rw [MSUALG_1.Args_eq hopO]
@@ -701,7 +701,7 @@ theorem th8 {S : MSUALG_1.ManySortedSign.{u}}
     (hXne : MSAFREE.isNonEmptyMS X) (hXfin : FINSET_1.isFiniteYielding X) :
     isFinitelyGenerated hSne (MSAFREE.FreeMSA hSne hvoid hXms hXne) := by
   unfold isFinitelyGenerated
-  rw [if_pos hvoid]
+  rw [ite_eq_left hvoid]
   refine ⟨MSAFREE.FreeGen S X, MSAFREE.FreeGen_isGeneratorSet hSne hvoid hXms hXne, ?_⟩
   intro y hy
   have hFGms := MSAFREE.FreeGen_isManySortedSet S X

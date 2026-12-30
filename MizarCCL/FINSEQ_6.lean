@@ -1538,7 +1538,7 @@ theorem th59 {f p k : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     rw [h56, XCMPLX_0.add_comm (nat_isComplex hk) (nat_isComplex hidx_dN),
         ← XCMPLX_1.th26 (nat_isComplex hidx_dN) (nat_isComplex hk)]
   have hsub_plus : XREAL_0.subPlus (FINSEQ_4.indexOf p f) k = FINSEQ_4.indexOf p f -ᶜ k := by
-    rw [XREAL_0.def2, if_pos (XREAL_1.th48 (nat_isReal hk) (nat_isReal hidxN) hlt.1)]
+    rw [XREAL_0.def2, ite_eq_left (XREAL_1.th48 (nat_isReal hk) (nat_isReal hidxN) hlt.1)]
   unfold FINSEQ_5.cutBefore
   rw [hsub_eq, ← hsub_plus]
   exact FINSEQ_5.th80 hf hk hidxN
@@ -2009,9 +2009,9 @@ theorem exists_circular_nonTrivial {D : TarskiSet.{u}} (hD : D ≠ ∅) :
 theorem th89 {f : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) :
     Rotate f (PARTFUN1.apply_at f FUNCT_3.one) = f := by
   by_cases hne : f = ∅
-  · subst hne; unfold Rotate; rw [if_neg]; rw [RELAT_1.th38.2]; exact fun h => (XBOOLE_0.empty_iff _).mp h
+  · subst hne; unfold Rotate; rw [ite_eq_right]; rw [RELAT_1.th38.2]; exact fun h => (XBOOLE_0.empty_iff _).mp h
   · have hp : PARTFUN1.apply_at f FUNCT_3.one ∈ RELAT_1.rng f := th42 hf hne
-    unfold Rotate; rw [if_pos hp]
+    unfold Rotate; rw [ite_eq_left hp]
     have h44 := th44 hf hne rfl
     rw [h44.2, h44.1, FINSEQ_5.th32 (FINSEQ_1.singletonSeq_isFinSequence _) one_nat ((single_spec _).1.symm ▸ le_refl_nat one_nat)]
     exact (FINSEQ_1.th34 hf).1
@@ -2045,7 +2045,7 @@ theorem Rotate_isCircular {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     · have hf1p : PARTFUN1.apply_at f FUNCT_3.one = p := by
         rw [← hp1]; exact FINSEQ_5.th38 hf hp
       rw [← hf1p, th89 hf]; exact hcirc
-    · unfold Rotate; rw [if_pos hp]
+    · unfold Rotate; rw [ite_eq_left hp]
       have hca := cutAfter_isFinSequence hf (p := p)
       have hcb := cutBefore_isFinSequence hf (p := p)
       have hdrop := RFINSEQ.drop_isFinSequence (FINSEQ_5.cutBefore f p) FUNCT_3.one
@@ -2074,7 +2074,7 @@ theorem Rotate_isCircular {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
           le_refl_nat (FINSEQ_1.len_isNatural hdrop)⟩
       rw [hd.2 _ hld_dom, hd.1, hlen_cb, ← XCMPLX_1.th27 (nat_isComplex hidxN) (nat_isComplex one_nat)]
       exact (FINSEQ_5.th45 hf hp).symm
-  · unfold Rotate; rw [if_neg hp]; exact hcirc
+  · unfold Rotate; rw [ite_eq_right hp]; exact hcirc
 
 /-- `FINSEQ_6:90`: `f is circular ∧ p ∈ rng f → rng (Rotate(f, p)) = rng f`. -/
 theorem th90 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
@@ -2082,12 +2082,12 @@ theorem th90 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     RELAT_1.rng (Rotate f p) = RELAT_1.rng f := by
   have hne : f ≠ ∅ := fun h0 => (XBOOLE_0.empty_iff p).mp (RELAT_1.th38.2 ▸ h0 ▸ hp)
   refine TARSKI.extensionality fun x => ⟨fun hx => ?_, fun hx => ?_⟩
-  · unfold Rotate at hx; rw [if_pos hp] at hx
+  · unfold Rotate at hx; rw [ite_eq_left hp] at hx
     rw [FINSEQ_1.th31 (cutAfter_isFinSequence hf) (RFINSEQ.drop_isFinSequence _ _), XBOOLE_0.def3] at hx
     rcases hx with h1 | h2
     · rw [th70 hf hp]; exact (XBOOLE_0.def3 _ _ x).mpr (Or.inr h1)
     · exact FINSEQ_5.th48 hf x (FINSEQ_5.th33 (cutBefore_isFinSequence hf) one_nat x h2)
-  · unfold Rotate; rw [if_pos hp]
+  · unfold Rotate; rw [ite_eq_left hp]
     rw [FINSEQ_1.th31 (cutAfter_isFinSequence hf) (RFINSEQ.drop_isFinSequence _ _), XBOOLE_0.def3]
     by_cases hx1 : FINSEQ_4.indexOf x f = FUNCT_3.one
     · refine Or.inl ?_
@@ -2111,14 +2111,14 @@ theorem th90 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
 /-- `FINSEQ_6:91`: `p ∈ rng f → p ∈ rng (Rotate(f, p))`. -/
 theorem th91 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) (hp : p ∈ RELAT_1.rng f) :
     p ∈ RELAT_1.rng (Rotate f p) := by
-  unfold Rotate; rw [if_pos hp]
+  unfold Rotate; rw [ite_eq_left hp]
   rw [FINSEQ_1.th31 (cutAfter_isFinSequence hf) (RFINSEQ.drop_isFinSequence _ _)]
   exact (XBOOLE_0.def3 _ _ p).mpr (Or.inl (th61 hf p))
 
 /-- `FINSEQ_6:92`: `p ∈ rng f → (Rotate(f, p))/.1 = p`. -/
 theorem th92 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) (hp : p ∈ RELAT_1.rng f) :
     PARTFUN1.apply_at (Rotate f p) FUNCT_3.one = p := by
-  unfold Rotate; rw [if_pos hp]
+  unfold Rotate; rw [ite_eq_left hp]
   have hca := cutAfter_isFinSequence hf (p := p)
   have h1_dom : FUNCT_3.one ∈ RELAT_1.dom (FINSEQ_5.cutAfter f p) :=
     (mem_dom_iff hca).mpr ⟨one_nat, le_refl_nat one_nat, by
@@ -2133,7 +2133,7 @@ theorem th93 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) :
     Rotate (Rotate f p) p = Rotate f p := by
   by_cases hp : p ∈ RELAT_1.rng f
   · have h := th89 (Rotate_isFinSequence hf (p := p)); rw [th92 hf hp] at h; exact h
-  · unfold Rotate; rw [if_neg hp, if_neg hp]
+  · unfold Rotate; rw [ite_eq_right hp, ite_eq_right hp]
 
 /-- `FINSEQ_6:94`: `Rotate(<*p*>, p) = <*p*>`. -/
 theorem th94 (p : TarskiSet.{u}) :
@@ -2159,7 +2159,7 @@ theorem th96 (p1 p2 : TarskiSet.{u}) :
       have h2 : CARD_1.num2 ∈ RELAT_1.dom (FINSEQ_1.pairSeq p1 p2) :=
         (mem_dom_iff hp).mpr ⟨two_nat, one_lt_two.1, (pair_spec p1 p2).1.symm ▸ le_refl_nat two_nat⟩
       exact (FUNCT_1.def3 hp.1.2).mpr ⟨CARD_1.num2, h2, (pair_spec p1 p2).2.2.symm⟩
-    unfold Rotate; rw [if_pos hp2, th53 h, th49 h, th46 p1 p2]; rfl
+    unfold Rotate; rw [ite_eq_left hp2, th53 h, th49 h, th46 p1 p2]; rfl
 
 /-- `FINSEQ_6:97`: `Rotate(<*p1, p2, p3*>, p1) = <*p1, p2, p3*>`. -/
 theorem th97 (p1 p2 p3 : TarskiSet.{u}) :
@@ -2176,7 +2176,7 @@ theorem th98 {p1 p2 p3 : TarskiSet.{u}} (hne : p1 ≠ p2) :
     have h2 : CARD_1.num2 ∈ RELAT_1.dom (FINSEQ_1.tripleSeq p1 p2 p3) :=
       (mem_dom_iff ht).mpr ⟨two_nat, one_lt_two.1, (triple_spec p1 p2 p3).1.symm ▸ two_lt_three.1⟩
     exact (FUNCT_1.def3 ht.1.2).mpr ⟨CARD_1.num2, h2, (triple_spec p1 p2 p3).2.2.1.symm⟩
-  unfold Rotate; rw [if_pos hp2, th54 hne, th50 hne, th46 p1 p2]; rfl
+  unfold Rotate; rw [ite_eq_left hp2, th54 hne, th50 hne, th46 p1 p2]; rfl
 
 /-- `FINSEQ_6:99`: `p2 ≠ p3 → Rotate(<*p1, p2, p3*>, p3) = <*p3, p2, p3*>`. -/
 theorem th99 {p1 p2 p3 : TarskiSet.{u}} (h23 : p2 ≠ p3) :
@@ -2188,7 +2188,7 @@ theorem th99 {p1 p2 p3 : TarskiSet.{u}} (h23 : p2 ≠ p3) :
       have h3 : CARD_1.num3 ∈ RELAT_1.dom (FINSEQ_1.tripleSeq p1 p2 p3) :=
         (mem_dom_iff ht).mpr ⟨three_nat, one_lt_three.1, (triple_spec p1 p2 p3).1.symm ▸ le_refl_nat three_nat⟩
       exact (FUNCT_1.def3 ht.1.2).mpr ⟨CARD_1.num3, h3, (triple_spec p1 p2 p3).2.2.2.symm⟩
-    unfold Rotate; rw [if_pos hp3, th55 h13 h23, th51 h13 h23, th47 p1 p2 p3]
+    unfold Rotate; rw [ite_eq_left hp3, th55 h13 h23, th51 h13 h23, th47 p1 p2 p3]
     unfold FINSEQ_1.tripleSeq FINSEQ_1.pairSeq
     exact (FINSEQ_1.th32 (FINSEQ_1.singletonSeq_isFinSequence p3)
       (FINSEQ_1.singletonSeq_isFinSequence p2) (FINSEQ_1.singletonSeq_isFinSequence p3)).symm
@@ -2229,7 +2229,7 @@ theorem th101 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) :
     RELAT_1.rng (RFINSEQ.drop f FUNCT_3.one) ⊆ RELAT_1.rng (Rotate f p) := by
   intro x hx
   by_cases hp : p ∈ RELAT_1.rng f
-  · unfold Rotate; rw [if_pos hp]
+  · unfold Rotate; rw [ite_eq_left hp]
     rw [FINSEQ_1.th31 (cutAfter_isFinSequence hf) (RFINSEQ.drop_isFinSequence _ _), XBOOLE_0.def3]
     have hx_f : x ∈ RELAT_1.rng f := FINSEQ_5.th33 hf one_nat x hx
     rcases XXREAL_0.le_connected (nat_isExtReal (FINSEQ_4.def4_isNatural hf (x := p)))
@@ -2278,7 +2278,7 @@ theorem th101 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) :
           rw [← hdecomp] at h6; exact h6.symm
         exact th57 (cutBefore_isFinSequence hf) one_nat hx_cb
           ⟨(FINSEQ_4.th21 hf hx_f).1 |> fun h => hidx_cb.symm ▸ h, fun h => hx1 (hidx_cb ▸ h.symm)⟩
-  · unfold Rotate; rw [if_neg hp]; exact FINSEQ_5.th33 hf one_nat x hx
+  · unfold Rotate; rw [ite_eq_right hp]; exact FINSEQ_5.th33 hf one_nat x hx
 
 /-- `FINSEQ_6:102`: `p2 ∈ rng f \ rng (f -: p1) → Rotate(Rotate(f, p1), p2) = Rotate(f, p2)`. -/
 theorem th102 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
@@ -2292,7 +2292,7 @@ theorem th102 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     have hp2_ca : p2 ∈ RELAT_1.rng (FINSEQ_5.cutAfter f p1) := by
       have h := hp2_f; rw [th70 hf hp1, XBOOLE_0.def3] at h; exact h.resolve_left hnp2_cb
     have hp2_rot : p2 ∈ RELAT_1.rng (Rotate f p1) := by
-      unfold Rotate; rw [if_pos hp1, FINSEQ_1.th31 hca hdrop_cb]
+      unfold Rotate; rw [ite_eq_left hp1, FINSEQ_1.th31 hca hdrop_cb]
       exact (XBOOLE_0.def3 _ _ p2).mpr (Or.inl hp2_ca)
     have hca_ne : FINSEQ_5.cutAfter f p1 ≠ ∅ := fun h0 =>
       (XBOOLE_0.empty_iff p1).mp (RELAT_1.th38.2 ▸ h0 ▸ th61 hf p1)
@@ -2306,9 +2306,9 @@ theorem th102 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
       (XBOOLE_0.empty_iff p1).mp (RELAT_1.th38.2 ▸ h0 ▸ hp1_cb)
     have hp2_ne_p1 : p2 ≠ p1 := fun h => hnp2_cb (h ▸ hp1_cb)
     have hcb_p2 : FINSEQ_5.cutBefore (Rotate f p1) p2 = FINSEQ_5.cutBefore (FINSEQ_5.cutAfter f p1) p2 := by
-      unfold Rotate; rw [if_pos hp1]; exact th66 hca hdrop_cb hp2_ca
+      unfold Rotate; rw [ite_eq_left hp1]; exact th66 hca hdrop_cb hp2_ca
     have hca_p2 : FINSEQ_5.cutAfter (Rotate f p1) p2 = (FINSEQ_5.cutAfter f p2) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore f p1) FUNCT_3.one) := by
-      unfold Rotate; rw [if_pos hp1, th64 hca hdrop_cb hp2_ca, th71 hf hp1 hp2]
+      unfold Rotate; rw [ite_eq_left hp1, th64 hca hdrop_cb hp2_ca, th71 hf hp1 hp2]
     have hcb_eq : FINSEQ_5.cutBefore f p2 = (FINSEQ_5.cutBefore f p1) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore (FINSEQ_5.cutAfter f p1) p2) FUNCT_3.one) := by
       have hdecomp := th76 hf hp1
       have hp2_drop_ca : p2 ∈ RELAT_1.rng (RFINSEQ.drop (FINSEQ_5.cutAfter f p1) FUNCT_3.one) := by
@@ -2321,12 +2321,12 @@ theorem th102 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
         ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_drop_ca, hnp2_cb⟩)
       rw [hdecomp, th60 hca hp2_ca hidx_ca_ne1] at h67; exact h67
     have hL : Rotate (Rotate f p1) p2 = (FINSEQ_5.cutAfter (Rotate f p1) p2) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore (Rotate f p1) p2) FUNCT_3.one) := by
-      show (if p2 ∈ RELAT_1.rng (Rotate f p1) then _ else _) = _; rw [if_pos hp2_rot]
+      show (if p2 ∈ RELAT_1.rng (Rotate f p1) then _ else _) = _; rw [ite_eq_left hp2_rot]
     have hR : Rotate f p2 = (FINSEQ_5.cutAfter f p2) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore f p2) FUNCT_3.one) := by
-      show (if p2 ∈ RELAT_1.rng f then _ else _) = _; rw [if_pos hp2_f]
+      show (if p2 ∈ RELAT_1.rng f then _ else _) = _; rw [ite_eq_left hp2_f]
     rw [hL, hR, hca_p2, hcb_p2, hcb_eq, th77 hcb (RFINSEQ.drop_isFinSequence _ _) hcb_ne]
     exact FINSEQ_1.th32 (cutAfter_isFinSequence hf) hdrop_cb (RFINSEQ.drop_isFinSequence _ _)
-  · unfold Rotate; rw [if_neg hp1]
+  · unfold Rotate; rw [ite_eq_right hp1]
 
 /-- `FINSEQ_6:103`: `p2..f ≠ 1 ∧ p2 ∈ rng f \ rng (f :- p1) → Rotate(Rotate(f, p1), p2) = Rotate(f, p2)`. -/
 theorem th103 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
@@ -2348,13 +2348,13 @@ theorem th103 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     have hp2_drop_cb : p2 ∈ RELAT_1.rng (RFINSEQ.drop (FINSEQ_5.cutBefore f p1) FUNCT_3.one) :=
       th78 hcb hp2_cb (hidx_cb.symm ▸ hne1)
     have hp2_rot : p2 ∈ RELAT_1.rng (Rotate f p1) := by
-      unfold Rotate; rw [if_pos hp1, FINSEQ_1.th31 hca hdrop_cb]
+      unfold Rotate; rw [ite_eq_left hp1, FINSEQ_1.th31 hca hdrop_cb]
       exact (XBOOLE_0.def3 _ _ p2).mpr (Or.inr hp2_drop_cb)
     have hca_rot : FINSEQ_5.cutAfter (Rotate f p1) p2 = FINSEQ_5.cutAfter (FINSEQ_5.cutBefore f p1) p2 := by
-      unfold Rotate; rw [if_pos hp1, th65 hca hdrop_cb ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_drop_cb, hnp2_ca⟩),
+      unfold Rotate; rw [ite_eq_left hp1, th65 hca hdrop_cb ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_drop_cb, hnp2_ca⟩),
         th83 hcb hp2_cb (hidx_cb.symm ▸ hne1)]
     have hcb_rot : FINSEQ_5.cutBefore (Rotate f p1) p2 = (FINSEQ_5.cutAfter f p1) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore f p2) FUNCT_3.one) := by
-      unfold Rotate; rw [if_pos hp1, th67 hca hdrop_cb ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_drop_cb, hnp2_ca⟩),
+      unfold Rotate; rw [ite_eq_left hp1, th67 hca hdrop_cb ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_drop_cb, hnp2_ca⟩),
         th60 hcb hp2_cb (hidx_cb.symm ▸ hne1), th75 hf hp1 hp2_cb]
     have hca_ne : FINSEQ_5.cutAfter f p1 ≠ ∅ := fun h0 =>
       (XBOOLE_0.empty_iff p1).mp (RELAT_1.th38.2 ▸ h0 ▸ th61 hf p1)
@@ -2363,12 +2363,12 @@ theorem th103 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
       have h64 := th64 hcb (RFINSEQ.drop_isFinSequence (FINSEQ_5.cutAfter f p1) FUNCT_3.one) hp2_cb
       rw [h76] at h64; exact h64
     have hL : Rotate (Rotate f p1) p2 = (FINSEQ_5.cutAfter (Rotate f p1) p2) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore (Rotate f p1) p2) FUNCT_3.one) := by
-      show (if p2 ∈ RELAT_1.rng (Rotate f p1) then _ else _) = _; rw [if_pos hp2_rot]
+      show (if p2 ∈ RELAT_1.rng (Rotate f p1) then _ else _) = _; rw [ite_eq_left hp2_rot]
     have hR : Rotate f p2 = (FINSEQ_5.cutAfter f p2) ^ᶠ (RFINSEQ.drop (FINSEQ_5.cutBefore f p2) FUNCT_3.one) := by
-      show (if p2 ∈ RELAT_1.rng f then _ else _) = _; rw [if_pos hp2_f]
+      show (if p2 ∈ RELAT_1.rng f then _ else _) = _; rw [ite_eq_left hp2_f]
     rw [hL, hR, hca_rot, hcb_rot, th77 hca (RFINSEQ.drop_isFinSequence _ _) hca_ne, hca_eq]
     exact (FINSEQ_1.th32 (cutAfter_isFinSequence hcb) (RFINSEQ.drop_isFinSequence _ _) (RFINSEQ.drop_isFinSequence _ _)).symm
-  · unfold Rotate; rw [if_neg hp1]
+  · unfold Rotate; rw [ite_eq_right hp1]
 
 /-- `FINSEQ_6:104`: `p2 ∈ rng (f /^ 1) ∧ f just_once_values p2 → Rotate(Rotate(f, p1), p2) = Rotate(f, p2)`. -/
 theorem th104 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
@@ -2419,7 +2419,7 @@ theorem th104 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
           rw [XBOOLE_0.def6, XBOOLE_0.def3, XBOOLE_0.def5, XBOOLE_0.def5] at hsd
           exact hsd.elim (fun h => h.2 hp2_dca) (fun h => h.2 hcb)
         exact th103 hf hne1 ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_f, hnp2_ca⟩)
-      · unfold Rotate; rw [if_neg hp1]
+      · unfold Rotate; rw [ite_eq_right hp1]
     · exact th102 hf ((XBOOLE_0.def5 _ _ _).mpr ⟨hp2_f, hcb⟩)
 
 /-- `FINSEQ_6:105`: `f is circular ∧ f just_once_values p2 → Rotate(Rotate(f, p1), p2) = Rotate(f, p2)`. -/
@@ -2455,7 +2455,7 @@ theorem th105 {f p1 p2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
         rw [(single_spec p2).1] at hle
         have hi1 := le_antisymm_nat hiN one_nat hle h1
         rw [hi1, (single_spec p2).2] at heq; exact h12 heq
-      unfold Rotate; rw [if_neg hnp1]
+      unfold Rotate; rw [ite_eq_right hnp1]
   · exact th104 hf (by rw [th100 hf hcirc htr]; exact hp2_f) hjo
 
 /-- `FINSEQ_6:106`: `f is circular ∧ f just_once_values p → Rev (Rotate(f, p)) = Rotate(Rev f, p)`. -/
@@ -2577,7 +2577,7 @@ theorem th106 {f p : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
         Rev_nonEmpty hca (fun h0 => (XBOOLE_0.empty_iff p).mp (RELAT_1.th38.2 ▸ h0 ▸ th61 hf p))
       rw [← hca_first]; exact FINSEQ_5.th29 (FINSEQ_5.def3 hca).1 hrca_ne
     unfold Rotate
-    rw [if_pos hp, if_pos hp_r,
+    rw [ite_eq_left hp, ite_eq_left hp_r,
         FINSEQ_5.th64 hca (RFINSEQ.drop_isFinSequence _ _),
         ← th87 hf hjo, ← th88 hf hjo,
         hrev_drop_cb]
@@ -2737,7 +2737,7 @@ theorem mid_isFinSequenceOf {D f k1 k2 : TarskiSet.{u}}
 private theorem subPlus_eq_sub {a b : TarskiSet.{u}}
     (ha : ORDINAL1.isNatural a) (hb : ORDINAL1.isNatural b) (hle : b ≤ᵉ a) :
     XREAL_0.subPlus a b = a -ᶜ b := by
-  rw [XREAL_0.def2, if_pos (XREAL_1.th48 (nat_isReal hb) (nat_isReal ha) hle)]
+  rw [XREAL_0.def2, ite_eq_left (XREAL_1.th48 (nat_isReal hb) (nat_isReal ha) hle)]
 
 /-- `FINSEQ_6:114`: `1 ≤ m ∧ m + n ≤ len f → (f /^ n).m = f.(m + n)`. -/
 theorem th114 {f n m : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
@@ -2887,12 +2887,12 @@ theorem th113 {f k1 k2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
   by_cases h12 : k1 ≤ᵉ k2
   · have hab : a ≤ᵉ b := (XREAL_1.th6 (nat_isReal (sub_nat_of_le hlfN hk2 hk2le)) (nat_isReal (sub_nat_of_le hlfN hk1 hk1le)) (nat_isReal one_nat)).mp
       ((XREAL_1.th10 (nat_isReal hk1) (nat_isReal hk2) (nat_isReal hlfN)).mp h12)
-    unfold mid; rw [if_pos h12, if_pos hab]
+    unfold mid; rw [ite_eq_left h12, ite_eq_left hab]
     exact h_core k1 k2 hk1 hk2 h1k1 h12 hk2le
   · have h21 : k2 ≤ᵉ k1 := (XXREAL_0.le_connected (nat_isExtReal hk1) (nat_isExtReal hk2)).resolve_left h12
     have hnab : ¬ a ≤ᵉ b := fun hab => h12 ((XREAL_1.th10 (nat_isReal hk1) (nat_isReal hk2) (nat_isReal hlfN)).mpr
       ((XREAL_1.th6 (nat_isReal (sub_nat_of_le hlfN hk2 hk2le)) (nat_isReal (sub_nat_of_le hlfN hk1 hk1le)) (nat_isReal one_nat)).mpr hab))
-    unfold mid; rw [if_neg h12, if_neg hnab]
+    unfold mid; rw [ite_eq_right h12, ite_eq_right hnab]
     rw [th25 (cut_isFinSequence (RFINSEQ.drop_isFinSequence _ _) (NAT_1.add_isNatural (subPlus_isNatural hk1 hk2) one_nat))]
     have h := congrArg FINSEQ_5.Rev (h_core k2 k1 hk2 hk1 h1k2 h21 hk1le)
     rw [th25 (cut_isFinSequence (RFINSEQ.drop_isFinSequence _ _) (NAT_1.add_isNatural (subPlus_isNatural hk1 hk2) one_nat))] at h
@@ -2902,7 +2902,7 @@ theorem th113 {f k1 k2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
 theorem th116 {f k : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     (hk : ORDINAL1.isNatural k) (h1k : FUNCT_3.one ≤ᵉ k) :
     mid f FUNCT_3.one k = FINSEQ_1.cut f k := by
-  unfold mid; rw [if_pos h1k, subPlus_eq_sub one_nat one_nat (le_refl_nat one_nat),
+  unfold mid; rw [ite_eq_left h1k, subPlus_eq_sub one_nat one_nat (le_refl_nat one_nat),
     XCMPLX_1.th14 (nat_isComplex one_nat), FINSEQ_5.th28 hf,
     subPlus_eq_sub hk one_nat h1k, ← XCMPLX_1.th27 (nat_isComplex hk) (nat_isComplex one_nat)]
 
@@ -2911,7 +2911,7 @@ theorem th117 {f k : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     (hk : ORDINAL1.isNatural k) (hle : k ≤ᵉ FINSEQ_1.len f) :
     mid f k (FINSEQ_1.len f) = RFINSEQ.drop f (XREAL_0.subPlus k FUNCT_3.one) := by
   have hlfN := FINSEQ_1.len_isNatural hf
-  unfold mid; rw [if_pos hle, subPlus_eq_sub hlfN hk hle]
+  unfold mid; rw [ite_eq_left hle, subPlus_eq_sub hlfN hk hle]
   have hsubN := sub_nat_of_le hlfN hk hle
   have hk1N := subPlus_isNatural hk one_nat
   refine FINSEQ_1.th58 (RFINSEQ.drop_isFinSequence f _) (NAT_1.add_isNatural hsubN one_nat) ?_
@@ -2933,7 +2933,7 @@ theorem th117 {f k : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
       fun h => h1k (h ▸ le_refl_nat hk)⟩
     subst hk0
     have hsp0 : XREAL_0.subPlus (∅ : TarskiSet.{u}) FUNCT_3.one = ∅ := by
-      rw [XREAL_0.def2, if_neg]; intro h
+      rw [XREAL_0.def2, ite_eq_right]; intro h
       have hle' := le_of_zero_le_sub zero_nat one_nat h
       exact XBOOLEAN.TRUE_ne_FALSE (le_antisymm_nat one_nat zero_nat hle' (NAT_1.th2 one_nat))
     rw [hsp0, FINSEQ_5.th28 hf]
@@ -2996,7 +2996,7 @@ theorem th118 {f k1 k2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
       FINSEQ_1.len (mid f k1 k2) = XREAL_0.subPlus k2 k1 +ᶜ FUNCT_3.one ∧
       ∀ i, ORDINAL1.isNatural i → FUNCT_3.one ≤ᵉ i → i ≤ᵉ FINSEQ_1.len (mid f k1 k2) →
         FUNCT_1.apply (mid f k1 k2) i = FUNCT_1.apply f (XREAL_0.subPlus (i +ᶜ k1) FUNCT_3.one) := fun h12 => by
-    unfold mid; rw [if_pos h12]
+    unfold mid; rw [ite_eq_left h12]
     have hc := h_le_case k1 k2 hk1 hk2 h1k1 h12 hk2le
     exact ⟨hc.1, fun i hiN h1i hile => hc.2 i hiN h1i (hc.1 ▸ hile)⟩
   have hpart3 : k2 <ᵉ k1 →
@@ -3004,7 +3004,7 @@ theorem th118 {f k1 k2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
       ∀ i, ORDINAL1.isNatural i → FUNCT_3.one ≤ᵉ i → i ≤ᵉ FINSEQ_1.len (mid f k1 k2) →
         FUNCT_1.apply (mid f k1 k2) i = FUNCT_1.apply f (XREAL_0.subPlus k1 i +ᶜ FUNCT_3.one) := fun h21 => by
     have hn12 : ¬ k1 ≤ᵉ k2 := fun h => h21.2 (le_antisymm_nat hk2 hk1 h21.1 h)
-    unfold mid; rw [if_neg hn12]
+    unfold mid; rw [ite_eq_right hn12]
     have hc := h_le_case k2 k1 hk2 hk1 h1k2 h21.1 hk1le
     have hcut_s := cut_isFinSequence (RFINSEQ.drop_isFinSequence f (XREAL_0.subPlus k2 FUNCT_3.one))
       (NAT_1.add_isNatural (subPlus_isNatural hk1 hk2) one_nat)
@@ -3088,7 +3088,7 @@ theorem th121 {f : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
   · have hlt : FUNCT_3.one <ᵉ FINSEQ_1.len f := ⟨h1, fun h => hlen1 h.symm⟩
     have hnot : ¬ (FINSEQ_1.len f ≤ᵉ FUNCT_3.one) := fun hle => hlt.2 (le_antisymm_nat one_nat (FINSEQ_1.len_isNatural hf) h1 hle)
     have hmid : mid f (FINSEQ_1.len f) FUNCT_3.one = FINSEQ_5.Rev (mid f FUNCT_3.one (FINSEQ_1.len f)) := by
-      unfold mid; rw [if_neg hnot, if_pos h1]
+      unfold mid; rw [ite_eq_right hnot, ite_eq_left h1]
     rw [hmid, th120 hf h1]
 
 /-- `FINSEQ_6:122`: four equivalent index formulas for `mid(f, k1, k2).i` when `1 ≤ k1 ≤ k2 ≤ len f`. -/
@@ -3183,7 +3183,7 @@ theorem th126 {f k1 k2 : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f)
     have hk2C := nat_isComplex hk2; have hk1C := nat_isComplex hk1; have h1C := nat_isComplex one_nat
     rw [XCMPLX_1.th36 hk2C hk1C h1C, ← XCMPLX_1.th27 (XCMPLX_0.sub_isComplex hk2C hk1C) h1C]
   unfold mid
-  rw [if_pos hlt.1, if_pos hk11_le,
+  rw [ite_eq_left hlt.1, ite_eq_left hk11_le,
       subPlus_eq_sub hk1 one_nat h1k1, subPlus_eq_sub hk2 hk1 hlt.1,
       subPlus_eq_sub hk11N one_nat h1k11, ← XCMPLX_1.th26 (nat_isComplex hk1) (nat_isComplex one_nat),
       subPlus_eq_sub hk2 hk11N hk11_le, hdiff]

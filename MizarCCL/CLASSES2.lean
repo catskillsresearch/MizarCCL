@@ -1279,7 +1279,7 @@ theorem def4 (hGUA : hasAllTarskiClasses.{u}) (X : TarskiSet.{u}) :
       ∀ Y, isUniverse Y → X ⊆ Y → UniverseClosure X ⊆ Y := by
   have hex := universeClosure_exists hGUA X
   unfold UniverseClosure
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem def4_uniq {X R1 R2 : TarskiSet.{u}}
@@ -1304,7 +1304,7 @@ noncomputable def UNIVERSE (A : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def5 {A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) :
     ORDINAL2.RecWitness A (UNIVERSE A) FinSETS universeStep universeLim := by
   unfold UNIVERSE
-  rw [dif_pos hA]
+  rw [dite_eq_left hA]
   exact Classical.choose_spec (ORDINAL2.sch_TSDef hA (B0 := FinSETS) universeStep universeLim).1
 
 theorem def5_iff {A x : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) :

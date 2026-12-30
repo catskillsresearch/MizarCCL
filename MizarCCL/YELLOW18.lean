@@ -2683,12 +2683,12 @@ noncomputable def carrierOf (C : ALTCAT_1.AltCatStr.{u}) (a : TarskiSet.{u}) : T
 /-- `YELLOW18:def 9` — for an object `a` of `C`, `the_carrier_of a = proj1 (idm a)`. -/
 theorem carrierOf_obj {C : ALTCAT_1.AltCatStr.{u}} {a : TarskiSet.{u}} (ha : a ∈ C.carrier) :
     carrierOf C a = RELAT_1.dom (ALTCAT_1.idm C a) := by
-  unfold carrierOf; exact if_pos ha
+  unfold carrierOf; exact ite_eq_left ha
 
 /-- `YELLOW18:def 8` — otherwise branch. -/
 theorem carrierOf_otherwise {C : ALTCAT_1.AltCatStr.{u}} {a : TarskiSet.{u}} (ha : a ∉ C.carrier) :
     carrierOf C a = (∅ : TarskiSet.{u}) := by
-  unfold carrierOf; exact if_neg ha
+  unfold carrierOf; exact ite_eq_right ha
 
 /-- `YELLOW18:31` (`Th31`) — in `EnsCat A`, `idm a = id a`. -/
 theorem th31 {A a : TarskiSet.{u}} (hA : A ≠ (∅ : TarskiSet.{u})) (ha : a ∈ A) :
@@ -3440,9 +3440,9 @@ theorem sch_NonUniqMSFunctionEx
     · letI := Classical.propDecidable
       let rule := fun x => if hx : x ∈ FUNCT_1.apply A i then (h i x hi hx).choose else (∅ : TarskiSet.{u})
       obtain ⟨fi, hfi, hfi_app⟩ := func_from_rule (FUNCT_1.apply A i) (FUNCT_1.apply B i) rule
-        (fun x hx => by simp only [rule, dif_pos hx]; exact (h i x hi hx).choose_spec.1)
+        (fun x hx => by simp only [rule, dite_eq_left hx]; exact (h i x hi hx).choose_spec.1)
       refine ⟨fi, fun _ => ⟨hfi, fun x hx => ?_⟩⟩
-      rw [hfi_app x hx]; simp only [rule, dif_pos hx]; exact (h i x hi hx).choose_spec
+      rw [hfi_app x hx]; simp only [rule, dite_eq_left hx]; exact (h i x hi hx).choose_spec
     · exact ⟨∅, fun h0 => False.elim (hi h0)⟩
   let F := PBOOLE.msLambda I (fun i => (hex i).choose)
   refine ⟨F, ⟨PBOOLE.msLambda_isManySortedSet _ _, fun i hi => ?_⟩, fun i x hi hx => ?_⟩
@@ -3476,7 +3476,7 @@ theorem concretization_exists {A : ALTCAT_1.AltCatStr.{u}}
             TARSKI.pair (ALTCAT_1.comp A c a b f g) (TARSKI.pair c b) := by
     intro a b f ha hb hf
     have hcond : a ∈ A.carrier ∧ b ∈ A.carrier ∧ f ∈ ALTCAT_1.homSet A.toAltGraph a b := ⟨ha, hb, hf⟩
-    simp only [M, dif_pos hcond]
+    simp only [M, dite_eq_left hcond]
     exact (th44 hAne hAcat ha hb hf).choose_spec
   obtain ⟨G, hG, hGcov, hGo, hGm⟩ := sch_CovariantFunctorLambda hAne hBsp.1 hAcat hBsp.2.1
     (fun a => a) M

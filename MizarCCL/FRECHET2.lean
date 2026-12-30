@@ -263,7 +263,7 @@ private theorem exists_seq_from_nat (Y : TarskiSet.{u}) (g : Nat → TarskiSet.{
     (fun n => if h : n ∈ NUMBERS.NAT then g (toNat n h) else ∅)
   have happ : ∀ k : Nat, FUNCT_1.apply S (ofNat.{u} k) = g k := fun k => by
     dsimp only [S]
-    rw [PBOOLE.msLambda_apply _ (ofNat_mem k), dif_pos (ofNat_mem k), toNat_ofNat]
+    rw [PBOOLE.msLambda_apply _ (ofNat_mem k), dite_eq_left (ofNat_mem k), toNat_ofNat]
   refine ⟨S, ⟨⟨hms.1, fun p hp => ?_⟩, fun _ => hms.2, fun h0 => False.elim (hYne h0)⟩, happ⟩
   obtain ⟨x, y, rfl⟩ := hms.1.1 p hp
   have ⟨hx, hy⟩ := (FUNCT_1.th1 hms.1.2).mp hp
@@ -992,7 +992,7 @@ theorem def2 {T : PRE_TOPC.TopStruct.{u}} {S : TarskiSet.{u}}
     lim T S ∈ T.carrier ∧ FRECHET.isConvergentTo T S (lim T S) := by
   classical
   have hspec := Classical.choose_spec huniq
-  have hlim_eq : lim T S = Classical.choose huniq := by unfold lim; rw [dif_pos huniq]
+  have hlim_eq : lim T S = Classical.choose huniq := by unfold lim; rw [dite_eq_left huniq]
   rw [hlim_eq]
   have hmem : Classical.choose huniq ∈ TARSKI.singleton (Classical.choose huniq) :=
     (TARSKI.def1 _ _).mpr rfl
@@ -1006,7 +1006,7 @@ theorem def2_uniq {T : PRE_TOPC.TopStruct.{u}} {S y : TarskiSet.{u}}
     y = lim T S := by
   classical
   have hspec := Classical.choose_spec huniq
-  have hlim_eq : lim T S = Classical.choose huniq := by unfold lim; rw [dif_pos huniq]
+  have hlim_eq : lim T S = Classical.choose huniq := by unfold lim; rw [dite_eq_left huniq]
   rw [hlim_eq]
   have hyLim : y ∈ FRECHET.Lim T S := (FRECHET.def5 hy).mpr hconv
   rw [hspec.2] at hyLim
@@ -1366,22 +1366,22 @@ private theorem exists_gt_of_nat_inj (idx : Nat → Nat) (hinj : ∀ a b, idx a 
             dsimp only [g] at hgab
             by_cases hfa : f a = N <;> by_cases hfb : f b = N
             · exact hfinj a b (Nat.le_succ_of_le ha) (Nat.le_succ_of_le hb) (hfa.trans hfb.symm)
-            · rw [if_pos hfa, if_neg hfb] at hgab
+            · rw [ite_eq_left hfa, ite_eq_right hfb] at hgab
               have hbeq : b = N + 1 := hfinj b (N + 1) (Nat.le_succ_of_le hb) (Nat.le_refl _) hgab.symm
               rw [hbeq] at hb; exact False.elim (Nat.not_succ_le_self N hb)
-            · rw [if_neg hfa, if_pos hfb] at hgab
+            · rw [ite_eq_right hfa, ite_eq_left hfb] at hgab
               have haeq : a = N + 1 := hfinj a (N + 1) (Nat.le_succ_of_le ha) (Nat.le_refl _) hgab
               rw [haeq] at ha; exact False.elim (Nat.not_succ_le_self N ha)
-            · rw [if_neg hfa, if_neg hfb] at hgab
+            · rw [ite_eq_right hfa, ite_eq_right hfb] at hgab
               exact hfinj a b (Nat.le_succ_of_le ha) (Nat.le_succ_of_le hb) hgab
           obtain ⟨j, hj, hgj⟩ := ih g hginj
           dsimp only [g] at hgj
           by_cases hfjN : f j = N
-          · rw [if_pos hfjN] at hgj
+          · rw [ite_eq_left hfjN] at hgj
             have hfNp1_eq_N : f (N + 1) = N := Nat.le_antisymm hlt_last hgj
             have hjeq : j = N + 1 := hfinj j (N + 1) (Nat.le_succ_of_le hj) (Nat.le_refl _) (hfjN.trans hfNp1_eq_N.symm)
             rw [hjeq] at hj; exact Nat.not_succ_le_self N hj
-          · rw [if_neg hfjN] at hgj
+          · rw [ite_eq_right hfjN] at hgj
             have hlt : f j < N + 1 := Nat.lt_of_not_ge (fun hge => hex ⟨j, hj, hge⟩)
             have : f j = N := Nat.le_antisymm (Nat.le_of_lt_succ hlt) hgj
             exact hfjN this

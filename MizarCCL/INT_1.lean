@@ -1112,14 +1112,14 @@ noncomputable def floor (r : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem floor_isInteger (r : TarskiSet.{u}) : isInteger (floor r) := by
   unfold floor
   by_cases h : XREAL_0.isReal r
-  · rw [dif_pos h]; exact (Classical.choose_spec (floor_exists h)).1
-  · rw [dif_neg h]; exact zero_isInteger
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (floor_exists h)).1
+  · rw [dite_eq_right h]; exact zero_isInteger
 
 /-- `INT_1:def 6` (spec): `floor r ≤ r ∧ r - 1 < floor r` for real `r`. -/
 theorem def6_spec {r : TarskiSet.{u}} (hr : XREAL_0.isReal r) :
     floor r ≤ᵉ r ∧ r -ᶜ FUNCT_3.one <ᵉ floor r := by
   unfold floor
-  rw [dif_pos hr]
+  rw [dite_eq_left hr]
   exact (Classical.choose_spec (floor_exists hr)).2
 
 /-- `INT_1:def 6` (characterization): `i = floor r ↔ i ≤ r ∧ r - 1 < i` for integer `i`. -/
@@ -1215,14 +1215,14 @@ noncomputable def ceil (r : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem ceil_isInteger (r : TarskiSet.{u}) : isInteger (ceil r) := by
   unfold ceil
   by_cases h : XREAL_0.isReal r
-  · rw [dif_pos h]; exact (Classical.choose_spec (ceil_exists h)).1
-  · rw [dif_neg h]; exact zero_isInteger
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (ceil_exists h)).1
+  · rw [dite_eq_right h]; exact zero_isInteger
 
 /-- `INT_1:def 7` (spec): `r ≤ ceil r ∧ ceil r < r + 1` for real `r`. -/
 theorem def7_spec {r : TarskiSet.{u}} (hr : XREAL_0.isReal r) :
     r ≤ᵉ ceil r ∧ ceil r <ᵉ r +ᶜ FUNCT_3.one := by
   unfold ceil
-  rw [dif_pos hr]
+  rw [dite_eq_left hr]
   exact (Classical.choose_spec (ceil_exists hr)).2
 
 /-- `INT_1:def 7` (characterization): `i = ceil r ↔ r ≤ i ∧ i < r + 1` for integer `i`. -/
@@ -1443,11 +1443,11 @@ noncomputable def intMod (i1 i2 : TarskiSet.{u}) : TarskiSet.{u} :=
 /-- `INT_1:def 10` (when `i2 ≠ 0`): `i1 mod i2 = i1 - (i1 div i2) * i2`. -/
 theorem def10_ne {i1 i2 : TarskiSet.{u}} (h2 : i2 ≠ ∅) :
     intMod i1 i2 = i1 -ᶜ (intDiv i1 i2 *ᶜ i2) := by
-  unfold intMod; rw [if_pos h2]
+  unfold intMod; rw [ite_eq_left h2]
 
 /-- `INT_1:def 10` (when `i2 = 0`): `i1 mod 0 = 0`. -/
 theorem def10_zero (i1 : TarskiSet.{u}) : intMod i1 ∅ = ∅ := by
-  unfold intMod; rw [if_neg (fun h => h rfl)]
+  unfold intMod; rw [ite_eq_right (fun h => h rfl)]
 
 /-- `INT_1:def 10` (type): `intMod i1 i2` is an integer when `i1, i2` are integers. -/
 theorem intMod_isInteger {i1 i2 : TarskiSet.{u}} (hi1 : isInteger i1) (hi2 : isInteger i2) :

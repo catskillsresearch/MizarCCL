@@ -1325,7 +1325,7 @@ theorem exists_nonEmpty_finiteYielding_GeneratorSet {S : MSUALG_1.ManySortedSign
     (hfg : MSAFREE2.isFinitelyGenerated hSne A) :
     ∃ H, MSAFREE.isGeneratorSet hSne A H ∧ MSAFREE.isNonEmptyMS H ∧ FINSET_1.isFiniteYielding H := by
   unfold MSAFREE2.isFinitelyGenerated at hfg
-  rw [if_pos hSvoid] at hfg
+  rw [ite_eq_left hSvoid] at hfg
   rcases hfg with ⟨G, hGgen, hGfin⟩
   obtain ⟨B, _, hBmem⟩ := PBOOLE.th134 A.sorts_ms hAne
   let C := PBOOLE.msLambda S.carrier (fun i => TARSKI.singleton (FUNCT_1.apply B i))

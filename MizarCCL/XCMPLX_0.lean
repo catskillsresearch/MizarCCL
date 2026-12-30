@@ -133,8 +133,8 @@ theorem re_mkComplex {x y : TarskiSet.{u}}
     re (ARYTM_0.mkComplex x y) = x := by
   unfold re
   by_cases hy0 : y = ∅
-  · rw [(ARYTM_0.def5 x y).1 hy0, if_pos hx]
-  · rw [(ARYTM_0.def5 x y).2 hy0, if_neg (ARYTM_0.th8 hx hy),
+  · rw [(ARYTM_0.def5 x y).1 hy0, ite_eq_left hx]
+  · rw [(ARYTM_0.def5 x y).2 hy0, ite_eq_right (ARYTM_0.th8 hx hy),
         (FUNCT_4.th63 ∅ FUNCT_3.one x y).1 zero_ne_one]
 
 theorem im_mkComplex {x y : TarskiSet.{u}}
@@ -142,8 +142,8 @@ theorem im_mkComplex {x y : TarskiSet.{u}}
     im (ARYTM_0.mkComplex x y) = y := by
   unfold im
   by_cases hy0 : y = ∅
-  · rw [(ARYTM_0.def5 x y).1 hy0, if_pos hx, hy0]
-  · rw [(ARYTM_0.def5 x y).2 hy0, if_neg (ARYTM_0.th8 hx hy),
+  · rw [(ARYTM_0.def5 x y).1 hy0, ite_eq_left hx, hy0]
+  · rw [(ARYTM_0.def5 x y).2 hy0, ite_eq_right (ARYTM_0.th8 hx hy),
         (FUNCT_4.th63 ∅ FUNCT_3.one x y).2]
 
 theorem re_mem_REAL {c : TarskiSet.{u}} (hc : isComplex c) : re c ∈ NUMBERS.REAL := by
@@ -160,10 +160,10 @@ theorem mkComplex_re_im {c : TarskiSet.{u}} (hc : isComplex c) :
   rw [re_mkComplex hr hs, im_mkComplex hr hs]
 
 theorem re_of_real {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) : re x = x := by
-  unfold re; rw [if_pos hx]
+  unfold re; rw [ite_eq_left hx]
 
 theorem im_of_real {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) : im x = ∅ := by
-  unfold im; rw [if_pos hx]
+  unfold im; rw [ite_eq_left hx]
 
 /-! ## Lemmas `Lm1`–`Lm2` -/
 
@@ -341,14 +341,14 @@ noncomputable def inv (z : TarskiSet.{u}) : TarskiSet.{u} :=
     ARYTM_0.mkComplex (re z *ʳ d) (-ʳ (im z *ʳ d))
 
 theorem inv_zero : inv (∅ : TarskiSet.{u}) = ∅ := by
-  unfold inv; rw [if_pos rfl]
+  unfold inv; rw [ite_eq_left rfl]
 
 /-- Registration: `z"` is complex. -/
 theorem inv_isComplex {z : TarskiSet.{u}} (hz : isComplex z) : isComplex (inv z) := by
   unfold inv
   by_cases hz0 : z = ∅
-  · rw [if_pos hz0, def2]; exact (NUMBERS.def2 _).mpr (Or.inr zero_mem_REAL)
-  · rw [if_neg hz0]
+  · rw [ite_eq_left hz0, def2]; exact (NUMBERS.def2 _).mpr (Or.inr zero_mem_REAL)
+  · rw [ite_eq_right hz0]
     have hd : ARYTM_0.inv (normSq z) ∈ NUMBERS.REAL := ARYTM_0.inv_mem_REAL (normSq_mem_REAL hz)
     exact ARYTM_0.mkComplex_mem_COMPLEX
       (ARYTM_0.mul_mem_REAL (re_mem_REAL hz) hd)
@@ -367,7 +367,7 @@ theorem def7 {z : TarskiSet.{u}} (hz : isComplex z) :
   have hinvEq : inv z =
       ARYTM_0.mkComplex (re z *ʳ ARYTM_0.inv (normSq z))
                         (-ʳ (im z *ʳ ARYTM_0.inv (normSq z))) := by
-    unfold inv; rw [if_neg hz0]
+    unfold inv; rw [ite_eq_right hz0]
   rw [hinvEq]
   have hmul : mul z (ARYTM_0.mkComplex (re z *ʳ ARYTM_0.inv (normSq z))
         (-ʳ (im z *ʳ ARYTM_0.inv (normSq z)))) =

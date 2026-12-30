@@ -129,22 +129,22 @@ private theorem lt_trans {a b c : TarskiSet.{u}}
   lt_trans_le ha hb hc h1 h2.1
 
 private theorem min_eq_left {a b : TarskiSet.{u}} (h : a ≤ᵉ b) : XXREAL_0.min a b = a := by
-  unfold XXREAL_0.min; exact if_pos h
+  unfold XXREAL_0.min; exact ite_eq_left h
 
 private theorem min_eq_right {a b : TarskiSet.{u}} (ha : XXREAL_0.isExtReal a) (hb : XXREAL_0.isExtReal b)
     (h : b ≤ᵉ a) : XXREAL_0.min a b = b := by
   unfold XXREAL_0.min; by_cases hab : a ≤ᵉ b
-  · rw [if_pos hab]; exact XXREAL_0.th1 ha hb hab h
-  · rw [if_neg hab]
+  · rw [ite_eq_left hab]; exact XXREAL_0.th1 ha hb hab h
+  · rw [ite_eq_right hab]
 
 private theorem max_eq_left {a b : TarskiSet.{u}} (h : b ≤ᵉ a) : XXREAL_0.max a b = a := by
-  unfold XXREAL_0.max; exact if_pos h
+  unfold XXREAL_0.max; exact ite_eq_left h
 
 private theorem max_eq_right {a b : TarskiSet.{u}} (ha : XXREAL_0.isExtReal a) (hb : XXREAL_0.isExtReal b)
     (h : a ≤ᵉ b) : XXREAL_0.max a b = b := by
   unfold XXREAL_0.max; by_cases hba : b ≤ᵉ a
-  · rw [if_pos hba]; exact XXREAL_0.th1 ha hb h hba
-  · rw [if_neg hba]
+  · rw [ite_eq_left hba]; exact XXREAL_0.th1 ha hb h hba
+  · rw [ite_eq_right hba]
 
 private theorem min_le_left {a b : TarskiSet.{u}}
     (ha : XXREAL_0.isExtReal a) (hb : XXREAL_0.isExtReal b) : XXREAL_0.min a b ≤ᵉ a := by
@@ -275,7 +275,7 @@ theorem sup_isExtReal (X : TarskiSet.{u}) : XXREAL_0.isExtReal (sup X) := by
 
 theorem def3_spec {X : TarskiSet.{u}} (hX : MEMBERED.isExtRealMembered X) :
     isUpperBound X (sup X) ∧ ∀ u, isUpperBound X u → sup X ≤ᵉ u := by
-  unfold sup; rw [dif_pos hX]
+  unfold sup; rw [dite_eq_left hX]
   exact (Classical.choose_spec (sup_exists_aux hX)).2
 
 theorem def3 {X s : TarskiSet.{u}} (hX : MEMBERED.isExtRealMembered X) (hs : XXREAL_0.isExtReal s) :
@@ -304,7 +304,7 @@ theorem inf_isExtReal (X : TarskiSet.{u}) : XXREAL_0.isExtReal (inf X) := by
 
 theorem def4_spec {X : TarskiSet.{u}} (hX : MEMBERED.isExtRealMembered X) :
     isLowerBound X (inf X) ∧ ∀ l, isLowerBound X l → l ≤ᵉ inf X := by
-  unfold inf; rw [dif_pos hX]
+  unfold inf; rw [dite_eq_left hX]
   exact (Classical.choose_spec (inf_exists_aux hX)).2
 
 theorem def4 {X s : TarskiSet.{u}} (hX : MEMBERED.isExtRealMembered X) (hs : XXREAL_0.isExtReal s) :
@@ -517,29 +517,29 @@ theorem finite_left_right_end {X : TarskiSet.{u}}
         by_cases ha : a ∈ X
         · by_cases hb : b ∈ X
           · simp only [ha, hb, ite_true]; exact ext_le_total (hX a ha) (hX b hb)
-          · left; rw [if_pos ha, if_neg hb]; trivial
+          · left; rw [ite_eq_left ha, ite_eq_right hb]; trivial
         · by_cases hb : b ∈ X
-          · right; rw [if_pos hb, if_neg ha]; trivial
-          · left; rw [if_neg ha]; exact hb)
+          · right; rw [ite_eq_left hb, ite_eq_right ha]; trivial
+          · left; rw [ite_eq_right ha]; exact hb)
       (fun a b c h1 h2 => by
         dsimp only [P] at h1 h2 ⊢
         by_cases ha : a ∈ X
         · by_cases hc : c ∈ X
           · by_cases hb : b ∈ X
-            · rw [if_pos ha, if_pos hb] at h1
-              rw [if_pos hb, if_pos hc] at h2
-              rw [if_pos ha, if_pos hc]
+            · rw [ite_eq_left ha, ite_eq_left hb] at h1
+              rw [ite_eq_left hb, ite_eq_left hc] at h2
+              rw [ite_eq_left ha, ite_eq_left hc]
               exact XXREAL_0.th2 (hX a ha) (hX b hb) (hX c hc) h1 h2
-            · rw [if_neg hb] at h2; exact (h2 hc).elim
-          · rw [if_pos ha, if_neg hc]; trivial
+            · rw [ite_eq_right hb] at h2; exact (h2 hc).elim
+          · rw [ite_eq_left ha, ite_eq_right hc]; trivial
         · by_cases hb : b ∈ X
-          · rw [if_neg ha] at h1; exact (h1 hb).elim
+          · rw [ite_eq_right ha] at h1; exact (h1 hb).elim
           · by_cases hc : c ∈ X
-            · rw [if_neg hb] at h2; exact (h2 hc).elim
-            · rw [if_neg ha]; exact hc)
+            · rw [ite_eq_right hb] at h2; exact (h2 hc).elim
+            · rw [ite_eq_right ha]; exact hc)
     have hmeq : m = inf X := (def4 hX (hX m hmX)).mpr
       ⟨⟨hX m hmX, fun y hy => by
-        have h := hmin y hy; dsimp only [P] at h; rw [if_pos hmX, if_pos hy] at h; exact h⟩,
+        have h := hmin y hy; dsimp only [P] at h; rw [ite_eq_left hmX, ite_eq_left hy] at h; exact h⟩,
        fun l hl => hl.2 m hmX⟩
     show inf X ∈ X; exact hmeq ▸ hmX
   · let P : TarskiSet.{u} → TarskiSet.{u} → Prop := fun a b =>
@@ -550,29 +550,29 @@ theorem finite_left_right_end {X : TarskiSet.{u}}
         by_cases ha : a ∈ X
         · by_cases hb : b ∈ X
           · simp only [ha, hb, ite_true]; exact (ext_le_total (hX a ha) (hX b hb)).symm
-          · left; rw [if_pos ha, if_neg hb]; trivial
+          · left; rw [ite_eq_left ha, ite_eq_right hb]; trivial
         · by_cases hb : b ∈ X
-          · right; rw [if_pos hb, if_neg ha]; trivial
-          · left; rw [if_neg ha]; exact hb)
+          · right; rw [ite_eq_left hb, ite_eq_right ha]; trivial
+          · left; rw [ite_eq_right ha]; exact hb)
       (fun a b c h1 h2 => by
         dsimp only [P] at h1 h2 ⊢
         by_cases ha : a ∈ X
         · by_cases hc : c ∈ X
           · by_cases hb : b ∈ X
-            · rw [if_pos ha, if_pos hb] at h1
-              rw [if_pos hb, if_pos hc] at h2
-              rw [if_pos ha, if_pos hc]
+            · rw [ite_eq_left ha, ite_eq_left hb] at h1
+              rw [ite_eq_left hb, ite_eq_left hc] at h2
+              rw [ite_eq_left ha, ite_eq_left hc]
               exact XXREAL_0.th2 (hX c hc) (hX b hb) (hX a ha) h2 h1
-            · rw [if_neg hb] at h2; exact (h2 hc).elim
-          · rw [if_pos ha, if_neg hc]; trivial
+            · rw [ite_eq_right hb] at h2; exact (h2 hc).elim
+          · rw [ite_eq_left ha, ite_eq_right hc]; trivial
         · by_cases hb : b ∈ X
-          · rw [if_neg ha] at h1; exact (h1 hb).elim
+          · rw [ite_eq_right ha] at h1; exact (h1 hb).elim
           · by_cases hc : c ∈ X
-            · rw [if_neg hb] at h2; exact (h2 hc).elim
-            · rw [if_neg ha]; exact hc)
+            · rw [ite_eq_right hb] at h2; exact (h2 hc).elim
+            · rw [ite_eq_right ha]; exact hc)
     have hmeq : m = sup X := (def3 hX (hX m hmX)).mpr
       ⟨⟨hX m hmX, fun y hy => by
-        have h := hmax y hy; dsimp only [P] at h; rw [if_pos hmX, if_pos hy] at h; exact h⟩,
+        have h := hmax y hy; dsimp only [P] at h; rw [ite_eq_left hmX, ite_eq_left hy] at h; exact h⟩,
        fun u hu => hu.2 m hmX⟩
     show sup X ∈ X; exact hmeq ▸ hmX
 

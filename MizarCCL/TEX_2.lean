@@ -955,14 +955,14 @@ theorem sch_ExChoiceFCol {X : TopStruct.{u}} {F : TarskiSet.{u}}
   have hval : ∀ S, S ∈ F → choose S ∈ X.carrier := by
     intro S hS
     change (if h : S ∈ F then Classical.choose (hEx S h) else ∅) ∈ X.carrier
-    rw [dif_pos hS]
+    rw [dite_eq_left hS]
     exact (Classical.choose_spec (hEx S hS)).1
   let f := WAYBEL_2.mkFunc F X.carrier choose
   have hf : FUNCT_2.isFunctionOf f F X.carrier := WAYBEL_2.mkFunc_isFunctionOf hval
   refine ⟨f, hf, fun S hS => ?_⟩
   rw [WAYBEL_2.mkFunc_apply hval hS]
   change P S (if h : S ∈ F then Classical.choose (hEx S h) else ∅)
-  rw [dif_pos hS]
+  rw [dite_eq_left hS]
   exact (Classical.choose_spec (hEx S hS)).2
 
 /-! ## Section 5: Maximal discrete subspaces of almost discrete spaces (Th48–Th61) -/
@@ -1538,14 +1538,14 @@ theorem th66 {X X0 : TopStruct.{u}} (hd : TDLAT_3.isDiscrete X)
     intro x _
     change (if x ∈ X0.carrier then x else x0) ∈ X0.carrier
     by_cases h : x ∈ X0.carrier
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact hx0
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact hx0
   let r := WAYBEL_2.mkFunc X.carrier X0.carrier fn
   have hr : FUNCT_2.isFunctionOf r X.carrier X0.carrier := WAYBEL_2.mkFunc_isFunctionOf hval
   refine ⟨r, hr, th62 hd hr, fun w hw => ?_⟩
   rw [WAYBEL_2.mkFunc_apply hval (_hsub.1 w hw)]
   change (if w ∈ X0.carrier then w else x0) = w
-  rw [if_pos hw]
+  rw [ite_eq_left hw]
 
 /-- Mizar TEX_2:67: every non-empty subspace X0 of a discrete TopSpace X is a retract of X. -/
 theorem th67 {X X0 : TopStruct.{u}} (hd : TDLAT_3.isDiscrete X)
@@ -1568,14 +1568,14 @@ theorem th68 {X X0 : TopStruct.{u}} (hX : PRE_TOPC.isTopSpace X)
   have hval : ∀ x, x ∈ X.carrier → fn x ∈ X0.carrier := by
     intro x hx
     change (if h : x ∈ X.carrier then Classical.choose (hchar x h) else ∅) ∈ X0.carrier
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact (Classical.choose_spec (hchar x hx)).1
   have hspec : ∀ x (hx : x ∈ X.carrier),
       X0.carrier ∩ PRE_TOPC.Cl X (TARSKI.singleton x) = TARSKI.singleton (fn x) := by
     intro x hx
     change X0.carrier ∩ PRE_TOPC.Cl X (TARSKI.singleton x) =
       TARSKI.singleton (if h : x ∈ X.carrier then Classical.choose (hchar x h) else ∅)
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact (Classical.choose_spec (hchar x hx)).2
   let r := WAYBEL_2.mkFunc X.carrier X0.carrier fn
   have hr : FUNCT_2.isFunctionOf r X.carrier X0.carrier := WAYBEL_2.mkFunc_isFunctionOf hval

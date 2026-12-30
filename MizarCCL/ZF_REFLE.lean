@@ -223,7 +223,7 @@ theorem sch_ALFA9Universe {W D : TarskiSet.{u}} (_hW : CLASSES2.isUniverse W)
   refine ⟨F, hFfun, hFdom, fun d hd => ?_⟩
   have hspec := Classical.choose_spec (hleast d hd)
   refine ⟨Classical.choose (hleast d hd), hspec.1, ?_, hspec.2.1, hspec.2.2⟩
-  rw [hFapp d hd]; dsimp only [choice]; rw [dif_pos hd]
+  rw [hFapp d hd]; dsimp only [choice]; rw [dite_eq_left hd]
 
 /-- `ZF_REFLE:7` (unlabeled): `x is Ordinal of W ↔ x ∈ On W`. -/
 theorem th7 {W x : TarskiSet.{u}} :
@@ -244,7 +244,7 @@ theorem sch_OrdSeqOfUnivEx {W : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
     intro y hy
     obtain ⟨a, ha, rfl⟩ := (FUNCT_1.def3 hfun.2).mp hy
     have ha' : ORDINAL4.isOrdinalOf W a := ord_in_On.mpr (hdom ▸ ha)
-    rw [happ a (hdom ▸ ha)]; dsimp only [f]; rw [dif_pos ha']
+    rw [happ a (hdom ▸ ha)]; dsimp only [f]; rw [dite_eq_left ha']
     exact ord_in_On.mp (Classical.choose_spec (hEx a ha')).1
   have hrel : RELSET_1.isRelationOf phi (ORDINAL1.On W) (ORDINAL1.On W) := by
     intro p hp
@@ -254,7 +254,7 @@ theorem sch_OrdSeqOfUnivEx {W : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
   have hqt : FUNCT_2.isQuasiTotal phi (ORDINAL1.On W) (ORDINAL1.On W) :=
     (FUNCT_2.def1 phi _ _).mpr ⟨fun _ => hdom, fun h => False.elim ((CLASSES2.th51 hW).1 h)⟩
   refine ⟨phi, ⟨hqt, hrel, hfun⟩, fun a ha => ?_⟩
-  rw [happ a (ord_in_On.mp ha)]; dsimp only [f]; rw [dif_pos ha]
+  rw [happ a (ord_in_On.mp ha)]; dsimp only [f]; rw [dite_eq_left ha]
   exact (Classical.choose_spec (hEx a ha)).2
 
 /-- `ZF_REFLE:sch 3` (`UOSExist`): transfinite recursion for an `Ordinal-Sequence of W`. -/
@@ -276,12 +276,12 @@ theorem sch_UOSExist {W a0 : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
     if h : ORDINAL4.isOrdinalOf W E ∧ ORDINAL1.isTSequence L then D E L else ∅
   have hC' : ∀ E x, ORDINAL1.isOrdinal E → ORDINAL1.isOrdinal x → ORDINAL1.isOrdinal (C' E x) := fun E x _ _ => by
     by_cases h : ORDINAL4.isOrdinalOf W E ∧ ORDINAL4.isOrdinalOf W x
-    · simp only [C', dif_pos h]; exact (hC E x h.1 h.2).1
-    · simp only [C', dif_neg h]; exact ORDINAL1.empty_isOrdinal
+    · simp only [C', dite_eq_left h]; exact (hC E x h.1 h.2).1
+    · simp only [C', dite_eq_right h]; exact ORDINAL1.empty_isOrdinal
   have hD' : ∀ E L, ORDINAL1.isOrdinal E → ORDINAL1.isTSequence L → ORDINAL1.isOrdinal (D' E L) := fun E L _ _ => by
     by_cases h : ORDINAL4.isOrdinalOf W E ∧ ORDINAL1.isTSequence L
-    · simp only [D', dif_pos h]; exact (hD E L h.1 h.2).1
-    · simp only [D', dif_neg h]; exact ORDINAL1.empty_isOrdinal
+    · simp only [D', dite_eq_left h]; exact (hD E L h.1 h.2).1
+    · simp only [D', dite_eq_right h]; exact ORDINAL1.empty_isOrdinal
   obtain ⟨phi, hphiOS, hdom, h0, hsucc, hlim⟩ :=
     ORDINAL2.sch_OSExist (CLASSES2.th46 hW) ha0.1 C' D' hC' hD'
   have hvalW : ∀ a, ORDINAL1.isOrdinal a → a ∈ ORDINAL1.On W → ORDINAL4.isOrdinalOf W (FUNCT_1.apply phi a) := by
@@ -293,13 +293,13 @@ theorem sch_UOSExist {W a0 : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
           have hsub : a ⊆ RELAT_1.dom phi := hdom.symm ▸ (CLASSES2.th46 hW).1 a haOn
           exact ⟨FUNCT_1.restrict_isFunction hphiOS.1.1, by show ORDINAL1.isOrdinal (RELAT_1.dom _); rw [RELAT_1.th62 hsub]; exact haO⟩
         rw [hlim a haO haOn ha0' hlimA]
-        dsimp only [D']; rw [dif_pos ⟨ord_in_On.mpr haOn, hresTS⟩]
+        dsimp only [D']; rw [dite_eq_left ⟨ord_in_On.mpr haOn, hresTS⟩]
         exact hD a (RELAT_1.restrict phi a) (ord_in_On.mpr haOn) hresTS
       · obtain ⟨b, hbO, rfl⟩ := (ORDINAL1.th29 haO).mp hlimA
         have hbOn : b ∈ ORDINAL1.On W := ord_trans (CLASSES2.th46 hW) (ORDINAL1.th6 b) haOn
         have hfb := hIH b (ORDINAL1.th6 b) hbOn
         rw [hsucc b hbO haOn]
-        dsimp only [C']; rw [dif_pos ⟨ord_in_On.mpr hbOn, hfb⟩]
+        dsimp only [C']; rw [dite_eq_left ⟨ord_in_On.mpr hbOn, hfb⟩]
         exact hC b (FUNCT_1.apply phi b) (ord_in_On.mpr hbOn) hfb
   have hrng : RELAT_1.rng phi ⊆ ORDINAL1.On W := by
     intro y hy
@@ -320,14 +320,14 @@ theorem sch_UOSExist {W a0 : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
     have hsa := ORDINAL4.succ_isOrdinalOf hW ha
     rw [hsucc a ha.1 (ord_in_On.mp hsa)]
     have hfa := ORDINAL4.apply_isOrdinalOf hW hphiOf ha
-    dsimp only [C']; rw [dif_pos ⟨ha, hfa⟩]
+    dsimp only [C']; rw [dite_eq_left ⟨ha, hfa⟩]
   · intro a ha hne hlimA
     have hresTS : ORDINAL1.isTSequence (RELAT_1.restrict phi a) := by
       have hdom_eq : RELAT_1.dom (RELAT_1.restrict phi a) = a :=
         RELAT_1.th62 (hdom.symm ▸ (CLASSES2.th46 hW).1 a (ord_in_On.mp ha))
       exact ⟨FUNCT_1.restrict_isFunction hphiOS.1.1, by show ORDINAL1.isOrdinal (RELAT_1.dom _); rw [hdom_eq]; exact ha.1⟩
     rw [hlim a ha.1 (ord_in_On.mp ha) hne hlimA]
-    dsimp only [D']; rw [dif_pos ⟨ha, hresTS⟩]
+    dsimp only [D']; rw [dite_eq_left ⟨ha, hresTS⟩]
 
 /-- `ZF_REFLE:sch 4` (`UniverseInd`): transfinite induction over `Ordinal of W`. -/
 theorem sch_UniverseInd {W : TarskiSet.{u}} (hW : CLASSES2.isUniverse W)
@@ -847,8 +847,8 @@ theorem th20 {W L : TarskiSet.{u}} (hW : CLASSES2.isUniverse W) (hL : isDOMAINSe
         (redef_union_ordinal (ORDINAL4.apply_isOrdinalOf hW hsi (ORDINAL4.succ_isOrdinalOf hW ha)) hx)
     have hDksi : ∀ a K, ORDINAL4.isOrdinalOf W a → ORDINAL1.isTSequence K → ORDINAL4.isOrdinalOf W (Dksi a K) := fun a K ha _ => by
       by_cases h : ORDINAL2.isOrdinalSequence K
-      · simp only [Dksi, dif_pos h]; exact redef_unionOrd hW h ha
-      · simp only [Dksi, dif_neg h]; exact ORDINAL4.zeroOf_isOrdinalOf hW
+      · simp only [Dksi, dite_eq_left h]; exact redef_unionOrd hW h ha
+      · simp only [Dksi, dite_eq_right h]; exact ORDINAL4.zeroOf_isOrdinalOf hW
     obtain ⟨ksi, hksi, hksi0, hksiSucc, hksiLim⟩ :=
       sch_UOSExist hW (ORDINAL4.apply_isOrdinalOf hW hsi (ORDINAL4.zeroOf_isOrdinalOf hW)) Cksi Dksi hCksi hDksi
     have hksiOS := osOf_isOS hW hksi
@@ -863,7 +863,7 @@ theorem th20 {W L : TarskiSet.{u}} (hW : CLASSES2.isUniverse W) (hL : isDOMAINSe
         rw [RELAT_1.th62 (osOf_dom hW hksi ▸ (CLASSES2.th46 hW).1 a (ord_in_On.mp ha))]
         exact ha.1
       rw [hksiLim a ha hne hlimA]
-      simp only [Dksi, dif_pos hresOS]
+      simp only [Dksi, dite_eq_left hresOS]
       exact (th14 hW hksi ha).2
     -- Prove ksi is increasing
     have hksiInc : ORDINAL2.isIncreasing ksi := by
@@ -970,8 +970,8 @@ theorem th20 {W L : TarskiSet.{u}} (hW : CLASSES2.isUniverse W) (hL : isDOMAINSe
         obtain ⟨y, hy, rfl⟩ := (FUNCT_1.def3 hgfun.2).mp hz
         rw [hgapp y (hgdom ▸ hy)]
         by_cases hyf : y ∈ ZF_MODEL.Free H9
-        · simp only [gval, if_pos hyf]; exact hfb y hyf
-        · simp only [gval, if_neg hyf]; exact he0
+        · simp only [gval, ite_eq_left hyf]; exact hfb y hyf
+        · simp only [gval, ite_eq_right hyf]; exact he0
       have hgF : g ∈ FUNCT_2.Funcs ZF_LANG.VAR (FUNCT_1.apply L b) :=
         (FUNCT_2.def2 _ _ _).mpr ⟨g, hgfun, rfl, hgdom, hgrng⟩
       have hgM : g ∈ FUNCT_2.Funcs ZF_LANG.VAR M := FUNCT_5.th56 (th16 hL hb) g hgF
@@ -996,7 +996,7 @@ theorem th20 {W L : TarskiSet.{u}} (hW : CLASSES2.isUniverse W) (hL : isDOMAINSe
             exact hne rfl
           · rw [FUNCT_7.th32 hffun (fun h => hyx h.symm), FUNCT_7.th32 hgfun (fun h => hyx h.symm),
                 hgapp y hy] at hne
-            simp only [gval, if_pos hyf] at hne
+            simp only [gval, ite_eq_left hyf] at hne
             exact hne rfl
         exact ⟨ZFMODEL1.th13 hMne (ZF_LANG.reg_negForm_zf hH9) huf hug hagree,
                ZFMODEL1.th13 hMne (ZF_LANG.reg_negForm_zf hH9) hug huf fun y hy hne =>

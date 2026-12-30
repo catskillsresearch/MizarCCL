@@ -273,7 +273,7 @@ private theorem natPred_succ {k : TarskiSet.{u}} (hk : ORDINAL1.isNatural k) :
     natPred (k +ᶜ FUNCT_3.one) = k := by
   have hex : ∃ m, ORDINAL1.isNatural m ∧ k +ᶜ FUNCT_3.one = m +ᶜ FUNCT_3.one := ⟨k, hk, rfl⟩
   have hspec := Classical.choose_spec hex
-  have heq : natPred (k +ᶜ FUNCT_3.one) = Classical.choose hex := dif_pos hex
+  have heq : natPred (k +ᶜ FUNCT_3.one) = Classical.choose hex := dite_eq_left hex
   rw [heq]
   exact (nat_add_one_inj hk hspec.1 hspec.2).symm
 
@@ -342,20 +342,20 @@ theorem th3 {X S N : TarskiSet.{u}}
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ S := by
     intro n hn; dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact funcOf_apply_mem hS.2.1 hN NUMBERS.zero_mem_NAT
-    · rw [if_neg h0]
+    · rw [ite_eq_left h0]; exact funcOf_apply_mem hS.2.1 hN NUMBERS.zero_mem_NAT
+    · rw [ite_eq_right h0]
       obtain ⟨k, hk, rfl⟩ := nat_pred_exists (mem_NAT_nat hn) h0
       rw [natPred_succ hk]
       exact MEASURE1.th6 (sigmaField_isFieldSubset hS)
         (funcOf_apply_mem hS.2.1 hN hn) (funcOf_apply_mem hS.2.1 hN (nat_mem_NAT hk))
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT S g hg
   refine ⟨F, hF, ?_, ?_⟩
-  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   · intro n hn
     have hnat := mem_NAT_nat hn
     have hn1 := nat_mem_NAT (NAT_1.add_isNatural hnat one_isNatural)
     rw [hFapp _ hn1]; dsimp [g]
-    rw [if_neg (nat_add_one_ne_zero hnat), natPred_succ hnat]
+    rw [ite_eq_right (nat_add_one_ne_zero hnat), natPred_succ hnat]
 
 /-- MEASURE2:4 (Th4): Existence of cumulative union sequence F.0 = N.0, F.(n+1) = N.(n+1) ∪ F.n. -/
 theorem th4 {X S N : TarskiSet.{u}}
@@ -500,20 +500,20 @@ theorem th8 {X S N G : TarskiSet.{u}}
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ S := by
     intro n hn; dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact funcOf_apply_mem hS.2.1 hN NUMBERS.zero_mem_NAT
-    · rw [if_neg h0]
+    · rw [ite_eq_left h0]; exact funcOf_apply_mem hS.2.1 hN NUMBERS.zero_mem_NAT
+    · rw [ite_eq_right h0]
       obtain ⟨k, hk, rfl⟩ := nat_pred_exists (mem_NAT_nat hn) h0
       rw [natPred_succ hk]
       exact MEASURE1.th6 (sigmaField_isFieldSubset hS)
         (funcOf_apply_mem hS.2.1 hN hn) (funcOf_apply_mem hS.2.1 hG (nat_mem_NAT hk))
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT S g hg
   refine ⟨F, hF, ?_, ?_⟩
-  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   · intro n hn
     have hnat := mem_NAT_nat hn
     have hn1 := nat_mem_NAT (NAT_1.add_isNatural hnat one_isNatural)
     rw [hFapp _ hn1]; dsimp [g]
-    rw [if_neg (nat_add_one_ne_zero hnat), natPred_succ hnat]
+    rw [ite_eq_right (nat_add_one_ne_zero hnat), natPred_succ hnat]
 
 /-- MEASURE2:9: Existence of F with F.0 = ∅ and F.(n+1) = N.0 \ N.n. -/
 theorem th9 {X S N : TarskiSet.{u}}
@@ -527,20 +527,20 @@ theorem th9 {X S N : TarskiSet.{u}}
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ S := by
     intro n hn; dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact PROB_1.th4 (sigmaField_isFieldSubset hS)
-    · rw [if_neg h0]
+    · rw [ite_eq_left h0]; exact PROB_1.th4 (sigmaField_isFieldSubset hS)
+    · rw [ite_eq_right h0]
       obtain ⟨k, hk, rfl⟩ := nat_pred_exists (mem_NAT_nat hn) h0
       rw [natPred_succ hk]
       exact MEASURE1.th6 (sigmaField_isFieldSubset hS)
         (funcOf_apply_mem hS.2.1 hN NUMBERS.zero_mem_NAT) (funcOf_apply_mem hS.2.1 hN (nat_mem_NAT hk))
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT S g hg
   refine ⟨F, hF, ?_, ?_⟩
-  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+  · rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   · intro n hn
     have hnat := mem_NAT_nat hn
     have hn1 := nat_mem_NAT (NAT_1.add_isNatural hnat one_isNatural)
     rw [hFapp _ hn1]; dsimp [g]
-    rw [if_neg (nat_add_one_ne_zero hnat), natPred_succ hnat]
+    rw [ite_eq_right (nat_add_one_ne_zero hnat), natPred_succ hnat]
 
 /-- MEASURE2:10 (Th10): Pairwise disjointness of the disjointified sequence F. -/
 theorem th10 {X S N G F : TarskiSet.{u}}
@@ -660,8 +660,8 @@ theorem th12 {X S T : TarskiSet.{u}}
   obtain ⟨A0, hA0⟩ := XBOOLE_0.th7 hT.1.2.1
   let g : TarskiSet.{u} → TarskiSet.{u} := fun n =>
     if FUNCT_1.apply f n ∈ T then FUNCT_1.apply f n else A0
-  have hg_pos : ∀ n, FUNCT_1.apply f n ∈ T → g n = FUNCT_1.apply f n := fun _ h => if_pos h
-  have hg_neg : ∀ n, FUNCT_1.apply f n ∉ T → g n = A0 := fun _ h => if_neg h
+  have hg_pos : ∀ n, FUNCT_1.apply f n ∈ T → g n = FUNCT_1.apply f n := fun _ h => ite_eq_left h
+  have hg_neg : ∀ n, FUNCT_1.apply f n ∉ T → g n = A0 := fun _ h => ite_eq_right h
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ S := by
     intro n _
     by_cases h : FUNCT_1.apply f n ∈ T

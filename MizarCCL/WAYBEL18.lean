@@ -210,7 +210,7 @@ theorem topAt_spec {I J i : TarskiSet.{u}}
     FUNCT_1.apply J i = encodeTopStruct (topAt J i) := by
   have hmem : FUNCT_1.apply J i ∈ RELAT_1.rng J := (FUNCT_1.def3 hJ.1.2).mpr ⟨i, hJ.2.symm ▸ hi, rfl⟩
   have hex := hTop _ hmem
-  unfold topAt; rw [dif_pos hex]
+  unfold topAt; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem topAt_encode {I J i : TarskiSet.{u}} {T : TopStruct.{u}}
@@ -604,7 +604,7 @@ theorem th7 {I J : TarskiSet.{u}}
       FUNCT_2.isFunctionOf (gAt i) Y.carrier (topAt J i).carrier ∧
       PRE_TOPC.isContinuous Y (topAt J i) (gAt i) ∧
       RELAT_1.restrict (gAt i) X.carrier = RELAT_1.comp f (projTop I J i) := by
-    intro i hi; simp only [gAt, dif_pos hi]; exact Classical.choose_spec (hex i hi)
+    intro i hi; simp only [gAt, dite_eq_left hi]; exact Classical.choose_spec (hex i hi)
   let g := PBOOLE.msLambda Y.carrier (fun y => PBOOLE.msLambda I (fun i => FUNCT_1.apply (gAt i) y))
   have hg_ms := PBOOLE.msLambda_isManySortedSet Y.carrier
     (fun y => PBOOLE.msLambda I (fun i => FUNCT_1.apply (gAt i) y))
@@ -1041,8 +1041,8 @@ theorem Sierpinski_Space_isInjective : isInjective (Sierpinski_Space.{u}) := by
     have hz : z = FUNCT_1.apply g y := hg_ms.1.2 y z _ hp (FUNCT_1.def2.1 hydom)
     rw [hz, PBOOLE.msLambda_apply _ hyY]
     by_cases hyQ : y ∈ Q
-    · rw [if_pos hyQ]; exact ZFMISC_1.th87.mpr ⟨hyY, show one1 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)⟩
-    · rw [if_neg hyQ]; exact ZFMISC_1.th87.mpr ⟨hyY, show zero0 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)⟩
+    · rw [ite_eq_left hyQ]; exact ZFMISC_1.th87.mpr ⟨hyY, show one1 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)⟩
+    · rw [ite_eq_right hyQ]; exact ZFMISC_1.th87.mpr ⟨hyY, show zero0 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)⟩
   have hg_cont : PRE_TOPC.isContinuous Y (Sierpinski_Space.{u}) g := by
     rw [TOPS_2.th43 hg_fn (fun h => False.elim (hSne h))]
     intro P _ hPo
@@ -1059,11 +1059,11 @@ theorem Sierpinski_Space_isInjective : isInjective (Sierpinski_Space.{u}) := by
           rw [PBOOLE.msLambda_apply _ hyY] at hgy
           by_cases hyQ : y ∈ Q
           · exact hyQ
-          · rw [if_neg hyQ] at hgy; exact False.elim (zero0_ne_one1 hgy)
+          · rw [ite_eq_right hyQ] at hgy; exact False.elim (zero0_ne_one1 hgy)
         · intro hyQ
           have hyY : y ∈ Y.carrier := (ZFMISC_1.def1 _ Q).mp (Y.topology_family Q hQo) y hyQ
           refine ⟨hyY, ?_⟩
-          rw [PBOOLE.msLambda_apply _ hyY, if_pos hyQ]
+          rw [PBOOLE.msLambda_apply _ hyY, ite_eq_left hyQ]
       rw [hQeq]; exact hQo
     · have hYeq : RELAT_1.invimage g (TARSKI.upair zero0 one1) = Y.carrier := by
         apply TARSKI.th1; intro y
@@ -1080,11 +1080,11 @@ theorem Sierpinski_Space_isInjective : isInjective (Sierpinski_Space.{u}) := by
   rw [FUNCT_1.th49 hg_ms.1.2 hxX, PBOOLE.msLambda_apply _ hxY]
   have hfxC : FUNCT_1.apply f x ∈ TARSKI.upair zero0 one1 := funcOf_apply_mem hf hSne hxX
   by_cases hxQ : x ∈ Q
-  · rw [if_pos hxQ]
+  · rw [ite_eq_left hxQ]
     have hxU : x ∈ RELAT_1.invimage f (TARSKI.singleton one1) := by
       rw [hUQ]; exact (XBOOLE_0.def4 Q X.carrier x).mpr ⟨hxQ, hxX⟩
     exact ((TARSKI.def1 one1 _).mp ((invimage_iff_apply hf.1.1).mp hxU).2).symm
-  · rw [if_neg hxQ]
+  · rw [ite_eq_right hxQ]
     rcases (TARSKI.def2 zero0 one1 _).mp hfxC with h0 | h1
     · exact h0.symm
     · exfalso
@@ -1130,7 +1130,7 @@ private theorem relAt_mapsTo {I i : TarskiSet.{u}} (L : ORDERS_2.RelStr.{u}) (hi
     FUNCOP_1.th7 hi
   have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply (FUNCOP_1.mapsTo I (ORDERS_3.encodeRelStr L)) i = ORDERS_3.encodeRelStr R :=
     ⟨L, heq⟩
-  unfold WAYBEL_3.relAt; rw [dif_pos hex]
+  unfold WAYBEL_3.relAt; rw [dite_eq_left hex]
   exact ORDERS_3.encodeRelStr_inj ((Classical.choose_spec hex).symm.trans heq)
 
 private theorem Carrier_mapsTo_relStr_ms (I : TarskiSet.{u}) (L : ORDERS_2.RelStr.{u}) :
@@ -1721,8 +1721,8 @@ theorem th15 {I : TarskiSet.{u}} {T : WAYBEL_9.TopRelStr.{u}}
           refine (CARD_3.def5 hCR.1 b).mpr ⟨b, hb_ms.1, rfl, by rw [hb_ms.2, hCR.2], fun k hk => ?_⟩
           rw [hCR.2] at hk; rw [Carrier_mapsTo_relStr_apply _ hk, PBOOLE.msLambda_apply _ hk, YELLOW_1.BoolePoset_carrier, bool_one1_eq]
           by_cases hki : k = i
-          · rw [if_pos hki]; exact (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
-          · rw [if_neg hki]; exact (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
+          · rw [ite_eq_left hki]; exact (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
+          · rw [ite_eq_right hki]; exact (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
         have hbub : LATTICE3.isSetLEThan (YELLOW_1.product I Jrel) D b := by
           intro d hdP hdD
           refine (prod_mapsTo_le_iff hdP hbP).mpr fun k hk => ?_
@@ -1732,25 +1732,25 @@ theorem th15 {I : TarskiSet.{u}} {T : WAYBEL_9.TopRelStr.{u}}
           have hbk : FUNCT_1.apply b k ∈ ZFMISC_1.bool one1 := by
             rw [PBOOLE.msLambda_apply _ hk, bool_one1_eq]
             by_cases hki : k = i
-            · rw [if_pos hki]; exact (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
-            · rw [if_neg hki]; exact (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
+            · rw [ite_eq_left hki]; exact (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
+            · rw [ite_eq_right hki]; exact (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
           refine (YELLOW_1.th2 hdk hbk).mpr ?_
           rw [PBOOLE.msLambda_apply _ hk]
           by_cases hki : k = i
-          · subst k; rw [if_pos rfl]
+          · subst k; rw [ite_eq_left rfl]
             have hd0 : FUNCT_1.apply d i = zero0 := by
               rcases (TARSKI.def2 zero0 one1 _).mp (bool_one1_eq ▸ hdk) with h | h
               · exact h
               · exact False.elim (hno ⟨d, hdD, h⟩)
             rw [hd0]
-          · rw [if_neg hki]; exact (ZFMISC_1.def1 one1 _).mp hdk
+          · rw [ite_eq_right hki]; exact (ZFMISC_1.def1 one1 _).mp hdk
         have hleb := (prod_mapsTo_le_iff hsp.1 hbP).mp (hsp.2.2.1 b hbP hbub) i hi
         have hs1 : FUNCT_1.apply (YELLOW_0.sup D (YELLOW_1.product I Jrel)) i ∈ ZFMISC_1.bool one1 := by
           rw [hsup1]; exact (ZFMISC_1.def1 one1 one1).mpr (fun _ h => h)
         have hb1 : FUNCT_1.apply b i ∈ ZFMISC_1.bool one1 := by
-          rw [PBOOLE.msLambda_apply _ hi, if_pos rfl]; exact (ZFMISC_1.def1 one1 zero0).mpr XBOOLE_1.th2
+          rw [PBOOLE.msLambda_apply _ hi, ite_eq_left rfl]; exact (ZFMISC_1.def1 one1 zero0).mpr XBOOLE_1.th2
         have hsub := (YELLOW_1.th2 hs1 hb1).mp hleb
-        rw [hsup1, PBOOLE.msLambda_apply _ hi, if_pos rfl] at hsub
+        rw [hsup1, PBOOLE.msLambda_apply _ hi, ite_eq_left rfl] at hsub
         exact not_mem_empty (∅ : TarskiSet.{u}) (hsub _ ((TARSKI.def1 _ _).mpr rfl))
     · rintro ⟨d, hdD, hdi1⟩
       have hle := (prod_mapsTo_le_iff (hDB d hdD) hsp.1).mp (hsp.2.1 d (hDB d hdD) hdD) i hi
@@ -2149,8 +2149,8 @@ theorem th18 {T : TopStruct.{u}} (hT0 : T_0TOPSP.isT0TopSpace T) :
     rw [PBOOLE.msLambda_apply _ hU, Carrier_apply_topAt hJ hTopJ hU,
         topAt_encode hJ hTopJ hU (FUNCOP_1.th7 hU)]
     by_cases hxU : x ∈ U
-    · rw [if_pos hxU]; exact show one1 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
-    · rw [if_neg hxU]; exact show zero0 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
+    · rw [ite_eq_left hxU]; exact show one1 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 one1).mpr (Or.inr rfl)
+    · rw [ite_eq_right hxU]; exact show zero0 ∈ (Sierpinski_Space.{u}).carrier from (TARSKI.def2 zero0 one1 zero0).mpr (Or.inl rfl)
   have hf_fn : FUNCT_2.isFunctionOf f T.carrier (productTop M J).carrier := by
     refine ⟨⟨hf_ms.1, fun p hp => ?_⟩, fun _ => hf_ms.2, fun h0 => False.elim (hPne h0)⟩
     obtain ⟨x, y, rfl⟩ := hf_ms.1.1 p hp
@@ -2189,10 +2189,10 @@ theorem th18 {T : TopStruct.{u}} (hT0 : T_0TOPSP.isT0TopSpace T) :
           rw [happ_c x hxT] at heq
           by_cases hxU : x ∈ U
           · exact hxU
-          · rw [if_neg hxU] at heq; exact False.elim (zero0_ne_one1 heq)
+          · rw [ite_eq_right hxU] at heq; exact False.elim (zero0_ne_one1 heq)
         · intro hxU
           have hxT : x ∈ T.carrier := (ZFMISC_1.def1 _ U).mp (T.topology_family U hU) x hxU
-          exact ⟨hxT, by rw [happ_c x hxT, if_pos hxU]⟩
+          exact ⟨hxT, by rw [happ_c x hxT, ite_eq_left hxU]⟩
       rw [hUeq]; exact hU
     · have hTeq : RELAT_1.invimage (RELAT_1.comp f (projTop M J U)) (TARSKI.upair zero0 one1) = T.carrier := by
         apply TARSKI.th1; intro x; rw [invimage_iff_apply hcomp.1.1, hdomc]
@@ -2212,11 +2212,11 @@ theorem th18 {T : TopStruct.{u}} (hT0 : T_0TOPSP.isT0TopSpace T) :
         PBOOLE.msLambda_apply _ hUo, PBOOLE.msLambda_apply _ hUo] at hfxU
     constructor
     · intro hxU
-      rw [if_pos hxU] at hfxU
-      exact Classical.byContradiction fun hyU => by rw [if_neg hyU] at hfxU; exact zero0_ne_one1 hfxU.symm
+      rw [ite_eq_left hxU] at hfxU
+      exact Classical.byContradiction fun hyU => by rw [ite_eq_right hyU] at hfxU; exact zero0_ne_one1 hfxU.symm
     · intro hyU
-      rw [if_pos hyU] at hfxU
-      exact Classical.byContradiction fun hxU => by rw [if_neg hxU] at hfxU; exact zero0_ne_one1 hfxU
+      rw [ite_eq_left hyU] at hfxU
+      exact Classical.byContradiction fun hxU => by rw [ite_eq_right hxU] at hfxU; exact zero0_ne_one1 hfxU
   have hcf := corestr_isFunctionOf (X := T.toOneSorted) hPne hf_fn
   have hcf_cont := th10 hTne hPne hf_fn hf_cont
   have hinv_fn : FUNCT_2.isFunctionOf (FUNCT_1.inv (corestr f)) (Image (productTop M J) f).carrier T.carrier := by
@@ -2252,13 +2252,13 @@ theorem th18 {T : TopStruct.{u}} (hT0 : T_0TOPSP.isT0TopSpace T) :
         have hfx_inv : FUNCT_1.apply (FUNCT_1.inv f) (FUNCT_1.apply f x) = x := (FUNCT_1.th34 hf_fn.1.1 hf_11 hxdom).1
         rw [corestr, hfx_inv] at hinvU
         refine ⟨⟨hdef.1.symm ▸ hf_val x hxT, ?_⟩, hyR⟩
-        rw [hdef.2 _ (hdef.1.symm ▸ hf_val x hxT), PBOOLE.msLambda_apply _ hxT, PBOOLE.msLambda_apply _ hUo, if_pos hinvU]
+        rw [hdef.2 _ (hdef.1.symm ▸ hf_val x hxT), PBOOLE.msLambda_apply _ hxT, PBOOLE.msLambda_apply _ hUo, ite_eq_left hinvU]
         exact (TARSKI.def1 one1 one1).mpr rfl
       · rintro ⟨⟨hydom, h1⟩, hyR⟩
         obtain ⟨x, hxdom, rfl⟩ := (FUNCT_1.def3 hf_fn.1.1.2).mp hyR
         have hxT : x ∈ T.carrier := hf_ms.2 ▸ hxdom
         rw [hdef.2 _ hydom, PBOOLE.msLambda_apply _ hxT, PBOOLE.msLambda_apply _ hUo, TARSKI.def1] at h1
-        have hxU : x ∈ U := Classical.byContradiction fun hxU => by rw [if_neg hxU] at h1; exact zero0_ne_one1 h1
+        have hxU : x ∈ U := Classical.byContradiction fun hxU => by rw [ite_eq_right hxU] at h1; exact zero0_ne_one1 h1
         have hfx_inv : FUNCT_1.apply (FUNCT_1.inv f) (FUNCT_1.apply f x) = x := (FUNCT_1.th34 hf_fn.1.1 hf_11 hxdom).1
         exact ⟨hyR, by rw [corestr, hfx_inv]; exact hxU⟩
     rw [heq]

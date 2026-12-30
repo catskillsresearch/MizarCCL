@@ -679,7 +679,7 @@ noncomputable def decodeGroup (x : TarskiSet.{u}) : ALGSTR_0.AddLoopStr.{u} :=
 theorem decodeGroup_spec {V x : TarskiSet.{u}} (hV : isGroupDomainLike V) (hx : x ∈ V) :
     VECTSP_1.isAddGroup (decodeGroup x) ∧ encodeAddLoopStr (decodeGroup x) = x := by
   have hex := hV x hx
-  unfold decodeGroup; rw [dif_pos hex]
+  unfold decodeGroup; rw [dite_eq_left hex]
   exact ⟨(Classical.choose_spec hex).1, (Classical.choose_spec hex).2.symm⟩
 
 theorem decodeGroup_encode {G : ALGSTR_0.AddLoopStr.{u}}
@@ -687,7 +687,7 @@ theorem decodeGroup_encode {G : ALGSTR_0.AddLoopStr.{u}}
     decodeGroup (encodeAddLoopStr G) = G := by
   have hex : ∃ H : ALGSTR_0.AddLoopStr.{u}, VECTSP_1.isAddGroup H ∧ encodeAddLoopStr G = encodeAddLoopStr H :=
     ⟨G, hG, rfl⟩
-  unfold decodeGroup; rw [dif_pos hex]
+  unfold decodeGroup; rw [dite_eq_left hex]
   exact encodeAddLoopStr_inj (Classical.choose_spec hex).2.symm
 
 /-- Mizar GRCAT_1:def 25: Morphs(V) = ⋃ { MorphsGH G H | G, H ∈ V }. -/
@@ -751,7 +751,7 @@ theorem decodeMorphism_spec {V x : TarskiSet.{u}} (hV : isGroupDomainLike V) (hx
   have hex : ∃ F' : GroupMorphismStr.{u}, isGroupMorphism F' ∧ encodeMorphism F = encodeMorphism F' :=
     ⟨F, hF.1, rfl⟩
   have heq : decodeMorphism (encodeMorphism F) = F := by
-    unfold decodeMorphism; rw [dif_pos hex]
+    unfold decodeMorphism; rw [dite_eq_left hex]
     exact encodeMorphism_inj (Classical.choose_spec hex).2.symm
   rw [heq]
   rcases hF with ⟨hFa, hFd, hFc⟩
@@ -762,7 +762,7 @@ theorem decodeMorphism_encode {F : GroupMorphismStr.{u}} (hF : isGroupMorphism F
     decodeMorphism (encodeMorphism F) = F := by
   have hex : ∃ F' : GroupMorphismStr.{u}, isGroupMorphism F' ∧ encodeMorphism F = encodeMorphism F' :=
     ⟨F, hF, rfl⟩
-  unfold decodeMorphism; rw [dif_pos hex]
+  unfold decodeMorphism; rw [dite_eq_left hex]
   exact encodeMorphism_inj (Classical.choose_spec hex).2.symm
 
 /-- Mizar GRCAT_1:def 27: dom(V) : Morphs(V) → V, f ↦ dom(f). -/

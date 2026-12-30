@@ -1740,8 +1740,8 @@ theorem th37 {fp fr : TarskiSet.{u}}
             obtain ⟨b, hb_dom, rfl⟩ := (FUNCT_1.def3 hfr1_fs.1.2).mp hz
             rw [hfr1_val b hb_dom]; dsimp only [F]
             by_cases hbl : b = FINSEQ_1.len p +ᶜ FUNCT_3.one
-            · rw [if_pos hbl]; exact neg_isInt htI
-            · rw [if_neg hbl]
+            · rw [ite_eq_left hbl]; exact neg_isInt htI
+            · rw [ite_eq_right hbl]
               have hb_pd : b ∈ RELAT_1.dom (FINSEQ_1.concat p (FINSEQ_1.singletonSeq d)) := hfr1_dom ▸ hb_dom
               rw [← FINSEQ_1.def3 hpd.1, hlen_pd] at hb_pd
               obtain ⟨hbN, h1b, hble⟩ := (FINSEQ_1.def1 _ _).mp hb_pd
@@ -1759,7 +1759,7 @@ theorem th37 {fp fr : TarskiSet.{u}}
             rw [hfr1_val b hb_fr1]; dsimp only [F]
             by_cases hbl : b = FINSEQ_1.len p +ᶜ FUNCT_3.one
             · subst hbl
-              rw [if_pos rfl]
+              rw [ite_eq_left rfl]
               have h1s : FUNCT_3.one ∈ RELAT_1.dom (FINSEQ_1.singletonSeq d) := by
                 rw [← FINSEQ_1.def3 hsd.1, FINSEQ_1.len_singletonSeq]
                 exact (FINSEQ_1.def1 _ _).mpr ⟨one_nat, XXREAL_0.le_refl (nat_isExtReal one_nat), XXREAL_0.le_refl (nat_isExtReal one_nat)⟩
@@ -1774,7 +1774,7 @@ theorem th37 {fp fr : TarskiSet.{u}}
               rw [XCMPLX_0.mul_comm hdC (XCMPLX_0.neg_isComplex htC), XCMPLX_1.th174 htC hdC,
                   XCMPLX_0.mul_comm htC hdC, XCMPLX_0.add_comm (XCMPLX_0.neg_isComplex (XCMPLX_0.mul_isComplex hdC htC)) hrlC,
                   ← XCMPLX_0.def8, ← h1, XCMPLX_0.add_comm (XCMPLX_0.mul_isComplex hP hsC) hCC]
-            · rw [if_neg hbl]
+            · rw [ite_eq_right hbl]
               have hb_pd' := hb_pd
               rw [← FINSEQ_1.def3 hpd.1, hlen_pd] at hb_pd'
               obtain ⟨_, h1b, hble⟩ := (FINSEQ_1.def1 _ _).mp hb_pd'

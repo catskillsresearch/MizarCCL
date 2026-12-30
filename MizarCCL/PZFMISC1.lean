@@ -178,10 +178,10 @@ theorem th4 {I X y : TarskiSet.{u}}
       have hzX : PBOOLE.msMem I z X := fun j hj => by
         rw [PBOOLE.msLambda_apply _ hj]
         by_cases hji : j = i
-        · subst hji; rw [if_pos rfl]; exact ha
-        · rw [if_neg hji]; exact hyX j hj
+        · subst hji; rw [ite_eq_left rfl]; exact ha
+        · rw [ite_eq_right hji]; exact hyX j hj
       have hzy : z = y := (hall z (PBOOLE.msLambda_isManySortedSet _ _)).mp hzX
-      have hzi : FUNCT_1.apply z i = a := by rw [PBOOLE.msLambda_apply _ hi, if_pos rfl]
+      have hzi : FUNCT_1.apply z i = a := by rw [PBOOLE.msLambda_apply _ hi, ite_eq_left rfl]
       exact hzi.symm.trans (congrArg (fun f => FUNCT_1.apply f i) hzy)
     · rintro rfl; exact hyX i hi
 
@@ -203,9 +203,9 @@ theorem th5 {I X x1 x2 : TarskiSet.{u}}
     have hzX : PBOOLE.msMem I z X := fun j hj => by
       rw [PBOOLE.msLambda_apply _ hj]
       by_cases hji : j = i
-      · subst hji; rw [if_pos rfl]; exact ha
-      · rw [if_neg hji]; exact hx1X j hj
-    have hzi : FUNCT_1.apply z i = a := by rw [PBOOLE.msLambda_apply _ hi, if_pos rfl]
+      · subst hji; rw [ite_eq_left rfl]; exact ha
+      · rw [ite_eq_right hji]; exact hx1X j hj
+    have hzi : FUNCT_1.apply z i = a := by rw [PBOOLE.msLambda_apply _ hi, ite_eq_left rfl]
     rcases (hall z (PBOOLE.msLambda_isManySortedSet _ _)).mp hzX with hz1 | hz2
     · exact Or.inl (hzi.symm.trans (congrArg (fun f => FUNCT_1.apply f i) hz1))
     · exact Or.inr (hzi.symm.trans (congrArg (fun f => FUNCT_1.apply f i) hz2))

@@ -386,7 +386,7 @@ noncomputable def decodeRelStr (s : TarskiSet.{u}) : ORDERS_2.RelStr.{u} :=
 theorem decode_encode (P : ORDERS_2.RelStr.{u}) : decodeRelStr (encodeRelStr P) = P := by
   have hex : ∃ Q : ORDERS_2.RelStr.{u}, encodeRelStr Q = encodeRelStr P := ⟨P, rfl⟩
   unfold decodeRelStr
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact encodeRelStr_inj hex.choose_spec
 
 /-- Monotone functions between encoded posets. -/

@@ -940,14 +940,14 @@ theorem th21 {E f H x y : TarskiSet.{u}} (hE : E ≠ ∅)
       rw [hhapp z hz] at hne
       by_cases hzx : z = x
       · exact hzx.symm
-      · rw [if_neg hzx] at hne; exact False.elim (hne rfl)
+      · rw [ite_eq_right hzx] at hne; exact False.elim (hne rfl)
     have hAllY := (th16 hE hx (ZF_LANG.reg_allForm_zf hy hH) hf).mp hall h hh hhf
     have hgh : ∀ z, ZF_LANG.isVariable z → FUNCT_1.apply g z ≠ FUNCT_1.apply h z → y = z := by
       intro z hz hne
       rw [hhapp z hz] at hne
       by_cases hzx : z = x
-      · subst hzx; rw [if_pos rfl] at hne; exact False.elim (hne rfl)
-      · rw [if_neg hzx] at hne
+      · subst hzx; rw [ite_eq_left rfl] at hne; exact False.elim (hne rfl)
+      · rw [ite_eq_right hzx] at hne
         rcases hdiff z hz hne with h1 | h2
         · exact False.elim (hzx h1.symm)
         · exact h2
@@ -988,13 +988,13 @@ theorem th22 {E f H x y : TarskiSet.{u}} (hE : E ≠ ∅)
       rw [hhapp z hz] at hne
       by_cases hzx : z = x
       · exact hzx.symm
-      · rw [if_neg hzx] at hne; exact False.elim (hne rfl)
+      · rw [ite_eq_right hzx] at hne; exact False.elim (hne rfl)
     have hgh : ∀ z, ZF_LANG.isVariable z → FUNCT_1.apply g z ≠ FUNCT_1.apply h z → y = z := by
       intro z hz hne
       rw [hhapp z hz] at hne
       by_cases hzx : z = x
-      · subst hzx; rw [if_pos rfl] at hne; exact False.elim (hne rfl)
-      · rw [if_neg hzx] at hne
+      · subst hzx; rw [ite_eq_left rfl] at hne; exact False.elim (hne rfl)
+      · rw [ite_eq_right hzx] at hne
         rcases hdiff z hz hne with h1 | h2
         · exact False.elim (hzx h1.symm)
         · exact h2

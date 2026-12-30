@@ -144,8 +144,8 @@ private theorem real_trichotomy {x : TarskiSet.{u}} (hx : isReal x) :
 theorem def1 {x : TarskiSet.{u}} (hx : isReal x) :
     cabs x = if (∅ : TarskiSet.{u}) ≤ᵉ x then x else -ᶜ x := by
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ x
-  · rw [if_pos h]; exact COMPLEX1.th43 hx h
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact COMPLEX1.th43 hx h
+  · rw [ite_eq_right h]
     rcases XXREAL_0.le_connected (XREAL_0.real_isExtReal zero_isReal) (XREAL_0.real_isExtReal hx) with h1 | h2
     · exact False.elim (h h1)
     · exact COMPLEX1.th70 hx h2
@@ -396,28 +396,28 @@ theorem def2 (x : TarskiSet.{u}) :
             else ∅ := rfl
 
 theorem sgn_pos {x : TarskiSet.{u}} (h : (∅ : TarskiSet.{u}) <ᵉ x) : sgn x = FUNCT_3.one := by
-  unfold sgn; rw [if_pos h]
+  unfold sgn; rw [ite_eq_left h]
 
 theorem sgn_neg {x : TarskiSet.{u}} (hx : isReal x) (h : x <ᵉ ∅) : sgn x = -ᶜ FUNCT_3.one := by
   unfold sgn
   have hnot : ¬ ((∅ : TarskiSet.{u}) <ᵉ x) := fun h1 =>
     h.2 (XXREAL_0.th1 (XREAL_0.real_isExtReal hx) (XREAL_0.real_isExtReal zero_isReal) h.1 h1.1)
-  rw [if_neg hnot, if_pos h]
+  rw [ite_eq_right hnot, ite_eq_left h]
 
 theorem sgn_zero : sgn (∅ : TarskiSet.{u}) = ∅ := by
   unfold sgn
   have hnot : ¬ ((∅ : TarskiSet.{u}) <ᵉ (∅ : TarskiSet.{u})) := fun h => h.2 rfl
-  rw [if_neg hnot, if_neg hnot]
+  rw [ite_eq_right hnot, ite_eq_right hnot]
 
 /-- Registration: `sgn x -> real` and `sgn x -> Real`. -/
 theorem sgn_isReal (x : TarskiSet.{u}) : isReal (sgn x) := by
   unfold sgn
   by_cases h1 : (∅ : TarskiSet.{u}) <ᵉ x
-  · rw [if_pos h1]; exact one_isReal
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1]; exact one_isReal
+  · rw [ite_eq_right h1]
     by_cases h2 : x <ᵉ ∅
-    · rw [if_pos h2]; exact XREAL_0.neg_isReal one_isReal
-    · rw [if_neg h2]; exact zero_isReal
+    · rw [ite_eq_left h2]; exact XREAL_0.neg_isReal one_isReal
+    · rw [ite_eq_right h2]; exact zero_isReal
 
 theorem sgn_mem_REAL (x : TarskiSet.{u}) : sgn x ∈ NUMBERS.REAL := sgn_isReal x
 
@@ -425,24 +425,24 @@ theorem sgn_mem_REAL (x : TarskiSet.{u}) : sgn x ∈ NUMBERS.REAL := sgn_isReal 
 theorem sgn_isInteger (x : TarskiSet.{u}) : INT_1.isInteger (sgn x) := by
   unfold sgn
   by_cases h1 : (∅ : TarskiSet.{u}) <ᵉ x
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     exact NUMBERS.th17 _ ((ORDINAL1.def12 _).mp ARYTM_3.lm2)
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : x <ᵉ ∅
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       exact INT_1.neg_isInteger (NUMBERS.th17 _ ((ORDINAL1.def12 _).mp ARYTM_3.lm2))
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       exact NUMBERS.th17 _ ((ORDINAL1.def12 _).mp ORDINAL1.empty_isNatural)
 
 /-- Projectivity of `sgn`: `sgn (sgn x) = sgn x`. -/
 theorem sgn_projective (x : TarskiSet.{u}) : sgn (sgn x) = sgn x := by
   unfold sgn
   by_cases h1 : (∅ : TarskiSet.{u}) <ᵉ x
-  · rw [if_pos h1]; exact sgn_pos zero_lt_one
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1]; exact sgn_pos zero_lt_one
+  · rw [ite_eq_right h1]
     by_cases h2 : x <ᵉ ∅
-    · rw [if_pos h2]; exact sgn_neg (XREAL_0.neg_isReal one_isReal) neg_one_lt_zero
-    · rw [if_neg h2]; exact sgn_zero
+    · rw [ite_eq_left h2]; exact sgn_neg (XREAL_0.neg_isReal one_isReal) neg_one_lt_zero
+    · rw [ite_eq_right h2]; exact sgn_zero
 
 /-- `ABSVALUE:14` — `sgn x = 1 → 0 < x`. -/
 theorem th14 {x : TarskiSet.{u}} (hx : isReal x) (h : sgn x = FUNCT_3.one) :
@@ -509,21 +509,21 @@ theorem th20 {x y : TarskiSet.{u}} (hx : isReal x) (hy : isReal y) :
   have h1le : ∀ z : TarskiSet.{u}, sgn z ≤ᵉ FUNCT_3.one := fun z => by
     unfold sgn
     by_cases h1 : (∅ : TarskiSet.{u}) <ᵉ z
-    · rw [if_pos h1]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal one_isReal)
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal one_isReal)
+    · rw [ite_eq_right h1]
       by_cases h2 : z <ᵉ ∅
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         exact (lt_trans (XREAL_0.neg_isReal one_isReal) zero_isReal one_isReal neg_one_lt_zero zero_lt_one).1
-      · rw [if_neg h2]; exact XREAL_0.lm8
+      · rw [ite_eq_right h2]; exact XREAL_0.lm8
   have hn1le : ∀ z : TarskiSet.{u}, (-ᶜ FUNCT_3.one) ≤ᵉ sgn z := fun z => by
     unfold sgn
     by_cases h1 : (∅ : TarskiSet.{u}) <ᵉ z
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       exact (lt_trans (XREAL_0.neg_isReal one_isReal) zero_isReal one_isReal neg_one_lt_zero zero_lt_one).1
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases h2 : z <ᵉ ∅
-      · rw [if_pos h2]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (XREAL_0.neg_isReal one_isReal))
-      · rw [if_neg h2]; exact neg_one_lt_zero.1
+      · rw [ite_eq_left h2]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (XREAL_0.neg_isReal one_isReal))
+      · rw [ite_eq_right h2]; exact neg_one_lt_zero.1
   rcases real_trichotomy hx with hxp | hxn | rfl
   · rcases real_trichotomy hy with hyp | hyn | rfl
     · rw [sgn_pos hxp, sgn_pos hyp, sgn_pos (by

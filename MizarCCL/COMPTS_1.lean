@@ -532,7 +532,7 @@ theorem th6 {TS : PRE_TOPC.TopStruct.{u}} (_hTne : TS.carrier ≠ (∅ : TarskiS
       PRE_TOPC.isOpen TS (pickP Q) ∧ p ∈ pickP Q ∧ XBOOLE_0.misses (pickP Q) Q := by
     intro Q hQG
     have hex : ∃ P, P ∈ TS.topology ∧ p ∈ P ∧ XBOOLE_0.misses P Q := ((hF Q).mp (hGsub Q hQG)).2
-    dsimp only [pickP]; rw [dif_pos hex]
+    dsimp only [pickP]; rw [dite_eq_left hex]
     exact Classical.choose_spec hex
   rcases FUNCT_1.sch_Lambda G pickP with ⟨f, hffun, hfdom, hfval⟩
   let H := RELAT_1.image f G
@@ -765,7 +765,7 @@ theorem th13 {TS : PRE_TOPC.TopStruct.{u}} (hTne : TS.carrier ≠ (∅ : TarskiS
       PRE_TOPC.isOpen TS (pickQ P) ∧ V ⊆ pickQ P ∧ XBOOLE_0.misses P (pickQ P) := by
     intro P hPG
     have hex : ∃ Q, Q ∈ TS.topology ∧ V ⊆ Q ∧ XBOOLE_0.misses P Q := ((hF P).mp (hGsub P hPG)).2
-    dsimp only [pickQ]; rw [dif_pos hex]
+    dsimp only [pickQ]; rw [dite_eq_left hex]
     exact Classical.choose_spec hex
   rcases FUNCT_1.sch_Lambda G pickQ with ⟨f, hffun, hfdom, hfval⟩
   let H := RELAT_1.image f G

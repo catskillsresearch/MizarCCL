@@ -231,7 +231,7 @@ private theorem power_family {I : TarskiSet.{u}} {T : ORDERS_2.RelStr.{u}}
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R :=
       ⟨T, FUNCOP_1.th7 hi⟩
     unfold WAYBEL_3.relAt
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact ORDERS_3.encodeRelStr_inj ((Classical.choose_spec hex).symm.trans (FUNCOP_1.th7 hi))
 
 private theorem directed_power_sup {I F : TarskiSet.{u}} {T : ORDERS_2.RelStr.{u}}
@@ -417,7 +417,7 @@ theorem th11 {I J : TarskiSet.{u}}
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R := ⟨R, hR⟩
     have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
       unfold WAYBEL_3.relAt
-      rw [dif_pos hex]
+      rw [dite_eq_left hex]
       exact Classical.choose_spec hex
     have hcar : S.carrier = (WAYBEL_3.relAt J i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
     rwa [hSeq, hcar] at hfi
@@ -517,9 +517,9 @@ theorem th12 {I J x y : TarskiSet.{u}}
             · next heq => rw [heq]; exact hDsub d hdD
             · exact ((WAYBEL_3.th27 hJ hRY).mp hy).2.2 j hj)
         refine ⟨f, (AXIOMS.sep_iff _ _ _).mpr ⟨hfC, ?_, ?_⟩, ?_⟩
-        · rw [hfApp i hi, if_pos rfl]; exact hdD
-        · intro j hj hne; rw [hfApp j hj, if_neg hne]
-        · rw [hfApp i hi, if_pos rfl]
+        · rw [hfApp i hi, ite_eq_left rfl]; exact hdD
+        · intro j hj hne; rw [hfApp j hj, ite_eq_right hne]
+        · rw [hfApp i hi, ite_eq_left rfl]
       have hD'ne : D' ≠ (∅ : TarskiSet.{u}) := by
         obtain ⟨d, hdD⟩ := nonempty_exists hDne
         obtain ⟨f, hfD', _⟩ := hmkD' d hdD
@@ -583,9 +583,9 @@ theorem th12 {I J x y : TarskiSet.{u}}
             · exact hBotMem i hi)
         have hKsub : K ⊆ I := ((FINSUB_1.def5 I K).mp hK).1
         have h1 : ∀ i, i ∈ K → FUNCT_1.apply f i = FUNCT_1.apply y i := fun i hiK => by
-          rw [hfApp i (hKsub i hiK), if_pos hiK]
+          rw [hfApp i (hKsub i hiK), ite_eq_left hiK]
         have h2 : ∀ i, i ∈ I → i ∉ K → FUNCT_1.apply f i = YELLOW_0.Bottom (WAYBEL_3.relAt J i) := fun i hiI hniK => by
-          rw [hfApp i hiI, if_neg hniK]
+          rw [hfApp i hiI, ite_eq_right hniK]
         exact ⟨f, (AXIOMS.sep_iff _ _ _).mpr ⟨hfC, K, hK, h1, h2⟩, h1, h2⟩
       have hDne : D ≠ (∅ : TarskiSet.{u}) := by
         have h0 : (∅ : TarskiSet.{u}) ∈ FINSUB_1.Fin I :=
@@ -932,7 +932,7 @@ theorem def3 {X Y : PRE_TOPC.TopStruct.{u}}
         FUNCT_1.apply (Theta X Y) W = WAYBEL26.sectionGraph W X.carrier := by
   classical
   unfold Theta
-  rw [dif_pos ⟨hX, hY, hYne⟩]
+  rw [dite_eq_left ⟨hX, hY, hYne⟩]
   exact Classical.choose_spec (theta_exists hX hY hYne)
 
 /-- Auxiliary condition: uncurrying and currying give bijections of continuous maps. -/
@@ -1151,7 +1151,7 @@ theorem reg_productTop_injective {M : TarskiSet.{u}} {S : PRE_TOPC.TopStruct.{u}
       ⟨S, FUNCOP_1.th7 hiM⟩
     change WAYBEL18.isInjective (WAYBEL18.topAt J i)
     unfold WAYBEL18.topAt
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have he : Classical.choose hex = S :=
       WAYBEL18.encodeTopStruct_inj ((Classical.choose_spec hex).symm.trans (FUNCOP_1.th7 hiM))
     rwa [he]

@@ -382,13 +382,13 @@ private theorem singleLC_spec {V : RLVECT_1.RLSStruct.{u}}
       rw [hy]
       refine ZFMISC_1.th87.mpr ⟨hw, ?_⟩
       by_cases hwv : w = v
-      · rw [if_pos hwv]; exact (XREAL_0.def1 a).mp ha
-      · rw [if_neg hwv]; exact zero_mem_REAL
+      · rw [ite_eq_left hwv]; exact (XREAL_0.def1 a).mp ha
+      · rw [ite_eq_right hwv]; exact zero_mem_REAL
     exact ⟨⟨hfn, hrel⟩, fun _ => hdom, fun h => absurd h REAL_ne_empty⟩
   have hv_app : FUNCT_1.apply (singleLC V v a) v = a := by
-    unfold singleLC; rw [happ v hv, if_pos rfl]
+    unfold singleLC; rw [happ v hv, ite_eq_left rfl]
   have hw_app : ∀ w, w ∈ V.carrier → w ≠ v → FUNCT_1.apply (singleLC V v a) w = ∅ := by
-    intro w hw hne; unfold singleLC; rw [happ w hw, if_neg hne]
+    intro w hw hne; unfold singleLC; rw [happ w hw, ite_eq_right hne]
   have hLC : RLVECT_2.isLinearCombination V.toZeroStr (singleLC V v a) :=
     ⟨hLfn, TARSKI.singleton v,
      mem_Fin_iff.mpr ⟨fun w hw => ((TARSKI.def1 v w).mp hw) ▸ hv, FINSET_1.singleton_isFinite v⟩,
@@ -742,8 +742,8 @@ theorem th22 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
         rw [hy]
         refine ZFMISC_1.th87.mpr ⟨hv, ?_⟩
         by_cases hvA : v ∈ A
-        · rw [if_pos hvA]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hv
-        · rw [if_neg hvA]; exact zero_mem_REAL
+        · rw [ite_eq_left hvA]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hv
+        · rw [ite_eq_right hvA]; exact zero_mem_REAL
       exact ⟨⟨hAfn, hrel⟩, fun _ => hAdom, fun h => absurd h REAL_ne_empty⟩
     have hLB_fn : FUNCT_2.isFunctionOf LB V.carrier NUMBERS.REAL := by
       have hrel : RELSET_1.isRelationOf LB V.carrier NUMBERS.REAL := by
@@ -754,36 +754,36 @@ theorem th22 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
         rw [hy]
         refine ZFMISC_1.th87.mpr ⟨hv, ?_⟩
         by_cases hvA : v ∈ A
-        · rw [if_pos hvA]; exact zero_mem_REAL
-        · rw [if_neg hvA]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hv
+        · rw [ite_eq_left hvA]; exact zero_mem_REAL
+        · rw [ite_eq_right hvA]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hv
       exact ⟨⟨hBfn, hrel⟩, fun _ => hBdom, fun h => absurd h REAL_ne_empty⟩
     have hLA_LC : RLVECT_2.isLinearCombination V.toZeroStr LA := by
       refine ⟨hLA_fn, RLVECT_2.Carrier V.toOneSorted L, RLVECT_2.Carrier_mem_Fin hL.1, fun v hvV hvT => ?_⟩
       rw [hAapp v hvV]
       by_cases hvA : v ∈ A
-      · rw [if_pos hvA]
+      · rw [ite_eq_left hvA]
         exact Classical.byContradiction fun hne0 =>
           hvT (RLVECT_2.mem_Carrier_iff.mpr ⟨hvV, hne0⟩)
-      · rw [if_neg hvA]
+      · rw [ite_eq_right hvA]
     have hLB_LC : RLVECT_2.isLinearCombination V.toZeroStr LB := by
       refine ⟨hLB_fn, RLVECT_2.Carrier V.toOneSorted L, RLVECT_2.Carrier_mem_Fin hL.1, fun v hvV hvT => ?_⟩
       rw [hBapp v hvV]
       by_cases hvA : v ∈ A
-      · rw [if_pos hvA]
-      · rw [if_neg hvA]
+      · rw [ite_eq_left hvA]
+      · rw [ite_eq_right hvA]
         exact Classical.byContradiction fun hne0 =>
           hvT (RLVECT_2.mem_Carrier_iff.mpr ⟨hvV, hne0⟩)
     have hLA_of : RLVECT_2.isLinearCombinationOf V.toZeroStr A LA := by
       refine ⟨hLA_LC, fun v hv => ?_⟩
       have ⟨hvV, hne0⟩ := RLVECT_2.mem_Carrier_iff.mp hv
       rw [hAapp v hvV] at hne0
-      exact Classical.byContradiction fun hvA => hne0 (if_neg hvA)
+      exact Classical.byContradiction fun hvA => hne0 (ite_eq_right hvA)
     have hLB_of : RLVECT_2.isLinearCombinationOf V.toZeroStr B LB := by
       refine ⟨hLB_LC, fun v hv => ?_⟩
       have ⟨hvV, hne0⟩ := RLVECT_2.mem_Carrier_iff.mp hv
       rw [hBapp v hvV] at hne0
-      have hvA : v ∉ A := fun h => hne0 (if_pos h)
-      rw [if_neg hvA] at hne0
+      have hvA : v ∉ A := fun h => hne0 (ite_eq_left h)
+      rw [ite_eq_right hvA] at hne0
       have hvC : v ∈ RLVECT_2.Carrier V.toOneSorted L :=
         RLVECT_2.mem_Carrier_iff.mpr ⟨hvV, hne0⟩
       exact ((XBOOLE_0.def3 _ _ _).mp (hL.2 v hvC)).resolve_left hvA
@@ -796,9 +796,9 @@ theorem th22 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
       rw [(RLVECT_2.lcAdd_spec V.toOneSorted LA LB).2.2 _ hvV, hAapp v hvV, hBapp v hvV]
       have hLvR := lc_apply_isReal hL.1 hvV
       by_cases hvA : v ∈ A
-      · rw [if_pos hvA, if_pos hvA, XCMPLX_0.add_real hLvR zero_isReal]
+      · rw [ite_eq_left hvA, ite_eq_left hvA, XCMPLX_0.add_real hLvR zero_isReal]
         exact (ARYTM_0.th11 hLvR zero_isReal rfl).symm
-      · rw [if_neg hvA, if_neg hvA,
+      · rw [ite_eq_right hvA, ite_eq_right hvA,
             XCMPLX_0.add_comm (XREAL_0.real_isComplex zero_isReal) (XREAL_0.real_isComplex hLvR),
             XCMPLX_0.add_real hLvR zero_isReal]
         exact (ARYTM_0.th11 hLvR zero_isReal rfl).symm

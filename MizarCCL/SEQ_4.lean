@@ -816,7 +816,7 @@ theorem th27b {seq seq1 : TarskiSet.{u}} (hs : SEQ_1.isRealSequence seq) (hc : C
 
 private theorem abs_of_nonneg {x : TarskiSet.{u}} (hx : XREAL_0.isReal x) (h : (∅ : TarskiSet.{u}) ≤ᵉ x) :
     COMPLEX1.cabs x = x := by
-  rw [ABSVALUE.def1 hx, if_pos h]
+  rw [ABSVALUE.def1 hx, ite_eq_left h]
 
 private theorem inv_pos_r {a : TarskiSet.{u}} (ha : XREAL_0.isReal a) (h : (∅ : TarskiSet.{u}) <ᵉ a) :
     (∅ : TarskiSet.{u}) <ᵉ a⁻¹ᶜ :=
@@ -1698,7 +1698,7 @@ private theorem len_of_dom_Seg {f n : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
 
 private theorem addcomplex_unity : SETWISEO.unity BINOP_2.addcomplex NUMBERS.COMPLEX = (∅ : TarskiSet.{u}) := by
   unfold SETWISEO.unity
-  rw [dif_pos BINOP_2.addcomplex_having_a_unity]
+  rw [dite_eq_left BINOP_2.addcomplex_having_a_unity]
   exact BINOP_2.th1
 
 /-- SEQ_4:49 — `0c is_a_unity_wrt addcomplex`. -/
@@ -3395,7 +3395,7 @@ theorem def21 {v : TarskiSet.{u}} (hv : FINSEQ_1.isFinSequenceOf NUMBERS.REAL v)
     RELAT_1.rng (Incr v) = RELAT_1.rng v ∧
     FINSEQ_1.len (Incr v) = CARD_1.card (RELAT_1.rng v) ∧
     VALUED_0.isIncreasing (Incr v) := by
-  unfold Incr; rw [dif_pos hv]
+  unfold Incr; rw [dite_eq_left hv]
   exact Classical.choose_spec (th140 hv)
 
 /-- Uniqueness characterization of `Incr v` (`SEQ_4:def 21`). -/
@@ -3450,8 +3450,8 @@ theorem th142 {A B : TarskiSet.{u}} (hA : A ⊆ NUMBERS.REAL) (hB : B ⊆ NUMBER
         ((XXREAL_2.def4_spec hAe).1.2 z hzA)
     · have hmin_right : XXREAL_0.min (lowerBound A) (lowerBound B) ≤ᵉ lowerBound B := by
         unfold XXREAL_0.min; by_cases h : lowerBound A ≤ᵉ lowerBound B
-        · rw [if_pos h]; exact h
-        · rw [if_neg h]; exact XXREAL_0.le_refl hibE
+        · rw [ite_eq_left h]; exact h
+        · rw [ite_eq_right h]; exact XXREAL_0.le_refl hibE
       exact XXREAL_0.th2 hminE hibE (hBe z hzB) hmin_right
         ((XXREAL_2.def4_spec hBe).1.2 z hzB)
   have hle1 : XXREAL_0.min (lowerBound A) (lowerBound B) ≤ᵉ lowerBound (A ∪ B) :=
@@ -3482,8 +3482,8 @@ theorem th143 {A B : TarskiSet.{u}} (hA : A ⊆ NUMBERS.REAL) (hB : B ⊆ NUMBER
   have hmaxE := XXREAL_0.max_isExtReal huaE hubE
   have hmax_right : upperBound B ≤ᵉ XXREAL_0.max (upperBound A) (upperBound B) := by
     unfold XXREAL_0.max; by_cases h : upperBound B ≤ᵉ upperBound A
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl hubE
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl hubE
   have hmax_ub : XXREAL_2.isUpperBound (A ∪ B) (XXREAL_0.max (upperBound A) (upperBound B)) := by
     refine ⟨hmaxE, fun z hz => ?_⟩
     rcases (XBOOLE_0.def3 _ _ _).mp hz with hzA | hzB

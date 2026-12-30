@@ -112,13 +112,13 @@ theorem def1 {C : MultiGraphStruct.{u}} (hnv : STRUCT_0.isNonVoid C.toTwoSorted)
     (hne : STRUCT_0.isNonEmpty C.toOneSorted) (f : TarskiSet.{u}) :
     dom C f = FUNCT_1.apply C.Source f := by
   classical
-  unfold dom; exact if_pos ⟨hnv, hne⟩
+  unfold dom; exact ite_eq_left ⟨hnv, hne⟩
 
 theorem def2 {C : MultiGraphStruct.{u}} (hnv : STRUCT_0.isNonVoid C.toTwoSorted)
     (hne : STRUCT_0.isNonEmpty C.toOneSorted) (f : TarskiSet.{u}) :
     cod C f = FUNCT_1.apply C.Target f := by
   classical
-  unfold cod; exact if_pos ⟨hnv, hne⟩
+  unfold cod; exact ite_eq_left ⟨hnv, hne⟩
 
 /-! ## Basic function facts (`Th1`–`Th3`) -/
 
@@ -227,7 +227,7 @@ theorem unionGraph_isGraph {G1 G2 : MultiGraphStruct.{u}} (h1 : isGraph G1) (h2 
     (hS : PARTFUN1.tolerates G1.Source G2.Source) (hT : PARTFUN1.tolerates G1.Target G2.Target) :
     isGraph (unionGraph G1 G2) := by
   classical
-  unfold unionGraph; rw [dif_pos ⟨h1, h2, hS, hT⟩]
+  unfold unionGraph; rw [dite_eq_left ⟨h1, h2, hS, hT⟩]
   intro he
   apply h1; apply TARSKI.th1; intro x
   rw [XBOOLE_0.empty_iff]
@@ -251,7 +251,7 @@ theorem def5 {G1 G2 : MultiGraphStruct.{u}} (h1 : isGraph G1) (h2 : isGraph G2)
         Target := G1.Target ∪ G2.Target
         source_fun := union_isFunctionOf h1 h2 G1.source_fun G2.source_fun hS
         target_fun := union_isFunctionOf h1 h2 G1.target_fun G2.target_fun hT } := by
-    unfold unionGraph; exact dif_pos ⟨h1, h2, hS, hT⟩
+    unfold unionGraph; exact dite_eq_left ⟨h1, h2, hS, hT⟩
   rw [hU]
   refine ⟨rfl, rfl, fun v hv => ?_, fun v hv => ?_⟩
   · exact ⟨apply_union_left G1.source_fun.1.1 (union_isFunctionOf h1 h2 G1.source_fun G2.source_fun hS).1.1
@@ -582,7 +582,7 @@ theorem th6 {G1 G2 : MultiGraphStruct.{u}} (h1 : isGraph G1) (h2 : isGraph G2)
     (unionGraph G1 G2).Source = G1.Source ∪ G2.Source ∧
     (unionGraph G1 G2).Target = G1.Target ∪ G2.Target := by
   classical
-  unfold unionGraph; rw [dif_pos ⟨h1, h2, hS, hT⟩]; exact ⟨rfl, rfl⟩
+  unfold unionGraph; rw [dite_eq_left ⟨h1, h2, hS, hT⟩]; exact ⟨rfl, rfl⟩
 
 private theorem graph_eq_of_fields {G1 G2 : MultiGraphStruct.{u}}
     (hv : G1.carrier = G2.carrier) (he : G1.carrier' = G2.carrier')

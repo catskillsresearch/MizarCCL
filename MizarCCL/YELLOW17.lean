@@ -71,7 +71,7 @@ theorem th2 {F f i xi : TarskiSet.{u}} (hF : FUNCT_1.isFunction F)
       exact hxi
     · have e : FUNCT_7.update f i xi = f := by
         unfold FUNCT_7.update
-        rw [if_neg hi]
+        rw [ite_eq_right hi]
       rw [e]
       exact hv i hx
   · rw [FUNCT_7.th32 hf he]
@@ -226,7 +226,7 @@ theorem sch_ElProductEx {I J : TarskiSet.{u}} (P : TarskiSet.{u} → TarskiSet.{
     if hi : i ∈ I then Classical.choose (h i hi) else ∅
   have hF : ∀ i, i ∈ I → F i ∈ (topAt J i).carrier ∧ P (F i) i := by
     intro i hi
-    simpa only [F, dif_pos hi] using Classical.choose_spec (h i hi)
+    simpa only [F, dite_eq_left hi] using Classical.choose_spec (h i hi)
   let f := PBOOLE.msLambda I F
   have hf := PBOOLE.msLambda_isManySortedSet I F
   have hc := WAYBEL18.Carrier_isManySortedSet hJ hT

@@ -1867,7 +1867,7 @@ theorem substVar_exists (H x y : TarskiSet.{u}) :
   obtain ⟨f, hfun, hdom, happ⟩ := FUNCT_1.sch_Lambda (RELAT_1.dom H) val
   refine ⟨f, hfun, hdom, fun a ha => ?_⟩
   rw [happ a ha]; simp only [val]
-  exact ⟨fun h => by rw [if_pos h], fun h => by rw [if_neg h]⟩
+  exact ⟨fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
 
 /-- `ZF_LANG1:def 3` (`Def3`): variable replacement `H/(x, y)`. -/
 noncomputable def substVar (H x y : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -1909,7 +1909,7 @@ private theorem substVar_singleton (c x y : TarskiSet.{u}) :
     (XXREAL_0.real_isExtReal (nat_isReal ZF_LANG.num1_isNat)) h2 h1
   subst ha1
   rw [(FINSEQ_1.def8 c).2, (FINSEQ_1.def8 _).2]
-  exact ⟨fun h => by rw [if_pos h], fun h => by rw [if_neg h]⟩
+  exact ⟨fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
 
 /-- Helper: `substVar (p ^ q) x y = substVar p x y ^ substVar q x y`. -/
 private theorem substVar_concat {p q : TarskiSet.{u}} (x y : TarskiSet.{u})
@@ -1994,7 +1994,7 @@ private theorem substVar_eqForm {y1 : TarskiSet.{u}} (x1 x2 y2 : TarskiSet.{u}) 
   unfold ZF_LANG.eqForm
   rw [substVar_concat _ _ (FINSEQ_1.concat_isFinSequence (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _)) (FINSEQ_1.singletonSeq_isFinSequence _),
       substVar_concat _ _ (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _),
-      substVar_singleton, substVar_singleton, substVar_singleton, if_neg (th135 hy1).1.symm]
+      substVar_singleton, substVar_singleton, substVar_singleton, ite_eq_right (th135 hy1).1.symm]
 
 private theorem substVar_inForm {y1 : TarskiSet.{u}} (x1 x2 y2 : TarskiSet.{u}) (hy1 : ZF_LANG.isVariable y1) :
     substVar (ZF_LANG.inForm x1 x2) y1 y2 =
@@ -2002,14 +2002,14 @@ private theorem substVar_inForm {y1 : TarskiSet.{u}} (x1 x2 y2 : TarskiSet.{u}) 
   unfold ZF_LANG.inForm
   rw [substVar_concat _ _ (FINSEQ_1.concat_isFinSequence (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _)) (FINSEQ_1.singletonSeq_isFinSequence _),
       substVar_concat _ _ (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _),
-      substVar_singleton, substVar_singleton, substVar_singleton, if_neg (th135 hy1).2.1.symm]
+      substVar_singleton, substVar_singleton, substVar_singleton, ite_eq_right (th135 hy1).2.1.symm]
 
 private theorem substVar_negForm {H x : TarskiSet.{u}} (y : TarskiSet.{u})
     (hH : ZF_LANG.isZFFormula H) (hx : ZF_LANG.isVariable x) :
     substVar (ZF_LANG.negForm H) x y = ZF_LANG.negForm (substVar H x y) := by
   unfold ZF_LANG.negForm
   rw [substVar_concat _ _ (FINSEQ_1.singletonSeq_isFinSequence _) hH.1.1,
-      substVar_singleton, if_neg (th135 hx).2.2.1.symm]
+      substVar_singleton, ite_eq_right (th135 hx).2.2.1.symm]
 
 private theorem substVar_conjForm {H1 H2 x : TarskiSet.{u}} (y : TarskiSet.{u})
     (hH1 : ZF_LANG.isZFFormula H1) (hH2 : ZF_LANG.isZFFormula H2) (hx : ZF_LANG.isVariable x) :
@@ -2017,7 +2017,7 @@ private theorem substVar_conjForm {H1 H2 x : TarskiSet.{u}} (y : TarskiSet.{u})
   unfold ZF_LANG.conjForm
   rw [substVar_concat _ _ (FINSEQ_1.concat_isFinSequence (FINSEQ_1.singletonSeq_isFinSequence _) hH1.1.1) hH2.1.1,
       substVar_concat _ _ (FINSEQ_1.singletonSeq_isFinSequence _) hH1.1.1,
-      substVar_singleton, if_neg (th135 hx).2.2.2.1.symm]
+      substVar_singleton, ite_eq_right (th135 hx).2.2.2.1.symm]
 
 private theorem substVar_allForm {z H x : TarskiSet.{u}} (y : TarskiSet.{u})
     (hH : ZF_LANG.isZFFormula H) (hx : ZF_LANG.isVariable x) :
@@ -2025,7 +2025,7 @@ private theorem substVar_allForm {z H x : TarskiSet.{u}} (y : TarskiSet.{u})
   unfold ZF_LANG.allForm
   rw [substVar_concat _ _ (FINSEQ_1.concat_isFinSequence (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _)) hH.1.1,
       substVar_concat _ _ (FINSEQ_1.singletonSeq_isFinSequence _) (FINSEQ_1.singletonSeq_isFinSequence _),
-      substVar_singleton, substVar_singleton, if_neg (th135 hx).2.2.2.2.symm]
+      substVar_singleton, substVar_singleton, ite_eq_right (th135 hx).2.2.2.2.symm]
 
 /-- `ZF_LANG1:152` (`Th152`): characterization of `(x1 '=' x2)/(y1, y2) = z1 '=' z2`. -/
 theorem th152 {x1 x2 y1 y2 z1 z2 : TarskiSet.{u}} (hy1 : ZF_LANG.isVariable y1) :
@@ -2039,19 +2039,19 @@ theorem th152 {x1 x2 y1 y2 z1 z2 : TarskiSet.{u}} (hy1 : ZF_LANG.isVariable y1) 
   · intro heq
     obtain ⟨h1, h2⟩ := ZF_LANG.th1 heq
     by_cases hx1 : x1 = y1 <;> by_cases hx2 : x2 = y1
-    · rw [if_pos hx1] at h1; rw [if_pos hx2] at h2
+    · rw [ite_eq_left hx1] at h1; rw [ite_eq_left hx2] at h2
       exact Or.inr (Or.inr (Or.inr ⟨hx1, hx2, h1.symm, h2.symm⟩))
-    · rw [if_pos hx1] at h1; rw [if_neg hx2] at h2
+    · rw [ite_eq_left hx1] at h1; rw [ite_eq_right hx2] at h2
       exact Or.inr (Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩)
-    · rw [if_neg hx1] at h1; rw [if_pos hx2] at h2
+    · rw [ite_eq_right hx1] at h1; rw [ite_eq_left hx2] at h2
       exact Or.inr (Or.inr (Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩))
-    · rw [if_neg hx1] at h1; rw [if_neg hx2] at h2
+    · rw [ite_eq_right hx1] at h1; rw [ite_eq_right hx2] at h2
       exact Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩
   · rintro (⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩)
-    · rw [if_neg h1, if_neg h2]
-    · rw [if_pos h1, if_neg h2]
-    · rw [if_neg h1, if_pos h2]
-    · rw [if_pos h1, if_pos h2]
+    · rw [ite_eq_right h1, ite_eq_right h2]
+    · rw [ite_eq_left h1, ite_eq_right h2]
+    · rw [ite_eq_right h1, ite_eq_left h2]
+    · rw [ite_eq_left h1, ite_eq_left h2]
 
 /-- `ZF_LANG1:153` (`Th153`): `∃ z1 z2, (x1 '=' x2)/(y1, y2) = z1 '=' z2`. -/
 theorem th153 {x1 x2 y1 y2 : TarskiSet.{u}}
@@ -2060,8 +2060,8 @@ theorem th153 {x1 x2 y1 y2 : TarskiSet.{u}}
     ∃ z1 z2, ZF_LANG.isVariable z1 ∧ ZF_LANG.isVariable z2 ∧
       substVar (ZF_LANG.eqForm x1 x2) y1 y2 = ZF_LANG.eqForm z1 z2 := by
   refine ⟨if x1 = y1 then y2 else x1, if x2 = y1 then y2 else x2,
-    by by_cases h : x1 = y1; rw [if_pos h]; exact hy2; rw [if_neg h]; exact hx1,
-    by by_cases h : x2 = y1; rw [if_pos h]; exact hy2; rw [if_neg h]; exact hx2,
+    by by_cases h : x1 = y1; rw [ite_eq_left h]; exact hy2; rw [ite_eq_right h]; exact hx1,
+    by by_cases h : x2 = y1; rw [ite_eq_left h]; exact hy2; rw [ite_eq_right h]; exact hx2,
     substVar_eqForm x1 x2 y2 hy1⟩
 
 /-- `ZF_LANG1:154` (`Th154`): characterization of `(x1 'in' x2)/(y1, y2) = z1 'in' z2`. -/
@@ -2076,19 +2076,19 @@ theorem th154 {x1 x2 y1 y2 z1 z2 : TarskiSet.{u}} (hy1 : ZF_LANG.isVariable y1) 
   · intro heq
     obtain ⟨h1, h2⟩ := ZF_LANG.th2 heq
     by_cases hx1 : x1 = y1 <;> by_cases hx2 : x2 = y1
-    · rw [if_pos hx1] at h1; rw [if_pos hx2] at h2
+    · rw [ite_eq_left hx1] at h1; rw [ite_eq_left hx2] at h2
       exact Or.inr (Or.inr (Or.inr ⟨hx1, hx2, h1.symm, h2.symm⟩))
-    · rw [if_pos hx1] at h1; rw [if_neg hx2] at h2
+    · rw [ite_eq_left hx1] at h1; rw [ite_eq_right hx2] at h2
       exact Or.inr (Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩)
-    · rw [if_neg hx1] at h1; rw [if_pos hx2] at h2
+    · rw [ite_eq_right hx1] at h1; rw [ite_eq_left hx2] at h2
       exact Or.inr (Or.inr (Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩))
-    · rw [if_neg hx1] at h1; rw [if_neg hx2] at h2
+    · rw [ite_eq_right hx1] at h1; rw [ite_eq_right hx2] at h2
       exact Or.inl ⟨hx1, hx2, h1.symm, h2.symm⟩
   · rintro (⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩ | ⟨h1, h2, rfl, rfl⟩)
-    · rw [if_neg h1, if_neg h2]
-    · rw [if_pos h1, if_neg h2]
-    · rw [if_neg h1, if_pos h2]
-    · rw [if_pos h1, if_pos h2]
+    · rw [ite_eq_right h1, ite_eq_right h2]
+    · rw [ite_eq_left h1, ite_eq_right h2]
+    · rw [ite_eq_right h1, ite_eq_left h2]
+    · rw [ite_eq_left h1, ite_eq_left h2]
 
 /-- `ZF_LANG1:155` (`Th155`): `∃ z1 z2, (x1 'in' x2)/(y1, y2) = z1 'in' z2`. -/
 theorem th155 {x1 x2 y1 y2 : TarskiSet.{u}}
@@ -2097,8 +2097,8 @@ theorem th155 {x1 x2 y1 y2 : TarskiSet.{u}}
     ∃ z1 z2, ZF_LANG.isVariable z1 ∧ ZF_LANG.isVariable z2 ∧
       substVar (ZF_LANG.inForm x1 x2) y1 y2 = ZF_LANG.inForm z1 z2 := by
   refine ⟨if x1 = y1 then y2 else x1, if x2 = y1 then y2 else x2,
-    by by_cases h : x1 = y1; rw [if_pos h]; exact hy2; rw [if_neg h]; exact hx1,
-    by by_cases h : x2 = y1; rw [if_pos h]; exact hy2; rw [if_neg h]; exact hx2,
+    by by_cases h : x1 = y1; rw [ite_eq_left h]; exact hy2; rw [ite_eq_right h]; exact hx1,
+    by by_cases h : x2 = y1; rw [ite_eq_left h]; exact hy2; rw [ite_eq_right h]; exact hx2,
     substVar_inForm x1 x2 y2 hy1⟩
 
 /-- `ZF_LANG1:156` (`Th156`): `'not' F = ('not' H)/(x, y) ↔ F = H/(x, y)`. -/
@@ -2130,7 +2130,7 @@ theorem th157 {H x y : TarskiSet.{u}} (hH : ZF_LANG.isZFFormula H)
   · intro F z hF hz hIH
     rw [substVar_allForm y hF hx]
     have hz' : ZF_LANG.isVariable (if z = x then y else z) := by
-      by_cases h : z = x; rw [if_pos h]; exact hy; rw [if_neg h]; exact hz
+      by_cases h : z = x; rw [ite_eq_left h]; exact hy; rw [ite_eq_right h]; exact hz
     exact (ZF_LANG.reg_allForm_zf hz' (ZF_LANG.th4.mpr hIH)).2
 
 /-- `ZF_LANG1` redefinition: `H/(x, y)` is a `ZF-formula`. -/
@@ -2155,7 +2155,7 @@ theorem th159 {z G H x y : TarskiSet.{u}}
     (hG : ZF_LANG.isZFFormula G) (hH : ZF_LANG.isZFFormula H)
     (hx : ZF_LANG.isVariable x) (hy : ZF_LANG.isVariable y) (hzx : z ≠ x) :
     ZF_LANG.allForm z G = substVar (ZF_LANG.allForm z H) x y ↔ G = substVar H x y := by
-  rw [substVar_allForm y hH hx, if_neg hzx]
+  rw [substVar_allForm y hH hx, ite_eq_right hzx]
   exact ⟨fun h => (ZF_LANG.th3 hG.1.1 (redef_substVar hH hx hy).1.1 h).2, fun h => h ▸ rfl⟩
 
 /-- `ZF_LANG1:160` (`Th160`): `All(y, G) = All(x, H)/(x, y) ↔ G = H/(x, y)`. -/
@@ -2163,7 +2163,7 @@ theorem th160 {G H x y : TarskiSet.{u}}
     (hG : ZF_LANG.isZFFormula G) (hH : ZF_LANG.isZFFormula H)
     (hx : ZF_LANG.isVariable x) (hy : ZF_LANG.isVariable y) :
     ZF_LANG.allForm y G = substVar (ZF_LANG.allForm x H) x y ↔ G = substVar H x y := by
-  rw [substVar_allForm y hH hx, if_pos rfl]
+  rw [substVar_allForm y hH hx, ite_eq_left rfl]
   exact ⟨fun h => (ZF_LANG.th3 hG.1.1 (redef_substVar hH hx hy).1.1 h).2, fun h => h ▸ rfl⟩
 
 /-- `ZF_LANG1:161` (`Th161`): `G1 'or' G2 = (H1 'or' H2)/(x, y) ↔ G1 = H1/(x, y) ∧ G2 = H2/(x, y)`. -/
@@ -2214,7 +2214,7 @@ theorem th164 {z G H x y : TarskiSet.{u}} (hz : ZF_LANG.isVariable z)
     ZF_LANG.exForm z G = substVar (ZF_LANG.exForm z H) x y ↔ G = substVar H x y := by
   unfold ZF_LANG.exForm
   rw [substVar_negForm y (ZF_LANG.reg_allForm_zf hz (ZF_LANG.reg_negForm_zf hH)) hx,
-      substVar_allForm y (ZF_LANG.reg_negForm_zf hH) hx, if_neg hzx, substVar_negForm y hH hx]
+      substVar_allForm y (ZF_LANG.reg_negForm_zf hH) hx, ite_eq_right hzx, substVar_negForm y hH hx]
   exact ⟨fun h => (ZF_LANG.th34 hz hz hG (redef_substVar hH hx hy) h).2, fun h => h ▸ rfl⟩
 
 /-- `ZF_LANG1:165` (`Th165`): `Ex(y, G) = Ex(x, H)/(x, y) ↔ G = H/(x, y)`. -/
@@ -2224,7 +2224,7 @@ theorem th165 {G H x y : TarskiSet.{u}}
     ZF_LANG.exForm y G = substVar (ZF_LANG.exForm x H) x y ↔ G = substVar H x y := by
   unfold ZF_LANG.exForm
   rw [substVar_negForm y (ZF_LANG.reg_allForm_zf hx (ZF_LANG.reg_negForm_zf hH)) hx,
-      substVar_allForm y (ZF_LANG.reg_negForm_zf hH) hx, if_pos rfl, substVar_negForm y hH hx]
+      substVar_allForm y (ZF_LANG.reg_negForm_zf hH) hx, ite_eq_left rfl, substVar_negForm y hH hx]
   exact ⟨fun h => (ZF_LANG.th34 hy hy hG (redef_substVar hH hx hy) h).2, fun h => h ▸ rfl⟩
 
 private theorem substVar_head {H x y : TarskiSet.{u}} (hH : ZF_LANG.isZFFormula H) (hx : ZF_LANG.isVariable x) :
@@ -2308,9 +2308,9 @@ theorem th173 {H x y : TarskiSet.{u}} (hH : ZF_LANG.isUniversal H)
   obtain ⟨z, F, hz, hF, rfl⟩ := hH
   rw [(th8 hz hF).1, (th8 hz hF).2, substVar_allForm y hF hx]
   have hz' : ZF_LANG.isVariable (if z = x then y else z) := by
-    by_cases h : z = x; rw [if_pos h]; exact hy; rw [if_neg h]; exact hz
+    by_cases h : z = x; rw [ite_eq_left h]; exact hy; rw [ite_eq_right h]; exact hz
   rw [(th8 hz' (redef_substVar hF hx hy)).1, (th8 hz' (redef_substVar hF hx hy)).2]
-  exact ⟨rfl, fun h => by rw [if_pos h], fun h => by rw [if_neg h]⟩
+  exact ⟨rfl, fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
 
 /-- `ZF_LANG1:174` (`Th174`): `H is disjunctive ↔ H/(x, y) is disjunctive`. -/
 theorem th174 {H x y : TarskiSet.{u}} (hH : ZF_LANG.isZFFormula H)
@@ -2376,7 +2376,7 @@ theorem th177 {H x y : TarskiSet.{u}} (hH : ZF_LANG.isZFFormula H)
     rw [substVar_negForm y hA hx, th3 (redef_substVar hA hx hy)] at hU' hS'
     obtain ⟨z, B, hz, hB, rfl⟩ := (th170 hA hx hy).mpr hU'
     have hz' : ZF_LANG.isVariable (if z = x then y else z) := by
-      by_cases h : z = x; rw [if_pos h]; exact hy; rw [if_neg h]; exact hz
+      by_cases h : z = x; rw [ite_eq_left h]; exact hy; rw [ite_eq_right h]; exact hz
     rw [substVar_allForm y hB hx, (th8 hz' (redef_substVar hB hx hy)).2] at hS'
     obtain ⟨F, hF, rfl⟩ := (th168 hB hx hy).mpr hS'
     exact ⟨z, F, hz, hF, rfl⟩

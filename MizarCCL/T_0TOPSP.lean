@@ -634,7 +634,7 @@ theorem th13 {T T0 : PRE_TOPC.TopStruct.{u}}
   have hFmem : ∀ C, C ∈ (T0Reflex T).carrier → F C ∈ T0.carrier := by
     intro C hC
     have hex : ∃ p, p ∈ T.carrier ∧ C = EQREL_1.Class (Indiscernibility T) p := th3.mp hC
-    dsimp only [F]; rw [dif_pos hex]
+    dsimp only [F]; rw [dite_eq_left hex]
     exact fn_apply_mem hf hT0.1 (Classical.choose_spec hex).1
   rcases FUNCT_2.sch_Lambda1 (T0Reflex T).carrier T0.carrier F hFmem with ⟨h, hhfn, hhapp⟩
   have hhfun := FUNCT_2.functionOf_isFunction hhfn
@@ -647,7 +647,7 @@ theorem th13 {T T0 : PRE_TOPC.TopStruct.{u}}
     rw [hhapp _ hCp]
     have hex : ∃ r, r ∈ T.carrier ∧ FUNCT_1.apply (T0CanonicalMap T) p = EQREL_1.Class (Indiscernibility T) r :=
       ⟨p, hp, th4 hp⟩
-    dsimp only [F]; rw [dif_pos hex]
+    dsimp only [F]; rw [dite_eq_left hex]
     have hr := Classical.choose_spec hex
     have hEq := Indiscernibility_isEquivalenceRelation T
     have hpr : TARSKI.pair (Classical.choose hex) p ∈ Indiscernibility T := by

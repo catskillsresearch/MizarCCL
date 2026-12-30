@@ -263,7 +263,7 @@ noncomputable def GeoSeq (a : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def1 {a : TarskiSet.{u}} (ha : XREAL_0.isReal a) :
     SEQ_1.isRealSequence (GeoSeq a) ∧
     ∀ m, m ∈ NUMBERS.NAT → FUNCT_1.apply (GeoSeq a) m = NEWTON.pow a m := by
-  unfold GeoSeq; rw [dif_pos ha]
+  unfold GeoSeq; rw [dite_eq_left ha]
   exact Classical.choose_spec (mkRealSeq (F := fun m => NEWTON.pow a m) (fun _ hm => pow_isReal ha (mem_NAT_nat hm)))
 
 /-- `PREPOWER:3` (`Th3`): `s1 = a GeoSeq ↔ s1.0 = 1 ∧ ∀ m, s1.(m+1) = s1.m * a`. -/
@@ -781,26 +781,26 @@ noncomputable def nRoot (n a : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def2_pos {n a : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (h1 : FUNCT_3.one ≤ᵉ n)
     (ha : XREAL_0.isReal a) (ha0 : (∅ : TarskiSet.{u}) <ᵉ a) :
     XREAL_0.isReal (nRoot n a) ∧ (∅ : TarskiSet.{u}) <ᵉ nRoot n a ∧ NEWTON.pow (nRoot n a) n = a := by
-  unfold nRoot; rw [dif_pos ⟨hn, h1, ha, ha0⟩]
+  unfold nRoot; rw [dite_eq_left ⟨hn, h1, ha, ha0⟩]
   exact Classical.choose_spec (exists_pos_nRoot hn h1 ha ha0)
 
 /-- `PREPOWER:def 2` specification for `a = 0`. -/
 theorem def2_zero (n : TarskiSet.{u}) : nRoot n ∅ = ∅ := by
-  unfold nRoot; rw [dif_neg (fun h => h.2.2.2.2 rfl)]
+  unfold nRoot; rw [dite_eq_right (fun h => h.2.2.2.2 rfl)]
 
 /-- Redefinition (`PREPOWER` line 813): `n -Root a` is real. -/
 theorem nRoot_isReal (n a : TarskiSet.{u}) : XREAL_0.isReal (nRoot n a) := by
   unfold nRoot
   by_cases h : ORDINAL1.isNatural n ∧ FUNCT_3.one ≤ᵉ n ∧ XREAL_0.isReal a ∧ (∅ : TarskiSet.{u}) <ᵉ a
-  · rw [dif_pos h]; exact (Classical.choose_spec (exists_pos_nRoot h.1 h.2.1 h.2.2.1 h.2.2.2)).1
-  · rw [dif_neg h]; exact zero_isReal
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (exists_pos_nRoot h.1 h.2.1 h.2.2.1 h.2.2.2)).1
+  · rw [dite_eq_right h]; exact zero_isReal
 
 /-- Non-negativity of `n -Root a`. -/
 theorem nRoot_nonneg (n a : TarskiSet.{u}) : (∅ : TarskiSet.{u}) ≤ᵉ nRoot n a := by
   unfold nRoot
   by_cases h : ORDINAL1.isNatural n ∧ FUNCT_3.one ≤ᵉ n ∧ XREAL_0.isReal a ∧ (∅ : TarskiSet.{u}) <ᵉ a
-  · rw [dif_pos h]; exact (Classical.choose_spec (exists_pos_nRoot h.1 h.2.1 h.2.2.1 h.2.2.2)).2.1.1
-  · rw [dif_neg h]; exact XXREAL_0.le_refl (re zero_isReal)
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (exists_pos_nRoot h.1 h.2.1 h.2.2.1 h.2.2.2)).2.1.1
+  · rw [dite_eq_right h]; exact XXREAL_0.le_refl (re zero_isReal)
 
 /-- Uniqueness of `n -Root a` for `a ≥ 0, n ≥ 1`. -/
 theorem def2_unique {n a r : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (h1 : FUNCT_3.one ≤ᵉ n)
@@ -1092,13 +1092,13 @@ noncomputable def powZ (a k : TarskiSet.{u}) : TarskiSet.{u} :=
 /-- `PREPOWER:def 3` for `0 ≤ k`. -/
 theorem def3_nonneg {a k : TarskiSet.{u}} (hk0 : (∅ : TarskiSet.{u}) ≤ᵉ k) :
     powZ a k = NEWTON.pow a (COMPLEX1.cabs k) := by
-  unfold powZ; rw [if_pos hk0]
+  unfold powZ; rw [ite_eq_left hk0]
 
 /-- `PREPOWER:def 3` for `k < 0`. -/
 theorem def3_neg {a k : TarskiSet.{u}} (hk : XREAL_0.isReal k) (hk0 : k <ᵉ ∅) :
     powZ a k = XCMPLX_0.inv (NEWTON.pow a (COMPLEX1.cabs k)) := by
   unfold powZ
-  rw [if_neg (fun h => hk0.2 (le_antisymm_r hk zero_isReal hk0.1 h))]
+  rw [ite_eq_right (fun h => hk0.2 (le_antisymm_r hk zero_isReal hk0.1 h))]
 
 /-- Registration / Redefinition (`PREPOWER` line 1244): `a #Z k` is real. -/
 theorem powZ_isReal {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger k) :
@@ -1106,8 +1106,8 @@ theorem powZ_isReal {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.is
   unfold powZ
   have hpowR := pow_isReal ha (abs_int_isNatural hk)
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h]; exact hpowR
-  · rw [if_neg h]; exact XREAL_0.inv_isReal hpowR
+  · rw [ite_eq_left h]; exact hpowR
+  · rw [ite_eq_right h]; exact XREAL_0.inv_isReal hpowR
 
 /-- `PREPOWER:34` (`Th34`): `a #Z 0 = 1`. -/
 theorem th34 (a : TarskiSet.{u}) : powZ a ∅ = FUNCT_3.one := by
@@ -1128,8 +1128,8 @@ theorem th37 {k : TarskiSet.{u}} (hk : INT_1.isInteger k) : powZ FUNCT_3.one k =
   have h1 : NEWTON.pow (FUNCT_3.one : TarskiSet.{u}) (COMPLEX1.cabs k) = FUNCT_3.one :=
     NEWTON.th10 (abs_int_isNatural hk)
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h, h1]
-  · rw [if_neg h, h1, inv_one_r]
+  · rw [ite_eq_left h, h1]
+  · rw [ite_eq_right h, h1, inv_one_r]
 
 /-- `PREPOWER:38` (`Th38`): `a ≠ 0 → a #Z k ≠ 0`. -/
 theorem th38 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger k) (ha0 : a ≠ ∅) :
@@ -1137,8 +1137,8 @@ theorem th38 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger
   have hne := th5 ha (abs_int_isNatural hk) ha0
   unfold powZ
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h]; exact hne
-  · rw [if_neg h]; exact inv_ne_zero (pow_isReal ha (abs_int_isNatural hk)) hne
+  · rw [ite_eq_left h]; exact hne
+  · rw [ite_eq_right h]; exact inv_ne_zero (pow_isReal ha (abs_int_isNatural hk)) hne
 
 /-- `PREPOWER:39` (`Th39`): `0 < a → 0 < a #Z k`. -/
 theorem th39 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger k)
@@ -1146,8 +1146,8 @@ theorem th39 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger
   have hpos := th6 ha (abs_int_isNatural hk) ha0
   unfold powZ
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h]; exact hpos
-  · rw [if_neg h, ← XCMPLX_1.th215 (rc (pow_isReal ha (abs_int_isNatural hk)))]
+  · rw [ite_eq_left h]; exact hpos
+  · rw [ite_eq_right h, ← XCMPLX_1.th215 (rc (pow_isReal ha (abs_int_isNatural hk)))]
     exact XREAL_1.th139 one_isReal (pow_isReal ha (abs_int_isNatural hk)) zero_lt_one hpos
 
 /-- `PREPOWER:40`: `(a * b) #Z k = (a #Z k) * (b #Z k)`. -/
@@ -1157,8 +1157,8 @@ theorem th40 {a b k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isRea
   have habs := abs_int_isNatural hk
   unfold powZ
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h, if_pos h, if_pos h, NEWTON.th7 (rc ha) (rc hb) habs]
-  · rw [if_neg h, if_neg h, if_neg h, NEWTON.th7 (rc ha) (rc hb) habs,
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_left h, NEWTON.th7 (rc ha) (rc hb) habs]
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_right h, NEWTON.th7 (rc ha) (rc hb) habs,
       ← XCMPLX_1.th204 (rc (pow_isReal ha habs)) (rc (pow_isReal hb habs))]
 
 /-- `PREPOWER:41` (`Th41`): `a #Z (-k) = 1 / (a #Z k)`. -/
@@ -1187,8 +1187,8 @@ theorem th42 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger
   have habs := abs_int_isNatural hk
   unfold powZ
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h, if_pos h, th7 ha habs]
-  · rw [if_neg h, if_neg h, th7 ha habs, XCMPLX_1.th215 (rc (pow_isReal ha habs)),
+  · rw [ite_eq_left h, ite_eq_left h, th7 ha habs]
+  · rw [ite_eq_right h, ite_eq_right h, th7 ha habs, XCMPLX_1.th215 (rc (pow_isReal ha habs)),
       XCMPLX_0.inv_involutive (rc (pow_isReal ha habs)),
       XCMPLX_1.th215 (rc (XREAL_0.inv_isReal (pow_isReal ha habs))),
       XCMPLX_0.inv_involutive (rc (pow_isReal ha habs))]
@@ -2005,10 +2005,10 @@ noncomputable def powR (a b : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem powR_isReal (a b : TarskiSet.{u}) : XREAL_0.isReal (powR a b) := by
   unfold powR
   by_cases h : XREAL_0.isReal a ∧ XREAL_0.isReal b ∧ (∅ : TarskiSet.{u}) <ᵉ a
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     have hs := Classical.choose_spec (th67 h.2.1)
     exact SEQ_2.lim_isReal (def6 a _).1 (th69 h.1 hs.1 h.2.2 hs.2.1)
-  · rw [dif_neg h]; exact zero_isReal
+  · rw [dite_eq_right h]; exact zero_isReal
 
 /-- `PREPOWER:def 7` specification: for any convergent rational sequence `s → b` and `a > 0`,
     `a #R b = lim (a #Q s)`. -/
@@ -2016,7 +2016,7 @@ theorem def7 {a b s : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isRea
     (ha0 : (∅ : TarskiSet.{u}) <ᵉ a) (hs : isRationalSequence s)
     (hc : COMSEQ_2.isConvergent s) (hl : SEQ_2.lim s = b) :
     powR a b = SEQ_2.lim (powQSeq a s) := by
-  unfold powR; rw [dif_pos ⟨ha, hb, ha0⟩]
+  unfold powR; rw [dite_eq_left ⟨ha, hb, ha0⟩]
   have h0 := Classical.choose_spec (th67 hb)
   exact th70 ha h0.1 hs ha0 h0.2.1 hc (h0.2.2.1.trans hl.symm)
 
@@ -2588,8 +2588,8 @@ theorem th98 {a l : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hl : INT_1.isInteger
           rw [hj_eq, XCMPLX_0.add_comm (rc (nat_isReal hj)) (rc one_isReal)]; exact NAT_1.th11 one_isNatural hj
         rw [NEWTON.th11 (abs_int_isNatural hl) h1j]; exact XXREAL_0.le_refl (re zero_isReal)
     by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ l
-    · rw [if_pos h]; exact hpow0
-    · rw [if_neg h, ← XCMPLX_1.th215 (rc (pow_isReal zero_isReal (abs_int_isNatural hl)))]
+    · rw [ite_eq_left h]; exact hpow0
+    · rw [ite_eq_right h, ← XCMPLX_1.th215 (rc (pow_isReal zero_isReal (abs_int_isNatural hl)))]
       exact XREAL_1.th136 one_isReal (pow_isReal zero_isReal (abs_int_isNatural hl)) zero_lt_one.1 hpow0
   · exact (th39 ha hl ⟨ha0, Ne.symm ha_eq⟩).1
 
@@ -2612,7 +2612,7 @@ theorem th100 {l : TarskiSet.{u}} (hl : INT_1.isInteger l) (hl0 : l ≠ ∅) :
   have hpow0 : NEWTON.pow (∅ : TarskiSet.{u}) (COMPLEX1.cabs l) = ∅ := NEWTON.th11 habsN h1abs
   unfold powZ
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ l
-  · rw [if_pos h, hpow0]
-  · rw [if_neg h, hpow0, XCMPLX_0.inv_zero]
+  · rw [ite_eq_left h, hpow0]
+  · rw [ite_eq_right h, hpow0, XCMPLX_0.inv_zero]
 
 end PREPOWER

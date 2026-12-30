@@ -314,7 +314,7 @@ theorem th5 {G i j : TarskiSet.{u}}
       EUCLID.coord2 (MATRIX_1.entry G i j) ≤ᵉ EUCLID.coord2 p ∧
       EUCLID.coord2 p ≤ᵉ EUCLID.coord2 (MATRIX_1.entry G i (j +ᶜ FUNCT_3.one))) := by
   unfold h_strip
-  rw [if_pos ⟨h1j, hjw⟩]
+  rw [ite_eq_left ⟨h1j, hjw⟩]
   have hj1N := NAT_1.add_isNatural hj one_isNat
   have h1j1 : (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ j +ᶜ FUNCT_3.one :=
     XXREAL_0.th2 (realE one_isReal) (realE (nat_isReal hj)) (realE (nat_isReal hj1N)) h1j (le_succ_nat hj)
@@ -333,7 +333,7 @@ theorem th6 {G i : TarskiSet.{u}}
   have hwN := MATRIX_1.width_isNatural G
   have h1w := (non_empty_yielding_pos hG hne).2
   unfold h_strip
-  rw [if_neg (fun h => h.2.2 rfl), if_pos (XXREAL_0.le_refl (realE (nat_isReal hwN)))]
+  rw [ite_eq_right (fun h => h.2.2 rfl), ite_eq_left (XXREAL_0.le_refl (realE (nat_isReal hwN)))]
   rw [th1 hG hYeq hi hwN h1w (XXREAL_0.le_refl (realE (nat_isReal hwN))) h1i hil]
 
 /-- `GOBOARD5:7` (`Th7`): bottom `h_strip(G, 0)` using any row `i`. -/
@@ -352,7 +352,7 @@ theorem th7 {G i : TarskiSet.{u}}
   have hnot2 : ¬ (MATRIX_1.width G ≤ᵉ (∅ : TarskiSet.{u})) := fun h =>
     zero_lt_one.2 (XXREAL_0.th1 (realE zero_isReal) (realE one_isReal) zero_lt_one.1
       (XXREAL_0.th2 (realE one_isReal) (realE (nat_isReal (MATRIX_1.width_isNatural G))) (realE zero_isReal) h1w h))
-  rw [if_neg hnot1, if_neg hnot2, zero_add_c one_isReal]
+  rw [ite_eq_right hnot1, ite_eq_right hnot2, zero_add_c one_isReal]
   rw [th1 hG hYeq hi one_isNat (XXREAL_0.le_refl (realE one_isReal)) h1w h1i hil]
 
 /-- `GOBOARD5:8` (`Th8`): interior `v_strip(G, i)` using any column `j`. -/
@@ -366,7 +366,7 @@ theorem th8 {G i j : TarskiSet.{u}}
       EUCLID.coord1 (MATRIX_1.entry G i j) ≤ᵉ EUCLID.coord1 p ∧
       EUCLID.coord1 p ≤ᵉ EUCLID.coord1 (MATRIX_1.entry G (i +ᶜ FUNCT_3.one) j)) := by
   unfold v_strip
-  rw [if_pos ⟨h1i, hil⟩]
+  rw [ite_eq_left ⟨h1i, hil⟩]
   have hi1N := NAT_1.add_isNatural hi one_isNat
   have h1i1 : (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ i +ᶜ FUNCT_3.one :=
     XXREAL_0.th2 (realE one_isReal) (realE (nat_isReal hi)) (realE (nat_isReal hi1N)) h1i (le_succ_nat hi)
@@ -385,7 +385,7 @@ theorem th9 {G j : TarskiSet.{u}}
   have hlN := FINSEQ_1.len_isNatural hG.1.1
   have h1l := (non_empty_yielding_pos hG hne).1
   unfold v_strip
-  rw [if_neg (fun h => h.2.2 rfl), if_pos (XXREAL_0.le_refl (realE (nat_isReal hlN)))]
+  rw [ite_eq_right (fun h => h.2.2 rfl), ite_eq_left (XXREAL_0.le_refl (realE (nat_isReal hlN)))]
   rw [th2 hG hXeq hlN hj h1j hjw h1l (XXREAL_0.le_refl (realE (nat_isReal hlN)))]
 
 /-- `GOBOARD5:10` (`Th10`): left `v_strip(G, 0)` using any column `j`. -/
@@ -404,7 +404,7 @@ theorem th10 {G j : TarskiSet.{u}}
   have hnot2 : ¬ (FINSEQ_1.len G ≤ᵉ (∅ : TarskiSet.{u})) := fun h =>
     zero_lt_one.2 (XXREAL_0.th1 (realE zero_isReal) (realE one_isReal) zero_lt_one.1
       (XXREAL_0.th2 (realE one_isReal) (realE (nat_isReal (FINSEQ_1.len_isNatural hG.1.1))) (realE zero_isReal) h1l h))
-  rw [if_neg hnot1, if_neg hnot2, zero_add_c one_isReal]
+  rw [ite_eq_right hnot1, ite_eq_right hnot2, zero_add_c one_isReal]
   rw [th2 hG hXeq one_isNat hj h1j hjw (XXREAL_0.le_refl (realE one_isReal)) h1l]
 
 /-! ## Section 2: Cells, `s.c.c.`, `standard`, `special_circular_sequence`, `right_cell`, `left_cell` -/
@@ -1419,7 +1419,7 @@ theorem th31 {f k : TarskiSet.{u}}
     nat_lt_of_succ_le hjN hwG (by rw [hj_eq]; exact hj1w)
   have hlseg : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f k =
       TOPREAL1.LSeg2 (PARTFUN1.apply_at f k) (PARTFUN1.apply_at f (k +ᶜ FUNCT_3.one)) := by
-    unfold TOPREAL1.LSegSeq; rw [if_pos ⟨h1k, hk1⟩]
+    unfold TOPREAL1.LSegSeq; rw [ite_eq_left ⟨h1k, hk1⟩]
   rw [hlseg, hfk, hfk1]
   rcases abs_sub_add_abs_sub_eq_one hi1 hj1 hi2 hj2 habs with
     ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -1646,13 +1646,13 @@ theorem exists_special_circular_standard :
     · left; rw [← num4_eq, ha3, ha4, (EUCLID.th52 FUNCT_3.one FUNCT_3.one).1, (EUCLID.th52 FUNCT_3.one ∅).1]
     · right; rw [← num5_eq, ha4, ha5, (EUCLID.th52 FUNCT_3.one ∅).2, (EUCLID.th52 ∅ ∅).2]
   have hlseg1 : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f FUNCT_3.one = TOPREAL1.LSeg2 p00 p01 := by
-    unfold TOPREAL1.LSegSeq; rw [if_pos ⟨XXREAL_0.le_refl (realE one_isReal), by rw [hlenf, one_add_one]; exact h2le5⟩, one_add_one, ha1, ha2]
+    unfold TOPREAL1.LSegSeq; rw [ite_eq_left ⟨XXREAL_0.le_refl (realE one_isReal), by rw [hlenf, one_add_one]; exact h2le5⟩, one_add_one, ha1, ha2]
   have hlseg2 : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f CARD_1.num2 = TOPREAL1.LSeg2 p01 p11 := by
-    unfold TOPREAL1.LSegSeq; rw [if_pos ⟨h1le2, by rw [hlenf, ← num3_eq]; exact h3le5⟩, ← num3_eq, ha2, ha3]
+    unfold TOPREAL1.LSegSeq; rw [ite_eq_left ⟨h1le2, by rw [hlenf, ← num3_eq]; exact h3le5⟩, ← num3_eq, ha2, ha3]
   have hlseg3 : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f CARD_1.num3 = TOPREAL1.LSeg2 p11 p10 := by
-    unfold TOPREAL1.LSegSeq; rw [if_pos ⟨h1le3, by rw [hlenf, ← num4_eq]; exact h4le5⟩, ← num4_eq, ha3, ha4]
+    unfold TOPREAL1.LSegSeq; rw [ite_eq_left ⟨h1le3, by rw [hlenf, ← num4_eq]; exact h4le5⟩, ← num4_eq, ha3, ha4]
   have hlseg4 : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f CARD_1.num4 = TOPREAL1.LSeg2 p10 p00 := by
-    unfold TOPREAL1.LSegSeq; rw [if_pos ⟨h1le4, by rw [hlenf, ← num5_eq]; exact XXREAL_0.le_refl (realE (nat_isReal num5_isNat))⟩, ← num5_eq, ha4, ha5]
+    unfold TOPREAL1.LSegSeq; rw [ite_eq_left ⟨h1le4, by rw [hlenf, ← num5_eq]; exact XXREAL_0.le_refl (realE (nat_isReal num5_isNat))⟩, ← num5_eq, ha4, ha5]
   have hunf : TOPREAL1.isUnfolded f := by
     intro i hi h1i hi2
     rw [hlenf, ← h3add2] at hi2
@@ -1718,7 +1718,7 @@ theorem exists_special_circular_standard :
       · subst hi0
         have hlseg0 : TOPREAL1.LSegSeq CARD_1.num2 EUCLID.two_isNatural f (∅ : TarskiSet.{u}) = ∅ := by
           unfold TOPREAL1.LSegSeq
-          rw [if_neg (fun h => zero_lt_one.2 (eq_of_le_and_le zero_isReal one_isReal zero_lt_one.1 h.1))]
+          rw [ite_eq_right (fun h => zero_lt_one.2 (eq_of_le_and_le zero_isReal one_isReal zero_lt_one.1 h.1))]
         rw [hlseg0]; unfold XBOOLE_0.misses; apply TARSKI.extensionality; intro p; exact ⟨fun hp => False.elim (not_mem_empty p ((XBOOLE_0.def4 _ _ _).mp hp).1), fun hp => False.elim (not_mem_empty p hp)⟩
       · have h1i := one_le_of_pos_nat hi hi0
         have h1j := XXREAL_0.th2 (realE one_isReal) (realE (nat_isReal (NAT_1.add_isNatural hi one_isNat)))

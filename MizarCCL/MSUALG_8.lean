@@ -498,7 +498,7 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
     refine (hQ_mem huv_p.1 hvw_p.2).mpr ⟨h, hh_fs, hh_len ▸ h1_tot, ?_, ?_, ?_⟩
     · have h1_seg : (FUNCT_3.one : TarskiSet.{u}) ∈ FINSEQ_1.Seg (XCMPLX_0.add (FINSEQ_1.len f) m) :=
         (seg_mem_iff htot_nat).mpr ⟨one_isNat, le_refl_nat one_isNat, h1_tot⟩
-      rw [PBOOLE.msLambda_apply _ h1_seg, if_pos h1f, hfu]
+      rw [PBOOLE.msLambda_apply _ h1_seg, ite_eq_left h1f, hfu]
     · rw [hh_len]
       have htot_seg : XCMPLX_0.add (FINSEQ_1.len f) m ∈ FINSEQ_1.Seg (XCMPLX_0.add (FINSEQ_1.len f) m) :=
         (seg_mem_iff htot_nat).mpr ⟨htot_nat, h1_tot, le_refl_nat htot_nat⟩
@@ -508,13 +508,13 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
         have hlg1 : FINSEQ_1.len g = FUNCT_3.one := by rw [hm1, hm0, add_zero_nat one_isNat]
         have hle_tot : XXREAL_0.le (XCMPLX_0.add (FINSEQ_1.len f) m) (FINSEQ_1.len f) := by
           rw [htot_eq]; exact le_refl_nat hlf
-        rw [if_pos hle_tot, htot_eq, ← hfv, hgv, ← hlg1, hgw]
+        rw [ite_eq_left hle_tot, htot_eq, ← hfv, hgv, ← hlg1, hgw]
       · have hnot : ¬ XXREAL_0.le (XCMPLX_0.add (FINSEQ_1.len f) m) (FINSEQ_1.len f) := fun hle => by
           have heq := le_antisymm_nat htot_nat hlf hle hlf_le_tot
           have := congrArg (fun z => XCMPLX_0.sub z (FINSEQ_1.len f)) heq
           rw [add_comm_nat hlf hm, sub_add_cancel_nat hm hlf, XCMPLX_1.th14 (nat_isComplex hlf)] at this
           exact hm0 this
-        rw [if_neg hnot, add_comm_nat hlf hm, sub_add_cancel_nat hm hlf, add_comm_nat hm one_isNat, ← hm1, hgw]
+        rw [ite_eq_right hnot, add_comm_nat hlf hm, sub_add_cancel_nat hm hlf, add_comm_nat hm one_isNat, ← hm1, hgw]
     · intro i hi h1i hilt
       rw [hh_len] at hilt
       have hi_seg : i ∈ FINSEQ_1.Seg (XCMPLX_0.add (FINSEQ_1.len f) m) :=
@@ -528,7 +528,7 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
       by_cases hltf : XXREAL_0.lt i (FINSEQ_1.len f)
       · have hi1_lef : XXREAL_0.le (XCMPLX_0.add i FUNCT_3.one) (FINSEQ_1.len f) :=
           (succ_le_iff_lt_nat hi hlf).mpr hltf
-        rw [if_pos hltf.1, if_pos hi1_lef]
+        rw [ite_eq_left hltf.1, ite_eq_left hi1_lef]
         exact hstepf i hi h1i hltf
       · have hf_lei : XXREAL_0.le (FINSEQ_1.len f) i := by
           rcases XXREAL_0.le_connected (nat_isExtReal hi) (nat_isExtReal hlf) with h1 | h2
@@ -541,7 +541,7 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
           have hlt : XXREAL_0.lt i (XCMPLX_0.add i FUNCT_3.one) :=
             (succ_le_iff_lt_nat hi hi1_nat).mp (le_refl_nat hi1_nat)
           exact hltf (lt_of_lt_of_le_nat hi hi1_nat hlf hlt hle)
-        rw [if_neg hnot1]
+        rw [ite_eq_right hnot1]
         have hk1_nat : ORDINAL1.isNatural (XCMPLX_0.add k FUNCT_3.one) := NAT_1.add_isNatural hk one_isNat
         have hsub1 : XCMPLX_0.add (XCMPLX_0.sub (XCMPLX_0.add i FUNCT_3.one) (FINSEQ_1.len f)) FUNCT_3.one =
             XCMPLX_0.add (XCMPLX_0.add k FUNCT_3.one) FUNCT_3.one := by
@@ -569,14 +569,14 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
         by_cases hk0 : k = (∅ : TarskiSet.{u})
         · have hi_eq : i = FINSEQ_1.len f := by rw [hki, hk0, add_zero_nat hlf]
           have hle_i : XXREAL_0.le i (FINSEQ_1.len f) := by rw [hi_eq]; exact le_refl_nat hlf
-          rw [if_pos hle_i, hsub1, hi_eq, ← hfv, hgv, hk0, zero_add_nat one_isNat]
+          rw [ite_eq_left hle_i, hsub1, hi_eq, ← hfv, hgv, hk0, zero_add_nat one_isNat]
           exact hstepg FUNCT_3.one one_isNat (le_refl_nat one_isNat) (by rwa [hk0, zero_add_nat one_isNat] at hk1_ltg)
         · have hnoti : ¬ XXREAL_0.le i (FINSEQ_1.len f) := fun hle => by
             have heq := le_antisymm_nat hi hlf hle hf_lei
             have := congrArg (fun z => XCMPLX_0.sub z (FINSEQ_1.len f)) (hki.symm.trans heq)
             rw [add_comm_nat hlf hk, sub_add_cancel_nat hk hlf, XCMPLX_1.th14 (nat_isComplex hlf)] at this
             exact hk0 this
-          rw [if_neg hnoti, hsub1]
+          rw [ite_eq_right hnoti, hsub1]
           have hsub0 : XCMPLX_0.add (XCMPLX_0.sub i (FINSEQ_1.len f)) FUNCT_3.one = XCMPLX_0.add k FUNCT_3.one := by
             rw [hki, add_comm_nat hlf hk, sub_add_cancel_nat hk hlf]
           rw [hsub0]
@@ -616,9 +616,9 @@ theorem th10 {Y X x y : TarskiSet.{u}} (hX : X ⊆ (MSUALG_5.EqRelLatt Y).carrie
     have h2_ne1 : two ≠ (FUNCT_3.one : TarskiSet.{u}) :=
       ((succ_le_iff_lt_nat one_isNat h2_nat).mp (le_refl_nat h2_nat)).2.symm
     have hf1 : FUNCT_1.apply f FUNCT_3.one = u := by
-      rw [PBOOLE.msLambda_apply _ h1_seg, if_pos rfl]
+      rw [PBOOLE.msLambda_apply _ h1_seg, ite_eq_left rfl]
     have hf2 : FUNCT_1.apply f two = v := by
-      rw [PBOOLE.msLambda_apply _ h2_seg, if_neg h2_ne1]
+      rw [PBOOLE.msLambda_apply _ h2_seg, ite_eq_right h2_ne1]
     refine ⟨f, hf_fs, hf_len ▸ h12, hf1.symm, hf_len ▸ hf2.symm, fun i hi h1i hilt => ?_⟩
     rw [hf_len] at hilt
     have hi1 : i = FUNCT_3.one :=
@@ -939,16 +939,16 @@ theorem th16 {I M i e : TarskiSet.{u}} (hi : i ∈ I)
     refine ⟨⟨hE_ms, fun j hj => ?_⟩, fun j hj => ?_⟩
     · rw [PBOOLE.msLambda_apply f hj]; dsimp only [f]
       by_cases hji : j = i
-      · rw [if_pos hji, hji]; exact he.1
-      · rw [if_neg hji]; exact (EQREL_1.th4 _).1
+      · rw [ite_eq_left hji, hji]; exact he.1
+      · rw [ite_eq_right hji]; exact (EQREL_1.th4 _).1
     · rw [PBOOLE.msLambda_apply f hj]; dsimp only [f]
       by_cases hji : j = i
-      · rw [if_pos hji, hji]; exact he
-      · rw [if_neg hji]; exact EQREL_1.th4 _
+      · rw [ite_eq_left hji, hji]; exact he
+      · rw [ite_eq_right hji]; exact EQREL_1.th4 _
   refine ⟨E, hE_eq, ?_, ?_⟩
-  · rw [PBOOLE.msLambda_apply f hi]; dsimp only [f]; rw [if_pos rfl]
+  · rw [PBOOLE.msLambda_apply f hi]; dsimp only [f]; rw [ite_eq_left rfl]
   · intro j hj hne
-    rw [PBOOLE.msLambda_apply f hj]; dsimp only [f]; rw [if_neg hne]
+    rw [PBOOLE.msLambda_apply f hj]; dsimp only [f]; rw [ite_eq_right hne]
 
 /-- `MSUALG_8:def 3` (`EqRelSet`) — synonym for `pi(X, i)`: projections of `X ⊆ EqRelLatt M` at sort `i`. -/
 noncomputable def EqRelSet (X i : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -1067,14 +1067,14 @@ theorem th18 {S : MSUALG_1.ManySortedSign.{u}} (hSne : S.carrier ≠ (∅ : Tars
       have hna : n ∈ RELAT_1.dom ar := hcomp_dom ▸ hn
       rw [PBOOLE.msLambda_apply fw hna, FUNCT_1.th12 hArOf.1.1.2 A.sorts_ms.1.2 hn]; dsimp only [fw]
       by_cases hnj : n = j
-      · rw [if_pos hnj, hnj]; exact hv
-      · rw [if_neg hnj]
+      · rw [ite_eq_left hnj, hnj]; exact hv
+      · rw [ite_eq_right hnj]
         have h1 := hu_val n hn
         rwa [FUNCT_1.th12 hArOf.1.1.2 A.sorts_ms.1.2 hn] at h1
     refine ⟨w, hw_mem, ?_, ?_⟩
-    · rw [PBOOLE.msLambda_apply fw hj]; dsimp only [fw]; rw [if_pos rfl]
+    · rw [PBOOLE.msLambda_apply fw hj]; dsimp only [fw]; rw [ite_eq_left rfl]
     · intro n hn hnj
-      rw [PBOOLE.msLambda_apply fw hn]; dsimp only [fw]; rw [if_neg hnj]
+      rw [PBOOLE.msLambda_apply fw hn]; dsimp only [fw]; rw [ite_eq_right hnj]
   -- Coordinate-by-coordinate induction on m ≤ len ar
   have hind : ∀ m, ORDINAL1.isNatural m → XXREAL_0.le m (FINSEQ_1.len ar) →
       ∀ u v, u ∈ MSUALG_1.Args o A → v ∈ MSUALG_1.Args o A →

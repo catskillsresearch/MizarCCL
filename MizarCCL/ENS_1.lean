@@ -879,11 +879,11 @@ theorem th37 {V a b f : TarskiSet.{u}} (ha : a ∈ V) (hb : b ∈ V)
         (FUNCT_1.def3 hffn.1.1.2).mpr ⟨u, hfdom_eq.symm ▸ hu, rfl⟩
       rw [FUNCT_1.th12 hffn.1.1.2 hk1fn.1.1.2 (hd1.symm ▸ hu),
           FUNCT_1.th12 hffn.1.1.2 hk2fn.1.1.2 (hd2.symm ▸ hu),
-          FUNCOP_1.th7 hfu, hk2app _ hfu, if_pos hfuR]
+          FUNCOP_1.th7 hfu, hk2app _ hfu, ite_eq_left hfuR]
     have hg_eq := hepi.2 A hAV g1 g2 hg1 hg2 hcomp_eq
     have hkeq : FUNCOP_1.mapsTo b x1 = k2 := (XTUPLE_0.th1 hg_eq).2
     have happ := congrArg (fun k => FUNCT_1.apply k y) hkeq
-    rw [FUNCOP_1.th7 hyb, hk2app y hyb, if_neg hynot] at happ
+    rw [FUNCOP_1.th7 hyb, hk2app y hyb, ite_eq_right hynot] at happ
     exact hx12 happ
 
 /-- Mizar ENS_1:38: f is surjective → f is epi in Ens(V). -/

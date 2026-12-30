@@ -611,7 +611,7 @@ theorem DelCol_spec {D M i : TarskiSet.{u}} (hM : MATRIX_1.isMatrix D M) :
       FUNCT_1.apply (DelCol D M i) k = FINSEQ_3.Del (MATRIX_1.Line D M k) i) := by
   classical
   unfold DelCol
-  rw [dif_pos hM]
+  rw [dite_eq_left hM]
   let N := Classical.choose (FINSEQ_1.sch_SeqLambda (FINSEQ_1.len_isNatural hM.1.1)
     (fun k => FINSEQ_3.Del (MATRIX_1.Line D M k) i))
   have ⟨hNseq, hNlen, hNapp⟩ : FINSEQ_1.isFinSequence N ∧ FINSEQ_1.len N = FINSEQ_1.len M ∧
@@ -718,7 +718,7 @@ theorem permLen_spec {P : TarskiSet.{u}} (hPne : P ≠ (∅ : TarskiSet.{u}))
       (∀ x, x ∈ P → FUNCT_2.isPermutation x (FINSEQ_1.Seg n)) → permLen P = n) := by
   classical
   unfold permLen
-  rw [dif_pos hP]
+  rw [dite_eq_left hP]
   have ⟨hnat, hall⟩ := Classical.choose_spec hP
   refine ⟨hnat, hall, fun n hn halln => ?_⟩
   rcases exists_mem_of_ne_empty hPne with ⟨x, hx⟩

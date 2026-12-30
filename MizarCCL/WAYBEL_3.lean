@@ -596,7 +596,7 @@ theorem th23 {L : RelStr.{u}} (hL : WAYBEL_0.isLATTICE L) (hc : LATTICE3.isCompl
       intro x hx
       classical
       dsimp only [next]
-      rw [dif_pos hx]
+      rw [dite_eq_left hx]
       exact Classical.choose_spec (hstep x hx)
     let seq : Nat → TarskiSet.{u} := fun n => Nat.rec x0 (fun _ prev => next prev) n
     have hseqX : ∀ n, seq n ∈ X := fun n => by
@@ -837,7 +837,7 @@ theorem relAt_spec {I J i : TarskiSet.{u}}
   classical
   have hex := YELLOW_1.relStrYielding_apply hJ hRY hi
   unfold relAt
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem relAt_nonempty {I J i : TarskiSet.{u}}
@@ -930,7 +930,7 @@ theorem reg_product_nonempty {I J : TarskiSet.{u}}
   let F : TarskiSet.{u} → TarskiSet.{u} := fun i =>
     if hi : i ∈ I then Classical.choose (nonempty_exists (relAt_nonempty hJ hRY hNE hi)) else (∅ : TarskiSet.{u})
   have hF : ∀ i, i ∈ I → F i ∈ (relAt J i).carrier := fun i hi => by
-    dsimp only [F]; rw [dif_pos hi]
+    dsimp only [F]; rw [dite_eq_left hi]
     exact Classical.choose_spec (nonempty_exists (relAt_nonempty hJ hRY hNE hi))
   obtain ⟨f, hfmem, _, _, _⟩ := mkProdFunc_mem hJ hRY F hF
   intro hemp
@@ -1131,9 +1131,9 @@ theorem th33 {I J x y : TarskiSet.{u}}
             · next heq => rw [heq]; exact hDsub d hdD
             · exact ((th27 hJ hRY).mp hy).2.2 j hj)
         refine ⟨f, (AXIOMS.sep_iff _ _ _).mpr ⟨hfC, ?_, ?_⟩, ?_⟩
-        · rw [hfApp i hi, if_pos rfl]; exact hdD
-        · intro j hj hne; rw [hfApp j hj, if_neg hne]
-        · rw [hfApp i hi, if_pos rfl]
+        · rw [hfApp i hi, ite_eq_left rfl]; exact hdD
+        · intro j hj hne; rw [hfApp j hj, ite_eq_right hne]
+        · rw [hfApp i hi, ite_eq_left rfl]
       have hD'ne : D' ≠ (∅ : TarskiSet.{u}) := by
         obtain ⟨d, hdD⟩ := nonempty_exists hDne
         obtain ⟨f, hfD', _⟩ := hmkD' d hdD
@@ -1197,9 +1197,9 @@ theorem th33 {I J x y : TarskiSet.{u}}
             · exact hBotMem i hi)
         have hKsub : K ⊆ I := ((FINSUB_1.def5 I K).mp hK).1
         have h1 : ∀ i, i ∈ K → FUNCT_1.apply f i = FUNCT_1.apply y i := fun i hiK => by
-          rw [hfApp i (hKsub i hiK), if_pos hiK]
+          rw [hfApp i (hKsub i hiK), ite_eq_left hiK]
         have h2 : ∀ i, i ∈ I → i ∉ K → FUNCT_1.apply f i = YELLOW_0.Bottom (relAt J i) := fun i hiI hniK => by
-          rw [hfApp i hiI, if_neg hniK]
+          rw [hfApp i hiI, ite_eq_right hniK]
         exact ⟨f, (AXIOMS.sep_iff _ _ _).mpr ⟨hfC, K, hK, h1, h2⟩, h1, h2⟩
       have hDne : D ≠ (∅ : TarskiSet.{u}) := by
         have h0 : (∅ : TarskiSet.{u}) ∈ FINSUB_1.Fin I :=
@@ -1594,7 +1594,7 @@ theorem th39 {T : PRE_TOPC.TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T)
   have hpick : ∀ U, U ∈ G → pickY U ⊆ T.carrier ∧ U = TOPS_1.Int T (pickY U) ∧
       pickY U ⊆ y ∧ COMPTS_1.isCompactSubset T (pickY U) := fun U hUG => by
     have hex := ((AXIOMS.sep_iff _ _ _).mp (hGF U hUG)).2
-    dsimp only [pickY]; rw [dif_pos hex]; exact Classical.choose_spec hex
+    dsimp only [pickY]; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   let A := AXIOMS.sep (ZFMISC_1.bool T.carrier) (fun Y => ∃ U, U ∈ G ∧ Y = pickY U)
   have hAfin : FINSET_1.isFinite A := by
     let f := WAYBEL_2.mkFunc G (ZFMISC_1.bool T.carrier) pickY

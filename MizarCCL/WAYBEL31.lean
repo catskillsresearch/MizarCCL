@@ -793,7 +793,7 @@ private theorem lawson_basis_generated {T : WAYBEL_9.TopRelStr.{u}} {B1 : Tarski
           WAYBEL_3.isWayBelow L (G y) y := by
       intro y hy
       dsimp only [G]
-      rw [dif_pos (hex y hy)]
+      rw [dite_eq_left (hex y hy)]
       exact Classical.choose_spec (hex y hy)
     obtain ⟨f, hf, hd, hv⟩ := FUNCT_1.sch_Lambda FT G
     let FF := RELAT_1.rng f

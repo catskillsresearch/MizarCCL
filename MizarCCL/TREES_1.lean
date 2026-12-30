@@ -1022,7 +1022,7 @@ theorem def12_spec {T : TarskiSet.{u}} (hT : isTree T) (hTf : FINSET_1.isFinite 
     (∀ p, p ∈ T → FINSEQ_1.len p ≤ᵉ height T) := by
   unfold height
   have hex := height_exists hT hTf
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem def12_unique {T n : TarskiSet.{u}} (hT : isTree T) (hTf : FINSET_1.isFinite T)
@@ -1064,7 +1064,7 @@ theorem def13_spec {T : TarskiSet.{u}} (hT : isTree T) (hTf : FINSET_1.isFinite 
       ∀ Y, isAntiChainOfPrefixesOf T Y → CARD_1.card Y ≤ᵉ CARD_1.card X := by
   unfold width
   have hex := width_exists hT hTf
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem def13_unique {T n : TarskiSet.{u}} (hT : isTree T) (hTf : FINSET_1.isFinite T)

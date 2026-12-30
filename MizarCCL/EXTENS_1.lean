@@ -405,7 +405,7 @@ theorem th12 {I A B F : TarskiSet.{u}}
       have hfaB : FUNCT_1.apply (FUNCT_1.apply F i) a ∈ FUNCT_1.apply B i := FUNCT_2.th5 hFi hBi haA
       have hfaRng : FUNCT_1.apply (FUNCT_1.apply F i) a ∈ RELAT_1.rng (FUNCT_1.apply F i) :=
         (FUNCT_1.def3 hFfun.2).mpr ⟨a, (hFi.2.1 hBi).symm ▸ haA, rfl⟩
-      rw [mkFunc_app hfaB, mkFunc_app hfaB, if_pos hfaRng]
+      rw [mkFunc_app hfaB, mkFunc_app hfaB, ite_eq_left hfaRng]
     have hGH := hcancel C G H hCms hCne hG_msf hH_msf hGF_HF
     intro i hi
     apply eq_of_mem; intro y
@@ -419,7 +419,7 @@ theorem th12 {I A B F : TarskiSet.{u}}
     · intro hyB
       refine Classical.byContradiction fun hnot => ?_
       have heqi := congrArg (fun M => FUNCT_1.apply (FUNCT_1.apply M i) y) hGH
-      rw [mkFunc_app hi, mkFunc_app hi, mkFunc_app hyB, mkFunc_app hyB, if_neg hnot] at heqi
+      rw [mkFunc_app hi, mkFunc_app hi, mkFunc_app hyB, mkFunc_app hyB, ite_eq_right hnot] at heqi
       exact hc01 heqi
 
 /-- `EXTENS_1:13` (`Th13`) — for non-empty `A`, `F : A → B` is `"1-1"` iff `F` is
@@ -468,7 +468,7 @@ theorem th13 {I A B F : TarskiSet.{u}}
     let defA : TarskiSet.{u} → TarskiSet.{u} := fun j =>
       if hj : j ∈ I then Classical.choose (exists_mem_of_ne_empty (ms_nonEmpty_at hAms hAne hj)) else ∅
     have hdefA : ∀ j, j ∈ I → defA j ∈ FUNCT_1.apply A j := fun j hj => by
-      dsimp only [defA]; rw [dif_pos hj]
+      dsimp only [defA]; rw [dite_eq_left hj]
       exact Classical.choose_spec (exists_mem_of_ne_empty (ms_nonEmpty_at hAms hAne hj))
     let G := MSAFREE.mkFunc I (fun j => MSAFREE.mkFunc one (fun _ => if j = i then x1 else defA j))
     let H := MSAFREE.mkFunc I (fun j => MSAFREE.mkFunc one (fun _ => if j = i then x2 else defA j))
@@ -510,12 +510,12 @@ theorem th13 {I A B F : TarskiSet.{u}}
       rw [FUNCT_1.th12 hGfun.2 hFfun.2 hz, FUNCT_1.th12 hHfun.2 hFfun.2 hzH,
           mkFunc_app hj, mkFunc_app hj, mkFunc_app hz1, mkFunc_app hz1]
       by_cases hji : j = i
-      · rw [if_pos hji, if_pos hji, hji]; exact hfx
-      · rw [if_neg hji, if_neg hji]
+      · rw [ite_eq_left hji, ite_eq_left hji, hji]; exact hfx
+      · rw [ite_eq_right hji, ite_eq_right hji]
     have hGH := hcancel C G H hCms hG_msf hH_msf hFG_FH
     have h01 : (∅ : TarskiSet.{u}) ∈ one := (TARSKI.def1 ∅ ∅).mpr rfl
     have heq := congrArg (fun M => FUNCT_1.apply (FUNCT_1.apply M i) ∅) hGH
-    rw [mkFunc_app hi, mkFunc_app hi, mkFunc_app h01, mkFunc_app h01, if_pos rfl, if_pos rfl] at heq
+    rw [mkFunc_app hi, mkFunc_app hi, mkFunc_app h01, mkFunc_app h01, ite_eq_left rfl, ite_eq_left rfl] at heq
     exact heq
 
 /-! ## Section 5: Extensions of Mappings on Generator Set (`Th14`–`Th19`) -/
@@ -741,7 +741,7 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
     let defU2 : TarskiSet.{u} → TarskiSet.{u} := fun j =>
       if hj : j ∈ S.carrier then Classical.choose (exists_mem_of_ne_empty (ms_nonEmpty_at U2.sorts_ms hU2ne hj)) else ∅
     have hdefU2 : ∀ j, j ∈ S.carrier → defU2 j ∈ FUNCT_1.apply U2.Sorts j := fun j hj => by
-      dsimp only [defU2]; rw [dif_pos hj]
+      dsimp only [defU2]; rw [dite_eq_left hj]
       exact Classical.choose_spec (exists_mem_of_ne_empty (ms_nonEmpty_at U2.sorts_ms hU2ne hj))
     let g1 := MSAFREE.mkFunc S.carrier (fun j => MSAFREE.mkFunc (MSAFREE.FreeGenAt S X j) (fun _ => if j = s then x1 else defU2 j))
     let g2 := MSAFREE.mkFunc S.carrier (fun j => MSAFREE.mkFunc (MSAFREE.FreeGenAt S X j) (fun _ => if j = s then x2 else defU2 j))
@@ -792,8 +792,8 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
       rw [FUNCT_1.th12 h1fun.2 hFfun.2 hz, FUNCT_1.th12 h2fun.2 hFfun.2 hz2,
           mkFunc_app hj, mkFunc_app hj, mkFunc_app hzFG, mkFunc_app hzFG]
       by_cases hjs : j = s
-      · rw [if_pos hjs, if_pos hjs, hjs]; exact hfx
-      · rw [if_neg hjs, if_neg hjs]
+      · rw [ite_eq_left hjs, ite_eq_left hjs, hjs]; exact hfx
+      · rw [ite_eq_right hjs, ite_eq_right hjs]
     have hFh_eq : PBOOLE.msComp F h1 = PBOOLE.msComp F h2 := by
       refine th14 hSne hvoid hXms hXne hU3ne hFh1_msf hFh2_msf hFh1_hom hFh2_hom ?_
       rw [th4 hh1_msf hF hFG_sub, th4 hh2_msf hF hFG_sub, hh1_restr, hh2_restr, hFg1_Fg2]
@@ -802,7 +802,7 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
     have hgen_mem : TREES_4.rootTree (TARSKI.pair ∅ s) ∈ MSAFREE.FreeGenAt S X s :=
       (MSAFREE.FreeGenAt_mem hvoid hXms hs).mpr ⟨∅, by rw [mkFunc_app hs]; exact (TARSKI.def1 ∅ ∅).mpr rfl, rfl⟩
     have heq := congrArg (fun M => FUNCT_1.apply (FUNCT_1.apply M s) (TREES_4.rootTree (TARSKI.pair ∅ s))) hg_eq
-    rw [mkFunc_app hs, mkFunc_app hs, mkFunc_app hgen_mem, mkFunc_app hgen_mem, if_pos rfl, if_pos rfl] at heq
+    rw [mkFunc_app hs, mkFunc_app hs, mkFunc_app hgen_mem, mkFunc_app hgen_mem, ite_eq_left rfl, ite_eq_left rfl] at heq
     exact heq
 
 end EXTENS_1

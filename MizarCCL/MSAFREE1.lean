@@ -268,7 +268,7 @@ theorem Flatten_apply {I X F i x : TarskiSet.{u}}
   unfold Flatten
   rw [(mkFunc_spec _ _).2.2 x hxU]
   have hex : ∃ j, j ∈ I ∧ x ∈ FUNCT_1.apply X j := ⟨i, hi, hx⟩
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have hspec := Classical.choose_spec hex
   have heq : Classical.choose hex = i := disjointValued_unique_index hXdisj hspec.2 hx
   rw [heq]
@@ -616,7 +616,7 @@ theorem sch_ExtFreeGen {S : MSUALG_1.ManySortedSign.{u}}
     change _ = (open Classical in
       if h : ∃ s', s' ∈ S.carrier ∧ y ∈ MSAFREE.FreeGenAt S X s' then
         FUNCT_1.apply (FUNCT_1.apply IT1 (Classical.choose h)) y else ∅)
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have hspec := Classical.choose_spec hex
     have hy1 : y ∈ FUNCT_1.apply (MSAFREE.FreeSort S X) s := by
       rw [MSAFREE.FreeSort_apply hs]

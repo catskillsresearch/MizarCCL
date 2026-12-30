@@ -142,11 +142,11 @@ theorem def1 {x y : TarskiSet.{u}}
       else x = XXREAL_0.negInfty ∨ y = XXREAL_0.posInfty := by
   open Classical in
   by_cases hxy : x ∈ NUMBERS.REAL ∧ y ∈ NUMBERS.REAL
-  · rw [if_pos hxy]
+  · rw [ite_eq_left hxy]
     constructor
     · intro h; exact ⟨x, y, hxy.1, hxy.2, rfl, rfl, h⟩
     · rintro ⟨p, q, _, _, rfl, rfl, h⟩; exact h
-  · rw [if_neg hxy]
+  · rw [ite_eq_right hxy]
     rcases XXREAL_0.th14 hx with hxr | rfl | rfl
     · rcases XXREAL_0.th14 hy with hyr | rfl | rfl
       · exact absurd ⟨hxr, hyr⟩ hxy
@@ -250,47 +250,47 @@ theorem extAdd_isExtReal {x y : TarskiSet.{u}} : XXREAL_0.isExtReal (x +ᵉ y) :
   unfold extAdd
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1]; exact XREAL_0.real_isExtReal (XREAL_0.add_isReal h1.1 h1.2)
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1]; exact XREAL_0.real_isExtReal (XREAL_0.add_isReal h1.1 h1.2)
+  · rw [ite_eq_right h1]
     by_cases h2 : (x = XXREAL_0.posInfty ∧ y ≠ XXREAL_0.negInfty) ∨
                   (y = XXREAL_0.posInfty ∧ x ≠ XXREAL_0.negInfty)
-    · rw [if_pos h2]; exact XXREAL_0.posInfty_isExtReal
-    · rw [if_neg h2]
+    · rw [ite_eq_left h2]; exact XXREAL_0.posInfty_isExtReal
+    · rw [ite_eq_right h2]
       by_cases h3 : (x = XXREAL_0.negInfty ∧ y ≠ XXREAL_0.posInfty) ∨
                     (y = XXREAL_0.negInfty ∧ x ≠ XXREAL_0.posInfty)
-      · rw [if_pos h3]; exact XXREAL_0.negInfty_isExtReal
-      · rw [if_neg h3]; exact XREAL_0.real_isExtReal zero_isReal
+      · rw [ite_eq_left h3]; exact XXREAL_0.negInfty_isExtReal
+      · rw [ite_eq_right h3]; exact XREAL_0.real_isExtReal zero_isReal
 
 theorem extAdd_comm (x y : TarskiSet.{u}) : x +ᵉ y = y +ᵉ x := by
   unfold extAdd
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1, if_pos ⟨h1.2, h1.1⟩]
+  · rw [ite_eq_left h1, ite_eq_left ⟨h1.2, h1.1⟩]
     exact XCMPLX_0.add_comm (XREAL_0.real_isComplex h1.1) (XREAL_0.real_isComplex h1.2)
   · have h1' : ¬ (XREAL_0.isReal y ∧ XREAL_0.isReal x) := fun h => h1 ⟨h.2, h.1⟩
-    rw [if_neg h1, if_neg h1']
+    rw [ite_eq_right h1, ite_eq_right h1']
     by_cases h2 : (x = XXREAL_0.posInfty ∧ y ≠ XXREAL_0.negInfty) ∨
                   (y = XXREAL_0.posInfty ∧ x ≠ XXREAL_0.negInfty)
-    · rw [if_pos h2, if_pos h2.symm]
+    · rw [ite_eq_left h2, ite_eq_left h2.symm]
     · have h2' : ¬ ((y = XXREAL_0.posInfty ∧ x ≠ XXREAL_0.negInfty) ∨
                     (x = XXREAL_0.posInfty ∧ y ≠ XXREAL_0.negInfty)) := fun h => h2 h.symm
-      rw [if_neg h2, if_neg h2']
+      rw [ite_eq_right h2, ite_eq_right h2']
       by_cases h3 : (x = XXREAL_0.negInfty ∧ y ≠ XXREAL_0.posInfty) ∨
                     (y = XXREAL_0.negInfty ∧ x ≠ XXREAL_0.posInfty)
-      · rw [if_pos h3, if_pos h3.symm]
+      · rw [ite_eq_left h3, ite_eq_left h3.symm]
       · have h3' : ¬ ((y = XXREAL_0.negInfty ∧ x ≠ XXREAL_0.posInfty) ∨
                       (x = XXREAL_0.negInfty ∧ y ≠ XXREAL_0.posInfty)) := fun h => h3 h.symm
-        rw [if_neg h3, if_neg h3']
+        rw [ite_eq_right h3, ite_eq_right h3']
 
 theorem extAdd_real {x y : TarskiSet.{u}} (hx : XREAL_0.isReal x) (hy : XREAL_0.isReal y) :
     x +ᵉ y = x +ᶜ y := by
-  unfold extAdd; open Classical in rw [if_pos ⟨hx, hy⟩]
+  unfold extAdd; open Classical in rw [ite_eq_left ⟨hx, hy⟩]
 
 theorem extAdd_posInfty_left {y : TarskiSet.{u}} (hy : y ≠ XXREAL_0.negInfty) :
     XXREAL_0.posInfty +ᵉ y = XXREAL_0.posInfty := by
   unfold extAdd
   open Classical in
-  rw [if_neg (fun h => XREAL_0.posInfty_not_real h.1), if_pos (Or.inl ⟨rfl, hy⟩)]
+  rw [ite_eq_right (fun h => XREAL_0.posInfty_not_real h.1), ite_eq_left (Or.inl ⟨rfl, hy⟩)]
 
 theorem extAdd_posInfty_right {x : TarskiSet.{u}} (hx : x ≠ XXREAL_0.negInfty) :
     x +ᵉ XXREAL_0.posInfty = XXREAL_0.posInfty := by
@@ -300,9 +300,9 @@ theorem extAdd_negInfty_left {y : TarskiSet.{u}} (hy : y ≠ XXREAL_0.posInfty) 
     XXREAL_0.negInfty +ᵉ y = XXREAL_0.negInfty := by
   unfold extAdd
   open Classical in
-  rw [if_neg (fun h => XREAL_0.negInfty_not_real h.1)]
-  rw [if_neg (by rintro (⟨h, _⟩ | ⟨h, _⟩); exact negInfty_ne_posInfty h; exact hy h)]
-  rw [if_pos (Or.inl ⟨rfl, hy⟩)]
+  rw [ite_eq_right (fun h => XREAL_0.negInfty_not_real h.1)]
+  rw [ite_eq_right (by rintro (⟨h, _⟩ | ⟨h, _⟩); exact negInfty_ne_posInfty h; exact hy h)]
+  rw [ite_eq_left (Or.inl ⟨rfl, hy⟩)]
 
 theorem extAdd_negInfty_right {x : TarskiSet.{u}} (hx : x ≠ XXREAL_0.posInfty) :
     x +ᵉ XXREAL_0.negInfty = XXREAL_0.negInfty := by
@@ -312,9 +312,9 @@ theorem extAdd_posInfty_negInfty :
     (XXREAL_0.posInfty : TarskiSet.{u}) +ᵉ XXREAL_0.negInfty = ∅ := by
   unfold extAdd
   open Classical in
-  rw [if_neg (fun h => XREAL_0.posInfty_not_real h.1)]
-  rw [if_neg (by rintro (⟨_, h⟩ | ⟨h, _⟩); exact h rfl; exact negInfty_ne_posInfty h)]
-  rw [if_neg (by rintro (⟨h, _⟩ | ⟨_, h⟩); exact posInfty_ne_negInfty h; exact h rfl)]
+  rw [ite_eq_right (fun h => XREAL_0.posInfty_not_real h.1)]
+  rw [ite_eq_right (by rintro (⟨_, h⟩ | ⟨h, _⟩); exact h rfl; exact negInfty_ne_posInfty h)]
+  rw [ite_eq_right (by rintro (⟨h, _⟩ | ⟨_, h⟩); exact posInfty_ne_negInfty h; exact h rfl)]
 
 theorem extAdd_negInfty_posInfty :
     (XXREAL_0.negInfty : TarskiSet.{u}) +ᵉ XXREAL_0.posInfty = ∅ := by
@@ -335,19 +335,19 @@ theorem def2 {x y z : TarskiSet.{u}} :
   unfold extAdd
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1, if_pos h1]
+  · rw [ite_eq_left h1, ite_eq_left h1]
     constructor
     · intro h; exact ⟨x, y, XREAL_0.real_isComplex h1.1, XREAL_0.real_isComplex h1.2, rfl, rfl, h⟩
     · rintro ⟨a, b, _, _, rfl, rfl, h⟩; exact h
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : (x = XXREAL_0.posInfty ∧ y ≠ XXREAL_0.negInfty) ∨
                   (y = XXREAL_0.posInfty ∧ x ≠ XXREAL_0.negInfty)
-    · rw [if_pos h2, if_pos h2]
-    · rw [if_neg h2, if_neg h2]
+    · rw [ite_eq_left h2, ite_eq_left h2]
+    · rw [ite_eq_right h2, ite_eq_right h2]
       by_cases h3 : (x = XXREAL_0.negInfty ∧ y ≠ XXREAL_0.posInfty) ∨
                     (y = XXREAL_0.negInfty ∧ x ≠ XXREAL_0.posInfty)
-      · rw [if_pos h3, if_pos h3]
-      · rw [if_neg h3, if_neg h3]
+      · rw [ite_eq_left h3, ite_eq_left h3]
+      · rw [ite_eq_right h3, ite_eq_right h3]
 
 /-- `XXREAL_3:def 3` — Extended real negation `-x`. -/
 noncomputable def extNeg (x : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -362,20 +362,20 @@ theorem extNeg_isExtReal {x : TarskiSet.{u}} : XXREAL_0.isExtReal (-ᵉ x) := by
   unfold extNeg
   open Classical in
   by_cases h1 : XREAL_0.isReal x
-  · rw [if_pos h1]; exact XREAL_0.real_isExtReal (XREAL_0.neg_isReal h1)
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1]; exact XREAL_0.real_isExtReal (XREAL_0.neg_isReal h1)
+  · rw [ite_eq_right h1]
     by_cases h2 : x = XXREAL_0.posInfty
-    · rw [if_pos h2]; exact XXREAL_0.negInfty_isExtReal
-    · rw [if_neg h2]; exact XXREAL_0.posInfty_isExtReal
+    · rw [ite_eq_left h2]; exact XXREAL_0.negInfty_isExtReal
+    · rw [ite_eq_right h2]; exact XXREAL_0.posInfty_isExtReal
 
 theorem extNeg_real {x : TarskiSet.{u}} (hx : XREAL_0.isReal x) : -ᵉ x = -ᶜ x := by
-  unfold extNeg; open Classical in rw [if_pos hx]
+  unfold extNeg; open Classical in rw [ite_eq_left hx]
 
 theorem extNeg_posInfty : -ᵉ (XXREAL_0.posInfty : TarskiSet.{u}) = XXREAL_0.negInfty := by
-  unfold extNeg; open Classical in rw [if_neg XREAL_0.posInfty_not_real, if_pos rfl]
+  unfold extNeg; open Classical in rw [ite_eq_right XREAL_0.posInfty_not_real, ite_eq_left rfl]
 
 theorem extNeg_negInfty : -ᵉ (XXREAL_0.negInfty : TarskiSet.{u}) = XXREAL_0.posInfty := by
-  unfold extNeg; open Classical in rw [if_neg XREAL_0.negInfty_not_real, if_neg negInfty_ne_posInfty]
+  unfold extNeg; open Classical in rw [ite_eq_right XREAL_0.negInfty_not_real, ite_eq_right negInfty_ne_posInfty]
 
 theorem extNeg_involutive {x : TarskiSet.{u}} (hx : XXREAL_0.isExtReal x) : -ᵉ (-ᵉ x) = x := by
   rcases XXREAL_0.th14 hx with hr | rfl | rfl
@@ -394,14 +394,14 @@ theorem def3 {x z : TarskiSet.{u}} :
   unfold extNeg
   open Classical in
   by_cases h1 : XREAL_0.isReal x
-  · rw [if_pos h1, if_pos h1]
+  · rw [ite_eq_left h1, ite_eq_left h1]
     constructor
     · intro h; exact ⟨x, XREAL_0.real_isComplex h1, rfl, h⟩
     · rintro ⟨a, _, rfl, h⟩; exact h
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : x = XXREAL_0.posInfty
-    · rw [if_pos h2, if_pos h2]
-    · rw [if_neg h2, if_neg h2]
+    · rw [ite_eq_left h2, ite_eq_left h2]
+    · rw [ite_eq_right h2, ite_eq_right h2]
 
 /-- `XXREAL_3:def 4` — Extended real subtraction `x - y = x + (-y)`. -/
 noncomputable def extSub (x y : TarskiSet.{u}) : TarskiSet.{u} := x +ᵉ (-ᵉ y)
@@ -1647,7 +1647,7 @@ private theorem pos_isExtReal {y : TarskiSet.{u}} (hp : XXREAL_0.isPositive y) :
   open Classical in
   by_cases hyP : y ∈ ARYTM_2.REALplus
   · exact XREAL_0.real_isExtReal (ARYTM_0.th1 _ hyP)
-  · rw [if_neg (fun h1 => hyP h1.2), if_neg (fun h1 => h0N h1.1)] at h
+  · rw [ite_eq_right (fun h1 => hyP h1.2), ite_eq_right (fun h1 => h0N h1.1)] at h
     rcases h with ⟨_, h0⟩ | h0 | rfl
     · exact absurd h0 h0N
     · exact absurd h0 (real_ne_negInfty zero_isReal)
@@ -1675,27 +1675,27 @@ theorem extMul_isExtReal {x y : TarskiSet.{u}} : XXREAL_0.isExtReal (x *ᵉ y) :
   unfold extMul
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1]; exact XREAL_0.real_isExtReal (XREAL_0.mul_isReal h1.1 h1.2)
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1]; exact XREAL_0.real_isExtReal (XREAL_0.mul_isReal h1.1 h1.2)
+  · rw [ite_eq_right h1]
     by_cases h2 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                   ((XXREAL_0.isPositive x ∧ XXREAL_0.isPositive y) ∨
                    (XXREAL_0.isNegative x ∧ XXREAL_0.isNegative y))
-    · rw [if_pos h2]; exact XXREAL_0.posInfty_isExtReal
-    · rw [if_neg h2]
+    · rw [ite_eq_left h2]; exact XXREAL_0.posInfty_isExtReal
+    · rw [ite_eq_right h2]
       by_cases h3 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                     ((XXREAL_0.isPositive x ∧ XXREAL_0.isNegative y) ∨
                      (XXREAL_0.isNegative x ∧ XXREAL_0.isPositive y))
-      · rw [if_pos h3]; exact XXREAL_0.negInfty_isExtReal
-      · rw [if_neg h3]; exact XREAL_0.real_isExtReal zero_isReal
+      · rw [ite_eq_left h3]; exact XXREAL_0.negInfty_isExtReal
+      · rw [ite_eq_right h3]; exact XREAL_0.real_isExtReal zero_isReal
 
 theorem extMul_comm (x y : TarskiSet.{u}) : x *ᵉ y = y *ᵉ x := by
   unfold extMul
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1, if_pos ⟨h1.2, h1.1⟩]
+  · rw [ite_eq_left h1, ite_eq_left ⟨h1.2, h1.1⟩]
     exact XCMPLX_0.mul_comm (XREAL_0.real_isComplex h1.1) (XREAL_0.real_isComplex h1.2)
   · have h1' : ¬ (XREAL_0.isReal y ∧ XREAL_0.isReal x) := fun h => h1 ⟨h.2, h.1⟩
-    rw [if_neg h1, if_neg h1']
+    rw [ite_eq_right h1, ite_eq_right h1']
     have h2iff :
         ((¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
          ((XXREAL_0.isPositive x ∧ XXREAL_0.isPositive y) ∨
@@ -1717,53 +1717,53 @@ theorem extMul_comm (x y : TarskiSet.{u}) : x *ᵉ y = y *ᵉ x := by
     by_cases h2 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                   ((XXREAL_0.isPositive x ∧ XXREAL_0.isPositive y) ∨
                    (XXREAL_0.isNegative x ∧ XXREAL_0.isNegative y))
-    · rw [if_pos h2, if_pos (h2iff.mp h2)]
-    · rw [if_neg h2, if_neg (mt h2iff.mpr h2)]
+    · rw [ite_eq_left h2, ite_eq_left (h2iff.mp h2)]
+    · rw [ite_eq_right h2, ite_eq_right (mt h2iff.mpr h2)]
       by_cases h3 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                     ((XXREAL_0.isPositive x ∧ XXREAL_0.isNegative y) ∨
                      (XXREAL_0.isNegative x ∧ XXREAL_0.isPositive y))
-      · rw [if_pos h3, if_pos (h3iff.mp h3)]
-      · rw [if_neg h3, if_neg (mt h3iff.mpr h3)]
+      · rw [ite_eq_left h3, ite_eq_left (h3iff.mp h3)]
+      · rw [ite_eq_right h3, ite_eq_right (mt h3iff.mpr h3)]
 
 theorem extMul_real {x y : TarskiSet.{u}} (hx : XREAL_0.isReal x) (hy : XREAL_0.isReal y) :
     x *ᵉ y = x *ᶜ y := by
-  unfold extMul; open Classical in rw [if_pos ⟨hx, hy⟩]
+  unfold extMul; open Classical in rw [ite_eq_left ⟨hx, hy⟩]
 
 theorem extMul_posInfty_pos {y : TarskiSet.{u}} (hy : XXREAL_0.isPositive y) :
     XXREAL_0.posInfty *ᵉ y = XXREAL_0.posInfty := by
   unfold extMul
   open Classical in
-  rw [if_neg (fun h => XREAL_0.posInfty_not_real h.1),
-      if_pos ⟨Or.inl XREAL_0.posInfty_not_real, Or.inl ⟨posInfty_isPositive, hy⟩⟩]
+  rw [ite_eq_right (fun h => XREAL_0.posInfty_not_real h.1),
+      ite_eq_left ⟨Or.inl XREAL_0.posInfty_not_real, Or.inl ⟨posInfty_isPositive, hy⟩⟩]
 
 theorem extMul_posInfty_neg {y : TarskiSet.{u}} (hy : XXREAL_0.isNegative y) :
     XXREAL_0.posInfty *ᵉ y = XXREAL_0.negInfty := by
   unfold extMul
   open Classical in
-  rw [if_neg (fun h => XREAL_0.posInfty_not_real h.1)]
-  rw [if_neg (by
+  rw [ite_eq_right (fun h => XREAL_0.posInfty_not_real h.1)]
+  rw [ite_eq_right (by
     rintro ⟨_, ⟨_, hp⟩ | ⟨hn, _⟩⟩
     · exact not_pos_and_neg (pos_isExtReal hp) hp hy
     · exact not_pos_and_neg XXREAL_0.posInfty_isExtReal posInfty_isPositive hn)]
-  rw [if_pos ⟨Or.inl XREAL_0.posInfty_not_real, Or.inl ⟨posInfty_isPositive, hy⟩⟩]
+  rw [ite_eq_left ⟨Or.inl XREAL_0.posInfty_not_real, Or.inl ⟨posInfty_isPositive, hy⟩⟩]
 
 theorem extMul_negInfty_pos {y : TarskiSet.{u}} (hy : XXREAL_0.isPositive y) :
     XXREAL_0.negInfty *ᵉ y = XXREAL_0.negInfty := by
   unfold extMul
   open Classical in
-  rw [if_neg (fun h => XREAL_0.negInfty_not_real h.1)]
-  rw [if_neg (by
+  rw [ite_eq_right (fun h => XREAL_0.negInfty_not_real h.1)]
+  rw [ite_eq_right (by
     rintro ⟨_, ⟨hp, _⟩ | ⟨_, hn⟩⟩
     · exact not_pos_and_neg XXREAL_0.negInfty_isExtReal hp negInfty_isNegative
     · exact not_pos_and_neg (pos_isExtReal hy) hy hn)]
-  rw [if_pos ⟨Or.inl XREAL_0.negInfty_not_real, Or.inr ⟨negInfty_isNegative, hy⟩⟩]
+  rw [ite_eq_left ⟨Or.inl XREAL_0.negInfty_not_real, Or.inr ⟨negInfty_isNegative, hy⟩⟩]
 
 theorem extMul_negInfty_neg {y : TarskiSet.{u}} (hy : XXREAL_0.isNegative y) :
     XXREAL_0.negInfty *ᵉ y = XXREAL_0.posInfty := by
   unfold extMul
   open Classical in
-  rw [if_neg (fun h => XREAL_0.negInfty_not_real h.1),
-      if_pos ⟨Or.inl XREAL_0.negInfty_not_real, Or.inr ⟨negInfty_isNegative, hy⟩⟩]
+  rw [ite_eq_right (fun h => XREAL_0.negInfty_not_real h.1),
+      ite_eq_left ⟨Or.inl XREAL_0.negInfty_not_real, Or.inr ⟨negInfty_isNegative, hy⟩⟩]
 
 /-- `XXREAL_3:Lm16` — `x * 0 = 0`. -/
 theorem lm16 {x : TarskiSet.{u}} (hx : XXREAL_0.isExtReal x) : x *ᵉ ∅ = ∅ := by
@@ -1771,14 +1771,14 @@ theorem lm16 {x : TarskiSet.{u}} (hx : XXREAL_0.isExtReal x) : x *ᵉ ∅ = ∅ 
   · rw [extMul_real hxr zero_isReal, real_mul_zero hxr]
   · unfold extMul
     open Classical in
-    rw [if_neg (fun h => XREAL_0.posInfty_not_real h.1)]
-    rw [if_neg (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
-    rw [if_neg (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
+    rw [ite_eq_right (fun h => XREAL_0.posInfty_not_real h.1)]
+    rw [ite_eq_right (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
+    rw [ite_eq_right (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
   · unfold extMul
     open Classical in
-    rw [if_neg (fun h => XREAL_0.negInfty_not_real h.1)]
-    rw [if_neg (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
-    rw [if_neg (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
+    rw [ite_eq_right (fun h => XREAL_0.negInfty_not_real h.1)]
+    rw [ite_eq_right (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
+    rw [ite_eq_right (by rintro ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩; exact h.2 rfl; exact h.2 rfl)]
 
 theorem extMul_zero_left {x : TarskiSet.{u}} (hx : XXREAL_0.isExtReal x) : ∅ *ᵉ x = ∅ := by
   rw [extMul_comm]; exact lm16 hx
@@ -1800,21 +1800,21 @@ theorem def5 {x y z : TarskiSet.{u}} :
   unfold extMul
   open Classical in
   by_cases h1 : XREAL_0.isReal x ∧ XREAL_0.isReal y
-  · rw [if_pos h1, if_pos h1]
+  · rw [ite_eq_left h1, ite_eq_left h1]
     constructor
     · intro h; exact ⟨x, y, XREAL_0.real_isComplex h1.1, XREAL_0.real_isComplex h1.2, rfl, rfl, h⟩
     · rintro ⟨a, b, _, _, rfl, rfl, h⟩; exact h
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                   ((XXREAL_0.isPositive x ∧ XXREAL_0.isPositive y) ∨
                    (XXREAL_0.isNegative x ∧ XXREAL_0.isNegative y))
-    · rw [if_pos h2, if_pos h2]
-    · rw [if_neg h2, if_neg h2]
+    · rw [ite_eq_left h2, ite_eq_left h2]
+    · rw [ite_eq_right h2, ite_eq_right h2]
       by_cases h3 : (¬ XREAL_0.isReal x ∨ ¬ XREAL_0.isReal y) ∧
                     ((XXREAL_0.isPositive x ∧ XXREAL_0.isNegative y) ∨
                      (XXREAL_0.isNegative x ∧ XXREAL_0.isPositive y))
-      · rw [if_pos h3, if_pos h3]
-      · rw [if_neg h3, if_neg h3]
+      · rw [ite_eq_left h3, ite_eq_left h3]
+      · rw [ite_eq_right h3, ite_eq_right h3]
 
 /-- `XXREAL_3:def 6` — Extended real reciprocal `x"`. -/
 noncomputable def extInv (x : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -1825,14 +1825,14 @@ theorem extInv_isExtReal {x : TarskiSet.{u}} : XXREAL_0.isExtReal (extInv x) := 
   unfold extInv
   open Classical in
   by_cases h : XREAL_0.isReal x
-  · rw [if_pos h]; exact XREAL_0.real_isExtReal (XREAL_0.inv_isReal h)
-  · rw [if_neg h]; exact XREAL_0.real_isExtReal zero_isReal
+  · rw [ite_eq_left h]; exact XREAL_0.real_isExtReal (XREAL_0.inv_isReal h)
+  · rw [ite_eq_right h]; exact XREAL_0.real_isExtReal zero_isReal
 
 theorem extInv_real {x : TarskiSet.{u}} (hx : XREAL_0.isReal x) : extInv x = XCMPLX_0.inv x := by
-  unfold extInv; open Classical in rw [if_pos hx]
+  unfold extInv; open Classical in rw [ite_eq_left hx]
 
 theorem extInv_nonreal {x : TarskiSet.{u}} (hx : ¬ XREAL_0.isReal x) : extInv x = ∅ := by
-  unfold extInv; open Classical in rw [if_neg hx]
+  unfold extInv; open Classical in rw [ite_eq_right hx]
 
 /-- `XXREAL_3:def 6` characterization. -/
 theorem def6 {x z : TarskiSet.{u}} :
@@ -1843,11 +1843,11 @@ theorem def6 {x z : TarskiSet.{u}} :
   unfold extInv
   open Classical in
   by_cases h : XREAL_0.isReal x
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     constructor
     · intro hz; exact ⟨x, XREAL_0.real_isComplex h, rfl, hz⟩
     · rintro ⟨a, _, rfl, hz⟩; exact hz
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_right h, ite_eq_right h]
 
 /-- Extended real division `x / y = x * y"`. -/
 noncomputable def extDiv (x y : TarskiSet.{u}) : TarskiSet.{u} := x *ᵉ extInv y

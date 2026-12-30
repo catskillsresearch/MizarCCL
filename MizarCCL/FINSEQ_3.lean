@@ -1977,8 +1977,8 @@ theorem th108 {i k m n : TarskiSet.{u}} (hi : ORDINAL1.isNatural i) (hk : ORDINA
     have hjN := mem_seg_isNatural hjs
     rw [hvalg j hjs]; dsimp only [F]
     by_cases hjk : j <ᵉ k
-    · rw [if_pos hjk]; exact (ORDINAL1.def12 j).mp hjN
-    · rw [if_neg hjk]; exact (ORDINAL1.def12 _).mp (NAT_1.add_isNatural hjN one_isNatural)⟩
+    · rw [ite_eq_left hjk]; exact (ORDINAL1.def12 j).mp hjN
+    · rw [ite_eq_right hjk]; exact (ORDINAL1.def12 _).mp (NAT_1.add_isNatural hjN one_isNatural)⟩
   have hgrng : RELAT_1.rng g = FINSEQ_1.Seg n \ TARSKI.singleton k := eq_of_mem fun y => by
     rw [FUNCT_1.def3 hg.2, XBOOLE_0.def5, TARSKI.def1]; constructor
     · rintro ⟨j, hj, rfl⟩
@@ -1987,9 +1987,9 @@ theorem th108 {i k m n : TarskiSet.{u}} (hi : ORDINAL1.isNatural i) (hk : ORDINA
       have ⟨h1j, hjm⟩ := (FINSEQ_1.th1 hjN).mp hjs
       rw [hvalg j hjs]; dsimp only [F]
       by_cases hlt : j <ᵉ k
-      · rw [if_pos hlt]
+      · rw [ite_eq_left hlt]
         refine ⟨(FINSEQ_1.th1 hjN).mpr ⟨h1j, hnm ▸ nat_le_trans hjN hm (NAT_1.add_isNatural hm one_isNatural) hjm (nat_le_add_right hm one_isNatural)⟩, hlt.2⟩
-      · rw [if_neg hlt]
+      · rw [ite_eq_right hlt]
         have hkj : k ≤ᵉ j := by
           rcases nat_le_total hjN hk with hle | hle
           · by_cases heq : j = k
@@ -2014,7 +2014,7 @@ theorem th108 {i k m n : TarskiSet.{u}} (hi : ORDINAL1.isNatural i) (hk : ORDINA
         have hym : y ≤ᵉ m := (NAT_1.th13 hyN hm).mp (nat_lt_of_lt_of_le hyN hk (NAT_1.add_isNatural hm one_isNatural) hlt hkm)
         have hys : y ∈ FINSEQ_1.Seg m := (FINSEQ_1.th1 hyN).mpr ⟨h1y, hym⟩
         refine ⟨y, hdomg.symm ▸ hys, ?_⟩
-        rw [hvalg y hys]; dsimp only [F]; rw [if_pos hlt]
+        rw [hvalg y hys]; dsimp only [F]; rw [ite_eq_left hlt]
       · have hky_lt : k <ᵉ y := ⟨hky, fun h => hynk h.symm⟩
         have hy0 : y ≠ ∅ := fun h0 => (nat_lt_of_lt_of_le zero_isNatural one_isNatural zero_isNatural zero_lt_one (h0 ▸ h1y)).2 rfl
         rcases NAT_1.th6 hyN with h0 | ⟨j, hjN, rfl⟩
@@ -2025,7 +2025,7 @@ theorem th108 {i k m n : TarskiSet.{u}} (hi : ORDINAL1.isNatural i) (hk : ORDINA
           have hjs : j ∈ FINSEQ_1.Seg m := (FINSEQ_1.th1 hjN).mpr ⟨h1j, hjm⟩
           have hnot_lt : ¬(j <ᵉ k) := fun hlt => (nat_lt_of_lt_of_le hjN hk hjN hlt hkj).2 rfl
           refine ⟨j, hdomg.symm ▸ hjs, ?_⟩
-          rw [hvalg j hjs]; dsimp only [F]; rw [if_neg hnot_lt]
+          rw [hvalg j hjs]; dsimp only [F]; rw [ite_eq_right hnot_lt]
   have hsub : FINSEQ_1.Seg n \ TARSKI.singleton k ⊆ FINSEQ_1.Seg n := fun x hx => ((XBOOLE_0.def5 _ _ x).mp hx).1
   have hg_eq : g = FINSEQ_1.Sgm (FINSEQ_1.Seg n \ TARSKI.singleton k) := by
     refine FINSEQ_1.def13_unique ⟨n, hn, hsub⟩ hg_of hgrng ?_
@@ -2036,19 +2036,19 @@ theorem th108 {i k m n : TarskiSet.{u}} (hi : ORDINAL1.isNatural i) (hk : ORDINA
     rw [hvalg a has] at heq1; rw [hvalg b hbs] at heq2
     rw [heq1, heq2]; dsimp only [F]
     by_cases h1 : a <ᵉ k <;> by_cases h2 : b <ᵉ k
-    · rw [if_pos h1, if_pos h2]; exact hab
-    · rw [if_pos h1, if_neg h2]
+    · rw [ite_eq_left h1, ite_eq_left h2]; exact hab
+    · rw [ite_eq_left h1, ite_eq_right h2]
       have hlt_b : b <ᵉ b +ᶜ FUNCT_3.one := by
         have := XREAL_1.th8 (nat_isReal zero_isNatural) (nat_isReal one_isNatural) (nat_isReal hb) (nat_isReal hb) zero_lt_one (nat_le_refl hb)
         rwa [nat_zero_add hb, XCMPLX_0.add_comm (nat_isComplex one_isNatural) (nat_isComplex hb)] at this
       exact nat_lt_trans ha hb (NAT_1.add_isNatural hb one_isNatural) hab hlt_b
     · exfalso; exact h1 (nat_lt_trans ha hb hk hab h2)
-    · rw [if_neg h1, if_neg h2]
+    · rw [ite_eq_right h1, ite_eq_right h2]
       exact XREAL_1.th8 (nat_isReal ha) (nat_isReal hb) (nat_isReal one_isNatural) (nat_isReal one_isNatural) hab (nat_le_refl one_isNatural)
   rw [← hg_eq, hvalg i hiS]; dsimp only [F]
   constructor
-  · intro ⟨_, hilt⟩; rw [if_pos hilt]
-  · intro ⟨hki, _⟩; rw [if_neg (fun hilt => (nat_lt_of_lt_of_le hi hk hi hilt hki).2 rfl)]
+  · intro ⟨_, hilt⟩; rw [ite_eq_left hilt]
+  · intro ⟨hki, _⟩; rw [ite_eq_right (fun hilt => (nat_lt_of_lt_of_le hi hk hi hilt hki).2 rfl)]
 
 /-- FINSEQ_3:109 (Th109) — len f = m + 1 ∧ n ∈ dom f → len (Del(f, n)) = m. -/
 theorem th109 {f m n : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) (hm : ORDINAL1.isNatural m)

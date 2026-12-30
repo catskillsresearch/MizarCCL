@@ -524,24 +524,24 @@ noncomputable def choose (n k : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def3_le {n k l : TarskiSet.{u}} (hkn : k ≤ᵉ n) (hl : l = n -ᶜ k) :
     choose n k = fact n /ᶜ (fact k *ᶜ fact l) := by
   unfold choose
-  rw [if_pos hkn, hl]
+  rw [ite_eq_left hkn, hl]
 
 /-- NEWTON:def 3 characterization when n < k. -/
 theorem def3_gt {n k : TarskiSet.{u}} (hn : XREAL_0.isReal n) (hk : XREAL_0.isReal k)
     (hnk : n <ᵉ k) : choose n k = ∅ := by
   unfold choose
   have hnot : ¬ (k ≤ᵉ n) := fun h => hnk.2 (XXREAL_0.th1 (XXREAL_0.real_isExtReal hn) (XXREAL_0.real_isExtReal hk) hnk.1 h)
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
 
 /-- NEWTON redefinition: n choose k is real. -/
 theorem choose_isReal {n k : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
     (hk : ORDINAL1.isNatural k) : XREAL_0.isReal (choose n k) := by
   unfold choose
   by_cases hkn : k ≤ᵉ n
-  · rw [if_pos hkn]
+  · rw [ite_eq_left hkn]
     exact XREAL_0.div_isReal (fact_isReal hn)
       (XREAL_0.mul_isReal (fact_isReal hk) (fact_isReal (nat_sub_isNatural hn hk hkn)))
-  · rw [if_neg hkn]; exact zero_isReal
+  · rw [ite_eq_right hkn]; exact zero_isReal
 
 /-- NEWTON:19 (Th19) — s choose 0 = 1. -/
 theorem th19 {s : TarskiSet.{u}} (hs : ORDINAL1.isNatural s) :
@@ -1634,7 +1634,7 @@ noncomputable def primenumber (n : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def8 {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
     isPrimeNat (primenumber n) ∧ n = CARD_1.card (SetPrimenumber (primenumber n)) := by
   unfold primenumber
-  rw [dif_pos hn]
+  rw [dite_eq_left hn]
   exact Classical.choose_spec (primenumber_exists n hn)
 
 /-- NEWTON:78 — SetPrimenumber n = {k in NAT | k < n & k is prime}. -/

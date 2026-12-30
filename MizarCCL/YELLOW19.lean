@@ -246,7 +246,7 @@ theorem th9 {S : STRUCT_0.OneSorted.{u}} {N : WAYBEL_0.NetStr S} {F : TarskiSet.
     have e : FUNCT_1.apply f A = Classical.choose (hF A hA) := by
       change FUNCT_1.apply (PBOOLE.msLambda F C) A = _
       rw [PBOOLE.msLambda_apply _ hA]
-      simp only [C, dif_pos hA]
+      simp only [C, dite_eq_left hA]
     rw [e]
     exact Classical.choose_spec (hF A hA)
   let Y := RELAT_1.rng f
@@ -865,7 +865,7 @@ theorem lm1 {T : TopStruct.{u}} {N : WAYBEL_0.NetStr T.toOneSorted}
       have e : FUNCT_1.apply f C = Classical.choose (hex C hC) := by
         change FUNCT_1.apply (PBOOLE.msLambda G K) C = _
         rw [PBOOLE.msLambda_apply _ hC]
-        simp only [K, dif_pos hC]
+        simp only [K, dite_eq_left hC]
       rw [e]
       exact Classical.choose_spec (hex C hC)
     have hY : RELAT_1.rng f ⊆ N.carrier := by
@@ -1007,7 +1007,7 @@ theorem lm2 {T : TopStruct.{u}}
         (PBOOLE.msLambda_isManySortedSet _ _).2
         (fun C hC => by
           rw [PBOOLE.msLambda_apply _ hC]
-          simp only [K, dif_pos hC]
+          simp only [K, dite_eq_left hC]
           exact hGsub C hC _ (Classical.choose_spec (XBOOLE_0.th7 (hGne C hC)))) }
   have hle : ∀ A B, A ∈ G → B ∈ G →
       (ORDERS_2.le N.toRelStr A B ↔ B ⊆ A) := by
@@ -1019,7 +1019,7 @@ theorem lm2 {T : TopStruct.{u}}
     intro C hC
     change FUNCT_1.apply (PBOOLE.msLambda G K) C ∈ C
     rw [PBOOLE.msLambda_apply _ hC]
-    simp only [K, dif_pos hC]
+    simp only [K, dite_eq_left hC]
     exact Classical.choose_spec (XBOOLE_0.th7 (hGne C hC))
   have hN : WAYBEL_0.isNet N := by
     refine ⟨?_, ?_, mem_ne (finMeet_whole (M := T.carrier) (F := F))⟩

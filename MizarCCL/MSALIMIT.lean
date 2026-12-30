@@ -166,7 +166,7 @@ theorem def5_diag {P : ORDERS_2.RelStr.{u}} {S : MSUALG_1.ManySortedSign.{u}}
       ∃ U' : MSUALG_1.MSAlgebra S, PRALG_2.encodeMSAlgebra U' = FUNCT_1.apply OAF i' :=
     ⟨i, hi, rfl, Ui, hUi⟩
   unfold Normalized
-  rw [PBOOLE.msLambda_apply _ hpi, dif_pos hex]
+  rw [PBOOLE.msLambda_apply _ hpi, dite_eq_left hex]
   have hi_eq : i = Classical.choose hex := (TARSKI.pair_inj.mp (Classical.choose_spec hex).2.1).1
   have hU_eq : Classical.choose (Classical.choose_spec hex).2.2 = Ui := by
     have h1 := Classical.choose_spec (Classical.choose_spec hex).2.2
@@ -184,7 +184,7 @@ theorem th3 {P : ORDERS_2.RelStr.{u}} {S : MSUALG_1.ManySortedSign.{u}}
     have ⟨h1, h2⟩ := TARSKI.pair_inj.mp heq
     exact hne (h2.trans h1.symm)
   unfold Normalized
-  rw [PBOOLE.msLambda_apply _ hji, dif_neg hnot]
+  rw [PBOOLE.msLambda_apply _ hji, dite_eq_right hnot]
 
 /-- Cluster registration: `Normalized B` is a `Binding of OAF` and is `normalized`. -/
 theorem Normalized_isBinding_isNormalized {P : ORDERS_2.RelStr.{u}} {S : MSUALG_1.ManySortedSign.{u}}

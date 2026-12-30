@@ -514,8 +514,8 @@ noncomputable def lcm (k n : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem lcm_isNatural (k n : TarskiSet.{u}) : ORDINAL1.isNatural (lcm k n) := by
   unfold lcm
   by_cases h : ORDINAL1.isNatural k ∧ ORDINAL1.isNatural n
-  · rw [dif_pos h]; exact (Classical.choose_spec (lcm_exists h.1 h.2)).1
-  · rw [dif_neg h]; exact ORDINAL1.empty_isNatural
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (lcm_exists h.1 h.2)).1
+  · rw [dite_eq_right h]; exact ORDINAL1.empty_isNatural
 
 theorem def4 {k n : TarskiSet.{u}}
     (hk : ORDINAL1.isNatural k) (hn : ORDINAL1.isNatural n) :
@@ -523,7 +523,7 @@ theorem def4 {k n : TarskiSet.{u}}
       ∀ m, ORDINAL1.isNatural m → divides k m → divides n m → divides (lcm k n) m := by
   have h : ORDINAL1.isNatural k ∧ ORDINAL1.isNatural n := ⟨hk, hn⟩
   unfold lcm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Classical.choose_spec (lcm_exists hk hn)).2
 
 theorem lcm_uniq {k n it : TarskiSet.{u}}
@@ -637,8 +637,8 @@ noncomputable def hcf (k n : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem hcf_isNatural (k n : TarskiSet.{u}) : ORDINAL1.isNatural (hcf k n) := by
   unfold hcf
   by_cases h : ORDINAL1.isNatural k ∧ ORDINAL1.isNatural n
-  · rw [dif_pos h]; exact (Classical.choose_spec (hcf_exists h.1 h.2)).1
-  · rw [dif_neg h]; exact ORDINAL1.empty_isNatural
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (hcf_exists h.1 h.2)).1
+  · rw [dite_eq_right h]; exact ORDINAL1.empty_isNatural
 
 theorem def5 {k n : TarskiSet.{u}}
     (hk : ORDINAL1.isNatural k) (hn : ORDINAL1.isNatural n) :
@@ -646,7 +646,7 @@ theorem def5 {k n : TarskiSet.{u}}
       ∀ m, ORDINAL1.isNatural m → divides m k → divides m n → divides m (hcf k n) := by
   have h : ORDINAL1.isNatural k ∧ ORDINAL1.isNatural n := ⟨hk, hn⟩
   unfold hcf
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Classical.choose_spec (hcf_exists hk hn)).2
 
 theorem hcf_uniq {k n it : TarskiSet.{u}}
@@ -1050,8 +1050,8 @@ theorem numerator_isNatural {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
     ORDINAL1.isNatural (numerator x) := by
   unfold numerator
   by_cases h : x ∈ ORDINAL1.omega
-  · rw [if_pos h]; exact h
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact h
+  · rw [ite_eq_right h]
     rcases th29 hx with h1 | ⟨i, j, hi, _, hEq, _, _, _⟩
     · exact (h h1).elim
     · rw [hEq, XTUPLE_0.fst_pair]; exact hi
@@ -1060,8 +1060,8 @@ theorem denominator_isNatural {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
     ORDINAL1.isNatural (denominator x) := by
   unfold denominator
   by_cases h : x ∈ ORDINAL1.omega
-  · rw [if_pos h]; exact one_isNatural
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact one_isNatural
+  · rw [ite_eq_right h]
     rcases th29 hx with h1 | ⟨i, j, _, hj, hEq, _, _, _⟩
     · exact (h h1).elim
     · rw [hEq, XTUPLE_0.snd_pair]; exact hj
@@ -1070,23 +1070,23 @@ theorem def8 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
     (x ∈ ORDINAL1.omega → numerator x = x) ∧
     (x ∉ ORDINAL1.omega → ∃ a, ORDINAL1.isNatural a ∧ x = TARSKI.pair (numerator x) a) := by
   constructor
-  · intro h; unfold numerator; rw [if_pos h]
+  · intro h; unfold numerator; rw [ite_eq_left h]
   · intro h
     rcases th29 hx with h1 | ⟨i, j, _, hj, hEq, _, _, _⟩
     · exact (h h1).elim
     · refine ⟨j, hj, ?_⟩
-      unfold numerator; rw [if_neg h, hEq, XTUPLE_0.fst_pair]
+      unfold numerator; rw [ite_eq_right h, hEq, XTUPLE_0.fst_pair]
 
 theorem def9 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
     (x ∈ ORDINAL1.omega → denominator x = FUNCT_3.one) ∧
     (x ∉ ORDINAL1.omega → ∃ a, ORDINAL1.isNatural a ∧ x = TARSKI.pair a (denominator x)) := by
   constructor
-  · intro h; unfold denominator; rw [if_pos h]
+  · intro h; unfold denominator; rw [ite_eq_left h]
   · intro h
     rcases th29 hx with h1 | ⟨i, j, hi, _, hEq, _, _, _⟩
     · exact (h h1).elim
     · refine ⟨i, hi, ?_⟩
-      unfold denominator; rw [if_neg h, hEq, XTUPLE_0.snd_pair]
+      unfold denominator; rw [ite_eq_right h, hEq, XTUPLE_0.snd_pair]
 
 /-- `ARYTM_3:34` (`Th34`). -/
 theorem th34 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
@@ -1097,7 +1097,7 @@ theorem th34 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
   · rcases th29 hx with h1 | ⟨i, j, _, _, hEq, hrp, _, _⟩
     · exact (h h1).elim
     · unfold numerator denominator
-      rw [if_neg h, if_neg h, hEq, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
+      rw [ite_eq_right h, ite_eq_right h, hEq, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
       exact hrp
 
 /-- `ARYTM_3:35` (`Th35`). -/
@@ -1107,7 +1107,7 @@ theorem th35 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
   · rw [(def9 hx).1 h]; exact ord_zero_ne_one.symm
   · rcases th29 hx with h1 | ⟨i, j, _, _, hEq, _, hj0, _⟩
     · exact (h h1).elim
-    · unfold denominator; rw [if_neg h, hEq, XTUPLE_0.snd_pair]; exact hj0
+    · unfold denominator; rw [ite_eq_right h, hEq, XTUPLE_0.snd_pair]; exact hj0
 
 /-- `ARYTM_3:36` (`Th36`). -/
 theorem th36 {x : TarskiSet.{u}} (hx : x ∈ RATplus) (h : x ∉ ORDINAL1.omega) :
@@ -1115,7 +1115,7 @@ theorem th36 {x : TarskiSet.{u}} (hx : x ∈ RATplus) (h : x ∉ ORDINAL1.omega)
   rcases th29 hx with h1 | ⟨i, j, _, _, hEq, _, _, hj1⟩
   · exact (h h1).elim
   · unfold numerator denominator
-    rw [if_neg h, if_neg h, hEq, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
+    rw [ite_eq_right h, ite_eq_right h, hEq, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     exact ⟨rfl, hj1⟩
 
 /-- `ARYTM_3:37` (`Th37`). -/
@@ -1159,11 +1159,11 @@ theorem quotient_mem_RATplus {i j : TarskiSet.{u}}
     quotient i j ∈ RATplus := by
   unfold quotient
   by_cases hj0 : j = ∅
-  · rw [if_pos hj0]; exact lm5 ∅ lm1
-  · rw [if_neg hj0]
+  · rw [ite_eq_left hj0]; exact lm5 ∅ lm1
+  · rw [ite_eq_right hj0]
     by_cases h1 : RED j i = FUNCT_3.one
-    · rw [if_pos h1]; exact lm5 _ (RED_isNatural hi hj)
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact lm5 _ (RED_isNatural hi hj)
+    · rw [ite_eq_right h1]
       exact (th33 (RED_isNatural hi hj) (RED_isNatural hj hi)).mpr
         ⟨th22 hi hj (Or.inr hj0), th25 hi hj hj0, h1⟩
 
@@ -1171,14 +1171,14 @@ theorem quotient_mem_RATplus {i j : TarskiSet.{u}}
 theorem th39 {x : TarskiSet.{u}} (hx : x ∈ RATplus) :
     quotient (numerator x) (denominator x) = x := by
   unfold quotient
-  rw [if_neg (th35 hx)]
+  rw [ite_eq_right (th35 hx)]
   have hnum := numerator_isNatural hx
   have hden := denominator_isNatural hx
   have hrp := th34 hx
   rw [th23 hnum hden hrp, th23 hden hnum (areRelativePrime_symm hrp)]
   by_cases h : x ∈ ORDINAL1.omega
-  · rw [if_pos ((th38 hx).mp h), (def8 hx).1 h]
-  · rw [if_neg (th36 hx h).2, ← (th36 hx h).1]
+  · rw [ite_eq_left ((th38 hx).mp h), (def8 hx).1 h]
+  · rw [ite_eq_right (th36 hx h).2, ← (th36 hx h).1]
 
 /-- `ARYTM_3:40` (`Th40`). -/
 theorem th40 {a b : TarskiSet.{u}}
@@ -1187,16 +1187,16 @@ theorem th40 {a b : TarskiSet.{u}}
   constructor
   · unfold quotient
     by_cases hb0 : b = ∅
-    · rw [if_pos hb0]
-    · rw [if_neg hb0, (th26 hb).2 hb0, if_pos rfl, (th26 hb).1]
+    · rw [ite_eq_left hb0]
+    · rw [ite_eq_right hb0, (th26 hb).2 hb0, ite_eq_left rfl, (th26 hb).1]
   · unfold quotient
-    rw [if_neg ord_zero_ne_one.symm, (th24 ha).2, if_pos rfl, (th24 ha).1]
+    rw [ite_eq_right ord_zero_ne_one.symm, (th24 ha).2, ite_eq_left rfl, (th24 ha).1]
 
 /-- `ARYTM_3:41` (`Th41`). -/
 theorem th41 {a : TarskiSet.{u}} (ha : ORDINAL1.isNatural a) (ha0 : a ≠ ∅) :
     quotient a a = FUNCT_3.one := by
   unfold quotient
-  rw [if_neg ha0, th27 ha ha0, if_pos rfl]
+  rw [ite_eq_right ha0, th27 ha ha0, ite_eq_left rfl]
 
 /-- `ARYTM_3:42` (`Th42`). -/
 theorem th42 {a b : TarskiSet.{u}}
@@ -1204,17 +1204,17 @@ theorem th42 {a b : TarskiSet.{u}}
     numerator (quotient a b) = RED a b ∧ denominator (quotient a b) = RED b a := by
   have hq := quotient_mem_RATplus ha hb
   unfold quotient at hq ⊢
-  rw [if_neg hb0] at hq ⊢
+  rw [ite_eq_right hb0] at hq ⊢
   by_cases h1 : RED b a = FUNCT_3.one
-  · rw [if_pos h1] at hq ⊢
+  · rw [ite_eq_left h1] at hq ⊢
     have hmem : RED a b ∈ ORDINAL1.omega := RED_isNatural ha hb
     rw [(def8 hq).1 hmem, (def9 hq).1 hmem, h1]
     exact ⟨rfl, rfl⟩
-  · rw [if_neg h1] at hq ⊢
+  · rw [ite_eq_right h1] at hq ⊢
     have hnot : TARSKI.pair (RED a b) (RED b a) ∉ ORDINAL1.omega :=
       fun hm => th32 ⟨RED a b, RED b a, hm⟩
     unfold numerator denominator
-    rw [if_neg hnot, if_neg hnot, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
+    rw [ite_eq_right hnot, ite_eq_right hnot, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     exact ⟨rfl, rfl⟩
 
 /-- `ARYTM_3:43` (`Th43`). -/
@@ -1234,12 +1234,12 @@ theorem th44 {a b c : TarskiSet.{u}}
   unfold quotient
   by_cases hb0 : b = ∅
   · subst hb0
-    rw [mul_zero_left (nat_ord hc), if_pos rfl, if_pos rfl]
+    rw [mul_zero_left (nat_ord hc), ite_eq_left rfl, ite_eq_left rfl]
   · have hbc0 : b *ᵒ c ≠ ∅ := fun h => by
       rcases ORDINAL3.th31 (nat_ord hb) (nat_ord hc) h with h1 | h2
       · exact hb0 h1
       · exact hc0 h2
-    rw [if_neg hbc0, if_neg hb0, th28 ha hb hc hc0, th28 hb ha hc hc0]
+    rw [ite_eq_right hbc0, ite_eq_right hb0, th28 ha hb hc hc0, th28 hb ha hc hc0]
 
 /-- `ARYTM_3:45` (`Th45`). -/
 theorem th45 {i j k l : TarskiSet.{u}}
@@ -1441,16 +1441,16 @@ theorem th49 {i j k l : TarskiSet.{u}}
     mul (quotient i j) (quotient k l) = quotient (i *ᵒ k) (j *ᵒ l) := by
   by_cases hj0 : j = ∅
   · subst hj0
-    have hq1 : quotient i (∅ : TarskiSet.{u}) = ∅ := by unfold quotient; rw [if_pos rfl]
+    have hq1 : quotient i (∅ : TarskiSet.{u}) = ∅ := by unfold quotient; rw [ite_eq_left rfl]
     have hq2 : quotient (i *ᵒ k) ((∅ : TarskiSet.{u}) *ᵒ l) = ∅ := by
-      rw [mul_zero_left (nat_ord hl)]; unfold quotient; rw [if_pos rfl]
+      rw [mul_zero_left (nat_ord hl)]; unfold quotient; rw [ite_eq_left rfl]
     rw [hq1, hq2, mul_comm empty_mem_RATplus (quotient_mem_RATplus hk hl)]
     exact th48 (quotient_mem_RATplus hk hl)
   · by_cases hl0 : l = ∅
     · subst hl0
-      have hq1 : quotient k (∅ : TarskiSet.{u}) = ∅ := by unfold quotient; rw [if_pos rfl]
+      have hq1 : quotient k (∅ : TarskiSet.{u}) = ∅ := by unfold quotient; rw [ite_eq_left rfl]
       have hq2 : quotient (i *ᵒ k) (j *ᵒ (∅ : TarskiSet.{u})) = ∅ := by
-        rw [mul_zero_right (nat_ord hj)]; unfold quotient; rw [if_pos rfl]
+        rw [mul_zero_right (nat_ord hj)]; unfold quotient; rw [ite_eq_left rfl]
       rw [hq1, hq2]
       exact th48 (quotient_mem_RATplus hi hj)
     · unfold mul

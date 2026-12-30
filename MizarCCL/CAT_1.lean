@@ -421,7 +421,7 @@ theorem idM_spec {C : CatStr.{u}} (hId : withIdentities C) {a : TarskiSet.{u}}
   have hex := hId a ha
   classical
   unfold idM
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem idM_unique {C : CatStr.{u}} (hId : withIdentities C) {a i : TarskiSet.{u}}
@@ -740,7 +740,7 @@ theorem invM_spec {C : CatStr.{u}} {a b f : TarskiSet.{u}}
   have hex := hinv.2
   classical
   unfold invM
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem invM_unique {C : CatStr.{u}} (hC : isCategory C) {a b f g : TarskiSet.{u}}
@@ -1124,7 +1124,7 @@ theorem Obj_spec {C D : CatStr.{u}} (hD : isCategory D) {F : TarskiSet.{u}}
   have hex := Obj_exists hD h1
   classical
   unfold Obj
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem Obj_unique {C D : CatStr.{u}} (hD : isCategory D) {F G : TarskiSet.{u}}

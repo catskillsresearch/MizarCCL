@@ -255,7 +255,7 @@ theorem bounded_metric_spec {A G : TarskiSet.{u}} (hAne : A ≠ (∅ : TarskiSet
         BINOP_1.apply2 G a b /ᶜ (FUNCT_3.one +ᶜ BINOP_1.apply2 G a b) := by
   classical
   unfold bounded_metric
-  rw [dif_pos ⟨hAne, hG⟩]
+  rw [dite_eq_left ⟨hAne, hG⟩]
   exact Classical.choose_spec (BINOP_1.sch_Lambda2 A A NUMBERS.REAL
     (fun a b => BINOP_1.apply2 G a b /ᶜ (FUNCT_3.one +ᶜ BINOP_1.apply2 G a b))
     (fun a b ha hb => XREAL_0.div_isReal
@@ -548,7 +548,7 @@ theorem distToPoint_spec {X : METRIC_1.MetrStruct.{u}} (hXne : X.carrier ≠ (�
       FUNCT_1.apply (distToPoint X S x) n = METRIC_1.dist X (FUNCT_1.apply S n) x := by
   classical
   unfold distToPoint
-  rw [dif_pos ⟨hXne, hS, hx⟩]
+  rw [dite_eq_left ⟨hXne, hS, hx⟩]
   exact Classical.choose_spec (mk_real_seq
     (fun n => METRIC_1.dist X (FUNCT_1.apply S n) x)
     (fun n hn => dist_isReal (FUNCT_2.th5 hS hXne hn) hx))
@@ -587,7 +587,7 @@ theorem sequenceOfDist_spec {X : METRIC_1.MetrStruct.{u}} (hXne : X.carrier ≠ 
         METRIC_1.dist X (FUNCT_1.apply S n) (FUNCT_1.apply T n) := by
   classical
   unfold sequenceOfDist
-  rw [dif_pos ⟨hXne, hS, hT⟩]
+  rw [dite_eq_left ⟨hXne, hS, hT⟩]
   exact Classical.choose_spec (mk_real_seq
     (fun n => METRIC_1.dist X (FUNCT_1.apply S n) (FUNCT_1.apply T n))
     (fun n hn => dist_isReal (FUNCT_2.th5 hS hXne hn) (FUNCT_2.th5 hT hXne hn)))
@@ -649,7 +649,7 @@ theorem th14 {X : METRIC_1.MetrStruct.{u}} (hX : METRIC_1.isMetrSpace X)
     have hd_r : XREAL_0.isReal (METRIC_1.dist X (FUNCT_1.apply S n) x) := dist_isReal hSn hx
     have hd_ge0 : (∅ : TarskiSet.{u}) ≤ᵉ METRIC_1.dist X (FUNCT_1.apply S n) x :=
       METRIC_1.th5 hX.2.2.1 hX.2.2.2 hX.1 (toOneEl hSn) (toOneEl hx)
-    rw [hDpt n hn, sub_zero_r hd_r, ABSVALUE.def1 hd_r, if_pos hd_ge0]
+    rw [hDpt n hn, sub_zero_r hd_r, ABSVALUE.def1 hd_r, ite_eq_left hd_ge0]
   constructor
   · intro hconv
     have hspec : ∀ p, XREAL_0.isReal p → (∅ : TarskiSet.{u}) <ᵉ p →

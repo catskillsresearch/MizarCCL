@@ -444,7 +444,7 @@ theorem lim_spec {M : METRIC_1.MetrStruct.{u}} {S : TarskiSet.{u}} (hc : isConve
       ∀ r, XREAL_0.isReal r → (∅ : TarskiSet.{u}) <ᵉ r →
         ∃ n, ORDINAL1.isNatural n ∧ ∀ m, ORDINAL1.isNatural m → n ≤ᵉ m →
           METRIC_1.dist M (FUNCT_1.apply S m) (lim M S) <ᵉ r := by
-  unfold lim; rw [dif_pos hc]; exact Classical.choose_spec hc
+  unfold lim; rw [dite_eq_left hc]; exact Classical.choose_spec hc
 
 theorem lim_unique {M : METRIC_1.MetrStruct.{u}} (hM : METRIC_1.isMetrSpace M)
     {S x y : TarskiSet.{u}} (hS : FUNCT_2.isFunctionOf S NUMBERS.NAT M.carrier)
@@ -574,7 +574,7 @@ theorem th7 {M : METRIC_1.MetrStruct.{u}} (hMne : M.carrier ≠ (∅ : TarskiSet
     have hSval : ∀ k : Nat, FUNCT_1.apply S (natEmb.{u} k) = iter k := by
       intro k
       rw [hSapp _ (natEmb_isNatural k)]
-      dsimp only [phi]; rw [dif_pos (natEmb_isNatural k)]
+      dsimp only [phi]; rw [dite_eq_left (natEmb_isNatural k)]
       have hch := Classical.choose_spec (exists_natEmb (natEmb_isNatural k))
       rw [hnatInj _ k hch.symm]
     have hSrng : RELAT_1.rng S ⊆ M.carrier := by
@@ -778,7 +778,7 @@ theorem th8 {T : METRIC_1.MetrStruct.{u}} (hTne : T.carrier ≠ (∅ : TarskiSet
   have hrad_spec : ∀ x, (hx : x ∈ T.carrier) →
       XREAL_0.isReal (rad x) ∧ (∅ : TarskiSet.{u}) <ᵉ rad x ∧
       ∀ n, ORDINAL1.isNatural n → ∃ m, ORDINAL1.isNatural m ∧ n ≤ᵉ m ∧ rad x ≤ᵉ METRIC_1.dist T (FUNCT_1.apply S m) x := by
-    intro x hx; dsimp only [rad]; rw [dif_pos hx]; exact Classical.choose_spec (hbad x hx)
+    intro x hx; dsimp only [rad]; rw [dite_eq_left hx]; exact Classical.choose_spec (hbad x hx)
   let F := AXIOMS.sep (ZFMISC_1.bool T.carrier) (fun B => ∃ x, x ∈ T.carrier ∧ B = METRIC_1.Ball T x (rad x /ᶜ XCMPLX_1.two))
   have hFfam : SETFAM_1.isSubsetFamily F (PCOMPS_1.TopSpaceMetr T).carrier :=
     fun B hB => ((AXIOMS.sep_iff _ _ B).mp hB).1
@@ -1140,7 +1140,7 @@ noncomputable def diameter (N : METRIC_1.MetrStruct.{u}) (C : TarskiSet.{u}) : T
   if C = (∅ : TarskiSet.{u}) then (∅ : TarskiSet.{u}) else XXREAL_2.sup (distSet N C)
 
 theorem diameter_empty (N : METRIC_1.MetrStruct.{u}) : diameter N (∅ : TarskiSet.{u}) = (∅ : TarskiSet.{u}) := by
-  unfold diameter; rw [if_pos rfl]
+  unfold diameter; rw [ite_eq_left rfl]
 
 theorem diameter_spec {N : METRIC_1.MetrStruct.{u}} (hNref : METRIC_1.isReflexive N)
     {C : TarskiSet.{u}} (hCN : C ⊆ N.carrier) (hCne : C ≠ (∅ : TarskiSet.{u}))
@@ -1169,7 +1169,7 @@ theorem diameter_spec {N : METRIC_1.MetrStruct.{u}} (hNref : METRIC_1.isReflexiv
     · exact hR
     · rw [hinf] at hsup_le_r
       exact False.elim (XXREAL_0.th8 (XXREAL_0.th4 hsup_le_r ▸ hr))
-  have hdeq : diameter N C = XXREAL_2.sup (distSet N C) := by unfold diameter; rw [if_neg hCne]
+  have hdeq : diameter N C = XXREAL_2.sup (distSet N C) := by unfold diameter; rw [ite_eq_right hCne]
   rw [hdeq]
   refine ⟨hsup_real, fun x y hx hy => hsup_ub _ ((AXIOMS.sep_iff _ _ _).mpr ⟨dist_isReal (hCN x hx) (hCN y hy), x, y, hx, hy, rfl⟩),
     fun s hs hle => hsup_lub s (rE hs) (fun d hd => by

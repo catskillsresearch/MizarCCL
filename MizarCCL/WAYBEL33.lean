@@ -744,7 +744,7 @@ theorem th18 {T : WAYBEL_9.TopRelStr.{u}} {A : TarskiSet.{u}}
       have hK : ∀ j, j ∈ S.carrier → K j ∈ S.carrier ∧
           ORDERS_2.le S.toRelStr j (K j) ∧ FUNCT_1.apply S.mapping (K j) ∈ B := by
         intro j hj
-        simp only [K, dif_pos hj]
+        simp only [K, dite_eq_left hj]
         exact Classical.choose_spec (hex j hj)
       let f := PBOOLE.msLambda S.carrier K
       have hf : FUNCT_2.isFunctionOf f S.carrier S.carrier :=

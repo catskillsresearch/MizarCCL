@@ -530,7 +530,7 @@ noncomputable def lim (s : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem lim_mem_COMPLEX {s : TarskiSet.{u}} (hc : isConvergent s) :
     lim s ∈ NUMBERS.COMPLEX := by
-  unfold lim; rw [dif_pos hc]; exact (Classical.choose_spec hc).1
+  unfold lim; rw [dite_eq_left hc]; exact (Classical.choose_spec hc).1
 
 theorem lim_isComplex {s : TarskiSet.{u}} (hc : isConvergent s) :
     XCMPLX_0.isComplex (lim s) :=
@@ -540,7 +540,7 @@ theorem lim_spec {s : TarskiSet.{u}} (hc : isConvergent s) :
     ∀ p, XREAL_0.isReal p → (∅ : TarskiSet.{u}) <ᵉ p →
       ∃ n, n ∈ NUMBERS.NAT ∧ ∀ m, m ∈ NUMBERS.NAT → n ≤ᵉ m →
         COMPLEX1.cabs (FUNCT_1.apply s m -ᶜ lim s) <ᵉ p := by
-  unfold lim; rw [dif_pos hc]; exact (Classical.choose_spec hc).2
+  unfold lim; rw [dite_eq_left hc]; exact (Classical.choose_spec hc).2
 
 /-- `COMSEQ_2:def 6` characterization. -/
 theorem def6 {s g : TarskiSet.{u}} (hs : COMSEQ_1.isComplexSequence s) (hc : isConvergent s)

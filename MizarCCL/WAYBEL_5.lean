@@ -721,7 +721,7 @@ theorem lm8 {L : ORDERS_2.RelStr.{u}}
         ORDERS_2.le L c (FUNCT_1.apply (FUNCT_1.apply F j) (FUNCT_1.apply f j)) := by
       intro j hj
       have hex := hchoose j hj
-      rw [hfval j hj, dif_pos hex]
+      rw [hfval j hj, dite_eq_left hex]
       exact Classical.choose_spec hex
     have hfp : f ∈ CARD_3.product (FUNCT_6.doms F) := by
       refine (CARD_3.th9 (FUNCT_6.doms_isFunction F) hf).mpr ⟨?_, ?_⟩
@@ -1141,8 +1141,8 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
     have hp : TARSKI.pair j k ∈ ZFMISC_1.product J K' := (ZFMISC_1.th87).mpr ⟨hj, hk⟩
     rw [(mkFun_spec _ _).2.2 _ hp, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     by_cases hkj : k ∈ FUNCT_1.apply K j
-    · rw [dif_pos ⟨hj, hkj⟩, if_pos hkj]
-    · rw [dif_neg (fun hc => hkj hc.2), if_neg hkj]
+    · rw [dite_eq_left ⟨hj, hkj⟩, ite_eq_left hkj]
+    · rw [dite_eq_right (fun hc => hkj hc.2), ite_eq_right hkj]
   have hcG_di := curry_isDoubleIndexed hJ hK'ne hLne' hGfun
   have hrng_sub : ∀ j, j ∈ J →
       RELAT_1.rng (FUNCT_1.apply F j) ⊆ RELAT_1.rng (FUNCT_1.apply (FUNCT_5.curry G) j) := by
@@ -1154,7 +1154,7 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
     have hcGj := th6 hcG_di hj
     apply (FUNCT_1.def3 hcGj.1.1.2).mpr
     refine ⟨k, (th20 hJ hK'ne hLne' hGfun hj hkK').2.1 ▸ hkK', ?_⟩
-    rw [hGval j k hj hkK', if_pos hkKj]
+    rw [hGval j k hj hkK', ite_eq_left hkKj]
   have hrng_cases : ∀ j, j ∈ J → ∀ y,
       y ∈ RELAT_1.rng (FUNCT_1.apply (FUNCT_5.curry G) j) →
         y ∈ RELAT_1.rng (FUNCT_1.apply F j) ∨ y = YELLOW_0.Bottom L := by
@@ -1167,11 +1167,11 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
       exact hdom ▸ hkdom
     rw [hGval j k hj hkK']
     by_cases hkj : k ∈ FUNCT_1.apply K j
-    · rw [if_pos hkj]
+    · rw [ite_eq_left hkj]
       left
       have hFj := th6 hF hj
       exact (FUNCT_1.def3 hFj.1.1.2).mpr ⟨k, (FUNCT_2.functionOf_dom_eq hFj hLne') ▸ hkj, rfl⟩
-    · rw [if_neg hkj]
+    · rw [ite_eq_right hkj]
       exact Or.inr rfl
   have hcG_dir : ∀ j, j ∈ J → WAYBEL_0.isDirected L (RELAT_1.rng (FUNCT_1.apply (FUNCT_5.curry G) j)) := by
     intro j hj x y hxL hyL hxR hyR
@@ -1247,7 +1247,7 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
         have hjJ : j ∈ J := (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hj
         rw [(lm5 hcG_di hff hfdomcG hjJ).1, (lm5 hF hff hfdom hjJ).1]
         have hfjK := lm6 hLne' hF hff hfdom hjJ
-        rw [hGval j _ hjJ (hKsubK' j hjJ _ hfjK), if_pos hfjK]
+        rw [hGval j _ hjJ (hKsubK' j hjJ _ hfjK), ite_eq_left hfjK]
     exact th13.2.mpr ⟨f, hfdomcG, by rw [hfeq]⟩
   have hexF := (YELLOW_0.th17 hc hP.2.2 (RELAT_1.rng (Infs (FUNCT_6.Frege F) L))).1
   have hexG := (YELLOW_0.th17 hc hP.2.2 (RELAT_1.rng (Infs (FUNCT_6.Frege (FUNCT_5.curry G)) L))).1
@@ -1286,7 +1286,7 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
           have hjJ : j ∈ J := (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hj
           rw [(lm5 hcG_di hff hfdom hjJ).1, (lm5 hF hff hfdomF hjJ).1]
           have hfjK := hall j hjJ
-          rw [hGval j _ hjJ (hKsubK' j hjJ _ hfjK), if_pos hfjK]
+          rw [hGval j _ hjJ (hKsubK' j hjJ _ hfjK), ite_eq_left hfjK]
       rw [hfeq]
       exact hsF.2.1 _ (hfeq ▸ hyL) (th13.2.mpr ⟨f, hfdomF, rfl⟩)
     · have hexj : ∃ j, j ∈ J ∧ FUNCT_1.apply f j ∉ FUNCT_1.apply K j :=
@@ -1300,7 +1300,7 @@ theorem lm10 {L : ORDERS_2.RelStr.{u}}
         have h1 := th10 hcG_di hff hfdom
         apply (FUNCT_1.def3 h1.1.1.2).mpr
         refine ⟨j, (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hjJ, ?_⟩
-        rw [(lm5 hcG_di hff hfdom hjJ).1, hGval j _ hjJ hfjK', if_neg hnj]
+        rw [(lm5 hcG_di hff hfdom hjJ).1, hGval j _ hjJ hfjK', ite_eq_right hnj]
       have hinf_le_bot : ORDERS_2.le L
           (YELLOW_0.inf (RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege (FUNCT_5.curry G)) f)) L)
           (YELLOW_0.Bottom L) :=
@@ -1684,7 +1684,7 @@ theorem lm14 {L : ORDERS_2.RelStr.{u}}
         have hcFj := th6 hcF hjJ
         have hdomFj : RELAT_1.dom (FUNCT_1.apply (FUNCT_5.curry F) j) = K := by
           have hd := FUNCT_2.functionOf_dom_eq hcFj hLne'; rwa [FUNCOP_1.th7 hjJ] at hd
-        rw [hdomFj, (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+        rw [hdomFj, (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
         exact (Classical.choose_spec (hpick j hjJ)).1
     have hinf_le : ORDERS_2.le L (YELLOW_0.inf (RELAT_1.rng (Sups G L)) L)
         (YELLOW_0.inf (RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege (FUNCT_5.curry F)) g)) L) := by
@@ -1696,7 +1696,7 @@ theorem lm14 {L : ORDERS_2.RelStr.{u}}
       obtain ⟨j, hjdom, rfl⟩ := (FUNCT_1.def3 h1.1.1.2).mp hyR
       have hjJ : j ∈ J := (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hjdom
       rw [(lm5 hcF (mkFun_spec _ _).1 hg_dom hjJ).1,
-          (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+          (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
       have hsupG_le : ORDERS_2.le L (YELLOW_0.inf (RELAT_1.rng (Sups G L)) L)
           (YELLOW_0.sup (RELAT_1.rng (FUNCT_1.apply G j)) L) :=
         (YELLOW_0.def10 (YELLOW_0.th17 hc hP.2.2 _).2).2.1 _
@@ -1802,8 +1802,8 @@ theorem lm15 {L : ORDERS_2.RelStr.{u}}
   have h1J : i1 ∈ J := (TARSKI.def2 i0 i1 i1).mpr (Or.inr rfl)
   have hJne : J ≠ (∅ : TarskiSet.{u}) := fun he => not_mem_empty i0 (he ▸ h0J)
   let K := mkFun J (fun j => open Classical in if j = i0 then i1 else X)
-  have hK0 : FUNCT_1.apply K i0 = i1 := by rw [(mkFun_spec _ _).2.2 i0 h0J, if_pos rfl]
-  have hK1 : FUNCT_1.apply K i1 = X := by rw [(mkFun_spec _ _).2.2 i1 h1J, if_neg h01.symm]
+  have hK0 : FUNCT_1.apply K i0 = i1 := by rw [(mkFun_spec _ _).2.2 i0 h0J, ite_eq_left rfl]
+  have hK1 : FUNCT_1.apply K i1 = X := by rw [(mkFun_spec _ _).2.2 i1 h1J, ite_eq_right h01.symm]
   have hKne : ∀ j, j ∈ J → FUNCT_1.apply K j ≠ (∅ : TarskiSet.{u}) := by
     intro j hj
     rcases (TARSKI.def2 i0 i1 j).mp hj with rfl | rfl
@@ -1812,8 +1812,8 @@ theorem lm15 {L : ORDERS_2.RelStr.{u}}
   let f0 := mkFun i1 (fun _ => x)
   let f1 := RELAT_1.id X
   let F := mkFun J (fun j => open Classical in if j = i0 then f0 else f1)
-  have hF0 : FUNCT_1.apply F i0 = f0 := by rw [(mkFun_spec _ _).2.2 i0 h0J, if_pos rfl]
-  have hF1 : FUNCT_1.apply F i1 = f1 := by rw [(mkFun_spec _ _).2.2 i1 h1J, if_neg h01.symm]
+  have hF0 : FUNCT_1.apply F i0 = f0 := by rw [(mkFun_spec _ _).2.2 i0 h0J, ite_eq_left rfl]
+  have hF1 : FUNCT_1.apply F i1 = f1 := by rw [(mkFun_spec _ _).2.2 i1 h1J, ite_eq_right h01.symm]
   have hFdi : isDoubleIndexedSet J L.carrier K F := by
     refine ⟨⟨(mkFun_spec _ _).1, (mkFun_spec _ _).2.1⟩, fun j hj => ?_⟩
     rw [FUNCOP_1.th7 hj]
@@ -1939,8 +1939,8 @@ theorem lm15 {L : ORDERS_2.RelStr.{u}}
             (mkFun_spec J _).2.2 j hjJ
           rw [hfj]
           rcases (TARSKI.def2 i0 i1 j).mp hjJ with rfl | rfl
-          · rw [if_pos rfl, hK0]; exact (TARSKI.def1 i0 i0).mpr rfl
-          · rw [if_neg h01.symm, hK1]; exact hyX
+          · rw [ite_eq_left rfl, hK0]; exact (TARSKI.def1 i0 i0).mpr rfl
+          · rw [ite_eq_right h01.symm, hK1]; exact hyX
       have hff := (mkFun_spec J (fun j => open Classical in if j = i0 then i0 else y)).1
       have h1 := th10 hFdi hff hfdom
       have hFr_rng : RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege F) f) = TARSKI.upair x y := by
@@ -1952,13 +1952,13 @@ theorem lm15 {L : ORDERS_2.RelStr.{u}}
             (mkFun_spec J _).2.2 j hjJ
           rw [(lm5 hFdi hff hfdom hjJ).1, hfj]
           rcases (TARSKI.def2 i0 i1 j).mp hjJ with rfl | rfl
-          · rw [if_pos rfl, hF0, (mkFun_spec i1 (fun _ => x)).2.2 i0 ((TARSKI.def1 i0 i0).mpr rfl)]
+          · rw [ite_eq_left rfl, hF0, (mkFun_spec i1 (fun _ => x)).2.2 i0 ((TARSKI.def1 i0 i0).mpr rfl)]
             exact (TARSKI.def2 _ _ _).mpr (Or.inl rfl)
-          · rw [if_neg h01.symm, hF1, id_apply hyX]
+          · rw [ite_eq_right h01.symm, hF1, id_apply hyX]
             exact (TARSKI.def2 _ _ _).mpr (Or.inr rfl)
         · intro hw
-          have hfi0 : FUNCT_1.apply f i0 = i0 := by rw [(mkFun_spec J _).2.2 i0 h0J, if_pos rfl]
-          have hfi1 : FUNCT_1.apply f i1 = y := by rw [(mkFun_spec J _).2.2 i1 h1J, if_neg h01.symm]
+          have hfi0 : FUNCT_1.apply f i0 = i0 := by rw [(mkFun_spec J _).2.2 i0 h0J, ite_eq_left rfl]
+          have hfi1 : FUNCT_1.apply f i1 = y := by rw [(mkFun_spec J _).2.2 i1 h1J, ite_eq_right h01.symm]
           rcases (TARSKI.def2 _ _ w).mp hw with hwx | hwy
           · subst hwx
             apply (FUNCT_1.def3 h1.1.1.2).mpr
@@ -2078,7 +2078,7 @@ theorem th27 {L : ORDERS_2.RelStr.{u}}
       rw [doms_apply_dom (doubleIndexed_dom hF).1 (doubleIndexed_fy hF)
             ((doubleIndexed_dom hF).2 ▸ hjJ),
           FUNCT_2.functionOf_dom_eq (th6 hF hjJ) hLne',
-          (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+          (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
       exact (Classical.choose_spec (hpick j hjJ)).1
   have hpf := (mkFun_spec J (fun j => open Classical in if hj : j ∈ J then Classical.choose (hpick j hj) else (∅ : TarskiSet.{u}))).1
   have hexP := (YELLOW_0.th17 hc hP.2.2 (RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege F) p))).2
@@ -2089,7 +2089,7 @@ theorem th27 {L : ORDERS_2.RelStr.{u}}
     have h1 := th10 hF hpf hpdom
     obtain ⟨j, hjdom, rfl⟩ := (FUNCT_1.def3 h1.1.1.2).mp huR
     have hjJ : j ∈ J := (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hjdom
-    rw [(lm5 hF hpf hpdom hjJ).1, (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+    rw [(lm5 hF hpf hpdom hjJ).1, (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
     have hgjL := apply_mem_of_functionOf (th6 hF hjJ) hLne' (lm6 hLne' hF hgf hgdom hjJ)
     have hle1 : ORDERS_2.le L (YELLOW_0.inf (RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege F) g)) L)
         (FUNCT_1.apply (FUNCT_1.apply F j) (FUNCT_1.apply g j)) :=
@@ -2102,7 +2102,7 @@ theorem th27 {L : ORDERS_2.RelStr.{u}}
     have h1 := th10 hF hpf hpdom
     obtain ⟨j, hjdom, rfl⟩ := (FUNCT_1.def3 h1.1.1.2).mp huR
     have hjJ : j ∈ J := (FUNCT_2.functionOf_dom_eq h1 hLne') ▸ hjdom
-    rw [(lm5 hF hpf hpdom hjJ).1, (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+    rw [(lm5 hF hpf hpdom hjJ).1, (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
     have hhjL := apply_mem_of_functionOf (th6 hF hjJ) hLne' (lm6 hLne' hF hhf hhdom hjJ)
     have hle1 : ORDERS_2.le L (YELLOW_0.inf (RELAT_1.rng (FUNCT_1.apply (FUNCT_6.Frege F) h)) L)
         (FUNCT_1.apply (FUNCT_1.apply F j) (FUNCT_1.apply h j)) :=
@@ -2192,7 +2192,7 @@ theorem thm27_ii {L S : ORDERS_2.RelStr.{u}}
         rw [doms_apply_dom (doubleIndexed_dom hFS).1 (doubleIndexed_fy hFS)
               ((doubleIndexed_dom hFS).2 ▸ hjJ),
             FUNCT_2.functionOf_dom_eq (th6 hFS hjJ) hSne',
-            (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+            (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
         exact Classical.choose_spec (XBOOLE_0.th7 (hKne j hjJ))
     intro he
     exact not_mem_empty _ (he ▸ th13.2.mpr ⟨g, hgdom, rfl⟩)
@@ -2468,7 +2468,7 @@ theorem thm27_iii {L S : ORDERS_2.RelStr.{u}}
         rw [doms_apply_dom (doubleIndexed_dom hdF).1 (doubleIndexed_fy hdF)
               ((doubleIndexed_dom hdF).2 ▸ hjJ),
             FUNCT_2.functionOf_dom_eq (th6 hdF hjJ) hLne',
-            (mkFun_spec _ _).2.2 j hjJ, dif_pos hjJ]
+            (mkFun_spec _ _).2.2 j hjJ, dite_eq_left hjJ]
         exact Classical.choose_spec (XBOOLE_0.th7 (hKne j hjJ))
     intro he
     exact not_mem_empty _ (he ▸ th13.2.mpr ⟨f0, hf0dom, rfl⟩)

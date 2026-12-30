@@ -125,7 +125,7 @@ theorem def4 {C : AltCatStr.{u}} (hCat : isCategory C)
     isRightInverseOf C o1 o2 (inv C o1 o2 A) A := by
   have hex := (inv_exists_unique hCat h1 h2 hA hret hcor).1
   unfold inv
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- Uniqueness of `A"`: any two-sided inverse of `A` equals `inv C o1 o2 A`. -/
@@ -430,8 +430,8 @@ theorem th14 {X o1 o2 F : TarskiSet.{u}}
       have hz2 : z ∈ o2 := hD_ms.2 ▸ hz
       rw [PBOOLE.msLambda_apply _ hz2]
       by_cases hzy : z = y0
-      · rw [if_pos hzy]; exact hy0_o2
-      · rw [if_neg hzy]; exact hgx0_o2
+      · rw [ite_eq_left hzy]; exact hy0_o2
+      · rw [ite_eq_right hzy]; exact hgx0_o2
     have hB_hom : B ∈ homSet (ALTCAT_1.EnsCat X).toAltGraph o2 o2 :=
       (ALTCAT_1.EnsCat_hom h2 h2).symm ▸ hB_fn
     have hD_hom : D ∈ homSet (ALTCAT_1.EnsCat X).toAltGraph o2 o2 :=
@@ -455,10 +455,10 @@ theorem th14 {X o1 o2 F : TarskiSet.{u}}
       have hgz_ne : FUNCT_1.apply F z ≠ y0 := fun h => hy0_nrng (h ▸ hgz_rng)
       rw [FUNCT_1.th13 hg.2 (FUNCOP_1.mapsTo_isFunction o2 c).2 (hdom.symm ▸ hz1),
           FUNCT_1.th13 hg.2 hD_ms.1.2 (hdom.symm ▸ hz1),
-          FUNCOP_1.th7 hgz_o2, PBOOLE.msLambda_apply _ hgz_o2, if_neg hgz_ne]
+          FUNCOP_1.th7 hgz_o2, PBOOLE.msLambda_apply _ hgz_o2, ite_eq_right hgz_ne]
     have hBD := hepi o2 h2 B D hB_hom hD_hom hcomp_eq
     have hval := congrArg (fun h => FUNCT_1.apply h y0) hBD
-    rw [FUNCOP_1.th7 hy0_o2, PBOOLE.msLambda_apply _ hy0_o2, if_pos rfl] at hval
+    rw [FUNCOP_1.th7 hy0_o2, PBOOLE.msLambda_apply _ hy0_o2, ite_eq_left rfl] at hval
     exact hne_pts hval
   · intro honto o ho B D hB hD hceq
     have hoX : o ∈ X := ho

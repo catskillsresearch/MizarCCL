@@ -348,34 +348,34 @@ theorem sch_CQCF2FuncEx {Al D E V : TarskiSet.{u}}
     hA hFne hV
     (fun p _ => by
       dsimp only [At']; by_cases h : p ∈ CQC_LANG.CQCWFF Al ∧ QC_LANG1.isAtomic Al p
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         obtain ⟨k, P, l, hk, hP, hl, rfl⟩ := th5 hA h.1 h.2
         rw [thePredSymbolOf_predApp hl.1, QC_LANG1.def23_uniq hk hP hl.1, QC_LANG1.th11 hP]
         exact hAt k P l hk hP hl
-      · rw [dif_neg h]; exact hV)
+      · rw [dite_eq_right h]; exact hV)
     (fun y p hy _ => by
       dsimp only [Neg']; by_cases h : p ∈ CQC_LANG.CQCWFF Al ∧ QC_LANG1.isNegative Al p
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         obtain ⟨r, hr, rfl⟩ := th6 hA h.1 h.2
         rw [QC_LANG2.th1 hA (CQC_LANG.CQCWFF_subset Al _ hr)]
         exact hNeg y r hy hr
-      · rw [dif_neg h]; exact hV)
+      · rw [dite_eq_right h]; exact hV)
     (fun y1 y2 p hy1 hy2 _ => by
       dsimp only [Conj']; by_cases h : p ∈ CQC_LANG.CQCWFF Al ∧ QC_LANG1.isConjunctive Al p
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         obtain ⟨r, s, hr, hs, rfl⟩ := th7 hA h.1 h.2
         have h1 := QC_LANG2.th4 hA (CQC_LANG.CQCWFF_subset Al _ hr) (CQC_LANG.CQCWFF_subset Al _ hs)
         rw [h1.1, h1.2]
         exact hConj y1 y2 r s hy1 hy2 hr hs
-      · rw [dif_neg h]; exact hV)
+      · rw [dite_eq_right h]; exact hV)
     (fun y p hy _ => by
       dsimp only [Quant']; by_cases h : p ∈ CQC_LANG.CQCWFF Al ∧ QC_LANG1.isUniversal Al p
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         obtain ⟨x, r, hx, hr, rfl⟩ := th8 hA h.1 h.2
         have h1 := QC_LANG2.th7 hA hx (CQC_LANG.CQCWFF_subset Al _ hr)
         rw [h1.1, h1.2]
         exact hQuant x y r hx hy hr
-      · rw [dif_neg h]; exact hV)
+      · rw [dite_eq_right h]; exact hV)
   let F := RELAT_1.restrict G (CQC_LANG.CQCWFF Al)
   have hFfun : FUNCT_1.isFunction F :=
     ⟨RELAT_1.restrict_isRelation _ _, fun u v1 v2 h1 h2 => hG.1.1.2 u v1 v2 (RELAT_1.th59 _ h1) (RELAT_1.th59 _ h2)⟩
@@ -399,7 +399,7 @@ theorem sch_CQCF2FuncEx {Al D E V : TarskiSet.{u}}
     have hqc := CQC_LANG.CQCWFF_subset Al _ hmem
     have hAtp : QC_LANG1.isAtomic Al (QC_LANG1.predApp P l) := ⟨k, P, l, hk, hP, hl.1, rfl⟩
     rw [hFapp _ hmem, (hGeq _ hqc).1 hAtp]
-    dsimp only [At']; rw [dif_pos ⟨hmem, hAtp⟩,
+    dsimp only [At']; rw [dite_eq_left ⟨hmem, hAtp⟩,
       thePredSymbolOf_predApp hl.1, QC_LANG1.def23_uniq hk hP hl.1, QC_LANG1.th11 hP]
   · intro r s x hr hs hx
     have hnr := (CQC_LANG.th8 hA (CQC_LANG.CQCWFF_subset Al _ hr)).mpr hr
@@ -408,17 +408,17 @@ theorem sch_CQCF2FuncEx {Al D E V : TarskiSet.{u}}
     refine ⟨?_, ?_, ?_⟩
     · have hNegp : QC_LANG1.isNegative Al (QC_LANG1.negForm r) := ⟨r, CQC_LANG.CQCWFF_subset Al _ hr, rfl⟩
       rw [hFapp _ hnr, (hGeq _ (CQC_LANG.CQCWFF_subset Al _ hnr)).2.1 hNegp, hFapp _ hr]
-      dsimp only [Neg']; rw [dif_pos ⟨hnr, hNegp⟩, QC_LANG2.th1 hA (CQC_LANG.CQCWFF_subset Al _ hr)]
+      dsimp only [Neg']; rw [dite_eq_left ⟨hnr, hNegp⟩, QC_LANG2.th1 hA (CQC_LANG.CQCWFF_subset Al _ hr)]
     · have hConjp : QC_LANG1.isConjunctive Al (QC_LANG1.conjForm r s) :=
         ⟨r, s, CQC_LANG.CQCWFF_subset Al _ hr, CQC_LANG.CQCWFF_subset Al _ hs, rfl⟩
       have h1 := QC_LANG2.th4 hA (CQC_LANG.CQCWFF_subset Al _ hr) (CQC_LANG.CQCWFF_subset Al _ hs)
       rw [hFapp _ hcs, (hGeq _ (CQC_LANG.CQCWFF_subset Al _ hcs)).2.2.1 hConjp, hFapp _ hr, hFapp _ hs]
-      dsimp only [Conj']; rw [dif_pos ⟨hcs, hConjp⟩, h1.1, h1.2]
+      dsimp only [Conj']; rw [dite_eq_left ⟨hcs, hConjp⟩, h1.1, h1.2]
     · have hUnivp : QC_LANG1.isUniversal Al (QC_LANG1.allForm x r) :=
         ⟨x, r, hx, CQC_LANG.CQCWFF_subset Al _ hr, rfl⟩
       have h1 := QC_LANG2.th7 hA hx (CQC_LANG.CQCWFF_subset Al _ hr)
       rw [hFapp _ har, (hGeq _ (CQC_LANG.CQCWFF_subset Al _ har)).2.2.2 hUnivp, hFapp _ hr]
-      dsimp only [Quant']; rw [dif_pos ⟨har, hUnivp⟩, h1.1, h1.2]
+      dsimp only [Quant']; rw [dite_eq_left ⟨har, hUnivp⟩, h1.1, h1.2]
 
 /-- `CQC_SIM1` Scheme 3 (`CQCF2FUniq`): uniqueness for `CQCF2FuncEx`. -/
 theorem sch_CQCF2FUniq {Al D E F1 F2 V : TarskiSet.{u}}
@@ -722,7 +722,7 @@ theorem QuantNbr_isNatural {A p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hp : p ∈ CQC_LANG.CQCWFF A) :
     ORDINAL1.isNatural (QuantNbr A p) := by
   classical
-  unfold QuantNbr; rw [dif_pos hA]
+  unfold QuantNbr; rw [dite_eq_left hA]
   have hspec := Classical.choose_spec (quantNbrFunc_exists hA)
   have hne : (ORDINAL1.omega : TarskiSet.{u}) ≠ ∅ :=
     fun h0 => (XBOOLE_0.empty_iff ∅).mp (h0 ▸ (ORDINAL1.def12 ∅).mp ORDINAL1.empty_isNatural)
@@ -740,7 +740,7 @@ theorem def6 {A p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) :
         FUNCT_1.apply F (QC_LANG1.allForm x r) = FUNCT_1.apply F r +ᶜ FUNCT_3.one := by
   classical
   have hspec := Classical.choose_spec (quantNbrFunc_exists hA)
-  refine ⟨Classical.choose (quantNbrFunc_exists hA), hspec.1, by unfold QuantNbr; rw [dif_pos hA],
+  refine ⟨Classical.choose (quantNbrFunc_exists hA), hspec.1, by unfold QuantNbr; rw [dite_eq_left hA],
     hspec.2.1, fun k l P hk hl hP => hspec.2.2.1 k P l hk hP hl,
     fun r s x hr hs hx => ⟨hspec.2.2.2.1 r hr, hspec.2.2.2.2.1 r s hr hs, hspec.2.2.2.2.2 x r hx hr⟩⟩
 
@@ -748,7 +748,7 @@ theorem def6 {A p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) :
 theorem th14 {A : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) :
     QuantNbr A (QC_LANG1.VERUM A) = ∅ := by
   classical
-  unfold QuantNbr; rw [dif_pos hA]
+  unfold QuantNbr; rw [dite_eq_left hA]
   exact (Classical.choose_spec (quantNbrFunc_exists hA)).2.1
 
 /-- `CQC_SIM1:15` (unlabeled) — `QuantNbr(P!ll) = 0`. -/
@@ -757,14 +757,14 @@ theorem th15 {A k P ll : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hll : CQC_LANG.isCQCVariableList k A ll) :
     QuantNbr A (QC_LANG1.predApp P ll) = ∅ := by
   classical
-  unfold QuantNbr; rw [dif_pos hA]
+  unfold QuantNbr; rw [dite_eq_left hA]
   exact (Classical.choose_spec (quantNbrFunc_exists hA)).2.2.1 k P ll hk hP hll
 
 /-- `CQC_SIM1:16` (unlabeled) — `QuantNbr('not' p) = QuantNbr(p)`. -/
 theorem th16 {A p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) (hp : p ∈ CQC_LANG.CQCWFF A) :
     QuantNbr A (QC_LANG1.negForm p) = QuantNbr A p := by
   classical
-  simp only [QuantNbr, dif_pos hA]
+  simp only [QuantNbr, dite_eq_left hA]
   exact (Classical.choose_spec (quantNbrFunc_exists hA)).2.2.2.1 p hp
 
 /-- `CQC_SIM1:17` (unlabeled) — `QuantNbr(p '&' q) = QuantNbr(p) + QuantNbr(q)`. -/
@@ -772,7 +772,7 @@ theorem th17 {A p q : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hp : p ∈ CQC_LANG.CQCWFF A) (hq : q ∈ CQC_LANG.CQCWFF A) :
     QuantNbr A (QC_LANG1.conjForm p q) = QuantNbr A p +ᶜ QuantNbr A q := by
   classical
-  simp only [QuantNbr, dif_pos hA]
+  simp only [QuantNbr, dite_eq_left hA]
   exact (Classical.choose_spec (quantNbrFunc_exists hA)).2.2.2.2.1 p q hp hq
 
 /-- `CQC_SIM1:18` (unlabeled) — `QuantNbr(All(x, p)) = QuantNbr(p) + 1`. -/
@@ -780,7 +780,7 @@ theorem th18 {A x p : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A)
     (hx : x ∈ QC_LANG1.boundQCVariables A) (hp : p ∈ CQC_LANG.CQCWFF A) :
     QuantNbr A (QC_LANG1.allForm x p) = QuantNbr A p +ᶜ FUNCT_3.one := by
   classical
-  simp only [QuantNbr, dif_pos hA]
+  simp only [QuantNbr, dite_eq_left hA]
   exact (Classical.choose_spec (quantNbrFunc_exists hA)).2.2.2.2.2 x p hx hp
 
 /-- `CQC_SIM1` redefinition: `f.x ∈ Funcs(SepDom A, CQC-WFF(A))`. -/
@@ -835,7 +835,7 @@ theorem def7 {A : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) :
         FUNCT_1.apply (SepFunc A) (QC_LANG1.conjForm r s) = CON A (FUNCT_1.apply (SepFunc A) r) (FUNCT_1.apply (SepFunc A) s) (QuantNbr A r) ∧
         FUNCT_1.apply (SepFunc A) (QC_LANG1.allForm x r) = UNIVERSAL A x (FUNCT_1.apply (SepFunc A) r) := by
   classical
-  unfold SepFunc; rw [dif_pos hA]
+  unfold SepFunc; rw [dite_eq_left hA]
   exact Classical.choose_spec (sepFunc_exists hA)
 
 /-- `CQC_SIM1:def 8` (`Def8`): `SepFunc(p, t, f) = ((SepFunc(A)).p).[t, f]`. -/

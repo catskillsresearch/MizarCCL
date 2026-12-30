@@ -1452,7 +1452,7 @@ private theorem exists_divPosSeq {P : TarskiSet.{u} → Prop}
     if hn : n ∈ NUMBERS.NAT then Classical.choose (hP n (nat_isReal hn)) else ∅
   have hF_spec : ∀ n (hn : n ∈ NUMBERS.NAT),
       XREAL_0.isReal (F n) ∧ n <ᵉ F n ∧ P (F n) := fun n hn => by
-    simp only [F, dif_pos hn]; exact Classical.choose_spec (hP n (nat_isReal hn))
+    simp only [F, dite_eq_left hn]; exact Classical.choose_spec (hP n (nat_isReal hn))
   let seq := VALUED_1.mkFun NUMBERS.NAT F
   have hs : SEQ_1.isRealSequence seq := mkSeq_isRealSequence F (fun n hn => (hF_spec n hn).1)
   have hid : SEQ_1.isRealSequence (VALUED_1.mkFun NUMBERS.NAT id) :=
@@ -1474,7 +1474,7 @@ private theorem exists_divNegSeq {P : TarskiSet.{u} → Prop}
     if hn : n ∈ NUMBERS.NAT then Classical.choose (hP (-ᶜ n) (XREAL_0.neg_isReal (nat_isReal hn))) else ∅
   have hF_spec : ∀ n (hn : n ∈ NUMBERS.NAT),
       XREAL_0.isReal (F n) ∧ F n <ᵉ (-ᶜ n) ∧ P (F n) := fun n hn => by
-    simp only [F, dif_pos hn]; exact Classical.choose_spec (hP (-ᶜ n) (XREAL_0.neg_isReal (nat_isReal hn)))
+    simp only [F, dite_eq_left hn]; exact Classical.choose_spec (hP (-ᶜ n) (XREAL_0.neg_isReal (nat_isReal hn)))
   let seq := VALUED_1.mkFun NUMBERS.NAT F
   have hs : SEQ_1.isRealSequence seq := mkSeq_isRealSequence F (fun n hn => (hF_spec n hn).1)
   have hnid : SEQ_1.isRealSequence (VALUED_1.mkFun NUMBERS.NAT (fun n => -ᶜ n)) :=
@@ -2382,7 +2382,7 @@ noncomputable def limInPosInfty (f : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem limInPosInfty_isReal {f : TarskiSet.{u}} (hc : isConvergentInPosInfty f) :
     XREAL_0.isReal (limInPosInfty f) := by
-  unfold limInPosInfty; rw [dif_pos hc]; exact (Classical.choose_spec hc.2).1
+  unfold limInPosInfty; rw [dite_eq_left hc]; exact (Classical.choose_spec hc.2).1
 
 theorem def12 {f g : TarskiSet.{u}}
     (hc : isConvergentInPosInfty f) (hg : XREAL_0.isReal g) :
@@ -2395,7 +2395,7 @@ theorem def12 {f g : TarskiSet.{u}}
       RELAT_1.rng seq ⊆ RELAT_1.dom f →
       COMSEQ_2.isConvergent (FUNCT_2.composeAlong f seq) ∧
       SEQ_2.lim (FUNCT_2.composeAlong f seq) = limInPosInfty f := by
-    unfold limInPosInfty; rw [dif_pos hc]; exact (Classical.choose_spec hc.2).2
+    unfold limInPosInfty; rw [dite_eq_left hc]; exact (Classical.choose_spec hc.2).2
   constructor
   · intro heq; subst heq; exact hspec
   · intro hall
@@ -2412,7 +2412,7 @@ noncomputable def limInNegInfty (f : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem limInNegInfty_isReal {f : TarskiSet.{u}} (hc : isConvergentInNegInfty f) :
     XREAL_0.isReal (limInNegInfty f) := by
-  unfold limInNegInfty; rw [dif_pos hc]; exact (Classical.choose_spec hc.2).1
+  unfold limInNegInfty; rw [dite_eq_left hc]; exact (Classical.choose_spec hc.2).1
 
 theorem def13 {f g : TarskiSet.{u}}
     (hc : isConvergentInNegInfty f) (hg : XREAL_0.isReal g) :
@@ -2425,7 +2425,7 @@ theorem def13 {f g : TarskiSet.{u}}
       RELAT_1.rng seq ⊆ RELAT_1.dom f →
       COMSEQ_2.isConvergent (FUNCT_2.composeAlong f seq) ∧
       SEQ_2.lim (FUNCT_2.composeAlong f seq) = limInNegInfty f := by
-    unfold limInNegInfty; rw [dif_pos hc]; exact (Classical.choose_spec hc.2).2
+    unfold limInNegInfty; rw [dite_eq_left hc]; exact (Classical.choose_spec hc.2).2
   constructor
   · intro heq; subst heq; exact hspec
   · intro hall

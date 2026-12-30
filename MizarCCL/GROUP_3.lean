@@ -428,12 +428,12 @@ theorem th28 {G : ALGSTR_0.MultMagma.{u}} (hG : GROUP_1.isGroup G)
   have hcabs_nat : ORDINAL1.isNatural (COMPLEX1.cabs i) := by
     rcases INT_1.th2 hi with ⟨k, hk, h | h⟩
     · have hkn := (ORDINAL1.def12 k).mpr hk
-      rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), if_pos (NAT_1.th2 hkn)]
+      rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), ite_eq_left (NAT_1.th2 hkn)]
       exact hkn
     · have hkn := (ORDINAL1.def12 k).mpr hk
       have hkr := XREAL_0.natural_isReal hkn
       have hcab : COMPLEX1.cabs (XCMPLX_0.neg k) = COMPLEX1.cabs k := COMPLEX1.th52 (XREAL_0.real_isComplex hkr)
-      rw [h, hcab, ABSVALUE.def1 hkr, if_pos (NAT_1.th2 hkn)]
+      rw [h, hcab, ABSVALUE.def1 hkr, ite_eq_left (NAT_1.th2 hkn)]
       exact hkn
   unfold GROUP_1.pow
   split
@@ -1907,7 +1907,7 @@ theorem th130 {G : ALGSTR_0.MultMagma.{u}} (hG : GROUP_1.isGroup G)
       rep C ∈ G.carrier ∧ C = GROUP_2.rCoset G (NormalizerSet hG hA) (rep C) := by
     intro C hC
     have hex := GROUP_2.mem_RightCosets_iff.mp hC
-    unfold rep; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold rep; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   refine equipotent_of_bij (fun C => setConjElem G A (rep C)) ?_ ?_ ?_
   · intro C hC; exact th96 hG hA (hrep C hC).1
   · intro C1 C2 hC1 hC2 heq

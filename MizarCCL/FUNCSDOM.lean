@@ -547,25 +547,25 @@ theorem th17 (A x1 : TarskiSet.{u}) :
     rw [hdomf] at hz; rw [happf z hz]
     dsimp only [Ff]
     by_cases h : z = x1
-    · rw [if_pos h]; exact one_isReal
-    · rw [if_neg h]; exact zero_isReal
+    · rw [ite_eq_left h]; exact one_isReal
+    · rw [ite_eq_right h]; exact zero_isReal
   have hrngg : RELAT_1.rng g ⊆ NUMBERS.REAL := by
     intro y hy
     rcases (FUNCT_1.def3 hgn.2).mp hy with ⟨z, hz, rfl⟩
     rw [hdomg] at hz; rw [happg z hz]
     dsimp only [Fg]
     by_cases h : z = x1
-    · rw [if_pos h]; exact zero_isReal
-    · rw [if_neg h]; exact one_isReal
+    · rw [ite_eq_left h]; exact zero_isReal
+    · rw [ite_eq_right h]; exact one_isReal
   refine ⟨f, g, funcs_mem_iff.mpr (FUNCT_2.functionOf_of hfn hdomf hrngf),
     funcs_mem_iff.mpr (FUNCT_2.functionOf_of hgn hdomg hrngg),
     fun z hz => ?_, fun z hz => ?_⟩
   · rw [happf z hz]
     dsimp only [Ff]
-    exact ⟨fun h => by rw [if_pos h], fun h => by rw [if_neg h]⟩
+    exact ⟨fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
   · rw [happg z hz]
     dsimp only [Fg]
-    exact ⟨fun h => by rw [if_pos h], fun h => by rw [if_neg h]⟩
+    exact ⟨fun h => by rw [ite_eq_left h], fun h => by rw [ite_eq_right h]⟩
 
 /-- Mizar `FUNCSDOM:18`: linear independence of the indicator pair `(f, g)`. -/
 theorem th18 {A x1 x2 f g : TarskiSet.{u}}

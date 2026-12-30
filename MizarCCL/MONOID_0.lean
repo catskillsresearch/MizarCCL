@@ -422,7 +422,7 @@ theorem th15 {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.
       rw [hudom] at hd
       rw [huapp d hd]
       change (if h : d ∈ G.carrier then Classical.choose (hinv_ex d h) else ∅) ∈ G.carrier
-      rw [dif_pos hd]
+      rw [dite_eq_left hd]
       exact (Classical.choose_spec (hinv_ex d hd)).1
     refine ⟨hunital, u, FUNCT_2.functionOf_of hufn hudom hurng, fun d hd => ?_⟩
     rw [huapp d hd]
@@ -430,7 +430,7 @@ theorem th15 {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.
            SETWISEO.unity G.multF G.carrier ∧
            BINOP_1.apply2 G.multF (if h : d ∈ G.carrier then Classical.choose (hinv_ex d h) else ∅) d =
            SETWISEO.unity G.multF G.carrier
-    rw [dif_pos hd]
+    rw [dite_eq_left hd]
     exact (Classical.choose_spec (hinv_ex d hd)).2
   · rintro ⟨hunital, u, hu_unop, hinv_wrt⟩ a b ha hb
     have hu : SETWISEO.isHavingAUnity G.multF G.carrier := def10.mp hunital

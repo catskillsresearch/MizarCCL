@@ -225,7 +225,7 @@ theorem th6 {I B C A F : TarskiSet.{u}}
     refine ⟨hGms, fun i hi => ?_⟩
     rw [hGval i hi]
     change FUNCT_2.isFunctionOf (if hi' : i ∈ I then _ else _) _ _
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     let b0 := (XBOOLE_0.th7 (hBne i hi)).choose
     have hb0 : b0 ∈ FUNCT_1.apply B i := (XBOOLE_0.th7 (hBne i hi)).choose_spec
     let c0 := PBOOLE.msLambda (FUNCT_1.apply C i) (fun _ => b0)
@@ -256,7 +256,7 @@ theorem th6 {I B C A F : TarskiSet.{u}}
   refine ⟨G, hG_of, ms_ext (msRestrict_isMS I G A) hF.1 fun i hi => ?_⟩
   rw [MSAFREE.msRestrict_apply hi, hGval i hi]
   change RELAT_1.restrict (if hi' : i ∈ I then _ else _) (FUNCT_1.apply A i) = FUNCT_1.apply F i
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   have hFi := hF.2 i hi
   have hFi_dom : RELAT_1.dom (FUNCT_1.apply F i) = FUNCT_1.apply A i := hFi.2.1 (hBne i hi)
   let c0 := PBOOLE.msLambda (FUNCT_1.apply C i) (fun _ => (XBOOLE_0.th7 (hBne i hi)).choose)
@@ -418,7 +418,7 @@ private theorem Args_nonEmpty {S : MSUALG_1.ManySortedSign.{u}}
     have hnar : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := h1.2.1 ▸ hn
     rw [FUNCT_1.th13 ha_fs.1.1.2 U.sorts_ms.1.2 hnar, PBOOLE.msLambda_apply _ hnar]
     change (if hn' : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) then _ else _) ∈ _
-    rw [dif_pos hnar]
+    rw [dite_eq_left hnar]
     have hsn : FUNCT_1.apply (MSUALG_1.theArityOf S o) n ∈ S.carrier :=
       ha_fs.2 _ ((FUNCT_1.def3 ha_fs.1.1.2).mpr ⟨n, hnar, rfl⟩)
     exact (XBOOLE_0.th7 ((PBOOLE.def13_redef U.sorts_ms).mp hUne _ hsn)).choose_spec
@@ -558,7 +558,7 @@ theorem GenMSAlg_finitelyGenerated {S : MSUALG_1.ManySortedSign.{u}}
   unfold MSAFREE2.isFinitelyGenerated
   have hSnv' : S.carrier' ≠ (∅ : TarskiSet.{u}) := hSnv
   open Classical in
-  rw [if_pos hSnv']
+  rw [ite_eq_left hSnv']
   have hG := MSUALG_2.GenMSAlg_isMSSubAlgebra A X hSne hX
   have hXsub : MSUALG_2.isMSSubset (MSUALG_2.GenMSAlg A X hSne hX) X :=
     ⟨hX.1, MSUALG_2.subset_GenMSAlg A X hSne hX⟩
@@ -580,17 +580,17 @@ theorem exists_finitelyGenerated_subalgebra {S : MSUALG_1.ManySortedSign.{u}}
   have hXms : PBOOLE.isManySortedSet S.carrier X := PBOOLE.msLambda_isManySortedSet _ _
   have hXsub : MSUALG_2.isMSSubset A X := by
     refine ⟨hXms, fun s hs z hz => ?_⟩
-    rw [PBOOLE.msLambda_apply _ hs, dif_pos hs] at hz
+    rw [PBOOLE.msLambda_apply _ hs, dite_eq_left hs] at hz
     rw [(TARSKI.def1 _ z).mp hz]
     exact (XBOOLE_0.th7 (hAne_s s hs)).choose_spec
   have hXne : RELAT_1.isEmptyYielding X := (PBOOLE.def13_redef hXms).mpr fun s hs => by
-    rw [PBOOLE.msLambda_apply _ hs, dif_pos hs]
+    rw [PBOOLE.msLambda_apply _ hs, dite_eq_left hs]
     intro h0
     have hm := (TARSKI.def1 (XBOOLE_0.th7 (hAne_s s hs)).choose _).mpr rfl
     exact (XBOOLE_0.empty_iff _).mp (h0 ▸ hm)
   have hXfin : FINSET_1.isFiniteYielding X :=
     finiteYielding_of_apply hXms fun s hs => by
-      rw [PBOOLE.msLambda_apply _ hs, dif_pos hs]; exact FINSET_1.singleton_isFinite _
+      rw [PBOOLE.msLambda_apply _ hs, dite_eq_left hs]; exact FINSET_1.singleton_isFinite _
   let B := MSUALG_2.GenMSAlg A X hSne hXsub
   have hBne : MSUALG_1.isNonEmpty B.toManySorted := (PBOOLE.def13_redef B.sorts_ms).mpr fun s hs => by
     have hXs_ne := (PBOOLE.def13_redef hXms).mp hXne s hs
@@ -829,7 +829,7 @@ theorem th23 {S : MSUALG_1.ManySortedSign.{u}}
       have hnar : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := h1.2.1 ▸ hn
       rw [FUNCT_1.th13 ha_fs.1.1.2 U0.sorts_ms.1.2 hnar, hxval n hnar]
       change (if hn' : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) then _ else _) ∈ _
-      rw [dif_pos hnar]
+      rw [dite_eq_left hnar]
       have hsn : FUNCT_1.apply (MSUALG_1.theArityOf S o) n ∈ S.carrier :=
         ha_fs.2 _ ((FUNCT_1.def3 ha_fs.1.1.2).mpr ⟨n, hnar, rfl⟩)
       exact ((FUNCT_1.def6 (hf.2 _ hsn).1.1.2).mp (PBOOLE.def20 hsn ▸ hyn_mem n hnar)).choose_spec.2.1
@@ -847,7 +847,7 @@ theorem th23 {S : MSUALG_1.ManySortedSign.{u}}
       have hnar : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := MSUALG_3.msApp_dom _ _ _ ▸ hn
       rw [MSUALG_3.def6 hnar, hxval n hnar, ← hyeq]
       change FUNCT_1.apply _ (if hn' : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) then _ else _) = _
-      rw [dif_pos hnar]
+      rw [dite_eq_left hnar]
       have hsn : FUNCT_1.apply (MSUALG_1.theArityOf S o) n ∈ S.carrier :=
         ha_fs.2 _ ((FUNCT_1.def3 ha_fs.1.1.2).mpr ⟨n, hnar, rfl⟩)
       exact ((FUNCT_1.def6 (hf.2 _ hsn).1.1.2).mp (PBOOLE.def20 hsn ▸ hyn_mem n hnar)).choose_spec.2.2.symm
@@ -908,7 +908,7 @@ theorem th24 {S : MSUALG_1.ManySortedSign.{u}}
     refine ⟨PBOOLE.msLambda_isManySortedSet _ _, fun s hs => ?_⟩
     rw [PBOOLE.msLambda_apply _ hs]
     change FUNCT_2.isFunctionOf (if hs' : s ∈ S.carrier then _ else _) _ _
-    rw [dif_pos hs]
+    rw [dite_eq_left hs]
     let g_s : TarskiSet.{u} → TarskiSet.{u} := fun x =>
       if hx : x ∈ FUNCT_1.apply A s then
         let hy : FUNCT_1.apply (FUNCT_1.apply G s) x ∈ RELAT_1.rng (FUNCT_1.apply F s) := by
@@ -927,7 +927,7 @@ theorem th24 {S : MSUALG_1.ManySortedSign.{u}}
       hms.1.2 x a _ hp ((FUNCT_1.def2 (f := PBOOLE.msLambda (FUNCT_1.apply A s) g_s) (x := x)).1 (hms.2.symm ▸ hxA))
     rw [PBOOLE.msLambda_apply g_s hxA] at ha_eq
     change a = (if hx : x ∈ FUNCT_1.apply A s then _ else _) at ha_eq
-    rw [dif_pos hxA] at ha_eq
+    rw [dite_eq_left hxA] at ha_eq
     have hy : FUNCT_1.apply (FUNCT_1.apply G s) x ∈ RELAT_1.rng (FUNCT_1.apply F s) := by
       rw [hFepi.2 s hs]
       exact FUNCT_2.th5 (hG.2 s hs) ((PBOOLE.def13_redef U1.sorts_ms).mp hU1ne s hs) (hAgen.1.2 s hs x hxA)
@@ -958,7 +958,7 @@ theorem th24 {S : MSUALG_1.ManySortedSign.{u}}
       rw [← hr, FUNCT_1.th49 (hH_of.2 s hs).1.1.2 hxA]
     rw [hHx, PBOOLE.msLambda_apply _ hs]
     change FUNCT_1.apply (FUNCT_1.apply G s) x = FUNCT_1.apply (FUNCT_1.apply F s) (FUNCT_1.apply (if hs' : s ∈ S.carrier then _ else _) x)
-    rw [dif_pos hs, PBOOLE.msLambda_apply _ hxA, dif_pos hxA]
+    rw [dite_eq_left hs, PBOOLE.msLambda_apply _ hxA, dite_eq_left hxA]
     have hy : FUNCT_1.apply (FUNCT_1.apply G s) x ∈ RELAT_1.rng (FUNCT_1.apply F s) := by
       rw [hFepi.2 s hs]
       exact FUNCT_2.th5 (hG.2 s hs) ((PBOOLE.def13_redef U1.sorts_ms).mp hU1ne s hs) hxW
@@ -990,7 +990,7 @@ theorem th25 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}}
       have hfgC : MSAFREE2.isFinitelyGenerated hSne C := (hFG i hi).choose_spec.2.2.1
       have hfgC' : ∃ G, MSAFREE.isGeneratorSet hSne C G ∧ FINSET_1.isFiniteYielding G := by
         unfold MSAFREE2.isFinitelyGenerated at hfgC
-        rwa [if_pos hSnv'] at hfgC
+        rwa [ite_eq_left hSnv'] at hfgC
       hfgC'.choose
     else (∅ : TarskiSet.{u})
   let U := PBOOLE.msLambda S.carrier (fun s =>
@@ -1005,12 +1005,12 @@ theorem th25 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}}
     have hi : i ∈ I := hL.2 ▸ hid
     rw [PBOOLE.msLambda_apply _ hi] at hxY
     change x ∈ FUNCT_1.apply (if hi' : i ∈ I then _ else _) s at hxY
-    rw [dif_pos hi] at hxY
+    rw [dite_eq_left hi] at hxY
     let C := (hFG i hi).choose
     have hAC : MSUALG_2.isMSSubAlgebra A C := (hFG i hi).choose_spec.1
     have hfgC : MSAFREE2.isFinitelyGenerated hSne C := (hFG i hi).choose_spec.2.2.1
     have hfgC' : ∃ G, MSAFREE.isGeneratorSet hSne C G ∧ FINSET_1.isFiniteYielding G := by
-      unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [if_pos hSnv'] at hfgC
+      unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [ite_eq_left hSnv'] at hfgC
     exact hAC.1.2 s hs x (hfgC'.choose_spec.1.1.2 s hs x hxY)
   have hUfin : FINSET_1.isFiniteYielding U :=
     finiteYielding_of_apply hUms fun s hs => by
@@ -1025,11 +1025,11 @@ theorem th25 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}}
       have hi : i ∈ I := hL.2 ▸ hid
       rw [PBOOLE.msLambda_apply _ hi]
       change FINSET_1.isFinite (FUNCT_1.apply (if hi' : i ∈ I then _ else _) s)
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       let C := (hFG i hi).choose
       have hfgC : MSAFREE2.isFinitelyGenerated hSne C := (hFG i hi).choose_spec.2.2.1
       have hfgC' : ∃ G, MSAFREE.isGeneratorSet hSne C G ∧ FINSET_1.isFiniteYielding G := by
-        unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [if_pos hSnv'] at hfgC
+        unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [ite_eq_left hSnv'] at hfgC
       exact apply_of_finiteYielding hfgC'.choose_spec.1.1.1 hfgC'.choose_spec.2 hs
   let B := MSUALG_2.GenMSAlg A U hSne hUsub
   have hAB : MSUALG_2.isMSSubAlgebra A B := MSUALG_2.GenMSAlg_isMSSubAlgebra A U hSne hUsub
@@ -1044,7 +1044,7 @@ theorem th25 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}}
     have hAC0 : MSUALG_2.isMSSubAlgebra A C0 := (hFG i hi).choose_spec.1
     have hfgC : MSAFREE2.isFinitelyGenerated hSne C0 := (hFG i hi).choose_spec.2.2.1
     have hfgC' : ∃ G, MSAFREE.isGeneratorSet hSne C0 G ∧ FINSET_1.isFiniteYielding G := by
-      unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [if_pos hSnv'] at hfgC
+      unfold MSAFREE2.isFinitelyGenerated at hfgC; rwa [ite_eq_left hSnv'] at hfgC
     let Gi := hfgC'.choose
     have hGi_sub_U : PBOOLE.isManySortedSubset S.carrier U Gi := by
       refine ⟨hfgC'.choose_spec.1.1.1, fun s hs x hx => ?_⟩
@@ -1053,7 +1053,7 @@ theorem th25 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}}
       have hY_mem : FUNCT_1.apply (genAt i) s ∈ RELAT_1.rng (PBOOLE.msLambda I (fun j => FUNCT_1.apply (genAt j) s)) :=
         (FUNCT_1.def3 hL.1.2).mpr ⟨i, hL.2.symm ▸ hi, (PBOOLE.msLambda_apply (fun j => FUNCT_1.apply (genAt j) s) hi).symm⟩
       have hx' : x ∈ FUNCT_1.apply (genAt i) s := by
-        change x ∈ FUNCT_1.apply (if hi' : i ∈ I then _ else _) s; rw [dif_pos hi]; exact hx
+        change x ∈ FUNCT_1.apply (if hi' : i ∈ I then _ else _) s; rw [dite_eq_left hi]; exact hx
       exact (TARSKI.def4 _ x).mpr ⟨FUNCT_1.apply (genAt i) s, hx', hY_mem⟩
     have hGi_sub_A : MSUALG_2.isMSSubset A Gi := ⟨hfgC'.choose_spec.1.1.1, fun s hs x hx => hUsub.2 s hs x (hGi_sub_U.2 s hs x hx)⟩
     have hGi_sub_B : MSUALG_2.isMSSubset B Gi := ⟨hfgC'.choose_spec.1.1.1, fun s hs x hx =>
@@ -1089,7 +1089,7 @@ theorem th26 {S : MSUALG_1.ManySortedSign.{u}}
   have hSnv' : S.carrier' ≠ (∅ : TarskiSet.{u}) := hSnv
   unfold MSAFREE2.isFinitelyGenerated at hAfg hBfg
   open Classical in
-  rw [if_pos hSnv'] at hAfg hBfg
+  rw [ite_eq_left hSnv'] at hAfg hBfg
   obtain ⟨GA, hGAgen, hGAfin⟩ := hAfg
   obtain ⟨GB, hGBgen, hGBfin⟩ := hBfg
   let U := PBOOLE.msLambda S.carrier (fun s => FUNCT_1.apply GA s ∪ FUNCT_1.apply GB s)
@@ -1153,7 +1153,7 @@ private theorem exists_fg_subalg_containing {S : MSUALG_1.ManySortedSign.{u}}
   have hSnv' : S.carrier' ≠ (∅ : TarskiSet.{u}) := hSnv
   unfold MSAFREE2.isFinitelyGenerated at hA0fg
   open Classical in
-  rw [if_pos hSnv'] at hA0fg
+  rw [ite_eq_left hSnv'] at hA0fg
   obtain ⟨G0, hG0gen, hG0fin⟩ := hA0fg
   let G := PBOOLE.msLambda S.carrier (fun t =>
     if t = s then FUNCT_1.apply G0 t ∪ TARSKI.singleton a else FUNCT_1.apply G0 t)
@@ -1161,20 +1161,20 @@ private theorem exists_fg_subalg_containing {S : MSUALG_1.ManySortedSign.{u}}
   have hGsub : MSUALG_2.isMSSubset AG G := ⟨hGms, fun t ht x hx => by
     rw [PBOOLE.msLambda_apply _ ht] at hx
     by_cases hts : t = s
-    · rw [if_pos hts] at hx
+    · rw [ite_eq_left hts] at hx
       rcases (XBOOLE_0.def3 _ _ x).mp hx with h1 | h2
       · exact hA0sub.1.2 t ht x (hG0gen.1.2 t ht x h1)
       · rw [(TARSKI.singleton_iff a x).mp h2, hts]; exact ha
-    · rw [if_neg hts] at hx
+    · rw [ite_eq_right hts] at hx
       exact hA0sub.1.2 t ht x (hG0gen.1.2 t ht x hx)⟩
   have hGfin : FINSET_1.isFiniteYielding G :=
     finiteYielding_of_apply hGms fun t ht => by
       rw [PBOOLE.msLambda_apply _ ht]
       by_cases hts : t = s
-      · rw [if_pos hts]
+      · rw [ite_eq_left hts]
         exact FINSET_1.union_isFinite (apply_of_finiteYielding hG0gen.1.1 hG0fin ht)
           (FINSET_1.singleton_isFinite a)
-      · rw [if_neg hts]
+      · rw [ite_eq_right hts]
         exact apply_of_finiteYielding hG0gen.1.1 hG0fin ht
   let A := MSUALG_2.GenMSAlg AG G hSne hGsub
   have hAsub := MSUALG_2.GenMSAlg_isMSSubAlgebra AG G hSne hGsub
@@ -1185,8 +1185,8 @@ private theorem exists_fg_subalg_containing {S : MSUALG_1.ManySortedSign.{u}}
     MSUALG_2.subset_GenMSAlg AG G hSne hGsub t ht x (by
       rw [PBOOLE.msLambda_apply _ ht]
       by_cases hts : t = s
-      · rw [if_pos hts]; exact (XBOOLE_0.def3 _ _ _).mpr (Or.inl hx)
-      · rw [if_neg hts]; exact hx)⟩
+      · rw [ite_eq_left hts]; exact (XBOOLE_0.def3 _ _ _).mpr (Or.inl hx)
+      · rw [ite_eq_right hts]; exact hx)⟩
   have hAA0 : MSUALG_2.isMSSubAlgebra A A0 := by
     have hle := MSUALG_2.GenMSAlg_least hSne hG0_AG hAsub hG0_A.2
     rwa [(GenMSAlg_of_sub hSne hA0sub hG0gen.1 hG0_AG).symm.trans hG0gen.2] at hle
@@ -1195,7 +1195,7 @@ private theorem exists_fg_subalg_containing {S : MSUALG_1.ManySortedSign.{u}}
     exact fun h0 => (XBOOLE_0.empty_iff x).mp (h0 ▸ hAA0.1.2 t ht x hx)
   have haA : a ∈ FUNCT_1.apply A.Sorts s :=
     MSUALG_2.subset_GenMSAlg AG G hSne hGsub s hs a (by
-      rw [PBOOLE.msLambda_apply _ hs, if_pos rfl]
+      rw [PBOOLE.msLambda_apply _ hs, ite_eq_left rfl]
       exact (XBOOLE_0.def3 _ _ _).mpr (Or.inr ((TARSKI.singleton_iff a a).mpr rfl)))
   exact ⟨A, hAsub, hAne, hAfg, haA⟩
 
@@ -1288,8 +1288,8 @@ theorem th27 {S : MSUALG_1.ManySortedSign.{u}}
       have hcC : c ∈ C := (PRALG_2.Carrier_isManySortedSet C s F).2 ▸ hc
       rw [PBOOLE.msLambda_apply _ hcC]
       by_cases h1 : a ∈ FUNCT_1.apply (PRALG_2.Carrier C s F) c
-      · rw [dif_pos h1]; exact h1
-      · rw [dif_neg h1, dif_pos hcC]
+      · rw [dite_eq_left h1]; exact h1
+      · rw [dite_eq_right h1, dite_eq_left hcC]
         exact (XBOOLE_0.th7 ((PBOOLE.def13_redef (PRALG_2.Carrier_isManySortedSet C s F)).mp
           (PRALG_2.Carrier_isNonEmpty hF hs) c hcC)).choose_spec
     have hf_at : ∀ B, isFG B → a ∈ FUNCT_1.apply B.Sorts s → FUNCT_1.apply f (MSUALG_2.code B) = a := by
@@ -1298,7 +1298,7 @@ theorem th27 {S : MSUALG_1.ManySortedSign.{u}}
       rw [PBOOLE.msLambda_apply _ hcB]
       have haC : a ∈ FUNCT_1.apply (PRALG_2.Carrier C s F) (MSUALG_2.code B) := by
         rw [PRALG_2.Carrier_apply hcB (hFcode B hB)]; exact haB
-      exact dif_pos haC
+      exact dite_eq_left haC
     have hfA : FUNCT_1.apply f (MSUALG_2.code A) = a := hf_at A hA haA
     have hstab : ∀ B, isFG B → MSUALG_2.isMSSubAlgebra B A →
         FUNCT_1.apply f (MSUALG_2.code A) = FUNCT_1.apply f (MSUALG_2.code B) := by
@@ -1364,17 +1364,17 @@ theorem th27 {S : MSUALG_1.ManySortedSign.{u}}
         have hFJ : PRALG_2.isMSAlgebraFamily J S FJ :=
           ⟨PBOOLE.msLambda_isManySortedSet J _, fun n hn =>
             ⟨(hex_n n hn).choose, (hex_n n hn).choose_spec.1.2.1,
-              by rw [PBOOLE.msLambda_apply _ hn, dif_pos hn]⟩⟩
+              by rw [PBOOLE.msLambda_apply _ hn, dite_eq_left hn]⟩⟩
         have hFG : ∀ n, n ∈ J → ∃ A : MSUALG_1.MSAlgebra S,
             MSUALG_2.isMSSubAlgebra AG A ∧ MSUALG_1.isNonEmpty A.toManySorted ∧
             MSAFREE2.isFinitelyGenerated hSne A ∧ PRALG_2.encodeMSAlgebra A = FUNCT_1.apply FJ n :=
           fun n hn => ⟨(hex_n n hn).choose, (hex_n n hn).choose_spec.1.1,
             (hex_n n hn).choose_spec.1.2.1, (hex_n n hn).choose_spec.1.2.2,
-            by rw [PBOOLE.msLambda_apply _ hn, dif_pos hn]⟩
+            by rw [PBOOLE.msLambda_apply _ hn, dite_eq_left hn]⟩
         obtain ⟨M, hMsub, hMne, hMfg, hMdom⟩ := th25 hSne hSnv har0 hJfin hAGne hFJ hFG
         refine ⟨M, ⟨hMsub, hMne, hMfg⟩, fun n hn => ?_⟩
         refine ⟨(hex_n n hn).choose, (hex_n n hn).choose_spec.1,
-          hMdom n hn _ (by rw [PBOOLE.msLambda_apply _ hn, dif_pos hn]),
+          hMdom n hn _ (by rw [PBOOLE.msLambda_apply _ hn, dite_eq_left hn]),
           (hex_n n hn).choose_spec.2⟩
     obtain ⟨M, hM, hMstab⟩ := hM_exists
     refine ⟨M, hM, fun B hB hBM => ?_, hMstab⟩
@@ -1462,7 +1462,7 @@ theorem th27 {S : MSUALG_1.ManySortedSign.{u}}
     intro f A hA hstab
     have hev : isEvConst f := ⟨A, hA, hstab⟩
     dsimp only [limVal]
-    rw [dif_pos hev]
+    rw [dite_eq_left hev]
     exact hlim_uniq hev.choose_spec.1 hev.choose_spec.2 hA hstab
   let BA := PBOOLE.msLambda S.carrier (fun s =>
     PBOOLE.msLambda (FUNCT_1.apply PS.Sorts s) limVal)

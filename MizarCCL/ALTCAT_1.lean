@@ -457,7 +457,7 @@ theorem FuncComp_spec {A B : TarskiSet.{u}}
     PBOOLE.isManySortedSet (ZFMISC_1.product B A) (FuncComp A B) ∧
       FUNCOP_1.isFunctionYielding (FuncComp A B) ∧ isCompositional (FuncComp A B) := by
   unfold FuncComp
-  rw [dif_pos ⟨hA, hB⟩]
+  rw [dite_eq_left ⟨hA, hB⟩]
   exact (compositional_msf_exists (A := A) (B := B) hA hB).choose_spec
 
 theorem FuncComp_apply {A B g f : TarskiSet.{u}}
@@ -991,7 +991,7 @@ theorem idm_spec {C : AltCatStr.{u}} (hu : isWithUnits C) {o : TarskiSet.{u}}
         comp C o o j f e = f := ⟨e, he, hunit⟩
   have hch := hex.choose_spec
   unfold idm rightUnit
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   refine ⟨hch.1, ?_⟩
   intro o9 ho9 _hn a ha
   exact hch.2 o9 ho9 a ha
@@ -1188,12 +1188,12 @@ theorem DiscrCat_quasiDiscrete (A : TarskiSet.{u}) : isQuasiDiscrete (DiscrCat A
   · exact hij
   · have hi' : i ∈ A := hi
     have hj' : j ∈ A := hj
-    rw [DiscrCat_hom hi' hj', if_neg hij] at hn
+    rw [DiscrCat_hom hi' hj', ite_eq_right hij] at hn
     exact (hn rfl).elim
 
 theorem DiscrCat_diag {A i : TarskiSet.{u}} (hi : i ∈ A) :
     homSet (DiscrCat A).toAltGraph i i = TARSKI.singleton (RELAT_1.id i) := by
-  rw [DiscrCat_hom hi hi, if_pos rfl]
+  rw [DiscrCat_hom hi hi, ite_eq_left rfl]
 
 /-- Mizar ALTCAT_1:th 24. -/
 theorem th24 {A : TarskiSet.{u}} (_hA : A ≠ (∅ : TarskiSet.{u}))
@@ -1212,7 +1212,7 @@ theorem th24 {A : TarskiSet.{u}} (_hA : A ≠ (∅ : TarskiSet.{u}))
     rcases hne with h' | h'
     · exact h' h.1
     · exact h' h.2
-  rw [if_neg this]
+  rw [ite_eq_right this]
 
 /-- Mizar ALTCAT_1:th 25. -/
 theorem th25 {A : TarskiSet.{u}} (_hA : A ≠ (∅ : TarskiSet.{u}))
@@ -1222,7 +1222,7 @@ theorem th25 {A : TarskiSet.{u}} (_hA : A ≠ (∅ : TarskiSet.{u}))
         (RELAT_1.id o) := by
   classical
   have ho' : o ∈ A := ho
-  rw [DiscrCat_compAt ho' ho' ho', if_pos ⟨rfl, rfl⟩]
+  rw [DiscrCat_compAt ho' ho' ho', ite_eq_left ⟨rfl, rfl⟩]
 
 
 
@@ -1361,9 +1361,9 @@ theorem DiscrCat_pseudoFunctional (A : TarskiSet.{u}) : isPseudoFunctional (Disc
     have hp0 : ZFMISC_1.product (homSet (DiscrCat A).toAltGraph o2 o3)
         (homSet (DiscrCat A).toAltGraph o1 o2) = (∅ : TarskiSet.{u}) := by
       rcases hne with h | h
-      · rw [DiscrCat_hom h1' h2', if_neg h]
+      · rw [DiscrCat_hom h1' h2', ite_eq_right h]
         exact (ZFMISC_1.th90).mpr (Or.inr rfl)
-      · rw [DiscrCat_hom h2' h3', if_neg h]
+      · rw [DiscrCat_hom h2' h3', ite_eq_right h]
         exact (ZFMISC_1.th90).mpr (Or.inl rfl)
     apply TARSKI.extensionality
     intro x

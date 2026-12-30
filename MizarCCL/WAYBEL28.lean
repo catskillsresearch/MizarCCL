@@ -176,7 +176,7 @@ theorem reg_exists_directed_greaterOrEqualToId {N : ORDERS_2.RelStr.{u}}
   have hF : ∀ x, x ∈ N.carrier → F x ∈ N.carrier ∧ ORDERS_2.le N x (F x) := by
     intro x hx
     have h := Classical.choose_spec (th5 hN hx hx)
-    simp only [F, dif_pos hx]
+    simp only [F, dite_eq_left hx]
     exact ⟨h.1, h.2.1⟩
   refine ⟨lam N.carrier F, lam_isFunctionOf (fun x hx => (hF x hx).1), ?_⟩
   intro j hj
@@ -363,7 +363,7 @@ theorem th14 {L : ORDERS_2.RelStr.{u}} {N : WAYBEL_0.NetStr L.toOneSorted} {x : 
   have hG : ∀ j, j ∈ N.carrier → G j ∈ M.carrier ∧
       ORDERS_2.le M.toRelStr k0 (G j) ∧ ORDERS_2.le N.toRelStr j (FUNCT_1.apply f (G j)) := by
     intro j hj
-    simp only [G, dif_pos hj]
+    simp only [G, dite_eq_left hj]
     exact Classical.choose_spec (hex j hj)
   let g := lam N.carrier G
   let p := RELAT_1.comp g f

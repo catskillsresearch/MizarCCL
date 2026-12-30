@@ -387,8 +387,8 @@ theorem th20 {I A X : TarskiSet.{u}} :
     let Y := PBOOLE.msLambda I (fun i =>
       if hi : i ∈ I then Classical.choose (hex i hi) else (∅ : TarskiSet.{u}))
     refine ⟨Y, PBOOLE.msLambda_isManySortedSet I _, fun i hi => ?_, fun i hi => ?_⟩
-    · rw [PBOOLE.msLambda_apply _ hi, dif_pos hi]; exact (Classical.choose_spec (hex i hi)).1
-    · rw [PBOOLE.msLambda_apply _ hi, dif_pos hi]; exact (Classical.choose_spec (hex i hi)).2
+    · rw [PBOOLE.msLambda_apply _ hi, dite_eq_left hi]; exact (Classical.choose_spec (hex i hi)).1
+    · rw [PBOOLE.msLambda_apply _ hi, dite_eq_left hi]; exact (Classical.choose_spec (hex i hi)).2
   · rintro ⟨Y, _, hAY, hYX⟩ i hi
     rw [def2 hi, TARSKI.union_iff]
     exact ⟨FUNCT_1.apply Y i, hAY i hi, hYX i hi⟩

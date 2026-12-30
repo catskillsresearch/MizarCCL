@@ -57,7 +57,7 @@ private theorem zero_mem_REAL : (∅ : TarskiSet.{u}) ∈ NUMBERS.REAL :=
   ARYTM_0.th1 _ zero_mem_REALplus
 
 private theorem le_refl_plus {x : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) : x ≤ᵖ x :=
-  ARYTM_2.th19 hx zero_mem_REALplus hx (by rw [ARYTM_2.add_comm]; unfold ARYTM_2.add; rw [if_pos rfl])
+  ARYTM_2.th19 hx zero_mem_REALplus hx (by rw [ARYTM_2.add_comm]; unfold ARYTM_2.add; rw [ite_eq_left rfl])
 
 private theorem not_mem_self (X : TarskiSet.{u}) : X ∉ X :=
   fun h => XREGULAR.th7 ⟨h, h, h⟩
@@ -242,30 +242,30 @@ private theorem not_mem_negSet_of_REALplus {a : TarskiSet.{u}} (ha : a ∈ ARYTM
 theorem le_pos_pos {x y : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     (x ≤ᵉ y) ↔ (x ≤ᵖ y) := by
-  unfold le; rw [if_pos ⟨hx, hy⟩]
+  unfold le; rw [ite_eq_left ⟨hx, hy⟩]
 
 theorem le_neg_neg {x' y' : TarskiSet.{u}}
     (hx' : x' ∈ ARYTM_2.REALplus) (hy' : y' ∈ ARYTM_2.REALplus) :
     (TARSKI.pair ∅ x' ≤ᵉ TARSKI.pair ∅ y') ↔ (y' ≤ᵖ x') := by
   unfold le
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_pos ⟨pair_mem_negSet hx', pair_mem_negSet hy'⟩,
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_left ⟨pair_mem_negSet hx', pair_mem_negSet hy'⟩,
       XTUPLE_0.snd_pair, XTUPLE_0.snd_pair]
 
 theorem le_neg_pos {x' y : TarskiSet.{u}}
     (hx' : x' ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     TARSKI.pair ∅ x' ≤ᵉ y := by
   unfold le
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => not_mem_negSet_of_REALplus hy h.2)]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => not_mem_negSet_of_REALplus hy h.2)]
   exact Or.inl ⟨hy, pair_mem_negSet hx'⟩
 
 theorem not_le_pos_neg {x y' : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy' : y' ∈ ARYTM_2.REALplus) :
     ¬ (x ≤ᵉ TARSKI.pair ∅ y') := by
   unfold le
-  rw [if_neg (fun h => pair_not_mem_REALplus y' h.2),
-      if_neg (fun h => not_mem_negSet_of_REALplus hx h.1)]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus y' h.2),
+      ite_eq_right (fun h => not_mem_negSet_of_REALplus hx h.1)]
   rintro (⟨h1, _⟩ | h2 | h3)
   · exact pair_not_mem_REALplus y' h1
   · exact lm3 (h2 ▸ hx)
@@ -274,19 +274,19 @@ theorem not_le_pos_neg {x y' : TarskiSet.{u}}
 /-- `XXREAL_0:3` — `a ≤ +infty`. -/
 theorem th3 (a : TarskiSet.{u}) : a ≤ᵉ posInfty := by
   unfold le
-  rw [if_neg (fun h => lm2 h.2), if_neg (fun h => lm4 h.2)]
+  rw [ite_eq_right (fun h => lm2 h.2), ite_eq_right (fun h => lm4 h.2)]
   exact Or.inr (Or.inr rfl)
 
 /-- `XXREAL_0:5` — `-infty ≤ a`. -/
 theorem th5 (a : TarskiSet.{u}) : negInfty ≤ᵉ a := by
   unfold le
-  rw [if_neg (fun h => lm3 h.1), if_neg (fun h => lm5 h.1)]
+  rw [ite_eq_right (fun h => lm3 h.1), ite_eq_right (fun h => lm5 h.1)]
   exact Or.inr (Or.inl rfl)
 
 /-- `XXREAL_0:Lm7` — `a ≤ -infty → a = -infty`. -/
 theorem lm7 {a : TarskiSet.{u}} (h : a ≤ᵉ negInfty) : a = negInfty := by
   unfold le at h
-  rw [if_neg (fun hc => lm3 hc.2), if_neg (fun hc => lm5 hc.2)] at h
+  rw [ite_eq_right (fun hc => lm3 hc.2), ite_eq_right (fun hc => lm5 hc.2)] at h
   rcases h with ⟨h1, _⟩ | h2 | h3
   · exact False.elim (lm3 h1)
   · exact h2
@@ -295,7 +295,7 @@ theorem lm7 {a : TarskiSet.{u}} (h : a ≤ᵉ negInfty) : a = negInfty := by
 /-- `XXREAL_0:Lm8` — `+infty ≤ a → a = +infty`. -/
 theorem lm8 {a : TarskiSet.{u}} (h : posInfty ≤ᵉ a) : a = posInfty := by
   unfold le at h
-  rw [if_neg (fun hc => lm2 hc.1), if_neg (fun hc => lm4 hc.1)] at h
+  rw [ite_eq_right (fun hc => lm2 hc.1), ite_eq_right (fun hc => lm4 hc.1)] at h
   rcases h with ⟨_, h1⟩ | h2 | h3
   · exact False.elim (lm4 h1)
   · exact False.elim (posInfty_ne_negInfty h2)
@@ -371,7 +371,7 @@ theorem def5 {x y : TarskiSet.{u}} (_hx : isExtReal x) (_hy : isExtReal y) :
     · rintro ⟨u, v, _, _, hu, hv, h⟩
       rw [(XTUPLE_0.th1 hu).2, (XTUPLE_0.th1 hv).2]; exact h
   · intro h1 h2
-    unfold le; rw [if_neg h1, if_neg h2]
+    unfold le; rw [ite_eq_right h1, ite_eq_right h2]
 
 /-- `XXREAL_0:1` — antisymmetry: `a ≤ b ∧ b ≤ a → a = b`. -/
 theorem th1 {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b)
@@ -560,10 +560,10 @@ theorem min_comm {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
   unfold min
   by_cases hab : a ≤ᵉ b
   · by_cases hba : b ≤ᵉ a
-    · rw [if_pos hab, if_pos hba]; exact th1 ha hb hab hba
-    · rw [if_pos hab, if_neg hba]
+    · rw [ite_eq_left hab, ite_eq_left hba]; exact th1 ha hb hab hba
+    · rw [ite_eq_left hab, ite_eq_right hba]
   · have hba : b ≤ᵉ a := (le_connected ha hb).resolve_left hab
-    rw [if_neg hab, if_pos hba]
+    rw [ite_eq_right hab, ite_eq_left hba]
 
 theorem min_idem {a : TarskiSet.{u}} : min a a = a := by
   unfold min; by_cases h : a ≤ᵉ a <;> simp [h]
@@ -573,10 +573,10 @@ theorem max_comm {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
   unfold max
   by_cases hba : b ≤ᵉ a
   · by_cases hab : a ≤ᵉ b
-    · rw [if_pos hba, if_pos hab]; exact th1 ha hb hab hba
-    · rw [if_pos hba, if_neg hab]
+    · rw [ite_eq_left hba, ite_eq_left hab]; exact th1 ha hb hab hba
+    · rw [ite_eq_left hba, ite_eq_right hab]
   · have hab : a ≤ᵉ b := (le_connected ha hb).resolve_right hba
-    rw [if_neg hba, if_pos hab]
+    rw [ite_eq_right hba, ite_eq_left hab]
 
 theorem max_idem {a : TarskiSet.{u}} : max a a = a := by
   unfold max; by_cases h : a ≤ᵉ a <;> simp [h]
@@ -584,14 +584,14 @@ theorem max_idem {a : TarskiSet.{u}} : max a a = a := by
 /-- `XXREAL_0:15` — `min(a, b) = a ∨ min(a, b) = b`. -/
 theorem th15 (a b : TarskiSet.{u}) : min a b = a ∨ min a b = b := by
   unfold min; by_cases h : a ≤ᵉ b
-  · exact Or.inl (if_pos h)
-  · exact Or.inr (if_neg h)
+  · exact Or.inl (ite_eq_left h)
+  · exact Or.inr (ite_eq_right h)
 
 /-- `XXREAL_0:16` — `max(a, b) = a ∨ max(a, b) = b`. -/
 theorem th16 (a b : TarskiSet.{u}) : max a b = a ∨ max a b = b := by
   unfold max; by_cases h : b ≤ᵉ a
-  · exact Or.inl (if_pos h)
-  · exact Or.inr (if_neg h)
+  · exact Or.inl (ite_eq_left h)
+  · exact Or.inr (ite_eq_right h)
 
 /-- Registration: `min(a, b)` is ext-real. -/
 theorem min_isExtReal {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
@@ -607,8 +607,8 @@ theorem max_isExtReal {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b
 theorem th17 {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
     min a b ≤ᵉ a := by
   unfold min; by_cases h : a ≤ᵉ b
-  · rw [if_pos h]; exact le_refl ha
-  · rw [if_neg h]; exact (le_connected ha hb).resolve_left h
+  · rw [ite_eq_left h]; exact le_refl ha
+  · rw [ite_eq_right h]; exact (le_connected ha hb).resolve_left h
 
 private theorem min_le_right {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
     min a b ≤ᵉ b := by
@@ -665,8 +665,8 @@ theorem th24 {a b c : TarskiSet.{u}}
 theorem th25 {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
     a ≤ᵉ max a b := by
   unfold max; by_cases h : b ≤ᵉ a
-  · rw [if_pos h]; exact le_refl ha
-  · rw [if_neg h]; exact (le_connected ha hb).resolve_right h
+  · rw [ite_eq_left h]; exact le_refl ha
+  · rw [ite_eq_right h]; exact (le_connected ha hb).resolve_right h
 
 private theorem right_le_max {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b) :
     b ≤ᵉ max a b := by
@@ -770,11 +770,11 @@ theorem th37 {a b c : TarskiSet.{u}}
     (ha : isExtReal a) (hb : isExtReal b) (hc : isExtReal c)
     (hac : a ≤ᵉ c) : max a (min b c) = min (max a b) c := by
   by_cases hbc : b ≤ᵉ c
-  · have hmin : min b c = b := by unfold min; rw [if_pos hbc]
+  · have hmin : min b c = b := by unfold min; rw [ite_eq_left hbc]
     rw [hmin]
-    unfold min; rw [if_pos (th28 hac hbc)]
+    unfold min; rw [ite_eq_left (th28 hac hbc)]
   · have hcb : c ≤ᵉ b := (le_connected hb hc).resolve_left hbc
-    have hmin : min b c = c := by unfold min; rw [if_neg hbc]
+    have hmin : min b c = c := by unfold min; rw [ite_eq_right hbc]
     exact th1 (max_isExtReal ha (min_isExtReal hb hc)) (min_isExtReal (max_isExtReal ha hb) hc)
       (by rw [hmin]; exact th28 (th20 (th25 ha hb) hac) (th20 (th2 hc hb (max_isExtReal ha hb) hcb (right_le_max ha hb)) (le_refl hc)))
       (by rw [hmin]; exact th2 (min_isExtReal (max_isExtReal ha hb) hc) hc (max_isExtReal ha hc) (min_le_right (max_isExtReal ha hb) hc) (right_le_max ha hc))
@@ -839,11 +839,11 @@ theorem th41 {a : TarskiSet.{u}} (ha : isExtReal a) : max a posInfty = posInfty 
 
 /-- `XXREAL_0:42` — `min(a, +infty) = a`. -/
 theorem th42 {a : TarskiSet.{u}} (_ha : isExtReal a) : min a posInfty = a := by
-  unfold min; rw [if_pos (th3 a)]
+  unfold min; rw [ite_eq_left (th3 a)]
 
 /-- `XXREAL_0:43` — `max(a, -infty) = a`. -/
 theorem th43 {a : TarskiSet.{u}} (_ha : isExtReal a) : max a negInfty = a := by
-  unfold max; rw [if_pos (th5 a)]
+  unfold max; rw [ite_eq_left (th5 a)]
 
 /-- `XXREAL_0:44` — `min(a, -infty) = -infty`. -/
 theorem th44 {a : TarskiSet.{u}} (ha : isExtReal a) : min a negInfty = negInfty :=
@@ -897,8 +897,8 @@ theorem IFGT_isNatural {x y a b : TarskiSet.{u}}
     (ha : ORDINAL1.isNatural a) (hb : ORDINAL1.isNatural b) :
     ORDINAL1.isNatural (IFGT x y a b) := by
   unfold IFGT; by_cases h : y <ᵉ x
-  · rw [if_pos h]; exact ha
-  · rw [if_neg h]; exact hb
+  · rw [ite_eq_left h]; exact ha
+  · rw [ite_eq_right h]; exact hb
 
 /-- `XXREAL_0:49` — `max(a, b) ≤ a → max(a, b) = a`. -/
 theorem th49 {a b : TarskiSet.{u}} (ha : isExtReal a) (hb : isExtReal b)

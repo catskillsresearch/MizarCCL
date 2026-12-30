@@ -245,10 +245,10 @@ theorem sch_PartFuncExD9 {D C : TarskiSet.{u}} (_hD : D ≠ ∅) (hC : C ≠ ∅
   have hG_mem : ∀ d, G d ∈ C := fun d => by
     dsimp only [G]
     by_cases h : ∃ c, c ∈ C ∧ P d c
-    · rw [dif_pos h]; exact (Classical.choose_spec h).1
-    · rw [dif_neg h]; exact hc0
+    · rw [dite_eq_left h]; exact (Classical.choose_spec h).1
+    · rw [dite_eq_right h]; exact hc0
   have hG_P : ∀ d, (∃ c, c ∈ C ∧ P d c) → P d (G d) := fun d h => by
-    dsimp only [G]; rw [dif_pos h]; exact (Classical.choose_spec h).2
+    dsimp only [G]; rw [dite_eq_left h]; exact (Classical.choose_spec h).2
   let f := VALUED_1.mkFun X G
   have hf := VALUED_1.mkFun_isFunction X G
   have hdom : RELAT_1.dom f = X := VALUED_1.mkFun_dom X G

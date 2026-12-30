@@ -1005,28 +1005,28 @@ theorem decode_code {S : MSUALG_1.ManySortedSign.{u}} {U0 U : MSUALG_1.MSAlgebra
     (hU : isMSSubAlgebra U0 U) : decode U0 (code U) = U := by
   have hex : ∃ V : MSUALG_1.MSAlgebra S, isMSSubAlgebra U0 V ∧ code U = code V := ⟨U, hU, rfl⟩
   unfold decode
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (code_injective (Classical.choose_spec hex).2).symm
 
 theorem decode_isMSSubAlgebra_all {S : MSUALG_1.ManySortedSign.{u}} (U0 : MSUALG_1.MSAlgebra S) (x : TarskiSet.{u}) :
     isMSSubAlgebra U0 (decode U0 x) := by
   unfold decode
   by_cases hex : ∃ U : MSUALG_1.MSAlgebra S, isMSSubAlgebra U0 U ∧ x = code U
-  · rw [dif_pos hex]; exact (Classical.choose_spec hex).1
-  · rw [dif_neg hex]; exact lm1 U0
+  · rw [dite_eq_left hex]; exact (Classical.choose_spec hex).1
+  · rw [dite_eq_right hex]; exact lm1 U0
 
 theorem decode_isMSSubAlgebra {S : MSUALG_1.ManySortedSign.{u}} {U0 : MSUALG_1.MSAlgebra S} {x : TarskiSet.{u}}
     (hx : x ∈ MSSub U0) : isMSSubAlgebra U0 (decode U0 x) := by
   have hex := mem_MSSub_iff.mp hx
   unfold decode
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (Classical.choose_spec hex).1
 
 theorem code_decode {S : MSUALG_1.ManySortedSign.{u}} {U0 : MSUALG_1.MSAlgebra S} {x : TarskiSet.{u}}
     (hx : x ∈ MSSub U0) : code (decode U0 x) = x := by
   have hex := mem_MSSub_iff.mp hx
   unfold decode
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (Classical.choose_spec hex).2.symm
 
 /-- Value of the join operation on a pair. -/

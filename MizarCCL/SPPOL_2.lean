@@ -3606,7 +3606,7 @@ theorem lm16 {p1 p2 q P f1 f2 : TarskiSet.{u}}
             TARSKI.singleton (PARTFUN1.apply_at h' FUNCT_3.one) := by
           rw [hseg_join, hh'_1, th4 hh_S.1.1 one_isNat one_isNat h1lenh (XXREAL_0.le_refl (realE one_isReal))]
           have hu := hh_S.2.2.2.1 FUNCT_3.one one_isNat (XXREAL_0.le_refl (realE one_isReal)) h3h
-          rwa [one_add_one] at hu ⊢
+          rw [one_add_one] at hu ⊢ <;> assumption
         exact th31 hf2.1 hh'_of hkN hf2.2.2.2.1 (lm4 hh_S.1 one_isNat hh_S.2.2.2.1) hk1 hinter_f2_join hinter2
     -- 4. s.n.c. via th36
     have hg2_snc : TOPREAL1.isSNC g2 := by

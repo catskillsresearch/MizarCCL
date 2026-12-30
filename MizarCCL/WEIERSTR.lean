@@ -168,14 +168,14 @@ private theorem finset_exists_finseq {X : TarskiSet.{u}} (hX : FINSET_1.isFinite
     · intro hx
       obtain ⟨k, hkd, rfl⟩ := (FUNCT_1.def3 hpf.2).mp hx
       have hkn : k ∈ FINSEQ_1.Seg n := hpdom ▸ hkd
-      rw [hpval k hkn]; unfold pick; rw [dif_pos hkn]
+      rw [hpval k hkn]; unfold pick; rw [dite_eq_left hkn]
       exact (Classical.choose_spec (hex k hkn)).1
     · intro hxX
       obtain ⟨k, hkn, hxkZ⟩ := hdom x hxX
       have hspec := Classical.choose_spec (hex k hkn)
       have heq : Classical.choose (hex k hkn) = x := (hbij _ k x k hspec.2 hxkZ).mpr rfl
       refine (FUNCT_1.def3 hpf.2).mpr ⟨k, hpdom.symm ▸ hkn, ?_⟩
-      rw [hpval k hkn]; unfold pick; rw [dif_pos hkn, heq]
+      rw [hpval k hkn]; unfold pick; rw [dite_eq_left hkn, heq]
   exact ⟨p, hp_fs, hprng⟩
 
 /-- Image family `f.:P = { f.:A | A ∈ P }` for a subset-family `P` of `T`. -/
@@ -386,7 +386,7 @@ theorem th7 {T S : PRE_TOPC.TopStruct.{u}} {f P F : TarskiSet.{u}}
     obtain ⟨A, hAd, rfl⟩ := (FUNCT_1.def3 hgf.2).mp hQ
     have hAB : A ∈ B := hgdom ▸ hAd
     rw [hgval A hAB]
-    unfold pick; rw [dif_pos hAB]
+    unfold pick; rw [dite_eq_left hAB]
     exact (Classical.choose_spec (hch A hAB)).1
   have hGfam : SETFAM_1.isSubsetFamily G S.carrier := fun Q hQ => hFfam Q (hGsub Q hQ)
   have hGfin : FINSET_1.isFinite G := FINSET_1.th8 hgf (hgdom.symm ▸ hBfin)
@@ -396,7 +396,7 @@ theorem th7 {T S : PRE_TOPC.TopStruct.{u}} {f P F : TarskiSet.{u}}
     obtain ⟨A, hxA, hAB⟩ := (TARSKI.def4 B x).mp (hBcov x hxP)
     have hspec := Classical.choose_spec (hch A hAB)
     let Q := Classical.choose (hch A hAB)
-    have hQG : Q ∈ G := (FUNCT_1.def3 hgf.2).mpr ⟨A, hgdom.symm ▸ hAB, by rw [hgval A hAB]; unfold pick; rw [dif_pos hAB]⟩
+    have hQG : Q ∈ G := (FUNCT_1.def3 hgf.2).mpr ⟨A, hgdom.symm ▸ hAB, by rw [hgval A hAB]; unfold pick; rw [dite_eq_left hAB]⟩
     have hxinv : x ∈ RELAT_1.invimage f Q := hspec.2 ▸ hxA
     have hyQ : FUNCT_1.apply f x ∈ Q := ((FUNCT_1.def7 hffun.2).mp hxinv).2
     exact (TARSKI.def4 G _).mpr ⟨Q, hyQ, hQG⟩

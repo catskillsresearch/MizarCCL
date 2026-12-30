@@ -77,7 +77,7 @@ private theorem zero_ne_one : (∅ : TarskiSet.{u}) ≠ FUNCT_3.one := by
   exact (XBOOLE_0.empty_iff _).mp h1
 
 private theorem add_zero_right_plus (x : TarskiSet.{u}) : x +ᵖ ∅ = x := by
-  unfold ARYTM_2.add; rw [if_pos rfl]
+  unfold ARYTM_2.add; rw [ite_eq_left rfl]
 
 private theorem add_zero_left_plus (x : TarskiSet.{u}) : ∅ +ᵖ x = x := by
   rw [ARYTM_2.add_comm, add_zero_right_plus]
@@ -119,9 +119,9 @@ theorem th4 {x y : TarskiSet.{u}}
     x -ᴿ y ∈ NUMBERS.REAL := by
   rw [ARYTM_1.def2]
   by_cases hle : y ≤ᵖ x
-  · rw [if_pos hle]
+  · rw [ite_eq_left hle]
     exact th1 _ (ARYTM_1.subPlus_mem_REALplus x y)
-  · rw [if_neg hle]
+  · rw [ite_eq_right hle]
     have hxy : x ≤ᵖ y := (ARYTM_2.le_connected hx hy).resolve_right hle
     have hne : y -' x ≠ ∅ := by
       intro h0
@@ -150,9 +150,9 @@ theorem th6 {x y : TarskiSet.{u}}
     (h : x -ᴿ y = ∅) : x = y := by
   rw [ARYTM_1.def2] at h
   by_cases hle : y ≤ᵖ x
-  · rw [if_pos hle] at h
+  · rw [ite_eq_left hle] at h
     exact (ARYTM_1.th10 hy hx hle h).symm
-  · rw [if_neg hle] at h
+  · rw [ite_eq_right hle] at h
     have hmem : TARSKI.pair ∅ (y -' x) ∈ ARYTM_2.REALplus := by rw [h]; exact zero_mem_REALplus
     exact False.elim (ARYTM_2.th3 ⟨y -' x, hmem⟩)
 
@@ -229,30 +229,30 @@ noncomputable def add (x y : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem add_pos_pos {x y : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     add x y = x +ᵖ y := by
-  unfold add; rw [if_pos ⟨hx, hy⟩]
+  unfold add; rw [ite_eq_left ⟨hx, hy⟩]
 
 theorem add_pos_neg {x y' : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy' : y' ∈ ARYTM_2.REALplus) :
     add x (TARSKI.pair ∅ y') = x -ᴿ y' := by
   unfold add
-  rw [if_neg (fun h => pair_not_mem_REALplus y' h.2),
-      if_pos ⟨hx, pair_mem_negSet hy'⟩, XTUPLE_0.snd_pair]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus y' h.2),
+      ite_eq_left ⟨hx, pair_mem_negSet hy'⟩, XTUPLE_0.snd_pair]
 
 theorem add_neg_pos {x' y : TarskiSet.{u}}
     (hx' : x' ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     add (TARSKI.pair ∅ x') y = y -ᴿ x' := by
   unfold add
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_pos ⟨hy, pair_mem_negSet hx'⟩, XTUPLE_0.snd_pair]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_left ⟨hy, pair_mem_negSet hx'⟩, XTUPLE_0.snd_pair]
 
 theorem add_neg_neg {x' y' : TarskiSet.{u}}
     (_hx' : x' ∈ ARYTM_2.REALplus) (_hy' : y' ∈ ARYTM_2.REALplus) :
     add (TARSKI.pair ∅ x') (TARSKI.pair ∅ y') = TARSKI.pair ∅ (x' +ᵖ y') := by
   unfold add
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus y' h.1),
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus y' h.1),
       XTUPLE_0.snd_pair, XTUPLE_0.snd_pair]
 
 /-- Closure of `add` on `REAL`. -/
@@ -335,31 +335,31 @@ noncomputable def mul (x y : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem mul_pos_pos {x y : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     mul x y = x *ᵖ y := by
-  unfold mul; rw [if_pos ⟨hx, hy⟩]
+  unfold mul; rw [ite_eq_left ⟨hx, hy⟩]
 
 theorem mul_pos_neg {x y' : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy' : y' ∈ ARYTM_2.REALplus) (hx0 : x ≠ ∅) :
     mul x (TARSKI.pair ∅ y') = TARSKI.pair ∅ (x *ᵖ y') := by
   unfold mul
-  rw [if_neg (fun h => pair_not_mem_REALplus y' h.2),
-      if_pos ⟨hx, pair_mem_negSet hy', hx0⟩, XTUPLE_0.snd_pair]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus y' h.2),
+      ite_eq_left ⟨hx, pair_mem_negSet hy', hx0⟩, XTUPLE_0.snd_pair]
 
 theorem mul_neg_pos {x' y : TarskiSet.{u}}
     (hx' : x' ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) (hy0 : y ≠ ∅) :
     mul (TARSKI.pair ∅ x') y = TARSKI.pair ∅ (y *ᵖ x') := by
   unfold mul
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_pos ⟨hy, pair_mem_negSet hx', hy0⟩, XTUPLE_0.snd_pair]
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_left ⟨hy, pair_mem_negSet hx', hy0⟩, XTUPLE_0.snd_pair]
 
 theorem mul_neg_neg {x' y' : TarskiSet.{u}}
     (hx' : x' ∈ ARYTM_2.REALplus) (hy' : y' ∈ ARYTM_2.REALplus) :
     mul (TARSKI.pair ∅ x') (TARSKI.pair ∅ y') = y' *ᵖ x' := by
   unfold mul
-  rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus x' h.1),
-      if_neg (fun h => pair_not_mem_REALplus y' h.1),
-      if_pos ⟨pair_mem_negSet hx', pair_mem_negSet hy'⟩,
+  rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+      ite_eq_right (fun h => pair_not_mem_REALplus y' h.1),
+      ite_eq_left ⟨pair_mem_negSet hx', pair_mem_negSet hy'⟩,
       XTUPLE_0.snd_pair, XTUPLE_0.snd_pair]
 
 theorem mul_zero_left {y : TarskiSet.{u}} (hy : y ∈ NUMBERS.REAL) :
@@ -367,10 +367,10 @@ theorem mul_zero_left {y : TarskiSet.{u}} (hy : y ∈ NUMBERS.REAL) :
   rcases mem_REAL_cases hy with hyP | ⟨y', hy', _, rfl⟩
   · rw [mul_pos_pos zero_mem_REALplus hyP, ARYTM_2.th4 zero_mem_REALplus hyP rfl]
   · unfold mul
-    rw [if_neg (fun h => pair_not_mem_REALplus y' h.2),
-        if_neg (fun h => h.2.2 rfl),
-        if_neg (fun h => pair_not_mem_REALplus y' h.1),
-        if_neg (fun h => not_mem_negSet_of_mem_REALplus zero_mem_REALplus h.1)]
+    rw [ite_eq_right (fun h => pair_not_mem_REALplus y' h.2),
+        ite_eq_right (fun h => h.2.2 rfl),
+        ite_eq_right (fun h => pair_not_mem_REALplus y' h.1),
+        ite_eq_right (fun h => not_mem_negSet_of_mem_REALplus zero_mem_REALplus h.1)]
 
 theorem mul_zero_right {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
     mul x ∅ = ∅ := by
@@ -378,10 +378,10 @@ theorem mul_zero_right {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
   · rw [mul_pos_pos hxP zero_mem_REALplus, ARYTM_2.mul_comm,
         ARYTM_2.th4 zero_mem_REALplus hxP rfl]
   · unfold mul
-    rw [if_neg (fun h => pair_not_mem_REALplus x' h.1),
-        if_neg (fun h => pair_not_mem_REALplus x' h.1),
-        if_neg (fun h => h.2.2 rfl),
-        if_neg (fun h => not_mem_negSet_of_mem_REALplus zero_mem_REALplus h.2)]
+    rw [ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+        ite_eq_right (fun h => pair_not_mem_REALplus x' h.1),
+        ite_eq_right (fun h => h.2.2 rfl),
+        ite_eq_right (fun h => not_mem_negSet_of_mem_REALplus zero_mem_REALplus h.2)]
 
 /-- Closure of `mul` on `REAL`. -/
 theorem mul_mem_REAL {x y : TarskiSet.{u}}
@@ -439,7 +439,7 @@ theorem def2 {x y : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) (hy : y ∈ NUMBERS
       · exact ⟨x', y', hx', hy', rfl, rfl, mul_neg_neg hx' hy'⟩
   · intro h1 h2 h3 h4
     unfold mul
-    rw [if_neg h1, if_neg h2, if_neg h3, if_neg h4]
+    rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
 
 /-- Commutativity of `mul` (`ARYTM_0:def 2` commutativity). -/
 theorem mul_comm {x y : TarskiSet.{u}}
@@ -466,16 +466,16 @@ noncomputable def opp (x : TarskiSet.{u}) : TarskiSet.{u} :=
   else XTUPLE_0.snd x
 
 theorem opp_zero : opp (∅ : TarskiSet.{u}) = ∅ := by
-  unfold opp; rw [if_pos rfl]
+  unfold opp; rw [ite_eq_left rfl]
 
 theorem opp_pos {x : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) (hx0 : x ≠ ∅) :
     opp x = TARSKI.pair ∅ x := by
-  unfold opp; rw [if_neg hx0, if_pos hx]
+  unfold opp; rw [ite_eq_right hx0, ite_eq_left hx]
 
 theorem opp_neg {x' : TarskiSet.{u}} :
     opp (TARSKI.pair ∅ x') = x' := by
   unfold opp
-  rw [if_neg (pair_ne_zero x'), if_neg (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
+  rw [ite_eq_right (pair_ne_zero x'), ite_eq_right (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
 
 /-- Closure of `opp` on `REAL`. -/
 theorem opp_mem_REAL {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
@@ -536,7 +536,7 @@ private theorem invPlus_spec {x : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hx0 : x ≠ ∅) :
     invPlus x ∈ ARYTM_2.REALplus ∧ x *ᵖ invPlus x = FUNCT_3.one := by
   unfold invPlus
-  rw [dif_pos ⟨hx, hx0⟩]
+  rw [dite_eq_left ⟨hx, hx0⟩]
   exact Classical.choose_spec (ARYTM_2.th14 hx hx0)
 
 private theorem invPlus_ne_zero {x : TarskiSet.{u}}
@@ -554,7 +554,7 @@ noncomputable def inv (x : TarskiSet.{u}) : TarskiSet.{u} :=
   else TARSKI.pair ∅ (invPlus (XTUPLE_0.snd x))
 
 theorem inv_zero : inv (∅ : TarskiSet.{u}) = ∅ := by
-  unfold inv; rw [if_pos rfl]
+  unfold inv; rw [ite_eq_left rfl]
 
 /-- Closure of `inv` on `REAL`. -/
 theorem inv_mem_REAL {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
@@ -563,10 +563,10 @@ theorem inv_mem_REAL {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
   · by_cases hx0 : x = ∅
     · rw [hx0, inv_zero]; exact zero_mem_REAL
     · unfold inv
-      rw [if_neg hx0, if_pos hxP]
+      rw [ite_eq_right hx0, ite_eq_left hxP]
       exact th1 _ (invPlus_spec hxP hx0).1
   · unfold inv
-    rw [if_neg (pair_ne_zero x'), if_neg (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
+    rw [ite_eq_right (pair_ne_zero x'), ite_eq_right (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
     exact th2 (invPlus_spec hx' hx'0).1 (invPlus_ne_zero hx' hx'0)
 
 /-- `ARYTM_0:def 4` characterization. -/
@@ -576,10 +576,10 @@ theorem def4 {x : TarskiSet.{u}} (hx : x ∈ NUMBERS.REAL) :
   intro hx0
   rcases mem_REAL_cases hx with hxP | ⟨x', hx', hx'0, rfl⟩
   · unfold inv
-    rw [if_neg hx0, if_pos hxP, mul_pos_pos hxP (invPlus_spec hxP hx0).1]
+    rw [ite_eq_right hx0, ite_eq_left hxP, mul_pos_pos hxP (invPlus_spec hxP hx0).1]
     exact (invPlus_spec hxP hx0).2
   · unfold inv
-    rw [if_neg (pair_ne_zero x'), if_neg (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair,
+    rw [ite_eq_right (pair_ne_zero x'), ite_eq_right (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair,
         mul_neg_neg hx' (invPlus_spec hx' hx'0).1, ARYTM_2.mul_comm]
     exact (invPlus_spec hx' hx'0).2
 
@@ -594,7 +594,7 @@ theorem inv_uniq {x y : TarskiSet.{u}}
     have hmi := (def4 hx).1 hx0
     rcases mem_REAL_cases hx with hxP | ⟨x', hx', hx'0, rfl⟩
     · have hiP : inv x ∈ ARYTM_2.REALplus := by
-        unfold inv; rw [if_neg hx0, if_pos hxP]; exact (invPlus_spec hxP hx0).1
+        unfold inv; rw [ite_eq_right hx0, ite_eq_left hxP]; exact (invPlus_spec hxP hx0).1
       rcases mem_REAL_cases hy with hyP | ⟨y', hy', _, rfl⟩
       · rw [mul_pos_pos hxP hyP] at hm
         rw [mul_pos_pos hxP hiP] at hmi
@@ -603,7 +603,7 @@ theorem inv_uniq {x y : TarskiSet.{u}}
         exact False.elim (lm2 ⟨∅, x *ᵖ y', hm.symm⟩)
     · have hiEq : inv (TARSKI.pair ∅ x') = TARSKI.pair ∅ (invPlus x') := by
         unfold inv
-        rw [if_neg (pair_ne_zero x'), if_neg (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
+        rw [ite_eq_right (pair_ne_zero x'), ite_eq_right (pair_not_mem_REALplus x'), XTUPLE_0.snd_pair]
       rcases mem_REAL_cases hy with hyP | ⟨y', hy', _, rfl⟩
       · by_cases hy0 : y = ∅
         · rw [hy0, mul_zero_right hx] at hm; exact False.elim (zero_ne_one hm)
@@ -651,7 +651,7 @@ noncomputable def mkComplex (x y : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def5 (x y : TarskiSet.{u}) :
     (y = ∅ → mkComplex x y = x) ∧
     (y ≠ ∅ → mkComplex x y = FUNCT_4.pairMapsTo ∅ FUNCT_3.one x y) :=
-  ⟨fun h => if_pos h, fun h => if_neg h⟩
+  ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
 
 /-- Coherence of `mkComplex`: `[*x, y*] ∈ COMPLEX`. -/
 theorem mkComplex_mem_COMPLEX {x y : TarskiSet.{u}}
@@ -733,7 +733,7 @@ theorem th11 {x o : TarskiSet.{u}}
   · rw [add_pos_pos hxP zero_mem_REALplus, add_zero_right_plus]
   · rw [add_neg_pos hx' zero_mem_REALplus, ARYTM_1.def2]
     have hnot : ¬ (x' ≤ᵖ ∅) := fun h => hx'0 (ARYTM_1.th5 hx' zero_mem_REALplus h rfl)
-    rw [if_neg hnot, ARYTM_1.lm4 zero_mem_REALplus hx' rfl]
+    rw [ite_eq_right hnot, ARYTM_1.lm4 zero_mem_REALplus hx' rfl]
 
 /-- `ARYTM_0:12` — `*(x, 0) = 0`. -/
 theorem th12 {x o : TarskiSet.{u}}
@@ -834,16 +834,16 @@ theorem th25 {x y : TarskiSet.{u}}
       · rw [add_pos_neg hxP hy', opp_pos hxP hx0, opp_neg, add_neg_pos hxP hy',
             ARYTM_1.def2 x y', ARYTM_1.def2 y' x]
         by_cases hle : y' ≤ᵖ x
-        · rw [if_pos hle]
+        · rw [ite_eq_left hle]
           by_cases hxy : x = y'
-          · rw [hxy, if_pos (le_refl_plus hy'), ARYTM_1.lm3 hy',
+          · rw [hxy, ite_eq_left (le_refl_plus hy'), ARYTM_1.lm3 hy',
                 add_pos_pos zero_mem_REALplus zero_mem_REALplus, add_zero_right_plus]
           · have hnot : ¬ (x ≤ᵖ y') := fun h => hxy (ARYTM_1.th4 hxP hy' h hle)
-            rw [if_neg hnot,
+            rw [ite_eq_right hnot,
                 add_pos_neg (ARYTM_1.subPlus_mem_REALplus x y') (ARYTM_1.subPlus_mem_REALplus x y'),
                 ARYTM_1.th18 (ARYTM_1.subPlus_mem_REALplus x y')]
         · have hxy : x ≤ᵖ y' := (ARYTM_2.le_connected hxP hy').resolve_right hle
-          rw [if_neg hle, if_pos hxy,
+          rw [ite_eq_right hle, ite_eq_left hxy,
               add_neg_pos (ARYTM_1.subPlus_mem_REALplus y' x) (ARYTM_1.subPlus_mem_REALplus y' x),
               ARYTM_1.th18 (ARYTM_1.subPlus_mem_REALplus y' x)]
   · rcases mem_REAL_cases hy with hyP | ⟨y', hy', _, rfl⟩
@@ -853,16 +853,16 @@ theorem th25 {x y : TarskiSet.{u}}
       · rw [add_neg_pos hx' hyP, opp_neg, opp_pos hyP hy0, add_pos_neg hx' hyP,
             ARYTM_1.def2 y x', ARYTM_1.def2 x' y]
         by_cases hle : x' ≤ᵖ y
-        · rw [if_pos hle]
+        · rw [ite_eq_left hle]
           by_cases hyx : y = x'
-          · rw [hyx, if_pos (le_refl_plus hx'), ARYTM_1.lm3 hx',
+          · rw [hyx, ite_eq_left (le_refl_plus hx'), ARYTM_1.lm3 hx',
                 add_pos_pos zero_mem_REALplus zero_mem_REALplus, add_zero_right_plus]
           · have hnot : ¬ (y ≤ᵖ x') := fun h => hyx (ARYTM_1.th4 hyP hx' h hle)
-            rw [if_neg hnot,
+            rw [ite_eq_right hnot,
                 add_pos_neg (ARYTM_1.subPlus_mem_REALplus y x') (ARYTM_1.subPlus_mem_REALplus y x'),
                 ARYTM_1.th18 (ARYTM_1.subPlus_mem_REALplus y x')]
         · have hyx : y ≤ᵖ x' := (ARYTM_2.le_connected hyP hx').resolve_right hle
-          rw [if_neg hle, if_pos hyx,
+          rw [ite_eq_right hle, ite_eq_left hyx,
               add_neg_pos (ARYTM_1.subPlus_mem_REALplus x' y) (ARYTM_1.subPlus_mem_REALplus x' y),
               ARYTM_1.th18 (ARYTM_1.subPlus_mem_REALplus x' y)]
     · rw [add_neg_neg hx' hy', opp_neg, opp_neg, add_pos_pos hx' hy',
@@ -886,13 +886,13 @@ private theorem mul_pos_sub {a b c : TarskiSet.{u}}
   · have hle' : a *ᵖ c ≤ᵖ a *ᵖ b := by
       rw [ARYTM_2.mul_comm a c, ARYTM_2.mul_comm a b]
       exact ARYTM_1.th8 hc hb ha hle
-    rw [if_pos hle, if_pos hle',
+    rw [ite_eq_left hle, ite_eq_left hle',
         mul_pos_pos ha (ARYTM_1.subPlus_mem_REALplus b c),
         mul_subPlus_distrib ha hb hc hle]
   · have hbc : b ≤ᵖ c := (ARYTM_2.le_connected hb hc).resolve_right hle
     have hnot' : ¬ (a *ᵖ c ≤ᵖ a *ᵖ b) := fun hle' =>
       hle (ARYTM_1.lm2 ha hc hb hle' ha0)
-    rw [if_neg hle, if_neg hnot',
+    rw [ite_eq_right hle, ite_eq_right hnot',
         mul_pos_neg ha (ARYTM_1.subPlus_mem_REALplus c b) ha0,
         mul_subPlus_distrib ha hc hb hbc]
 
@@ -1015,12 +1015,12 @@ private theorem add_assoc_pos_pos_neg {a b c : TarskiSet.{u}}
   · have hcab : c ≤ᵖ a +ᵖ b :=
       ARYTM_1.th3 hc hb (ARYTM_2.add_mem_REALplus ha hb) hcb
         (ARYTM_2.th19 (ARYTM_2.add_mem_REALplus ha hb) ha hb rfl)
-    rw [if_pos hcb, if_pos hcab, add_pos_pos ha (ARYTM_1.subPlus_mem_REALplus b c)]
+    rw [ite_eq_left hcb, ite_eq_left hcab, add_pos_pos ha (ARYTM_1.subPlus_mem_REALplus b c)]
     refine (ARYTM_1.subPlus_uniq (ARYTM_2.add_mem_REALplus ha hb) hc
       (ARYTM_2.add_mem_REALplus ha (ARYTM_1.subPlus_mem_REALplus b c)) ?_).symm
     rw [← ARYTM_2.th6 ha (ARYTM_1.subPlus_mem_REALplus b c) hc, (ARYTM_1.def1 hb hc).1 hcb]
   · have hbc : b ≤ᵖ c := (ARYTM_2.le_connected hb hc).resolve_right hcb
-    rw [if_neg hcb, add_pos_neg ha (ARYTM_1.subPlus_mem_REALplus c b),
+    rw [ite_eq_right hcb, add_pos_neg ha (ARYTM_1.subPlus_mem_REALplus c b),
         ARYTM_1.def2 a (c -' b)]
     by_cases hcab : c ≤ᵖ a +ᵖ b
     · have hle' : c -' b ≤ᵖ a := by
@@ -1037,7 +1037,7 @@ private theorem add_assoc_pos_pos_neg {a b c : TarskiSet.{u}}
             (ARYTM_1.subPlus_mem_REALplus c b)) ha h1'
         exact ARYTM_2.th19 ha (ARYTM_1.subPlus_mem_REALplus (a +ᵖ b) c)
           (ARYTM_1.subPlus_mem_REALplus c b) h2.symm
-      rw [if_pos hle', if_pos hcab]
+      rw [ite_eq_left hle', ite_eq_left hcab]
       refine (ARYTM_1.subPlus_uniq (ARYTM_2.add_mem_REALplus ha hb) hc
         (ARYTM_1.subPlus_mem_REALplus a (c -' b)) ?_).symm
       have h1 : ((a -' (c -' b)) +ᵖ c) = ((a -' (c -' b)) +ᵖ (c -' b)) +ᵖ b := by
@@ -1057,7 +1057,7 @@ private theorem add_assoc_pos_pos_neg {a b c : TarskiSet.{u}}
           (ARYTM_1.subPlus_mem_REALplus a (c -' b)) hc h1.symm)
       have ha_le : a ≤ᵖ c -' b :=
         (ARYTM_2.le_connected ha (ARYTM_1.subPlus_mem_REALplus c b)).resolve_right hnot'
-      rw [if_neg hnot', if_neg hcab]
+      rw [ite_eq_right hnot', ite_eq_right hcab]
       apply congrArg (TARSKI.pair ∅)
       refine (ARYTM_1.subPlus_uniq hc (ARYTM_2.add_mem_REALplus ha hb)
         (ARYTM_1.subPlus_mem_REALplus (c -' b) a) ?_).symm

@@ -1742,7 +1742,7 @@ theorem th36 {X Y : PRE_TOPC.TopStruct.{u}}
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R :=
       ⟨XS, FUNCOP_1.th7 hi⟩
     unfold WAYBEL_3.relAt
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact ORDERS_3.encodeRelStr_inj ((Classical.choose_spec hex).symm.trans (FUNCOP_1.th7 hi))
   have hL := complete_isLATTICE hXSne hXSP hXSC
   have hBc : WAYBEL_3.isContinuous B := WAYBEL20.th33 hJ hRY hNE hRF (fun i hi => by

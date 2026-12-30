@@ -96,17 +96,17 @@ theorem exists_nonEmpty_finiteYielding_MSSubset {I M : TarskiSet.{u}}
   have hCms := PBOOLE.msLambda_isManySortedSet I f
   refine ⟨C, ⟨hCms, fun i hi x hx => ?_⟩, ?_, fun y hy => ?_⟩
   · rw [PBOOLE.msLambda_apply _ hi] at hx
-    dsimp only [f] at hx; rw [dif_pos hi] at hx
+    dsimp only [f] at hx; rw [dite_eq_left hi] at hx
     rw [(TARSKI.singleton_iff _ _).mp hx]
     exact Classical.choose_spec (XBOOLE_0.th7 ((PBOOLE.def13_redef hM).mp hMne i hi))
   · refine (PBOOLE.def13_redef hCms).mpr fun i hi => ?_
     rw [PBOOLE.msLambda_apply _ hi]
-    dsimp only [f]; rw [dif_pos hi]
+    dsimp only [f]; rw [dite_eq_left hi]
     exact fun h0 => (XBOOLE_0.empty_iff _).mp (h0 ▸ (TARSKI.singleton_iff _ _).mpr rfl)
   · rcases (FUNCT_1.def3 hCms.1.2).mp hy with ⟨i, hi, rfl⟩
     rw [hCms.2] at hi
     rw [PBOOLE.msLambda_apply _ hi]
-    dsimp only [f]; rw [dif_pos hi]
+    dsimp only [f]; rw [dite_eq_left hi]
     exact FINSET_1.singleton_isFinite _
 
 /-- Cluster registration 3: every element of `Args(o, A)` is `FinSequence-like`. -/
@@ -365,9 +365,9 @@ theorem th12 {I A : TarskiSet.{u}} (hA : PBOOLE.isManySortedSet I A)
       rw [PBOOLE.msLambda_apply gfn hn]; dsimp only [gfn]
       have := Classical.propDecidable (n ∈ RELAT_1.dom p)
       by_cases hnp : n ∈ RELAT_1.dom p
-      · rw [if_pos hnp]
+      · rw [ite_eq_left hnp]
         exact hp_rng ▸ (FUNCT_1.def3 hp_fs.1.2).mpr ⟨n, hnp, rfl⟩
-      · rw [if_neg hnp]; exact ha0
+      · rw [ite_eq_right hnp]; exact ha0
     refine ⟨f, hf_fn, TARSKI.extensionality fun y =>
       ⟨fun hy => FUNCT_2.functionOf_rng_sub hf_fn y hy, fun hy => ?_⟩⟩
     rw [hp_rng] at hy
@@ -377,15 +377,15 @@ theorem th12 {I A : TarskiSet.{u}} (hA : PBOOLE.isManySortedSet I A)
       rw [hdom_p] at hk
       exact ((FINSEQ_1.def1 m k).mp hk).1
     refine (FUNCT_1.def3 hf_ms.1.2).mpr ⟨k, hf_ms.2.symm ▸ hk_nat, ?_⟩
-    rw [PBOOLE.msLambda_apply gfn hk_nat]; dsimp only [gfn]; rw [if_pos hk]
+    rw [PBOOLE.msLambda_apply gfn hk_nat]; dsimp only [gfn]; rw [ite_eq_left hk]
   let Ffn : TarskiSet.{u} → TarskiSet.{u} := fun i =>
     if hi : i ∈ I then Classical.choose (hex i hi) else ∅
   let F := PBOOLE.msLambda I Ffn
   have hFms := PBOOLE.msLambda_isManySortedSet I Ffn
   refine ⟨F, ⟨hFms, fun i hi => ?_⟩, fun i hi => ?_⟩
-  · rw [PBOOLE.msLambda_apply Ffn hi, FUNCOP_1.th7 hi]; dsimp only [Ffn]; rw [dif_pos hi]
+  · rw [PBOOLE.msLambda_apply Ffn hi, FUNCOP_1.th7 hi]; dsimp only [Ffn]; rw [dite_eq_left hi]
     exact (Classical.choose_spec (hex i hi)).1
-  · rw [PBOOLE.msLambda_apply Ffn hi]; dsimp only [Ffn]; rw [dif_pos hi]
+  · rw [PBOOLE.msLambda_apply Ffn hi]; dsimp only [Ffn]; rw [dite_eq_left hi]
     exact (Classical.choose_spec (hex i hi)).2
 
 /-- `MSUALG_9:13` (`Th13`) — two elements of `product A.Sorts` agreeing under all `proj(A.Sorts, i)`
@@ -562,7 +562,7 @@ theorem th17 {S : MSUALG_1.ManySortedSign.{u}} {A B : MSUALG_1.MSAlgebra S} {F o
     refine (CARD_3.def5 hcA y).mpr ⟨y, hy_ms.1, rfl, hy_ms.2.trans hdom_eqA.symm, fun n hn => ?_⟩
     have hnar : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := hdom_eqA ▸ hn
     rw [FUNCT_1.th12 ha_fs.1.1.2 A.sorts_ms.1.2 hn, PBOOLE.msLambda_apply yfn hnar]
-    dsimp only [yfn]; rw [dif_pos hnar]
+    dsimp only [yfn]; rw [dite_eq_left hnar]
     exact (Classical.choose_spec (hex n hnar)).1
   refine ⟨y, hy_args, ?_⟩
   rw [MSUALG_3.hashApp_eq_msApp hSne ho hF_msf hy_args (MSUALG_1.Args_nonEmpty hAne ho) (MSUALG_1.Args_nonEmpty hBne ho)]
@@ -571,7 +571,7 @@ theorem th17 {S : MSUALG_1.ManySortedSign.{u}} {A B : MSUALG_1.MSAlgebra S} {F o
   refine FUNCT_1.th2 hms_fun hxfun (hms_dom.trans (hxdom.trans hdom_eq).symm) fun n hn => ?_
   have hnar : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := hms_dom ▸ hn
   unfold MSUALG_3.msApp; rw [PBOOLE.msLambda_apply _ hnar, PBOOLE.msLambda_apply yfn hnar]
-  dsimp only [yfn]; rw [dif_pos hnar]
+  dsimp only [yfn]; rw [dite_eq_left hnar]
   exact (Classical.choose_spec (hex n hnar)).2
 
 /-- `MSUALG_9:18` (`Th18`) — `Den(o, A).x ∈ A.Sorts.(the_result_sort_of o)`. -/
@@ -1255,7 +1255,7 @@ theorem th36 {S : MSUALG_1.ManySortedSign.{u}} {A B : MSUALG_1.MSAlgebra S}
     dsimp only [C12At]
     rw [PBOOLE.msLambda_apply _ hc]
     have hex : ∃ yy, yy ∈ FUNCT_1.apply A.Sorts s ∧ c = MSUALG_4.ClassAt C1 s yy := ⟨xx, hxx, hceq⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have ⟨hyy, hyeq⟩ := Classical.choose_spec hex
     have hcl_eq : MSUALG_4.ClassAt C1 s (Classical.choose hex) = MSUALG_4.ClassAt C1 s xx := hyeq.symm.trans hceq
     have hpair1 : TARSKI.pair (Classical.choose hex) xx ∈ FUNCT_1.apply C1 s :=

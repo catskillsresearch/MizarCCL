@@ -188,7 +188,7 @@ theorem doms_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F : Tarski
     FUNCT_2.isFunctionOf (doms C I F) I C.carrier ∧
       ∀ x, x ∈ I → FUNCT_1.apply (doms C I F) x = CAT_1.dom C (FUNCT_1.apply F x) := by
   classical
-  unfold doms; rw [dif_pos ⟨hC, hF⟩]
+  unfold doms; rw [dite_eq_left ⟨hC, hF⟩]
   exact Classical.choose_spec (mk_func hC.1 (fun x => CAT_1.dom C (FUNCT_1.apply F x))
     (fun x hx => dom_mem hC (func_apply_mem hF hC.2.1 hx)))
 
@@ -205,7 +205,7 @@ theorem cods_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F : Tarski
     FUNCT_2.isFunctionOf (cods C I F) I C.carrier ∧
       ∀ x, x ∈ I → FUNCT_1.apply (cods C I F) x = CAT_1.cod C (FUNCT_1.apply F x) := by
   classical
-  unfold cods; rw [dif_pos ⟨hC, hF⟩]
+  unfold cods; rw [dite_eq_left ⟨hC, hF⟩]
   exact Classical.choose_spec (mk_func hC.1 (fun x => CAT_1.cod C (FUNCT_1.apply F x))
     (fun x hx => cod_mem hC (func_apply_mem hF hC.2.1 hx)))
 
@@ -362,7 +362,7 @@ theorem famCompR_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F f : 
     FUNCT_2.isFunctionOf (famCompR C I F f) I C.carrier' ∧
       ∀ x, x ∈ I → FUNCT_1.apply (famCompR C I F f) x = CAT_1.comp C (FUNCT_1.apply F x) f := by
   classical
-  unfold famCompR; rw [dif_pos hC]
+  unfold famCompR; rw [dite_eq_left hC]
   have hsp := Classical.choose_spec (mk_func (I := I) hC.2.1
     (fun x => if FUNCT_1.apply F x ∈ C.carrier' ∧ f ∈ C.carrier' ∧
         CAT_1.dom C (FUNCT_1.apply F x) = CAT_1.cod C f then
@@ -370,7 +370,7 @@ theorem famCompR_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F f : 
     else Classical.choose (XBOOLE_0.th7 hC.2.1))
     (fun x _ => comp_any_mem hC (FUNCT_1.apply F x) f))
   refine ⟨hsp.1, fun x hx => ?_⟩
-  rw [hsp.2 x hx, if_pos ⟨func_apply_mem hF hC.2.1 hx, hf, hdom x hx⟩]
+  rw [hsp.2 x hx, ite_eq_left ⟨func_apply_mem hF hC.2.1 hx, hf, hdom x hx⟩]
 
 /-- Mizar CAT_3:def 6: f * F : I → Mor(C), (f * F).x = f (*) (F.x). -/
 noncomputable def famCompL (C : CAT_1.CatStr.{u}) (I f F : TarskiSet.{u}) : TarskiSet.{u} := by
@@ -390,7 +390,7 @@ theorem famCompL_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I f F : 
     FUNCT_2.isFunctionOf (famCompL C I f F) I C.carrier' ∧
       ∀ x, x ∈ I → FUNCT_1.apply (famCompL C I f F) x = CAT_1.comp C f (FUNCT_1.apply F x) := by
   classical
-  unfold famCompL; rw [dif_pos hC]
+  unfold famCompL; rw [dite_eq_left hC]
   have hsp := Classical.choose_spec (mk_func (I := I) hC.2.1
     (fun x => if f ∈ C.carrier' ∧ FUNCT_1.apply F x ∈ C.carrier' ∧
         CAT_1.dom C f = CAT_1.cod C (FUNCT_1.apply F x) then
@@ -398,7 +398,7 @@ theorem famCompL_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I f F : 
     else Classical.choose (XBOOLE_0.th7 hC.2.1))
     (fun x _ => comp_any_mem hC f (FUNCT_1.apply F x)))
   refine ⟨hsp.1, fun x hx => ?_⟩
-  rw [hsp.2 x hx, if_pos ⟨hf, func_apply_mem hF hC.2.1 hx, hcod x hx⟩]
+  rw [hsp.2 x hx, ite_eq_left ⟨hf, func_apply_mem hF hC.2.1 hx, hcod x hx⟩]
 
 /-- Mizar CAT_3:def 7: F "*" G : I → Mor(C), (F "*" G).x = (F.x) (*) (G.x). -/
 noncomputable def famComp (C : CAT_1.CatStr.{u}) (I F G : TarskiSet.{u}) : TarskiSet.{u} := by
@@ -419,7 +419,7 @@ theorem famComp_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F G : T
       ∀ x, x ∈ I → FUNCT_1.apply (famComp C I F G) x =
         CAT_1.comp C (FUNCT_1.apply F x) (FUNCT_1.apply G x) := by
   classical
-  unfold famComp; rw [dif_pos hC]
+  unfold famComp; rw [dite_eq_left hC]
   have hsp := Classical.choose_spec (mk_func (I := I) hC.2.1
     (fun x => if FUNCT_1.apply F x ∈ C.carrier' ∧ FUNCT_1.apply G x ∈ C.carrier' ∧
         CAT_1.dom C (FUNCT_1.apply F x) = CAT_1.cod C (FUNCT_1.apply G x) then
@@ -427,7 +427,7 @@ theorem famComp_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {I F G : T
     else Classical.choose (XBOOLE_0.th7 hC.2.1))
     (fun x _ => comp_any_mem hC (FUNCT_1.apply F x) (FUNCT_1.apply G x)))
   refine ⟨hsp.1, fun x hx => ?_⟩
-  rw [hsp.2 x hx, if_pos ⟨func_apply_mem hF hC.2.1 hx, func_apply_mem hG hC.2.1 hx, hdc x hx⟩]
+  rw [hsp.2 x hx, ite_eq_left ⟨func_apply_mem hF hC.2.1 hx, func_apply_mem hG hC.2.1 hx, hdc x hx⟩]
 
 /-- Mizar CAT_3:14: for x1 ≠ x2, ((x1, x2) --> (p1, p2)) * f = (x1, x2) --> (p1(*)f, p2(*)f). -/
 theorem th14 {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C)
@@ -778,7 +778,7 @@ theorem termMor_spec {C : CAT_1.CatStr.{u}} {a b : TarskiSet.{u}}
     CAT_1.isMorphismOf C a b (termMor C a b) ∧
       ∀ f, CAT_1.isMorphismOf C a b f → termMor C a b = f := by
   classical
-  unfold termMor; rw [dif_pos ⟨ha, hb⟩]
+  unfold termMor; rw [dite_eq_left ⟨ha, hb⟩]
   have ⟨hm, huniq⟩ := Classical.choose_spec (hb a ha)
   exact ⟨hm, fun f hf => huniq f hf⟩
 
@@ -813,7 +813,7 @@ theorem initMor_spec {C : CAT_1.CatStr.{u}} {a b : TarskiSet.{u}}
     CAT_1.isMorphismOf C a b (initMor C a b) ∧
       ∀ f, CAT_1.isMorphismOf C a b f → initMor C a b = f := by
   classical
-  unfold initMor; rw [dif_pos ⟨hb, ha⟩]
+  unfold initMor; rw [dite_eq_left ⟨hb, ha⟩]
   have ⟨hm, huniq⟩ := Classical.choose_spec (ha b hb)
   exact ⟨hm, fun f hf => huniq f hf⟩
 
@@ -997,8 +997,8 @@ theorem th49 {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {c I F x d f : Tar
         Classical.choose (CAT_1.isMorphismOf_exists (hd.symm ▸ hhom x y hx hy'))
       else CAT_1.idM C d) ∈ CAT_1.Hom C d (CAT_1.cod C (FUNCT_1.apply F y))
     by_cases hyx : y = x
-    · rw [if_pos hyx, hyx, ← hd]; exact CAT_1.th27 hC hdC
-    · rw [if_neg hyx, dif_pos hy]
+    · rw [ite_eq_left hyx, hyx, ← hd]; exact CAT_1.th27 hC hdC
+    · rw [ite_eq_right hyx, dite_eq_left hy]
       exact Classical.choose_spec (CAT_1.isMorphismOf_exists (hd.symm ▸ hhom x y hx hy))
   rcases mk_func hC.2.1 gfn (fun y hy => (CAT_1.mem_Hom.mp (hgfn_hom y hy)).1) with ⟨F', hF'fn, hF'val⟩
   have hF'proj : isProjectionsFamily C d I F' := by
@@ -1015,7 +1015,7 @@ theorem th49 {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {c I F x d f : Tar
   have hcomp := (huniq h hh).mpr rfl x hx
   rw [hf, hcomp, hF'val x hx]
   change (if x = x then CAT_1.idM C d else _) = CAT_1.idM C d
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 /-- Mizar CAT_3:50: a is_a_product_wrt F (over I = ∅) ↔ a is terminal. -/
 theorem th50 {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) {a F : TarskiSet.{u}}

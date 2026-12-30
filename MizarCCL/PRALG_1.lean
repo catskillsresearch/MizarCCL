@@ -1069,7 +1069,7 @@ theorem isEqualArity_ManySortedOperation_exists {J B : TarskiSet.{u}}
       MARGREL1.isQuasiTotal (FUNCT_1.apply B j) (FUNCT_1.apply O j) ∧
       FUNCT_1.apply O j ≠ (∅ : TarskiSet.{u}) := by
     intro j hj
-    rw [hOapp j hj]; simp only [mkOp, dif_pos hj]
+    rw [hOapp j hj]; simp only [mkOp, dite_eq_left hj]
     exact MARGREL1.th18 (Classical.choose_spec (exists_mem_of_ne_empty (hne j hj)))
   have hMSO : isManySortedOperation J B O :=
     ⟨⟨⟨hOfn, hOdom⟩, fun x hx => (hOp x (hOdom ▸ hx)).1.1⟩, hOp⟩
@@ -1078,10 +1078,10 @@ theorem isEqualArity_ManySortedOperation_exists {J B : TarskiSet.{u}}
     have hxJ : x ∈ J := hOdom ▸ hx
     have hyJ : y ∈ J := hOdom ▸ hy
     have hf0 : (∅ : TarskiSet.{u}) ∈ RELAT_1.dom f := by
-      rw [← hf, hOapp x hxJ]; simp only [mkOp, dif_pos hxJ]
+      rw [← hf, hOapp x hxJ]; simp only [mkOp, dite_eq_left hxJ]
       exact (FUNCOP_1.th13 _ _).1.symm ▸ (TARSKI.def1 _ _).mpr rfl
     have hg0 : (∅ : TarskiSet.{u}) ∈ RELAT_1.dom g := by
-      rw [← hg, hOapp y hyJ]; simp only [mkOp, dif_pos hyJ]
+      rw [← hg, hOapp y hyJ]; simp only [mkOp, dite_eq_left hyJ]
       exact (FUNCOP_1.th13 _ _).1.symm ▸ (TARSKI.def1 _ _).mpr rfl
     have haf : MARGREL1.arity f = ∅ :=
       ((MARGREL1.def25 hhf).1 ⟨∅, FINSEQ_1.empty_isFinSequence, hf0⟩ ∅ FINSEQ_1.empty_isFinSequence hf0).trans FINSEQ_1.len_empty
@@ -1309,7 +1309,7 @@ theorem def21 {J B O : TarskiSet.{u}}
     rcases (FINSEQ_2.mem_tuplesOn_iff _ _ p).mp hp' with ⟨hp_fs, hp_len⟩
     rw [hs.2.2 p hp']
     by_cases hdp : RELAT_1.dom p = (∅ : TarskiSet.{u})
-    · rw [if_pos hdp]
+    · rw [ite_eq_left hdp]
       have h18 := def18 (x := EmptySeq J) hO.1
       refine (CARD_3.def5 hB.1 _).mpr ⟨_, h18.1.1, rfl, h18.1.2.trans hB.2.symm, fun j hj => ?_⟩
       have hjJ : j ∈ J := hB.2 ▸ hj
@@ -1326,7 +1326,7 @@ theorem def21 {J B O : TarskiSet.{u}}
         exact ⟨⟨FINSEQ_1.empty_isFinSequence, by rw [RELAT_1.th38.2]; exact XBOOLE_1.th2⟩,
           FINSEQ_1.len_empty⟩
       exact pf_rng_sub hOj.1 _ ((FUNCT_1.def3 hOj.1.1.2).mpr ⟨∅, h0dom, rfl⟩)
-    · rw [if_neg hdp]
+    · rw [ite_eq_right hdp]
       have hcw := curry_swapDom_uncurry_spec hB hp_fs hdp
       have h18 := def18 (x := FUNCT_5.curry (FUNCT_4.swapDom (FUNCT_5.uncurry p))) hO.1
       refine (CARD_3.def5 hB.1 _).mpr ⟨_, h18.1.1, rfl, h18.1.2.trans hB.2.symm, fun j hj => ?_⟩
@@ -1341,8 +1341,8 @@ theorem def21 {J B O : TarskiSet.{u}}
         exact ⟨htup.1, htup.2.trans (hp_len.trans (h19.2 j hjJ))⟩
       exact pf_rng_sub hOj.1 _ ((FUNCT_1.def3 hOj.1.1.2).mpr ⟨_, harg_dom, rfl⟩)
   refine ⟨partFunc_of_dom_rng hs.1 hdom_sub hrng_sub, hhqn.1, hhqn.2.1, hhqn.2.2.1, hs.2.1,
-    fun p hp => ⟨fun h0 => by rw [hs.2.2 p (hs.2.1 ▸ hp), if_pos h0],
-      fun hne0 => by rw [hs.2.2 p (hs.2.1 ▸ hp), if_neg hne0]⟩⟩
+    fun p hp => ⟨fun h0 => by rw [hs.2.2 p (hs.2.1 ▸ hp), ite_eq_left h0],
+      fun hne0 => by rw [hs.2.2 p (hs.2.1 ▸ hp), ite_eq_right hne0]⟩⟩
 
 /-- Mizar `PRALG_1:def 22`: `ProdOp(A, n)`, the many-sorted `n`-th operation of a family `A`. -/
 noncomputable def ProdOp (J A n : TarskiSet.{u}) : TarskiSet.{u} :=

@@ -435,7 +435,7 @@ theorem dist_cart2_isFunctionOf {X Y : MetrStruct.{u}}
       (ZFMISC_1.product (ZFMISC_1.product X.carrier Y.carrier) (ZFMISC_1.product X.carrier Y.carrier))
       NUMBERS.REAL := by
   classical
-  unfold dist_cart2; rw [dif_pos ⟨hX, hY⟩]
+  unfold dist_cart2; rw [dite_eq_left ⟨hX, hY⟩]
   exact (Classical.choose_spec (dist_cart2_exists hX hY)).1
 
 theorem def1 {X Y : MetrStruct.{u}}
@@ -445,7 +445,7 @@ theorem def1 {X Y : MetrStruct.{u}}
     BINOP_1.apply2 (dist_cart2 X Y) (TARSKI.pair x1 x2) (TARSKI.pair y1 y2) =
       (METRIC_1.dist X x1 y1 +ᶜ METRIC_1.dist Y x2 y2) := by
   classical
-  unfold dist_cart2; rw [dif_pos ⟨hX, hY⟩]
+  unfold dist_cart2; rw [dite_eq_left ⟨hX, hY⟩]
   exact (Classical.choose_spec (dist_cart2_exists hX hY)).2 x1 y1 x2 y2 hx1 hy1 hx2 hy2
 
 /-- Mizar `METRIC_3:1`: `dist_cart2(X,Y).(x,y) = 0 ↔ x = y`. -/
@@ -553,7 +553,7 @@ theorem dist_cart3_isFunctionOf {X Y Z : MetrStruct.{u}}
                         (ZFMISC_1.product3 X.carrier Y.carrier Z.carrier))
       NUMBERS.REAL := by
   classical
-  unfold dist_cart3; rw [dif_pos ⟨hX, hY, hZ⟩]
+  unfold dist_cart3; rw [dite_eq_left ⟨hX, hY, hZ⟩]
   exact (Classical.choose_spec (dist_cart3_exists hX hY hZ)).1
 
 theorem def4 {X Y Z : MetrStruct.{u}}
@@ -566,7 +566,7 @@ theorem def4 {X Y Z : MetrStruct.{u}}
     BINOP_1.apply2 (dist_cart3 X Y Z) (XTUPLE_0.triple x1 x2 x3) (XTUPLE_0.triple y1 y2 y3) =
       ((METRIC_1.dist X x1 y1 +ᶜ METRIC_1.dist Y x2 y2) +ᶜ METRIC_1.dist Z x3 y3) := by
   classical
-  unfold dist_cart3; rw [dif_pos ⟨hX, hY, hZ⟩]
+  unfold dist_cart3; rw [dite_eq_left ⟨hX, hY, hZ⟩]
   exact (Classical.choose_spec (dist_cart3_exists hX hY hZ)).2 x1 y1 x2 y2 x3 y3 hx1 hy1 hx2 hy2 hx3 hy3
 
 /-- Mizar `METRIC_3:4`: `dist_cart3(X,Y,Z).(x,y) = 0 ↔ x = y`. -/
@@ -702,7 +702,7 @@ theorem dist_cart4_isFunctionOf {X Y Z W : MetrStruct.{u}}
                         (ZFMISC_1.product4 X.carrier Y.carrier Z.carrier W.carrier))
       NUMBERS.REAL := by
   classical
-  unfold dist_cart4; rw [dif_pos ⟨hX, hY, hZ, hW⟩]
+  unfold dist_cart4; rw [dite_eq_left ⟨hX, hY, hZ, hW⟩]
   exact (Classical.choose_spec (dist_cart4_exists hX hY hZ hW)).1
 
 theorem def7 {X Y Z W : MetrStruct.{u}}
@@ -717,7 +717,7 @@ theorem def7 {X Y Z W : MetrStruct.{u}}
       (((METRIC_1.dist X x1 y1 +ᶜ METRIC_1.dist Y x2 y2) +ᶜ METRIC_1.dist Z x3 y3) +ᶜ
         METRIC_1.dist W x4 y4) := by
   classical
-  unfold dist_cart4; rw [dif_pos ⟨hX, hY, hZ, hW⟩]
+  unfold dist_cart4; rw [dite_eq_left ⟨hX, hY, hZ, hW⟩]
   exact (Classical.choose_spec (dist_cart4_exists hX hY hZ hW)).2
     x1 y1 x2 y2 x3 y3 x4 y4 hx1 hy1 hx2 hy2 hx3 hy3 hx4 hy4
 
@@ -862,7 +862,7 @@ theorem dist_cart2S_isFunctionOf {X Y : MetrStruct.{u}}
       (ZFMISC_1.product (ZFMISC_1.product X.carrier Y.carrier) (ZFMISC_1.product X.carrier Y.carrier))
       NUMBERS.REAL := by
   classical
-  unfold dist_cart2S; rw [dif_pos ⟨hX, hY⟩]
+  unfold dist_cart2S; rw [dite_eq_left ⟨hX, hY⟩]
   exact (Classical.choose_spec (dist_cart2S_exists hX hY)).1
 
 theorem def10 {X Y : MetrStruct.{u}}
@@ -872,7 +872,7 @@ theorem def10 {X Y : MetrStruct.{u}}
     BINOP_1.apply2 (dist_cart2S X Y) (TARSKI.pair x1 x2) (TARSKI.pair y1 y2) =
       SQUARE_1.sqrt (SQUARE_1.sq (METRIC_1.dist X x1 y1) +ᶜ SQUARE_1.sq (METRIC_1.dist Y x2 y2)) := by
   classical
-  unfold dist_cart2S; rw [dif_pos ⟨hX, hY⟩]
+  unfold dist_cart2S; rw [dite_eq_left ⟨hX, hY⟩]
   exact (Classical.choose_spec (dist_cart2S_exists hX hY)).2 x1 y1 x2 y2 hx1 hy1 hx2 hy2
 
 /-- Mizar `METRIC_3:10`: `dist_cart2S(X,Y).(x,y) = 0 ↔ x = y`. -/
@@ -1112,7 +1112,7 @@ theorem dist_cart3S_isFunctionOf {X Y Z : MetrStruct.{u}}
                         (ZFMISC_1.product3 X.carrier Y.carrier Z.carrier))
       NUMBERS.REAL := by
   classical
-  unfold dist_cart3S; rw [dif_pos ⟨hX, hY, hZ⟩]
+  unfold dist_cart3S; rw [dite_eq_left ⟨hX, hY, hZ⟩]
   exact (Classical.choose_spec (dist_cart3S_exists hX hY hZ)).1
 
 theorem def13 {X Y Z : MetrStruct.{u}}
@@ -1127,7 +1127,7 @@ theorem def13 {X Y Z : MetrStruct.{u}}
         ((SQUARE_1.sq (METRIC_1.dist X x1 y1) +ᶜ SQUARE_1.sq (METRIC_1.dist Y x2 y2)) +ᶜ
          SQUARE_1.sq (METRIC_1.dist Z x3 y3)) := by
   classical
-  unfold dist_cart3S; rw [dif_pos ⟨hX, hY, hZ⟩]
+  unfold dist_cart3S; rw [dite_eq_left ⟨hX, hY, hZ⟩]
   exact (Classical.choose_spec (dist_cart3S_exists hX hY hZ)).2 x1 y1 x2 y2 x3 y3 hx1 hy1 hx2 hy2 hx3 hy3
 
 /-- Mizar `METRIC_3:14`: `dist_cart3S(X,Y,Z).(x,y) = 0 ↔ x = y`. -/

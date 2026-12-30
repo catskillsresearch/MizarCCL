@@ -250,7 +250,7 @@ private theorem extend_finseq_to_omega {V : ALGSTR_0.AddLoopStr.{u}} (hne : V.ca
   have hko : k ∈ ORDINAL1.omega := by
     rw [finseq_dom_eq_Seg hF.1] at hk
     exact ((FINSEQ_1.def1 _ k).mp hk).1
-  rw [happ k hko, if_pos hk]
+  rw [happ k hko, ite_eq_left hk]
 
 -- ============================================================================
 -- Section 1: Linear Combinations, Carrier, ZeroLC (Def1 - Def4, Th1 - Th7)
@@ -627,7 +627,7 @@ theorem SumLC_eq_fold {GF : STRUCT_0.ZeroStr.{u}} {V : VECTSP_1.VectSpStr.{u} GF
     (hC : Carrier GF V L ∈ FINSUB_1.Fin V.carrier) :
     SumLC GF V L =
       SETWISEO.setwiseFold V.addF (Carrier GF V L) (lcTermFn V L) V.carrier V.carrier hVne hC := by
-  unfold SumLC; rw [dif_pos ⟨hVne, hC⟩]
+  unfold SumLC; rw [dite_eq_left ⟨hVne, hC⟩]
 
 theorem SumLC_mem {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carrier ≠ ∅)
     {V : VECTSP_1.VectSpStr.{u} GF.toOneSorted} (hVne : V.carrier ≠ ∅)
@@ -870,17 +870,17 @@ private theorem exists_singleton_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carri
     refine ⟨hLof, TARSKI.singleton u, fun x hx => (TARSKI.def1 u x).mp hx ▸ hu,
       FINSET_1.singleton_isFinite u, fun v hv hnv => ?_⟩
     rw [hLapp v hv]
-    unfold gfn; rw [dif_neg (fun h => hnv ((TARSKI.def1 u v).mpr h))]
+    unfold gfn; rw [dite_eq_right (fun h => hnv ((TARSKI.def1 u v).mpr h))]
   have hCsub : Carrier GF V L ⊆ TARSKI.singleton u := by
     intro v hv
     rcases mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
     rw [hLapp v hvV] at hne
     unfold gfn at hne
     exact Classical.byContradiction fun hnu => by
-      rw [dif_neg (fun h => hnu ((TARSKI.def1 u v).mpr h))] at hne
+      rw [dite_eq_right (fun h => hnu ((TARSKI.def1 u v).mpr h))] at hne
       exact hne rfl
   refine ⟨L, ⟨hLlc, hCsub⟩, ?_⟩
-  rw [hLapp u hu]; unfold gfn; rw [dif_pos rfl]
+  rw [hLapp u hu]; unfold gfn; rw [dite_eq_left rfl]
 
 /-- Helper: construct a two-point linear combination sending `u ↦ a`, `w ↦ b` for `u ≠ w`. -/
 private theorem exists_pair_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carrier ≠ ∅)
@@ -913,20 +913,20 @@ private theorem exists_pair_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carrier �
     refine ⟨hLof, TARSKI.upair u w, hPsub, hPfin, fun v hv hnv => ?_⟩
     rw [hLapp v hv]
     unfold gfn
-    rw [dif_neg (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inl h))),
-        dif_neg (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inr h)))]
+    rw [dite_eq_right (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inl h))),
+        dite_eq_right (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inr h)))]
   have hCsub : Carrier GF V L ⊆ TARSKI.upair u w := by
     intro v hv
     rcases mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
     rw [hLapp v hvV] at hne
     unfold gfn at hne
     exact Classical.byContradiction fun hnp => by
-      rw [dif_neg (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inl h))),
-          dif_neg (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inr h)))] at hne
+      rw [dite_eq_right (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inl h))),
+          dite_eq_right (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inr h)))] at hne
       exact hne rfl
   refine ⟨L, ⟨hLlc, hCsub⟩, ?_, ?_⟩
-  · rw [hLapp u hu]; unfold gfn; rw [dif_pos rfl]
-  · rw [hLapp w hw]; unfold gfn; rw [dif_neg huw.symm, dif_pos rfl]
+  · rw [hLapp u hu]; unfold gfn; rw [dite_eq_left rfl]
+  · rw [hLapp w hw]; unfold gfn; rw [dite_eq_right huw.symm, dite_eq_left rfl]
 
 /-- Mizar `VECTSP_6:14`: `A ≠ ∅ ∧ A is linearly-closed ↔ ∀ l : Linear_Combination of A, Sum(l) ∈ A`. -/
 theorem th14 {GF : ALGSTR_0.DoubleLoopStr.{u}} (hF : VECTSP_1.isField GF)

@@ -384,8 +384,8 @@ theorem th19 {V W : BHSP_1.UNITSTR.{u}} (hV : BHSP_1.isRealUnitarySpace V)
   have hG : ∀ x, x ∈ V.carrier → G x ∈ NUMBERS.REAL := by
     intro x _; dsimp only [G]
     by_cases hxW : x ∈ W.carrier
-    · rw [if_pos hxW]; exact FUNCT_2.th5 hK.1 REAL_ne_empty hxW
-    · rw [if_neg hxW]; exact zero_mem_REAL
+    · rw [ite_eq_left hxW]; exact FUNCT_2.th5 hK.1 REAL_ne_empty hxW
+    · rw [ite_eq_right hxW]; exact zero_mem_REAL
   rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G hG with ⟨L, hLfn, happ⟩
   have hKeq : K = RELAT_1.restrict L W.carrier := by
     have hfnR := FUNCT_1.restrict_isFunction hLfn.1.1 (X := W.carrier)
@@ -395,12 +395,12 @@ theorem th19 {V W : BHSP_1.UNITSTR.{u}} (hV : BHSP_1.isRealUnitarySpace V)
     intro x hx
     rw [hK.1.2.1 REAL_ne_empty] at hx
     rw [FUNCT_1.th49 hLfn.1.1.2 (hdomR.symm ▸ hx), happ x (hW.1.2.1 x hx)]
-    dsimp only [G]; rw [if_pos hx]
+    dsimp only [G]; rw [ite_eq_left hx]
   have hCsubW : RLVECT_2.Carrier V.toOneSorted L ⊆ W.carrier := by
     intro x hx
     rcases (RLVECT_2.mem_Carrier_iff).mp hx with ⟨hxV, hne⟩
     rw [happ x hxV] at hne; dsimp only [G] at hne
-    exact Classical.byContradiction fun hnot => by rw [if_neg hnot] at hne; exact hne rfl
+    exact Classical.byContradiction fun hnot => by rw [ite_eq_right hnot] at hne; exact hne rfl
   rcases hK.2 with ⟨T, hT, hTzero⟩
   have hTV : T ∈ FINSUB_1.Fin V.carrier :=
     (FINSUB_1.def5 V.carrier T).mpr
@@ -410,8 +410,8 @@ theorem th19 {V W : BHSP_1.UNITSTR.{u}} (hV : BHSP_1.isRealUnitarySpace V)
     refine ⟨hLfn, T, hTV, fun x hxV hxT => ?_⟩
     rw [happ x hxV]; dsimp only [G]
     by_cases hxW : x ∈ W.carrier
-    · rw [if_pos hxW]; exact hTzero x hxW hxT
-    · rw [if_neg hxW]
+    · rw [ite_eq_left hxW]; exact hTzero x hxW hxT
+    · rw [ite_eq_right hxW]
   have ⟨hCeq, hSumEq⟩ := th18 hV hW hL hCsubW hK hKeq
   exact ⟨L, hL, hCeq.symm, hSumEq.symm⟩
 

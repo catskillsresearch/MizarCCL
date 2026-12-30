@@ -321,7 +321,7 @@ theorem th8 {X Y f i A : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
     · exact th6 hf hic x hx
     · have he : FUNCT_1.apply (FUNCT_6.commute f) i = (∅ : TarskiSet.{u}) := by
         unfold FUNCT_1.apply
-        rw [dif_neg hic]
+        rw [dite_eq_right hic]
       rw [he] at hx
       obtain ⟨y, hy, _⟩ := (RELAT_1.def13 _ _ _).mp hx
       exact False.elim (not_mem_empty _ hy)
@@ -2134,7 +2134,7 @@ private theorem power_continuous {X : TarskiSet.{u}} {T : ORDERS_2.RelStr.{u}}
     ⟨T, FUNCOP_1.th7 hi⟩
   have he : WAYBEL_3.relAt J i = T := by
     unfold WAYBEL_3.relAt
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact ORDERS_3.encodeRelStr_inj ((Classical.choose_spec hex).symm.trans (FUNCOP_1.th7 hi))
   rw [he]
   exact ⟨hcont, hTL, hTC⟩

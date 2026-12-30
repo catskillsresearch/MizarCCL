@@ -297,7 +297,7 @@ theorem th8 {L : RelStr.{u}} (hL : WAYBEL_0.isLATTICE L) (hC : LATTICE3.isComple
     open Classical in
     have hspec := Classical.choose_spec (WAYBEL_4.th52 hL hC hcont hx hz hxz)
     dsimp only [step]
-    simp only [dif_pos (And.intro hz hxz)]
+    simp only [dite_eq_left (And.intro hz hxz)]
     exact hspec
   let s : Nat → TarskiSet.{u} := Nat.rec y (fun _ prev => step prev)
   have hs_props : ∀ n : Nat, s n ∈ L.carrier ∧ x ≪[L] s n := by
@@ -1554,7 +1554,7 @@ private theorem lm2 {L : RelStr.{u}}
     have hf1_prop : ∀ j, j ∈ J → FUNCT_1.apply f1 j ∈ FUNCT_1.apply K j ∧
         p ≤[L] FUNCT_1.apply (FUNCT_1.apply F j) (FUNCT_1.apply f1 j) := fun j hj => by
       open Classical in
-      rw [hf1s.2.2 j hj, dif_pos hj]
+      rw [hf1s.2.2 j hj, dite_eq_left hj]
       exact Classical.choose_spec (hchoice j hj)
     have hFfun : FUNCT_1.isFunction F := hF.1.1
     have hFdom : RELAT_1.dom F = J := hF.1.2

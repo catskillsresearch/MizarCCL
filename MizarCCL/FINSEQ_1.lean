@@ -600,7 +600,7 @@ theorem th11 {f : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
   have hxd : x ∈ RELAT_1.dom f := (RELAT_1.dom_iff f x).mpr ⟨y, hz⟩
   have hxk : x ∈ Seg k := hsub x hxd
   have hy : y = FUNCT_1.apply f x := ((FUNCT_1.th1 hf.2).mp hz).2
-  have hpv : FUNCT_1.apply p x = y := by rw [hpval x hxk, if_pos hxd, ← hy]
+  have hpv : FUNCT_1.apply p x = y := by rw [hpval x hxk, ite_eq_left hxd, ← hy]
   rw [← hpv]
   exact FUNCT_1.def2.1 (hpdom.symm ▸ hxk)
 
@@ -614,7 +614,7 @@ theorem sch_SeqEx {A : TarskiSet.{u}} (hA : ORDINAL1.isNatural A)
   obtain ⟨p, hfun, hdom, hval⟩ :=
     FUNCT_1.sch_Lambda (Seg A) (fun k => if h : k ∈ Seg A then Classical.choose (hP k h) else ∅)
   refine ⟨p, ⟨hfun, A, hA, hdom⟩, hdom, fun k hk => ?_⟩
-  rw [hval k hk, dif_pos hk]
+  rw [hval k hk, dite_eq_left hk]
   exact Classical.choose_spec (hP k hk)
 
 /-- `FINSEQ_1:sch 2` (`SeqLambda`) — Lambda construction of a finite sequence of length `A`. -/
@@ -789,7 +789,7 @@ theorem concat_exists {p q : TarskiSet.{u}}
       rw [hrdom]
       exact (th5 (len_isNatural hp) hlen).mp (NAT_1.th11 (len_isNatural hp) (len_isNatural hq)) k
         ((def3 hp).symm ▸ hkp)
-    rw [hrval k hk_in]; exact if_pos hkp
+    rw [hrval k hk_in]; exact ite_eq_left hkp
   · intro k hkq
     have hk_nat := mem_omega_nat (dom_subset_NAT hq k hkq)
     have ⟨h1k, hklq⟩ := (th1 hk_nat).mp ((def3 hq).symm ▸ hkq)
@@ -806,7 +806,7 @@ theorem concat_exists {p q : TarskiSet.{u}}
       exact hlt.2 (le_antisymm_nat (len_isNatural hp) hpk_nat hlt.1 hle)
     rw [hrval _ hpk_in]
     dsimp only [F]
-    rw [if_neg hnot, add_comm_nat (len_isNatural hp) hk_nat,
+    rw [ite_eq_right hnot, add_comm_nat (len_isNatural hp) hk_nat,
       ← XCMPLX_1.th26 (nat_isComplex hk_nat) (nat_isComplex (len_isNatural hp))]
 
 /-- `FINSEQ_1:def 7` — Concatenation `p ^ q` of finite sequences. -/
@@ -821,14 +821,14 @@ local infixl:65 " ^ᶠ " => concat
 theorem concat_isFinSequence {p q : TarskiSet.{u}}
     (hp : isFinSequence p) (hq : isFinSequence q) :
     isFinSequence (p ^ᶠ q) := by
-  unfold concat; rw [dif_pos ⟨hp, hq⟩]
+  unfold concat; rw [dite_eq_left ⟨hp, hq⟩]
   exact (Classical.choose_spec (concat_exists hp hq)).1
 
 theorem def7 {p q : TarskiSet.{u}} (hp : isFinSequence p) (hq : isFinSequence q) :
     RELAT_1.dom (p ^ᶠ q) = Seg (len p +ᶜ len q) ∧
     (∀ k, k ∈ RELAT_1.dom p → FUNCT_1.apply (p ^ᶠ q) k = FUNCT_1.apply p k) ∧
     (∀ k, k ∈ RELAT_1.dom q → FUNCT_1.apply (p ^ᶠ q) (len p +ᶜ k) = FUNCT_1.apply q k) := by
-  unfold concat; rw [dif_pos ⟨hp, hq⟩]
+  unfold concat; rw [dite_eq_left ⟨hp, hq⟩]
   exact (Classical.choose_spec (concat_exists hp hq)).2
 
 /-- `FINSEQ_1:21` — `p = (p ^ q) | dom p`. -/
@@ -1468,7 +1468,7 @@ theorem def13 {X : TarskiSet.{u}}
       ORDINAL1.isNatural k1 → ORDINAL1.isNatural k2 →
       FUNCT_3.one ≤ᵉ l → l <ᵉ m → m ≤ᵉ len (Sgm X) →
       k1 = FUNCT_1.apply (Sgm X) l → k2 = FUNCT_1.apply (Sgm X) m → k1 <ᵉ k2) := by
-  unfold Sgm; rw [dif_pos hX]
+  unfold Sgm; rw [dite_eq_left hX]
   exact Classical.choose_spec (sgm_exists hX)
 
 theorem def13_unique {X p : TarskiSet.{u}}

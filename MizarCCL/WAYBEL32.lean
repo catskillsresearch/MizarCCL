@@ -218,7 +218,7 @@ private theorem finite_eventually {R : ORDERS_2.RelStr.{u}}
     have e : FUNCT_1.apply f Q = Classical.choose (h Q hQ) := by
       change FUNCT_1.apply (PBOOLE.msLambda F C) Q = _
       rw [PBOOLE.msLambda_apply _ hQ]
-      simp only [C, dif_pos hQ]
+      simp only [C, dite_eq_left hQ]
     rw [e]
     exact Classical.choose_spec (h Q hQ)
   let Y := RELAT_1.rng f
@@ -950,7 +950,7 @@ private theorem infNet_apply {R : ORDERS_2.RelStr.{u}}
     WAYBEL_0.netApply (infNet hR N) i = YELLOW_0.inf (WAYBEL11.tailSet N i) R := by
   rw [infNet_apply_general hR N hi]
   unfold WAYBEL_2.elemOrDefault
-  rw [if_pos (YELLOW_0.def10 (tail_exInf hR hP hM hN hi)).1]
+  rw [ite_eq_left (YELLOW_0.def10 (tail_exInf hR hP hM hN hi)).1]
 
 theorem def4 {R : ORDERS_2.RelStr.{u}}
     (hR : R.carrier ≠ (∅ : TarskiSet.{u})) (hP : ORDERS_2.isPoset R)
@@ -989,7 +989,7 @@ theorem reg_infNet_monotone {R : ORDERS_2.RelStr.{u}}
     intro i hi
     rw [infNet_apply_general hR N hi]
     unfold WAYBEL_2.elemOrDefault
-    rw [if_pos (YELLOW_0.def10 (hex i hi)).1]
+    rw [ite_eq_left (YELLOW_0.def10 (hex i hi)).1]
   intro i j hi hj hij
   change ORDERS_2.le R (WAYBEL_0.netApply (infNet hR N) i) (WAYBEL_0.netApply (infNet hR N) j)
   rw [happ i hi, happ j hj]

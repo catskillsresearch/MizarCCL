@@ -853,7 +853,7 @@ theorem meetCat_spec {C1 C2 C : CatStr.{u}} (hC1 : isCategory C1) (hC2 : isCateg
   have hex : ∃ E : CatStr.{u}, isMeetCat C1 C2 E := ⟨E, hE⟩
   have hmeet : meetCat C1 C2 = Classical.choose hex := by
     unfold meetCat
-    exact dif_pos hex
+    exact dite_eq_left hex
   have hspec := Classical.choose_spec hex
   -- chosen one has the components; category property transfers by component equality
   rw [hmeet]
@@ -1368,7 +1368,7 @@ theorem Image_spec {C D : CatStr.{u}} (hC : isCategory C) (hD : isCategory D)
   have hex : ∃ E : CatStr.{u}, isImageCat C D F E := ⟨E, hE⟩
   have hIm : Image C D F = Classical.choose hex := by
     unfold Image
-    exact dif_pos hex
+    exact dite_eq_left hex
   have hspec := Classical.choose_spec hex
   rw [hIm, imageCat_unique hspec hE]
   exact ⟨hE, hEsub⟩
@@ -1626,7 +1626,7 @@ theorem decodeCat_spec {x : TarskiSet.{u}} (hx : isCatSet x) :
   have h : ∃ C : CatStr.{u}, isCategory C ∧ x = encodeCat C := hx
   have : decodeCat x = Classical.choose h := by
     unfold decodeCat
-    exact dif_pos h
+    exact dite_eq_left h
   rw [this]
   exact Classical.choose_spec h
 
@@ -2651,7 +2651,7 @@ theorem SliceCat_spec {C : CatStr.{u}} (hC : isCategory C) {o : TarskiSet.{u}}
     ⟨S, hS⟩
   have h : SliceCat C o = Classical.choose hex := by
     unfold SliceCat
-    exact dif_pos hex
+    exact dite_eq_left hex
   rw [h]
   exact Classical.choose_spec hex
 
@@ -2758,7 +2758,7 @@ theorem CoSliceCat_spec {C : CatStr.{u}} (hC : isCategory C) {o : TarskiSet.{u}}
     ⟨S, hS⟩
   have h : CoSliceCat C o = Classical.choose hex := by
     unfold CoSliceCat
-    exact dif_pos hex
+    exact dite_eq_left hex
   rw [h]
   exact Classical.choose_spec hex
 
@@ -2981,15 +2981,15 @@ theorem sliceFunctor_exists {C : CatStr.{u}} (hC : isCategory C) {f : TarskiSet.
   have hO : ∀ c, O c ∈ (SliceCat C (cod C f)).carrier := by
     intro c
     by_cases hc : c ∈ HomTo C (dom C f)
-    · simp only [O, if_pos hc]
+    · simp only [O, ite_eq_left hc]
       rw [hs2.2.2.1]
       exact th27' hC hf hc
-    · simp only [O, if_neg hc]
+    · simp only [O, ite_eq_right hc]
       exact (exists_mem_of_ne_empty hs2.1.1).choose_spec
   have hOeq : ∀ c, c ∈ (SliceCat C (dom C f)).carrier → O c = comp C f c := by
     intro c hc
     have hcH : c ∈ HomTo C (dom C f) := hs1.2.2.1 ▸ hc
-    simp only [O, if_pos hcH]
+    simp only [O, ite_eq_left hcH]
   refine sch_FunctorEx _ _ hs1.1 hs2.1 O hO (sliceMap C f) ?_ ?_ ?_
   · intro m hm
     refine ⟨sliceMap_mem hC hf hm, ?_⟩
@@ -3079,7 +3079,7 @@ theorem SliceFunctor_spec {C : CatStr.{u}} (hC : isCategory C) {f : TarskiSet.{u
       ∀ m, m ∈ (SliceCat C (dom C f)).carrier' → FUNCT_1.apply G m = sliceMap C f m := ⟨G, hG⟩
   have h : SliceFunctor C f = Classical.choose hex := by
     unfold SliceFunctor
-    exact dif_pos hex
+    exact dite_eq_left hex
   rw [h]
   exact Classical.choose_spec hex
 
@@ -3134,15 +3134,15 @@ theorem sliceContraFunctor_exists {C : CatStr.{u}} (hC : isCategory C) {f : Tars
   have hO : ∀ c, O c ∈ (CoSliceCat C (dom C f)).carrier := by
     intro c
     by_cases hc : c ∈ HomFrom C (cod C f)
-    · simp only [O, if_pos hc]
+    · simp only [O, ite_eq_left hc]
       rw [hs2.2.2.1]
       exact th28' hC hf hc
-    · simp only [O, if_neg hc]
+    · simp only [O, ite_eq_right hc]
       exact (exists_mem_of_ne_empty hs2.1.1).choose_spec
   have hOeq : ∀ c, c ∈ (CoSliceCat C (cod C f)).carrier → O c = comp C c f := by
     intro c hc
     have hcH : c ∈ HomFrom C (cod C f) := hs1.2.2.1 ▸ hc
-    simp only [O, if_pos hcH]
+    simp only [O, ite_eq_left hcH]
   refine sch_FunctorEx _ _ hs1.1 hs2.1 O hO (cosliceMap C f) ?_ ?_ ?_
   · intro m hm
     refine ⟨cosliceMap_mem hC hf hm, ?_⟩
@@ -3228,7 +3228,7 @@ theorem SliceContraFunctor_spec {C : CatStr.{u}} (hC : isCategory C) {f : Tarski
     ⟨G, hG⟩
   have h : SliceContraFunctor C f = Classical.choose hex := by
     unfold SliceContraFunctor
-    exact dif_pos hex
+    exact dite_eq_left hex
   rw [h]
   exact Classical.choose_spec hex
 

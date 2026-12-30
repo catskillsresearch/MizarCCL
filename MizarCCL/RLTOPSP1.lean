@@ -1724,7 +1724,7 @@ theorem th57 {X : RLTopStruct.{u}} (hX : isLinearTopSpace X)
           (RUSUB_4.setAdd X.toAddLoopStr
             (RUSUB_4.setAdd X.toAddLoopStr (RUSUB_4.setAddVec X.toAddLoopStr x (pickVx x)) (pickVx x))
             (pickVx x)) C := by
-      intro x hx; simp only [pickVx, dif_pos hx]; exact Classical.choose_spec (hchoice x hx)
+      intro x hx; simp only [pickVx, dite_eq_left hx]; exact Classical.choose_spec (hchoice x hx)
     let F := AXIOMS.sep (ZFMISC_1.bool X.carrier)
       (fun S => ∃ x, x ∈ K ∧ S = RUSUB_4.setAddVec X.toAddLoopStr x (pickVx x))
     have hFfam : SETFAM_1.isSubsetFamily F X.carrier := fun S hS => ((AXIOMS.sep_iff _ _ S).mp hS).1
@@ -1755,7 +1755,7 @@ theorem th57 {X : RLTopStruct.{u}} (hX : isLinearTopSpace X)
       if h : S ∈ G then Classical.choose (hGwit S h) else X.ZeroF
     have hpickX : ∀ S (hS : S ∈ G), pickX S ∈ K ∧
         S = RUSUB_4.setAddVec X.toAddLoopStr (pickX S) (pickVx (pickX S)) := by
-      intro S hS; simp only [pickX, dif_pos hS]; exact Classical.choose_spec (hGwit S hS)
+      intro S hS; simp only [pickX, dite_eq_left hS]; exact Classical.choose_spec (hGwit S hS)
     -- Take V = ⋂ { pickVx (pickX S) | S ∈ G }
     let V := AXIOMS.sep X.carrier (fun v => ∀ S, S ∈ G → v ∈ pickVx (pickX S))
     have hVs : V ⊆ X.carrier := fun v hv => ((AXIOMS.sep_iff _ _ v).mp hv).1

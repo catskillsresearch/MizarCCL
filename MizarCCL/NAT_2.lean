@@ -159,7 +159,7 @@ private theorem subNat_isNat {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNa
       intro hge
       have h := (XREAL_1.th9 (natR hj) (natR hi) (natR hj)).mpr (by rwa [XCMPLX_1.th14 (natC hj)])
       exact hle h
-    rw [XREAL_0.def2 i j, if_neg hneg]
+    rw [XREAL_0.def2 i j, ite_eq_right hneg]
     exact zero_isNat
 
 private theorem add_zero_c {x : TarskiSet.{u}} (hx : XCMPLX_0.isComplex x) : x +ᶜ ∅ = x := by
@@ -317,7 +317,7 @@ theorem th8 {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNatural j) (hji : j
       intro hge
       have hij := (XREAL_1.th9 (natR hi) (natR hj) (natR hi)).mpr (by rwa [XCMPLX_1.th14 (natC hi)])
       exact heq (XXREAL_0.th1 (natE hj) (natE hi) hji hij)
-    rw [XREAL_0.def2 j i, if_neg hneg]
+    rw [XREAL_0.def2 j i, ite_eq_right hneg]
 
 /-- `NAT_2:9` — `i ≠ 0 ∧ j ≠ 0 → i -' j < i`. -/
 theorem th9 {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNatural j)

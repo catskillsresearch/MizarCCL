@@ -554,12 +554,12 @@ theorem th4 {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isReal b
           by_cases hle : cd ≤ᵉ b
           · have hecdEq : e = cd := by
               show (@ite _ (cd ≤ᵉ b) (Classical.propDecidable _) cd b) = cd
-              rw [if_pos hle]
+              rw [ite_eq_left hle]
             have hccd : c <ᵉ cd := XREAL_1.th29 hd2R hcR hd2pos
             exact hccd.2 (hecdEq ▸ heq)
           · have heb2 : e = b := by
               show (@ite _ (cd ≤ᵉ b) (Classical.propDecidable _) cd b) = b
-              rw [if_neg hle]
+              rw [ite_eq_right hle]
             exact hcb (heq ▸ heb2)
         exact absurd (XXREAL_0.th1 (XXREAL_0.real_isExtReal hcR) (XXREAL_0.real_isExtReal heR)
           hclt.1 hec) hclt.2

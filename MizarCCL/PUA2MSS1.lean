@@ -105,7 +105,7 @@ private theorem product_nonempty_of_nonempty {f : TarskiSet.{u}}
   have hgfun : FUNCT_1.isFunction g := (PBOOLE.msLambda_isManySortedSet _ _).1
   have hgdom : RELAT_1.dom g = RELAT_1.dom f := (PBOOLE.msLambda_isManySortedSet _ _).2
   refine ⟨g, (mem_product_iff hf).mpr ⟨hgfun, hgdom, fun x hx => ?_⟩⟩
-  rw [PBOOLE.msLambda_apply _ hx, dif_pos hx]
+  rw [PBOOLE.msLambda_apply _ hx, dite_eq_left hx]
   exact Classical.choose_spec (hchoice x hx)
 
 /-- Helper: modifying a function `g` at a single point `x0 ∈ dom g` to value `v`. -/
@@ -195,11 +195,11 @@ theorem th1 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFu
     refine (mem_product_iff hf).mpr ⟨fnUpdate_isFunction h0 x y, (fnUpdate_dom h0 x y).trans hdomf, fun z hz => ?_⟩
     rw [fnUpdate_apply (hdomf.symm ▸ hz)]
     by_cases hzx : z = x
-    · rw [if_pos hzx, hzx]; exact hy
-    · rw [if_neg hzx]; exact ((mem_product_iff hf).mp hh0f).2.2 z hz
+    · rw [ite_eq_left hzx, hzx]; exact hy
+    · rw [ite_eq_right hzx]; exact ((mem_product_iff hf).mp hh0f).2.2 z hz
   have hh1g : h1 ∈ CARD_3.product g := hsub h1 hh1f
   have hval := ((mem_product_iff hg).mp hh1g).2.2 x (hdom ▸ hx)
-  rw [fnUpdate_apply (hdomf.symm ▸ hx), if_pos rfl] at hval
+  rw [fnUpdate_apply (hdomf.symm ▸ hx), ite_eq_left rfl] at hval
   exact hval
 
 /-- `PUA2MSS1:2` — if `f, g` are non-empty functions and `product f = product g`, then `f = g`. -/
@@ -243,13 +243,13 @@ theorem th4 {X Y p : TarskiSet.{u}} (hfin : SETFAM_1.isFiner X Y)
   have hqrng : RELAT_1.rng q ⊆ Y := fun y hy => by
     obtain ⟨i, hid, rfl⟩ := (FUNCT_1.def3 hqfun.2).mp hy
     have hip : i ∈ RELAT_1.dom p := hqdom ▸ hid
-    rw [PBOOLE.msLambda_apply _ hip, dif_pos hip]
+    rw [PBOOLE.msLambda_apply _ hip, dite_eq_left hip]
     exact (Classical.choose_spec (hchoice i hip)).1
   refine ⟨q, ⟨hqfs, hqrng⟩, fun g hg => ?_⟩
   obtain ⟨hgfun, hgdom, hgapp⟩ := (mem_product_iff hp.1.1).mp hg
   refine (mem_product_iff hqfun).mpr ⟨hgfun, hgdom.trans hqdom.symm, fun i hiq => ?_⟩
   have hip : i ∈ RELAT_1.dom p := hqdom ▸ hiq
-  rw [PBOOLE.msLambda_apply _ hip, dif_pos hip]
+  rw [PBOOLE.msLambda_apply _ hip, dite_eq_left hip]
   exact (Classical.choose_spec (hchoice i hip)).2 _ (hgapp i hip)
 
 /-- `PUA2MSS1:5` — for partitions `P, Q` of `X` and `f : P → Q` with `∀ a ∈ P, a ⊆ f.a`, `product p ⊆ product q ↔ f * p = q`. -/
@@ -305,11 +305,11 @@ theorem th6 {P f : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hrng : RELAT_1.rn
   have hprng : RELAT_1.rng p ⊆ P := fun a ha => by
     obtain ⟨x, hxd, rfl⟩ := (FUNCT_1.def3 hpfun.2).mp ha
     have hxf : x ∈ RELAT_1.dom f := hpdom ▸ hxd
-    rw [PBOOLE.msLambda_apply _ hxf, dif_pos hxf]
+    rw [PBOOLE.msLambda_apply _ hxf, dite_eq_left hxf]
     exact (Classical.choose_spec (hchoice x hxf)).2
   refine ⟨p, hpfun, hpdom, hprng, (mem_product_iff hpfun).mpr ⟨hf, hpdom.symm, fun x hxp => ?_⟩⟩
   have hxf : x ∈ RELAT_1.dom f := hpdom ▸ hxp
-  rw [PBOOLE.msLambda_apply _ hxf, dif_pos hxf]
+  rw [PBOOLE.msLambda_apply _ hxf, dite_eq_left hxf]
   exact (Classical.choose_spec (hchoice x hxf)).1
 
 /-- `PUA2MSS1:7` — for a partition `P` of `X` and FinSequence `f` of `X`, there exists FinSequence `p` of `P` with `f ∈ product p`. -/
@@ -592,7 +592,7 @@ theorem def3 {X P x : TarskiSet.{u}} (hP : isIndexedPartition X P) (hx : x ∈ X
     obtain ⟨i, hid, rfl⟩ := (FUNCT_1.def3 hP.1.2).mp ha
     exact ⟨i, hid, hxa⟩
   unfold indexOf
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem indexOf_uniq {X P x i : TarskiSet.{u}} (hP : isIndexedPartition X P)
@@ -890,7 +890,7 @@ noncomputable def relIter (A : UNIALG_1.UAStr.{u}) (R i : TarskiSet.{u}) : Tarsk
 theorem relIter_isRelationOf (A : UNIALG_1.UAStr.{u}) {R i : TarskiSet.{u}}
     (hR : RELSET_1.isRelationOf R A.carrier A.carrier) (hi : i ∈ ORDINAL1.omega) :
     RELSET_1.isRelationOf (relIter A R i) A.carrier A.carrier := by
-  rw [relIter, dif_pos ⟨hR, hi⟩]
+  rw [relIter, dite_eq_left ⟨hR, hi⟩]
   exact (Classical.choose_spec (relIter_ex A hR hi)).1
 
 /-- `PUA2MSS1:def 6` characterization. -/
@@ -901,7 +901,7 @@ theorem def6 (A : UNIALG_1.UAStr.{u}) {R i : TarskiSet.{u}}
       ∀ k Rk, k ∈ ORDINAL1.omega → RELSET_1.isRelationOf Rk A.carrier A.carrier →
         Rk = FUNCT_1.apply F k →
         FUNCT_1.apply F (XCMPLX_0.add k FUNCT_3.one) = relStep A Rk := by
-  rw [relIter, dif_pos ⟨hR, hi⟩]
+  rw [relIter, dite_eq_left ⟨hR, hi⟩]
   exact (Classical.choose_spec (relIter_ex A hR hi)).2
 
 theorem relIter_uniq (A : UNIALG_1.UAStr.{u}) {R i D : TarskiSet.{u}}

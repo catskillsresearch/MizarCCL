@@ -1020,7 +1020,7 @@ theorem elemOrDefault_of_mem {L : RelStr.{u}}
     elemOrDefault hLne v = v := by
   classical
   unfold elemOrDefault
-  rw [if_pos hv]
+  rw [ite_eq_left hv]
 
 /-- Mizar `WAYBEL_2:sch 1` (`ExNet`): pointwise image of a prenet under `F`. -/
 theorem sch_ExNet {L : RelStr.{u}} (hLne : ¬ STRUCT_0.isEmpty L.toOneSorted)

@@ -577,7 +577,7 @@ theorem axis_spec {n x : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hx : x ∈ 
     x = axis n x /ᶜ NEWTON.pow XCMPLX_1.two n := by
   have hex : ∃ i, ORDINAL1.isNatural i ∧ i ≤ᵉ NEWTON.pow XCMPLX_1.two n ∧
       x = i /ᶜ NEWTON.pow XCMPLX_1.two n := (mem_dyadic_iff hn).mp hx
-  unfold axis; rw [dif_pos hex]
+  unfold axis; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem axis_unique {n x i : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hx : x ∈ dyadic n)
@@ -1097,17 +1097,17 @@ theorem th24 {T : TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T) (hnorm : PRE_TOPC.
     intro r hr
     unfold val
     by_cases h : r ∈ dyadic n
-    · rw [dif_pos h]; exact hGsub r h
-    · rw [dif_neg h, dif_pos hr]; exact (Classical.choose_spec (hexC r hr h)).1
+    · rw [dite_eq_left h]; exact hGsub r h
+    · rw [dite_eq_right h, dite_eq_left hr]; exact (Classical.choose_spec (hexC r hr h)).1
   have hval_open : ∀ r, r ∈ dyadic (n +ᶜ FUNCT_3.one) → PRE_TOPC.isOpen T (val r) := by
     intro r hr
     unfold val
     by_cases h : r ∈ dyadic n
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       by_cases hr0 : r = (∅ : TarskiSet.{u})
       · rw [hr0]; exact (hGmono (∅ : TarskiSet.{u}) FUNCT_3.one (th6 hn).1 (th6 hn).2 zero_lt_one).1
       · exact (hGmono (∅ : TarskiSet.{u}) r (th6 hn).1 h ⟨(th1 hn h).1, fun e => hr0 e.symm⟩).2.1
-    · rw [dif_neg h, dif_pos hr]; exact (Classical.choose_spec (hexC r hr h)).2.2.1
+    · rw [dite_eq_right h, dite_eq_left hr]; exact (Classical.choose_spec (hexC r hr h)).2.2.1
   let F := AXIOMS.sep (ZFMISC_1.product (dyadic (n +ᶜ FUNCT_3.one)) (ZFMISC_1.bool T.carrier))
     (fun p => ∃ r, r ∈ dyadic (n +ᶜ FUNCT_3.one) ∧ p = TARSKI.pair r (val r))
   have hFrel : RELAT_1.isRelation F := fun p hp => by
@@ -1137,7 +1137,7 @@ theorem th24 {T : TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T) (hnorm : PRE_TOPC.
       intro h0; exact not_mem_empty (∅ : TarskiSet.{u}) (h0 ▸ (ZFMISC_1.def1 T.carrier (∅ : TarskiSet.{u})).mpr XBOOLE_1.th2))⟩
   have hFext : ∀ r, r ∈ dyadic n → FUNCT_1.apply F r = FUNCT_1.apply G r := fun r hr => by
     rw [hFapp r (th5 hn r hr)]
-    unfold val; rw [dif_pos hr]
+    unfold val; rw [dite_eq_left hr]
   refine ⟨F, hFof, ?_, ?_, ?_, hFext⟩
   · rw [hFext (∅ : TarskiSet.{u}) (th6 hn).1]; exact hAG0
   · rw [hFext FUNCT_3.one (th6 hn).2]; exact hBG1
@@ -1146,9 +1146,9 @@ theorem th24 {T : TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T) (hnorm : PRE_TOPC.
     refine ⟨hval_open r1 hr1, hval_open r2 hr2, ?_⟩
     by_cases h1 : r1 ∈ dyadic n
     · by_cases h2 : r2 ∈ dyadic n
-      · unfold val; rw [dif_pos h1, dif_pos h2]
+      · unfold val; rw [dite_eq_left h1, dite_eq_left h2]
         exact (hGmono r1 r2 h1 h2 hlt).2.2
-      · unfold val; rw [dif_pos h1, dif_neg h2, dif_pos hr2]
+      · unfold val; rw [dite_eq_left h1, dite_eq_right h2, dite_eq_left hr2]
         have hsp := Classical.choose_spec (hexC r2 hr2 h2)
         have h13 := th13 hn hr2 h2
         have h15 := (th15 hn1 hr1 hr2 hlt).1
@@ -1156,12 +1156,12 @@ theorem th24 {T : TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T) (hnorm : PRE_TOPC.
           PRE_TOPC.th19 (hGle r1 (rMinus r2) h1 h13.1 h15)
         exact fun x hx => hsp.2.2.2.1 x (hcl x hx)
     · by_cases h2 : r2 ∈ dyadic n
-      · unfold val; rw [dif_neg h1, dif_pos hr1, dif_pos h2]
+      · unfold val; rw [dite_eq_right h1, dite_eq_left hr1, dite_eq_left h2]
         have hsp := Classical.choose_spec (hexC r1 hr1 h1)
         have h13 := th13 hn hr1 h1
         have h15 := (th15 hn1 hr1 hr2 hlt).2
         exact fun x hx => hGle (rPlus r1) r2 h13.2 h2 h15 x (hsp.2.2.2.2 x hx)
-      · unfold val; rw [dif_neg h1, dif_pos hr1, dif_neg h2, dif_pos hr2]
+      · unfold val; rw [dite_eq_right h1, dite_eq_left hr1, dite_eq_right h2, dite_eq_left hr2]
         have hsp1 := Classical.choose_spec (hexC r1 hr1 h1)
         have hsp2 := Classical.choose_spec (hexC r2 hr2 h2)
         have h13_1 := th13 hn hr1 h1

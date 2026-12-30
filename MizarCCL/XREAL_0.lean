@@ -202,9 +202,9 @@ theorem le_iff_sub_mem_REALplus {r s : TarskiSet.{u}} (hr : isReal r) (hs : isRe
         exact ⟨fun _ => hsP, fun _ => ARYTM_1.th6 zero_mem_REALplus hsP rfl⟩
       · rw [ARYTM_0.opp_pos hrP hr0, ARYTM_0.add_pos_neg hsP hrP, ARYTM_1.def2]
         by_cases hle : r ≤ᵖ s
-        · rw [if_pos hle]
+        · rw [ite_eq_left hle]
           exact ⟨fun _ => ARYTM_1.subPlus_mem_REALplus s r, fun _ => hle⟩
-        · rw [if_neg hle]
+        · rw [ite_eq_right hle]
           exact ⟨fun h => False.elim (hle h),
                  fun h => False.elim (pair_not_mem_REALplus _ h)⟩
     · constructor
@@ -221,9 +221,9 @@ theorem le_iff_sub_mem_REALplus {r s : TarskiSet.{u}} (hr : isReal r) (hs : isRe
              fun _ => XXREAL_0.le_neg_pos hr' hsP⟩
     · rw [XXREAL_0.le_neg_neg hr' hs', ARYTM_0.opp_neg, ARYTM_0.add_neg_pos hs' hr', ARYTM_1.def2]
       by_cases hle : s' ≤ᵖ r'
-      · rw [if_pos hle]
+      · rw [ite_eq_left hle]
         exact ⟨fun _ => ARYTM_1.subPlus_mem_REALplus r' s', fun _ => hle⟩
-      · rw [if_neg hle]
+      · rw [ite_eq_right hle]
         exact ⟨fun h => False.elim (hle h),
                fun h => False.elim (pair_not_mem_REALplus _ h)⟩
 
@@ -647,14 +647,14 @@ theorem def2 (r s : TarskiSet.{u}) :
 theorem subPlus_isReal {r s : TarskiSet.{u}} (hr : isReal r) (hs : isReal s) :
     isReal (subPlus r s) := by
   unfold subPlus; by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ (r -ᶜ s)
-  · rw [if_pos h]; exact sub_isReal hr hs
-  · rw [if_neg h]; exact zero_mem_REAL
+  · rw [ite_eq_left h]; exact sub_isReal hr hs
+  · rw [ite_eq_right h]; exact zero_mem_REAL
 
 /-- Registration: `r -' s` is non-negative. -/
 theorem subPlus_nonneg {r s : TarskiSet.{u}} (hr : isReal r) (hs : isReal s) :
     ¬ XXREAL_0.isNegative (subPlus r s) := by
   unfold subPlus; by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ (r -ᶜ s)
-  · rw [if_pos h]; exact (nonneg_iff_le (sub_isReal hr hs)).mpr h
-  · rw [if_neg h]; exact XXREAL_0.zero_not_negative rfl
+  · rw [ite_eq_left h]; exact (nonneg_iff_le (sub_isReal hr hs)).mpr h
+  · rw [ite_eq_right h]; exact XXREAL_0.zero_not_negative rfl
 
 end XREAL_0

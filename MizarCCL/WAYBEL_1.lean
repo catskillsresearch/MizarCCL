@@ -2134,7 +2134,7 @@ theorem implMap_spec {H : RelStr.{u}} (hH : isHeyting H) {a : TarskiSet.{u}} (ha
       isGalois H H (TARSKI.pair (implMap H a) (meetMap H a)) := by
   classical
   unfold implMap
-  rw [dif_pos ⟨hH, ha⟩]
+  rw [dite_eq_left ⟨hH, ha⟩]
   exact Classical.choose_spec (hH.2 a ha)
 
 /-- Mizar `WAYBEL_1:66` (`Th66`): every Heyting algebra is distributive. -/

@@ -367,9 +367,9 @@ theorem def3 {x p : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequence p) :
   change FUNCT_1.isFunction (flatTree x p) ∧ RELAT_1.dom (flatTree x p) = _ ∧ _ at hspec
   refine ⟨⟨hspec.1, by unfold TREES_2.isDecoratedTreeLike; rw [hspec.2.1]; exact TREES_1.elementaryTree_isTree (FINSEQ_1.len_isNatural hp)⟩,
           hspec.2.1, ?_, ?_⟩
-  · unfold flatTree; rw [hspec.2.2 ∅ (TREES_1.th22 (TREES_1.elementaryTree_isTree (FINSEQ_1.len_isNatural hp))), if_pos rfl]
+  · unfold flatTree; rw [hspec.2.2 ∅ (TREES_1.th22 (TREES_1.elementaryTree_isTree (FINSEQ_1.len_isNatural hp))), ite_eq_left rfl]
   · intro n hn hlt
-    unfold flatTree; rw [hspec.2.2 (FINSEQ_1.singletonSeq n) (TREES_1.th28 hn hlt), if_neg (singleton_ne_empty n), (FINSEQ_1.def8 n).2]
+    unfold flatTree; rw [hspec.2.2 (FINSEQ_1.singletonSeq n) (TREES_1.th28 hn hlt), ite_eq_right (singleton_ne_empty n), (FINSEQ_1.def8 n).2]
 
 /-- `TREES_4:7`: `x-flat_tree p = y-flat_tree q → x = y ∧ p = q`. -/
 theorem th7 {x y p q : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequence p) (hq : FINSEQ_1.isFinSequence q)
@@ -451,7 +451,7 @@ theorem def4 {x p : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequence p) (hdt : TREES_
   have hdt_j : TREES_2.isDecoratedTree (joinDTree x p) :=
     ⟨hspec.1, by unfold TREES_2.isDecoratedTreeLike; rw [hspec.2.1]; exact hTdom⟩
   refine ⟨hdt_j, hspec.2.1, ?_, ?_⟩
-  · unfold joinDTree; rw [hspec.2.2 ∅ (TREES_1.th22 hTdom), if_pos rfl]
+  · unfold joinDTree; rw [hspec.2.2 ∅ (TREES_1.th22 hTdom), ite_eq_left rfl]
   · intro n hn hlt
     have hdom_n := (lm2 hp hn hlt).1
     have hTn : TREES_2.isDecoratedTree (FUNCT_1.apply p (n +ᶜ FUNCT_3.one)) :=
@@ -474,11 +474,11 @@ theorem def4 {x p : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequence p) (hdt : TREES_
     have hqfs := (tree_elem_isFinSeqOf hTn.2 hqTn).1
     have hcat_in : FINSEQ_1.concat (FINSEQ_1.singletonSeq n) q ∈ TREES_3.treeSeq (FUNCT_6.doms p) :=
       (TREES_3.th48 hdoms.1 hdoms.2 hn hqfs).mpr ⟨hlt_doms, hdoms_n.symm ▸ hqTn⟩
-    unfold joinDTree; rw [hspec.2.2 _ hcat_in, if_neg (singleton_concat_ne_empty hqfs)]
+    unfold joinDTree; rw [hspec.2.2 _ hcat_in, ite_eq_right (singleton_concat_ne_empty hqfs)]
     have hex : ∃ m r, ORDINAL1.isNatural m ∧ FINSEQ_1.isFinSequence r ∧
         FINSEQ_1.concat (FINSEQ_1.singletonSeq n) q = FINSEQ_1.concat (FINSEQ_1.singletonSeq m) r :=
       ⟨n, q, hn, hqfs, rfl⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have hcs := Classical.choose_spec (Classical.choose_spec hex)
     obtain ⟨hnm, hqr⟩ := singleton_concat_inj hqfs hcs.2.1 hcs.2.2
     exact congr (congrArg FUNCT_1.apply (congrArg (FUNCT_1.apply p) (congrArg (· +ᶜ FUNCT_3.one) hnm.symm))) hqr.symm
@@ -997,7 +997,7 @@ theorem def7 {T x T' : TarskiSet.{u}}
         exact hnot.elim (· hl) (· hqx)
       · exact ((TREES_1.def5 _ q).mp hl).2
           ⟨FINSEQ_1.concat q r, hp, TREES_1.th10 (tree_elem_isFinSeqOf hT.2 hq).1 (tree_elem_isFinSeqOf hT'.2 hr).1 (Or.inr hr0)⟩
-    rw [dif_neg hnex]
+    rw [dite_eq_right hnex]
   · intro p q hp hq hpl hpx
     have hpqD : FINSEQ_1.concat p q ∈ RELAT_1.dom (substDTree T x T') :=
       (hdom_iff _).mpr (Or.inr ⟨p, q, hp, hq, hpl, hpx, rfl⟩)
@@ -1005,7 +1005,7 @@ theorem def7 {T x T' : TarskiSet.{u}}
     have hex : ∃ q' r', q' ∈ RELAT_1.dom T ∧ r' ∈ RELAT_1.dom T' ∧
         q' ∈ TREES_1.Leaves (RELAT_1.dom T) ∧ FUNCT_1.apply T q' = x ∧
         FINSEQ_1.concat p q = FINSEQ_1.concat q' r' := ⟨p, q, hp, hq, hpl, hpx, rfl⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     let q' := Classical.choose hex
     let r' := Classical.choose (Classical.choose_spec hex)
     have hcs' : q' ∈ RELAT_1.dom T ∧ r' ∈ RELAT_1.dom T' ∧

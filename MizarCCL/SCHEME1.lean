@@ -287,7 +287,7 @@ theorem sch1_ExRealSubseq {s : TarskiSet.{u}} {P : TarskiSet.{u} → Prop}
       ∀ k, ORDINAL1.isNatural k → a ≤ᵉ k → P (FUNCT_1.apply s k) → minNext a ≤ᵉ k := fun a ha => by
     have hspec := Classical.choose_spec (NAT_1.sch_Min (fun m => a ≤ᵉ m ∧ P (FUNCT_1.apply s m)) (hinf a ha))
     have hdef : minNext a = Classical.choose (NAT_1.sch_Min (fun m => a ≤ᵉ m ∧ P (FUNCT_1.apply s m)) (hinf a ha)) :=
-      dif_pos ha
+      dite_eq_left ha
     rw [hdef]
     exact ⟨hspec.1, hspec.2.1.1, hspec.2.1.2, fun k hk hak hPk => hspec.2.2 k hk ⟨hak, hPk⟩⟩
   obtain ⟨N, hNf, hNdom, hN0, hNstep⟩ :=
@@ -399,16 +399,16 @@ theorem sch2_ExRealSeq2 {F G : TarskiSet.{u} → TarskiSet.{u}}
     obtain ⟨k, hk, rfl⟩ := (FUNCT_1.def3 hsf.2).mp hy
     rw [hsapp k (hsdom ▸ hk)]
     unfold val; by_cases h : INT_1.intMod k XCMPLX_1.two = ∅
-    · rw [if_pos h]; exact (XREAL_0.def1 _).mp (hF _)
-    · rw [if_neg h]; exact (XREAL_0.def1 _).mp (hG _)
+    · rw [ite_eq_left h]; exact (XREAL_0.def1 _).mp (hF _)
+    · rw [ite_eq_right h]; exact (XREAL_0.def1 _).mp (hG _)
   refine ⟨s, mk_isFunctionOf hsf hsdom hsrng, fun n hn => ⟨?_, ?_⟩⟩
   · have h2n := NAT_1.mul_isNatural two_isNatural hn
     rw [hsapp _ ((ORDINAL1.def12 _).mp h2n)]
-    unfold val; rw [if_pos (NAT_D.th13 two_isNatural hn), NAT_D.th18 two_isNatural hn zero_lt_two.2.symm]
+    unfold val; rw [ite_eq_left (NAT_D.th13 two_isNatural hn), NAT_D.th18 two_isNatural hn zero_lt_two.2.symm]
   · have h2n1 := NAT_1.add_isNatural (NAT_1.mul_isNatural two_isNatural hn) one_isNatural
     have ⟨hm, hd⟩ := div_mod_residue two_isNatural hn one_isNatural zero_lt_two one_lt_two
     rw [hsapp _ ((ORDINAL1.def12 _).mp h2n1)]
-    unfold val; rw [hm, if_neg zero_lt_one.2.symm, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_one.2.symm, hd]
 
 /-- SCHEME1:sch 3 (ExRealSeq3) — Interleaved real sequence of period 3. -/
 theorem sch3_ExRealSeq3 {F G H : TarskiSet.{u} → TarskiSet.{u}}
@@ -430,22 +430,22 @@ theorem sch3_ExRealSeq3 {F G H : TarskiSet.{u} → TarskiSet.{u}}
     rw [hsapp k (hsdom ▸ hk)]
     unfold val
     by_cases h0 : INT_1.intMod k three = ∅
-    · rw [if_pos h0]; exact (XREAL_0.def1 _).mp (hF _)
-    · rw [if_neg h0]; by_cases h1 : INT_1.intMod k three = FUNCT_3.one
-      · rw [if_pos h1]; exact (XREAL_0.def1 _).mp (hG _)
-      · rw [if_neg h1]; exact (XREAL_0.def1 _).mp (hH _)
+    · rw [ite_eq_left h0]; exact (XREAL_0.def1 _).mp (hF _)
+    · rw [ite_eq_right h0]; by_cases h1 : INT_1.intMod k three = FUNCT_3.one
+      · rw [ite_eq_left h1]; exact (XREAL_0.def1 _).mp (hG _)
+      · rw [ite_eq_right h1]; exact (XREAL_0.def1 _).mp (hH _)
   refine ⟨s, mk_isFunctionOf hsf hsdom hsrng, fun n hn => ⟨?_, ?_, ?_⟩⟩
   · have h3n := NAT_1.mul_isNatural three_isNatural hn
     rw [hsapp _ ((ORDINAL1.def12 _).mp h3n)]
-    unfold val; rw [if_pos (NAT_D.th13 three_isNatural hn), NAT_D.th18 three_isNatural hn zero_lt_three.2.symm]
+    unfold val; rw [ite_eq_left (NAT_D.th13 three_isNatural hn), NAT_D.th18 three_isNatural hn zero_lt_three.2.symm]
   · have h3n1 := NAT_1.add_isNatural (NAT_1.mul_isNatural three_isNatural hn) one_isNatural
     have ⟨hm, hd⟩ := div_mod_residue three_isNatural hn one_isNatural zero_lt_three (lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three)
     rw [hsapp _ ((ORDINAL1.def12 _).mp h3n1)]
-    unfold val; rw [hm, if_neg zero_lt_one.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_one.2.symm, ite_eq_left rfl, hd]
   · have h3n2 := NAT_1.add_isNatural (NAT_1.mul_isNatural three_isNatural hn) two_isNatural
     have ⟨hm, hd⟩ := div_mod_residue three_isNatural hn two_isNatural zero_lt_three two_lt_three
     rw [hsapp _ ((ORDINAL1.def12 _).mp h3n2)]
-    unfold val; rw [hm, if_neg zero_lt_two.2.symm, if_neg one_lt_two.2.symm, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_two.2.symm, ite_eq_right one_lt_two.2.symm, hd]
 
 /-- SCHEME1:sch 4 (ExRealSeq4) — Interleaved real sequence of period 4. -/
 theorem sch4_ExRealSeq4 {F G H I : TarskiSet.{u} → TarskiSet.{u}}
@@ -471,33 +471,33 @@ theorem sch4_ExRealSeq4 {F G H I : TarskiSet.{u} → TarskiSet.{u}}
     rw [hsapp k (hsdom ▸ hk)]
     unfold val
     by_cases h0 : INT_1.intMod k four = ∅
-    · rw [if_pos h0]; exact (XREAL_0.def1 _).mp (hF _)
-    · rw [if_neg h0]; by_cases h1 : INT_1.intMod k four = FUNCT_3.one
-      · rw [if_pos h1]; exact (XREAL_0.def1 _).mp (hG _)
-      · rw [if_neg h1]; by_cases h2 : INT_1.intMod k four = XCMPLX_1.two
-        · rw [if_pos h2]; exact (XREAL_0.def1 _).mp (hH _)
-        · rw [if_neg h2]; exact (XREAL_0.def1 _).mp (hI _)
+    · rw [ite_eq_left h0]; exact (XREAL_0.def1 _).mp (hF _)
+    · rw [ite_eq_right h0]; by_cases h1 : INT_1.intMod k four = FUNCT_3.one
+      · rw [ite_eq_left h1]; exact (XREAL_0.def1 _).mp (hG _)
+      · rw [ite_eq_right h1]; by_cases h2 : INT_1.intMod k four = XCMPLX_1.two
+        · rw [ite_eq_left h2]; exact (XREAL_0.def1 _).mp (hH _)
+        · rw [ite_eq_right h2]; exact (XREAL_0.def1 _).mp (hI _)
   have h14 : (FUNCT_3.one : TarskiSet.{u}) <ᵉ four :=
     lt_trans_r one_isReal three_isReal four_isReal (lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three) three_lt_four
   have h24 : (XCMPLX_1.two : TarskiSet.{u}) <ᵉ four := lt_trans_r two_isReal three_isReal four_isReal two_lt_three three_lt_four
   refine ⟨s, mk_isFunctionOf hsf hsdom hsrng, fun n hn => ⟨?_, ?_, ?_, ?_⟩⟩
   · have h4n := NAT_1.mul_isNatural four_isNatural hn
     rw [hsapp _ ((ORDINAL1.def12 _).mp h4n)]
-    unfold val; rw [if_pos (NAT_D.th13 four_isNatural hn), NAT_D.th18 four_isNatural hn zero_lt_four.2.symm]
+    unfold val; rw [ite_eq_left (NAT_D.th13 four_isNatural hn), NAT_D.th18 four_isNatural hn zero_lt_four.2.symm]
   · have h4n1 := NAT_1.add_isNatural (NAT_1.mul_isNatural four_isNatural hn) one_isNatural
     have ⟨hm, hd⟩ := div_mod_residue four_isNatural hn one_isNatural zero_lt_four h14
     rw [hsapp _ ((ORDINAL1.def12 _).mp h4n1)]
-    unfold val; rw [hm, if_neg zero_lt_one.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_one.2.symm, ite_eq_left rfl, hd]
   · have h4n2 := NAT_1.add_isNatural (NAT_1.mul_isNatural four_isNatural hn) two_isNatural
     have ⟨hm, hd⟩ := div_mod_residue four_isNatural hn two_isNatural zero_lt_four h24
     rw [hsapp _ ((ORDINAL1.def12 _).mp h4n2)]
-    unfold val; rw [hm, if_neg zero_lt_two.2.symm, if_neg one_lt_two.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_two.2.symm, ite_eq_right one_lt_two.2.symm, ite_eq_left rfl, hd]
   · have h4n3 := NAT_1.add_isNatural (NAT_1.mul_isNatural four_isNatural hn) three_isNatural
     have ⟨hm, hd⟩ := div_mod_residue four_isNatural hn three_isNatural zero_lt_four three_lt_four
     rw [hsapp _ ((ORDINAL1.def12 _).mp h4n3)]
-    unfold val; rw [hm, if_neg zero_lt_three.2.symm,
-      if_neg (lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three).2.symm,
-      if_neg two_lt_three.2.symm, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_three.2.symm,
+      ite_eq_right (lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three).2.symm,
+      ite_eq_right two_lt_three.2.symm, hd]
 
 /-- SCHEME1:sch 5 (ExRealSeq5) — Interleaved real sequence of period 5. -/
 theorem sch5_ExRealSeq5 {F G H I J : TarskiSet.{u} → TarskiSet.{u}}
@@ -526,14 +526,14 @@ theorem sch5_ExRealSeq5 {F G H I J : TarskiSet.{u} → TarskiSet.{u}}
     rw [hsapp k (hsdom ▸ hk)]
     unfold val
     by_cases h0 : INT_1.intMod k five = ∅
-    · rw [if_pos h0]; exact (XREAL_0.def1 _).mp (hF _)
-    · rw [if_neg h0]; by_cases h1 : INT_1.intMod k five = FUNCT_3.one
-      · rw [if_pos h1]; exact (XREAL_0.def1 _).mp (hG _)
-      · rw [if_neg h1]; by_cases h2 : INT_1.intMod k five = XCMPLX_1.two
-        · rw [if_pos h2]; exact (XREAL_0.def1 _).mp (hH _)
-        · rw [if_neg h2]; by_cases h3 : INT_1.intMod k five = three
-          · rw [if_pos h3]; exact (XREAL_0.def1 _).mp (hI _)
-          · rw [if_neg h3]; exact (XREAL_0.def1 _).mp (hJ _)
+    · rw [ite_eq_left h0]; exact (XREAL_0.def1 _).mp (hF _)
+    · rw [ite_eq_right h0]; by_cases h1 : INT_1.intMod k five = FUNCT_3.one
+      · rw [ite_eq_left h1]; exact (XREAL_0.def1 _).mp (hG _)
+      · rw [ite_eq_right h1]; by_cases h2 : INT_1.intMod k five = XCMPLX_1.two
+        · rw [ite_eq_left h2]; exact (XREAL_0.def1 _).mp (hH _)
+        · rw [ite_eq_right h2]; by_cases h3 : INT_1.intMod k five = three
+          · rw [ite_eq_left h3]; exact (XREAL_0.def1 _).mp (hI _)
+          · rw [ite_eq_right h3]; exact (XREAL_0.def1 _).mp (hJ _)
   have h13 : (FUNCT_3.one : TarskiSet.{u}) <ᵉ three := lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three
   have h14 : (FUNCT_3.one : TarskiSet.{u}) <ᵉ four := lt_trans_r one_isReal three_isReal four_isReal h13 three_lt_four
   have h24 : (XCMPLX_1.two : TarskiSet.{u}) <ᵉ four := lt_trans_r two_isReal three_isReal four_isReal two_lt_three three_lt_four
@@ -543,23 +543,23 @@ theorem sch5_ExRealSeq5 {F G H I J : TarskiSet.{u} → TarskiSet.{u}}
   refine ⟨s, mk_isFunctionOf hsf hsdom hsrng, fun n hn => ⟨?_, ?_, ?_, ?_, ?_⟩⟩
   · have h5n := NAT_1.mul_isNatural five_isNatural hn
     rw [hsapp _ ((ORDINAL1.def12 _).mp h5n)]
-    unfold val; rw [if_pos (NAT_D.th13 five_isNatural hn), NAT_D.th18 five_isNatural hn zero_lt_five.2.symm]
+    unfold val; rw [ite_eq_left (NAT_D.th13 five_isNatural hn), NAT_D.th18 five_isNatural hn zero_lt_five.2.symm]
   · have h5n1 := NAT_1.add_isNatural (NAT_1.mul_isNatural five_isNatural hn) one_isNatural
     have ⟨hm, hd⟩ := div_mod_residue five_isNatural hn one_isNatural zero_lt_five h15
     rw [hsapp _ ((ORDINAL1.def12 _).mp h5n1)]
-    unfold val; rw [hm, if_neg zero_lt_one.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_one.2.symm, ite_eq_left rfl, hd]
   · have h5n2 := NAT_1.add_isNatural (NAT_1.mul_isNatural five_isNatural hn) two_isNatural
     have ⟨hm, hd⟩ := div_mod_residue five_isNatural hn two_isNatural zero_lt_five h25
     rw [hsapp _ ((ORDINAL1.def12 _).mp h5n2)]
-    unfold val; rw [hm, if_neg zero_lt_two.2.symm, if_neg one_lt_two.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_two.2.symm, ite_eq_right one_lt_two.2.symm, ite_eq_left rfl, hd]
   · have h5n3 := NAT_1.add_isNatural (NAT_1.mul_isNatural five_isNatural hn) three_isNatural
     have ⟨hm, hd⟩ := div_mod_residue five_isNatural hn three_isNatural zero_lt_five h35
     rw [hsapp _ ((ORDINAL1.def12 _).mp h5n3)]
-    unfold val; rw [hm, if_neg zero_lt_three.2.symm, if_neg h13.2.symm, if_neg two_lt_three.2.symm, if_pos rfl, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_three.2.symm, ite_eq_right h13.2.symm, ite_eq_right two_lt_three.2.symm, ite_eq_left rfl, hd]
   · have h5n4 := NAT_1.add_isNatural (NAT_1.mul_isNatural five_isNatural hn) four_isNatural
     have ⟨hm, hd⟩ := div_mod_residue five_isNatural hn four_isNatural zero_lt_five four_lt_five
     rw [hsapp _ ((ORDINAL1.def12 _).mp h5n4)]
-    unfold val; rw [hm, if_neg zero_lt_four.2.symm, if_neg h14.2.symm, if_neg h24.2.symm, if_neg three_lt_four.2.symm, hd]
+    unfold val; rw [hm, ite_eq_right zero_lt_four.2.symm, ite_eq_right h14.2.symm, ite_eq_right h24.2.symm, ite_eq_right three_lt_four.2.symm, hd]
 
 /-! ## Piecewise partial-function and function existence schemes (Sch6-Sch22) -/
 
@@ -579,13 +579,13 @@ theorem sch6_PartFuncExD2 {C D : TarskiSet.{u}} {P Q : TarskiSet.{u} → Prop} {
     obtain ⟨c, hc, rfl⟩ := (FUNCT_1.def3 hf.2).mp hy
     have hcC := ((hA c).mp (hdom ▸ hc)).1
     rw [happ c (hdom ▸ hc)]; unfold val; by_cases hP : P c
-    · rw [if_pos hP]; exact hF c hcC
-    · rw [if_neg hP]; exact hG c hcC
+    · rw [ite_eq_left hP]; exact hF c hcC
+    · rw [ite_eq_right hP]; exact hG c hcC
   refine ⟨f, mk_isPartFunc hf hsub hrng,
     fun c hcC => by rw [hdom, hA c]; exact ⟨fun h => h.2, fun h => ⟨hcC, h⟩⟩,
     fun c hcC hcf => ?_⟩
   rw [happ c (hdom ▸ hcf)]; unfold val
-  exact ⟨fun hP => if_pos hP, fun hQ => if_neg (fun hP => hdisj c hcC hP hQ)⟩
+  exact ⟨fun hP => ite_eq_left hP, fun hQ => ite_eq_right (fun hP => hdisj c hcC hP hQ)⟩
 
 /-- SCHEME1:sch 7 (PartFuncExD29) — Piecewise partial function on C -> D with 2 compatible guards. -/
 theorem sch7_PartFuncExD29 {C D : TarskiSet.{u}} {P Q : TarskiSet.{u} → Prop} {F G : TarskiSet.{u} → TarskiSet.{u}}
@@ -603,16 +603,16 @@ theorem sch7_PartFuncExD29 {C D : TarskiSet.{u}} {P Q : TarskiSet.{u} → Prop} 
     obtain ⟨c, hc, rfl⟩ := (FUNCT_1.def3 hf.2).mp hy
     have hcC := ((hA c).mp (hdom ▸ hc)).1
     rw [happ c (hdom ▸ hc)]; unfold val; by_cases hP : P c
-    · rw [if_pos hP]; exact hF c hcC
-    · rw [if_neg hP]; exact hG c hcC
+    · rw [ite_eq_left hP]; exact hF c hcC
+    · rw [ite_eq_right hP]; exact hG c hcC
   refine ⟨f, mk_isPartFunc hf hsub hrng,
     fun c hcC => by rw [hdom, hA c]; exact ⟨fun h => h.2, fun h => ⟨hcC, h⟩⟩,
     fun c hcC hcf => ?_⟩
   rw [happ c (hdom ▸ hcf)]; unfold val
-  refine ⟨fun hP => if_pos hP, fun hQ => ?_⟩
+  refine ⟨fun hP => ite_eq_left hP, fun hQ => ?_⟩
   by_cases hP : P c
-  · rw [if_pos hP]; exact hcompat c hcC hP hQ
-  · rw [if_neg hP]
+  · rw [ite_eq_left hP]; exact hcompat c hcC hP hQ
+  · rw [ite_eq_right hP]
 
 /-- SCHEME1:sch 8 (PartFuncExD299) — Total piecewise partial function on C -> D by P / not P. -/
 theorem sch8_PartFuncExD299 {C D : TarskiSet.{u}} {P : TarskiSet.{u} → Prop} {F G : TarskiSet.{u} → TarskiSet.{u}}
@@ -644,18 +644,18 @@ theorem sch9_PartFuncExD3 {C D : TarskiSet.{u}} {P Q R : TarskiSet.{u} → Prop}
     have hcC := ((hA c).mp (hdom ▸ hc)).1
     rw [happ c (hdom ▸ hc)]; unfold val
     by_cases hP : P c
-    · rw [if_pos hP]; exact hF c hcC
-    · rw [if_neg hP]; by_cases hQ : Q c
-      · rw [if_pos hQ]; exact hG c hcC
-      · rw [if_neg hQ]; exact hH c hcC
+    · rw [ite_eq_left hP]; exact hF c hcC
+    · rw [ite_eq_right hP]; by_cases hQ : Q c
+      · rw [ite_eq_left hQ]; exact hG c hcC
+      · rw [ite_eq_right hQ]; exact hH c hcC
   refine ⟨f, mk_isPartFunc hf hsub hrng,
     fun c hcC => by rw [hdom, hA c]; exact ⟨fun h => h.2, fun h => ⟨hcC, h⟩⟩,
     fun c hcC hcf => ?_⟩
   have ⟨hPQ, hPR, hQR⟩ := hdisj c hcC
   rw [happ c (hdom ▸ hcf)]; unfold val
-  exact ⟨fun hP => if_pos hP,
-         fun hQ => by rw [if_neg (fun hP => hPQ hP hQ), if_pos hQ],
-         fun hR => by rw [if_neg (fun hP => hPR hP hR), if_neg (fun hQ => hQR hQ hR)]⟩
+  exact ⟨fun hP => ite_eq_left hP,
+         fun hQ => by rw [ite_eq_right (fun hP => hPQ hP hQ), ite_eq_left hQ],
+         fun hR => by rw [ite_eq_right (fun hP => hPR hP hR), ite_eq_right (fun hQ => hQR hQ hR)]⟩
 
 /-- SCHEME1:sch 10 (PartFuncExD39) — Piecewise partial function on C -> D with 3 compatible guards. -/
 theorem sch10_PartFuncExD39 {C D : TarskiSet.{u}} {P Q R : TarskiSet.{u} → Prop} {F G H : TarskiSet.{u} → TarskiSet.{u}}
@@ -675,24 +675,24 @@ theorem sch10_PartFuncExD39 {C D : TarskiSet.{u}} {P Q R : TarskiSet.{u} → Pro
     have hcC := ((hA c).mp (hdom ▸ hc)).1
     rw [happ c (hdom ▸ hc)]; unfold val
     by_cases hP : P c
-    · rw [if_pos hP]; exact hF c hcC
-    · rw [if_neg hP]; by_cases hQ : Q c
-      · rw [if_pos hQ]; exact hG c hcC
-      · rw [if_neg hQ]; exact hH c hcC
+    · rw [ite_eq_left hP]; exact hF c hcC
+    · rw [ite_eq_right hP]; by_cases hQ : Q c
+      · rw [ite_eq_left hQ]; exact hG c hcC
+      · rw [ite_eq_right hQ]; exact hH c hcC
   refine ⟨f, mk_isPartFunc hf hsub hrng,
     fun c hcC => by rw [hdom, hA c]; exact ⟨fun h => h.2, fun h => ⟨hcC, h⟩⟩,
     fun c hcC hcf => ?_⟩
   have ⟨hPQ, hPR, hQR⟩ := hcompat c hcC
   rw [happ c (hdom ▸ hcf)]; unfold val
-  refine ⟨fun hP => if_pos hP, fun hQ => ?_, fun hR => ?_⟩
+  refine ⟨fun hP => ite_eq_left hP, fun hQ => ?_, fun hR => ?_⟩
   · by_cases hP : P c
-    · rw [if_pos hP]; exact hPQ ⟨hP, hQ⟩
-    · rw [if_neg hP, if_pos hQ]
+    · rw [ite_eq_left hP]; exact hPQ ⟨hP, hQ⟩
+    · rw [ite_eq_right hP, ite_eq_left hQ]
   · by_cases hP : P c
-    · rw [if_pos hP]; exact hPR ⟨hP, hR⟩
-    · rw [if_neg hP]; by_cases hQ : Q c
-      · rw [if_pos hQ]; exact hQR ⟨hQ, hR⟩
-      · rw [if_neg hQ]
+    · rw [ite_eq_left hP]; exact hPR ⟨hP, hR⟩
+    · rw [ite_eq_right hP]; by_cases hQ : Q c
+      · rw [ite_eq_left hQ]; exact hQR ⟨hQ, hR⟩
+      · rw [ite_eq_right hQ]
 
 /-- SCHEME1:sch 11 (PartFuncExD4) — Piecewise partial function on C -> D with 4 disjoint guards. -/
 theorem sch11_PartFuncExD4 {C D : TarskiSet.{u}} {P Q R S : TarskiSet.{u} → Prop} {F G H I : TarskiSet.{u} → TarskiSet.{u}}
@@ -716,21 +716,21 @@ theorem sch11_PartFuncExD4 {C D : TarskiSet.{u}} {P Q R S : TarskiSet.{u} → Pr
     have hcC := ((hA c).mp (hdom ▸ hc)).1
     rw [happ c (hdom ▸ hc)]; unfold val
     by_cases hP : P c
-    · rw [if_pos hP]; exact hF c hcC
-    · rw [if_neg hP]; by_cases hQ : Q c
-      · rw [if_pos hQ]; exact hG c hcC
-      · rw [if_neg hQ]; by_cases hR : R c
-        · rw [if_pos hR]; exact hH c hcC
-        · rw [if_neg hR]; exact hI c hcC
+    · rw [ite_eq_left hP]; exact hF c hcC
+    · rw [ite_eq_right hP]; by_cases hQ : Q c
+      · rw [ite_eq_left hQ]; exact hG c hcC
+      · rw [ite_eq_right hQ]; by_cases hR : R c
+        · rw [ite_eq_left hR]; exact hH c hcC
+        · rw [ite_eq_right hR]; exact hI c hcC
   refine ⟨f, mk_isPartFunc hf hsub hrng,
     fun c hcC => by rw [hdom, hA c]; exact ⟨fun h => h.2, fun h => ⟨hcC, h⟩⟩,
     fun c hcC hcf => ?_⟩
   have ⟨hPQ, hPR, hPS, hQR, hQS, hRS⟩ := hdisj c hcC
   rw [happ c (hdom ▸ hcf)]; unfold val
-  exact ⟨fun hP => if_pos hP,
-         fun hQ => by rw [if_neg (fun hP => hPQ hP hQ), if_pos hQ],
-         fun hR => by rw [if_neg (fun hP => hPR hP hR), if_neg (fun hQ => hQR hQ hR), if_pos hR],
-         fun hS => by rw [if_neg (fun hP => hPS hP hS), if_neg (fun hQ => hQS hQ hS), if_neg (fun hR => hRS hR hS)]⟩
+  exact ⟨fun hP => ite_eq_left hP,
+         fun hQ => by rw [ite_eq_right (fun hP => hPQ hP hQ), ite_eq_left hQ],
+         fun hR => by rw [ite_eq_right (fun hP => hPR hP hR), ite_eq_right (fun hQ => hQR hQ hR), ite_eq_left hR],
+         fun hS => by rw [ite_eq_right (fun hP => hPS hP hS), ite_eq_right (fun hQ => hQS hQ hS), ite_eq_right (fun hR => hRS hR hS)]⟩
 
 /-- SCHEME1:sch 12 (PartFuncExS2) — Piecewise partial function on arbitrary sets X, Y with 2 disjoint guards. -/
 theorem sch12_PartFuncExS2 {X Y : TarskiSet.{u}} {P Q : TarskiSet.{u} → Prop} {F G : TarskiSet.{u} → TarskiSet.{u}}
@@ -748,12 +748,12 @@ theorem sch12_PartFuncExS2 {X Y : TarskiSet.{u}} {P Q : TarskiSet.{u} → Prop} 
     have ⟨hxX, hPQ⟩ := (hA x).mp (hdom ▸ hx)
     rw [happ x (hdom ▸ hx)]; unfold val
     by_cases hP : P x
-    · rw [if_pos hP]; exact hF x hxX hP
-    · rw [if_neg hP]; exact hG x hxX (hPQ.resolve_left hP)
+    · rw [ite_eq_left hP]; exact hF x hxX hP
+    · rw [ite_eq_right hP]; exact hG x hxX (hPQ.resolve_left hP)
   refine ⟨f, mk_isPartFunc hf hsub hrng, fun x => by rw [hdom, hA x], fun x hxf => ?_⟩
   have hxX := ((hA x).mp (hdom ▸ hxf)).1
   rw [happ x (hdom ▸ hxf)]; unfold val
-  exact ⟨fun hP => if_pos hP, fun hQ => if_neg (fun hP => hdisj x hxX hP hQ)⟩
+  exact ⟨fun hP => ite_eq_left hP, fun hQ => ite_eq_right (fun hP => hdisj x hxX hP hQ)⟩
 
 /-- SCHEME1:sch 13 (PartFuncExS3) — Piecewise partial function on arbitrary sets X, Y with 3 disjoint guards. -/
 theorem sch13_PartFuncExS3 {X Y : TarskiSet.{u}} {P Q R : TarskiSet.{u} → Prop} {F G H : TarskiSet.{u} → TarskiSet.{u}}
@@ -772,16 +772,16 @@ theorem sch13_PartFuncExS3 {X Y : TarskiSet.{u}} {P Q R : TarskiSet.{u} → Prop
     have ⟨hxX, hPQR⟩ := (hA x).mp (hdom ▸ hx)
     rw [happ x (hdom ▸ hx)]; unfold val
     by_cases hP : P x
-    · rw [if_pos hP]; exact hF x hxX hP
-    · rw [if_neg hP]; by_cases hQ : Q x
-      · rw [if_pos hQ]; exact hG x hxX hQ
-      · rw [if_neg hQ]; exact hH x hxX ((hPQR.resolve_left hP).resolve_left hQ)
+    · rw [ite_eq_left hP]; exact hF x hxX hP
+    · rw [ite_eq_right hP]; by_cases hQ : Q x
+      · rw [ite_eq_left hQ]; exact hG x hxX hQ
+      · rw [ite_eq_right hQ]; exact hH x hxX ((hPQR.resolve_left hP).resolve_left hQ)
   refine ⟨f, mk_isPartFunc hf hsub hrng, fun x => by rw [hdom, hA x], fun x hxf => ?_⟩
   have ⟨hPQ, hPR, hQR⟩ := hdisj x ((hA x).mp (hdom ▸ hxf)).1
   rw [happ x (hdom ▸ hxf)]; unfold val
-  exact ⟨fun hP => if_pos hP,
-         fun hQ => by rw [if_neg (fun hP => hPQ hP hQ), if_pos hQ],
-         fun hR => by rw [if_neg (fun hP => hPR hP hR), if_neg (fun hQ => hQR hQ hR)]⟩
+  exact ⟨fun hP => ite_eq_left hP,
+         fun hQ => by rw [ite_eq_right (fun hP => hPQ hP hQ), ite_eq_left hQ],
+         fun hR => by rw [ite_eq_right (fun hP => hPR hP hR), ite_eq_right (fun hQ => hQR hQ hR)]⟩
 
 /-- SCHEME1:sch 14 (PartFuncExS4) — Piecewise partial function on arbitrary sets X, Y with 4 disjoint guards. -/
 theorem sch14_PartFuncExS4 {X Y : TarskiSet.{u}} {P Q R S : TarskiSet.{u} → Prop} {F G H I : TarskiSet.{u} → TarskiSet.{u}}
@@ -804,19 +804,19 @@ theorem sch14_PartFuncExS4 {X Y : TarskiSet.{u}} {P Q R S : TarskiSet.{u} → Pr
     have ⟨hxX, hPQRS⟩ := (hA x).mp (hdom ▸ hx)
     rw [happ x (hdom ▸ hx)]; unfold val
     by_cases hP : P x
-    · rw [if_pos hP]; exact hF x hxX hP
-    · rw [if_neg hP]; by_cases hQ : Q x
-      · rw [if_pos hQ]; exact hG x hxX hQ
-      · rw [if_neg hQ]; by_cases hR : R x
-        · rw [if_pos hR]; exact hH x hxX hR
-        · rw [if_neg hR]; exact hI x hxX (((hPQRS.resolve_left hP).resolve_left hQ).resolve_left hR)
+    · rw [ite_eq_left hP]; exact hF x hxX hP
+    · rw [ite_eq_right hP]; by_cases hQ : Q x
+      · rw [ite_eq_left hQ]; exact hG x hxX hQ
+      · rw [ite_eq_right hQ]; by_cases hR : R x
+        · rw [ite_eq_left hR]; exact hH x hxX hR
+        · rw [ite_eq_right hR]; exact hI x hxX (((hPQRS.resolve_left hP).resolve_left hQ).resolve_left hR)
   refine ⟨f, mk_isPartFunc hf hsub hrng, fun x => by rw [hdom, hA x], fun x hxf => ?_⟩
   have ⟨hPQ, hPR, hPS, hQR, hQS, hRS⟩ := hdisj x ((hA x).mp (hdom ▸ hxf)).1
   rw [happ x (hdom ▸ hxf)]; unfold val
-  exact ⟨fun hP => if_pos hP,
-         fun hQ => by rw [if_neg (fun hP => hPQ hP hQ), if_pos hQ],
-         fun hR => by rw [if_neg (fun hP => hPR hP hR), if_neg (fun hQ => hQR hQ hR), if_pos hR],
-         fun hS => by rw [if_neg (fun hP => hPS hP hS), if_neg (fun hQ => hQS hQ hS), if_neg (fun hR => hRS hR hS)]⟩
+  exact ⟨fun hP => ite_eq_left hP,
+         fun hQ => by rw [ite_eq_right (fun hP => hPQ hP hQ), ite_eq_left hQ],
+         fun hR => by rw [ite_eq_right (fun hP => hPR hP hR), ite_eq_right (fun hQ => hQR hQ hR), ite_eq_left hR],
+         fun hS => by rw [ite_eq_right (fun hP => hPS hP hS), ite_eq_right (fun hQ => hQS hQ hS), ite_eq_right (fun hR => hRS hR hS)]⟩
 
 /-- SCHEME1:sch 15 (PartFuncExCD2) — 2-variable piecewise partial function on [:C, D:] -> E with 2 disjoint guards. -/
 theorem sch15_PartFuncExCD2 {C D E : TarskiSet.{u}} {P Q : TarskiSet.{u} → TarskiSet.{u} → Prop}

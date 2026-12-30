@@ -236,7 +236,7 @@ theorem lim_spec {X : BHSP_1.UNITSTR.{u}} {S : TarskiSet.{u}} (hc : isConvergent
     ∀ r, XREAL_0.isReal r → XXREAL_0.lt (∅ : TarskiSet.{u}) r →
       ∃ m, m ∈ NUMBERS.NAT ∧ ∀ n, n ∈ NUMBERS.NAT → XXREAL_0.le m n →
         XXREAL_0.lt (BHSP_1.dist X (FUNCT_1.apply S n) (lim X S)) r := by
-  unfold lim; rw [dif_pos hc]; exact (Classical.choose_spec hc).2
+  unfold lim; rw [dite_eq_left hc]; exact (Classical.choose_spec hc).2
 
 theorem lim_eq_iff {X : BHSP_1.UNITSTR.{u}} (hX : BHSP_1.isRealUnitarySpace X)
     {S g : TarskiSet.{u}} (hS : NORMSP_1.isSequenceOf S X.toOneSorted)

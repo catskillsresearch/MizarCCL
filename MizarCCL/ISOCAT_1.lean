@@ -1510,7 +1510,7 @@ theorem IdMap_spec {C : CAT_1.CatStr.{u}} (hC : CAT_1.isCategory C) :
     ∀ o, o ∈ C.carrier → FUNCT_1.apply (IdMap C) o = CAT_1.idM C o := by
   classical
   unfold IdMap
-  rw [dif_pos hC]
+  rw [dite_eq_left hC]
   exact Classical.choose_spec (CAT_3.mk_func (I := C.carrier) hC.2.1
     (fun o => CAT_1.idM C o)
     (fun o ho => (CAT_1.mem_Hom.mp (CAT_1.th27 hC ho)).1))

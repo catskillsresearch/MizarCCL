@@ -235,8 +235,8 @@ theorem DEDEKIND_CUT_mem {x : TarskiSet.{u}} (hx : x ∈ REALplus) :
     DEDEKIND_CUT x ∈ DEDEKIND_CUTS := by
   unfold DEDEKIND_CUT
   by_cases h : x ∈ ARYTM_3.RATplus
-  · rw [if_pos h]; exact lowerRay_mem_DEDEKIND_CUTS h
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact lowerRay_mem_DEDEKIND_CUTS h
+  · rw [ite_eq_right h]
     obtain ⟨h1, _⟩ := (XBOOLE_0.def5 _ _ _).mp hx
     rcases (XBOOLE_0.def3 _ _ _).mp h1 with hR | hD
     · exact (h hR).elim
@@ -245,8 +245,8 @@ theorem DEDEKIND_CUT_mem {x : TarskiSet.{u}} (hx : x ∈ REALplus) :
 theorem def3 {x : TarskiSet.{u}} (_hx : x ∈ REALplus) :
     (x ∈ ARYTM_3.RATplus → DEDEKIND_CUT x = lowerRay x) ∧
     (x ∉ ARYTM_3.RATplus → DEDEKIND_CUT x = x) :=
-  ⟨fun h => by unfold DEDEKIND_CUT; rw [if_pos h],
-   fun h => by unfold DEDEKIND_CUT; rw [if_neg h]⟩
+  ⟨fun h => by unfold DEDEKIND_CUT; rw [ite_eq_left h],
+   fun h => by unfold DEDEKIND_CUT; rw [ite_eq_right h]⟩
 
 /-- `ARYTM_2:3`. -/
 theorem th3 : ¬ ∃ y : TarskiSet.{u}, TARSKI.pair (∅ : TarskiSet.{u}) y ∈ REALplus := by
@@ -275,9 +275,9 @@ theorem GLUED_mem {A : TarskiSet.{u}} (hA : A ∈ DEDEKIND_CUTS) :
     GLUED A ∈ REALplus := by
   unfold GLUED
   by_cases h : ∃ r, r ∈ ARYTM_3.RATplus ∧ A = lowerRay r
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     exact th1 _ (Classical.choose_spec h).1
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     apply lm4
     rw [XBOOLE_0.def5]
     refine ⟨hA, ?_⟩
@@ -292,7 +292,7 @@ theorem def4 {A : TarskiSet.{u}} (_hA : A ∈ DEDEKIND_CUTS) :
   · intro r hr hEq
     have hex : ∃ t, t ∈ ARYTM_3.RATplus ∧ A = lowerRay t := ⟨r, hr, hEq⟩
     unfold GLUED
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     obtain ⟨hr', hEq'⟩ := Classical.choose_spec hex
     apply lm6 hr' hr
     intro s hs
@@ -301,7 +301,7 @@ theorem def4 {A : TarskiSet.{u}} (_hA : A ∈ DEDEKIND_CUTS) :
     exact ⟨fun h => (h1.mp ⟨hs, h⟩).2, fun h => (h1.mpr ⟨hs, h⟩).2⟩
   · intro hno
     unfold GLUED
-    rw [dif_neg hno]
+    rw [dite_eq_right hno]
 
 /-- `ARYTM_2:Lm7`. -/
 theorem lm7 {B r : TarskiSet.{u}} (hB : B ∈ DEDEKIND_CUTS)
@@ -423,12 +423,12 @@ theorem def5 {x y : TarskiSet.{u}} :
     (x ∉ ARYTM_3.RATplus → y ∈ ARYTM_3.RATplus → (le x y ↔ y ∉ x)) ∧
     (x ∉ ARYTM_3.RATplus → y ∉ ARYTM_3.RATplus → (le x y ↔ x ⊆ y)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro hx hy; unfold le; rw [if_pos ⟨hx, hy⟩]
-  · intro hx hy; unfold le; rw [if_neg (fun h => hy h.2), if_pos ⟨hx, hy⟩]
+  · intro hx hy; unfold le; rw [ite_eq_left ⟨hx, hy⟩]
+  · intro hx hy; unfold le; rw [ite_eq_right (fun h => hy h.2), ite_eq_left ⟨hx, hy⟩]
   · intro hx hy; unfold le
-    rw [if_neg (fun h => hx h.1), if_neg (fun h => hx h.1), if_pos ⟨hx, hy⟩]
+    rw [ite_eq_right (fun h => hx h.1), ite_eq_right (fun h => hx h.1), ite_eq_left ⟨hx, hy⟩]
   · intro hx hy; unfold le
-    rw [if_neg (fun h => hx h.1), if_neg (fun h => hx h.1), if_neg (fun h => hy h.2)]
+    rw [ite_eq_right (fun h => hx h.1), ite_eq_right (fun h => hx h.1), ite_eq_right (fun h => hy h.2)]
 
 /-- Connectedness of `le` on `REAL+`. -/
 theorem le_connected {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus) :
@@ -833,20 +833,20 @@ theorem add_mem_REALplus {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈
     add x y ∈ REALplus := by
   unfold add
   by_cases hy0 : y = ∅
-  · rw [if_pos hy0]; exact hx
-  · rw [if_neg hy0]
+  · rw [ite_eq_left hy0]; exact hx
+  · rw [ite_eq_right hy0]
     by_cases hx0 : x = ∅
-    · rw [if_pos hx0]; exact hy
-    · rw [if_neg hx0]
+    · rw [ite_eq_left hx0]; exact hy
+    · rw [ite_eq_right hx0]
       exact GLUED_mem (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy))
 
 theorem add_comm (x y : TarskiSet.{u}) : add x y = add y x := by
   unfold add
   by_cases hy0 : y = ∅ <;> by_cases hx0 : x = ∅
-  · subst hx0; subst hy0; rw [if_pos rfl]
-  · rw [if_pos hy0, if_neg hx0, if_pos hy0]
-  · rw [if_neg hy0, if_pos hx0, if_pos hx0]
-  · rw [if_neg hy0, if_neg hx0, if_neg hx0, if_neg hy0, cutAdd_comm]
+  · subst hx0; subst hy0; rw [ite_eq_left rfl]
+  · rw [ite_eq_left hy0, ite_eq_right hx0, ite_eq_left hy0]
+  · rw [ite_eq_right hy0, ite_eq_left hx0, ite_eq_left hx0]
+  · rw [ite_eq_right hy0, ite_eq_right hx0, ite_eq_right hx0, ite_eq_right hy0, cutAdd_comm]
 
 /-- `ARYTM_2:def 9` (`x *' y` on `REAL+`). -/
 noncomputable def mul (x y : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -897,11 +897,11 @@ theorem th5 {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus)
     (h : add x y = ∅) : x = ∅ := by
   unfold add at h
   by_cases hy0 : y = ∅
-  · rw [if_pos hy0] at h; exact h
-  · rw [if_neg hy0] at h
+  · rw [ite_eq_left hy0] at h; exact h
+  · rw [ite_eq_right hy0] at h
     by_cases hx0 : x = ∅
     · exact hx0
-    · rw [if_neg hx0] at h
+    · rw [ite_eq_right hx0] at h
       have hAB0 : cutAdd (DEDEKIND_CUT x) (DEDEKIND_CUT y) = ∅ :=
         (lm11 (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy))).mp h
       rcases lm27 (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy) hAB0 with h1 | h2
@@ -933,31 +933,31 @@ theorem th6 {x y z : TarskiSet.{u}}
   by_cases hx0 : x = ∅
   · subst hx0
     have h1 : add ∅ (add y z) = add y z := by
-      rw [add_comm]; unfold add; rw [if_pos rfl]
+      rw [add_comm]; unfold add; rw [ite_eq_left rfl]
     have h2 : add ∅ y = y := by
-      rw [add_comm]; unfold add; rw [if_pos rfl]
+      rw [add_comm]; unfold add; rw [ite_eq_left rfl]
     rw [h1, h2]
   · by_cases hy0 : y = ∅
     · subst hy0
-      have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [if_pos rfl]
-      have h2 : add x ∅ = x := by unfold add; rw [if_pos rfl]
+      have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [ite_eq_left rfl]
+      have h2 : add x ∅ = x := by unfold add; rw [ite_eq_left rfl]
       rw [h1, h2]
     · by_cases hz0 : z = ∅
       · subst hz0
-        have h1 : add y ∅ = y := by unfold add; rw [if_pos rfl]
-        have h2 : add (add x y) ∅ = add x y := by unfold add; rw [if_pos rfl]
+        have h1 : add y ∅ = y := by unfold add; rw [ite_eq_left rfl]
+        have h2 : add (add x y) ∅ = add x y := by unfold add; rw [ite_eq_left rfl]
         rw [h1, h2]
       · have hyz0 : add y z ≠ ∅ := fun h => hy0 (th5 hy hz h)
         have hxy0 : add x y ≠ ∅ := fun h => hx0 (th5 hx hy h)
         have hL : add x (add y z) = GLUED (cutAdd (DEDEKIND_CUT x) (cutAdd (DEDEKIND_CUT y) (DEDEKIND_CUT z))) := by
-          rw [def8 x (add y z), if_neg hyz0, if_neg hx0]
+          rw [def8 x (add y z), ite_eq_right hyz0, ite_eq_right hx0]
           have hyzEq : add y z = GLUED (cutAdd (DEDEKIND_CUT y) (DEDEKIND_CUT z)) := by
-            rw [def8 y z, if_neg hz0, if_neg hy0]
+            rw [def8 y z, ite_eq_right hz0, ite_eq_right hy0]
           rw [hyzEq, lm12 (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hy) (DEDEKIND_CUT_mem hz))]
         have hR : add (add x y) z = GLUED (cutAdd (cutAdd (DEDEKIND_CUT x) (DEDEKIND_CUT y)) (DEDEKIND_CUT z)) := by
-          rw [def8 (add x y) z, if_neg hz0, if_neg hxy0]
+          rw [def8 (add x y) z, ite_eq_right hz0, ite_eq_right hxy0]
           have hxyEq : add x y = GLUED (cutAdd (DEDEKIND_CUT x) (DEDEKIND_CUT y)) := by
-            rw [def8 x y, if_neg hy0, if_neg hx0]
+            rw [def8 x y, ite_eq_right hy0, ite_eq_right hx0]
           rw [hxyEq, lm12 (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy))]
         rw [hL, hR, lm26]
 
@@ -1003,10 +1003,10 @@ theorem lm35 {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus)
   · exact hy0
   · by_cases hx0 : x = ∅
     · subst hx0
-      have h1 : add ∅ y = y := by rw [add_comm]; unfold add; rw [if_pos rfl]
+      have h1 : add ∅ y = y := by rw [add_comm]; unfold add; rw [ite_eq_left rfl]
       rw [h1] at h; exact h
     · unfold add at h
-      rw [if_neg hy0, if_neg hx0] at h
+      rw [ite_eq_right hy0, ite_eq_right hx0] at h
       have hcut : cutAdd (DEDEKIND_CUT x) (DEDEKIND_CUT y) = DEDEKIND_CUT x := by
         rw [← lm12 (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy)), h]
       have hB0 : DEDEKIND_CUT y = ∅ :=
@@ -1130,10 +1130,10 @@ theorem th9 {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus)
     (h : le x y) : ∃ z, z ∈ REALplus ∧ add x z = y := by
   by_cases hx0 : x = ∅
   · subst hx0
-    exact ⟨y, hy, by rw [add_comm]; unfold add; rw [if_pos rfl]⟩
+    exact ⟨y, hy, by rw [add_comm]; unfold add; rw [ite_eq_left rfl]⟩
   · by_cases hxy : x = y
     · subst hxy
-      exact ⟨∅, th1 ∅ ARYTM_3.empty_mem_RATplus, by unfold add; rw [if_pos rfl]⟩
+      exact ⟨∅, th1 ∅ ARYTM_3.empty_mem_RATplus, by unfold add; rw [ite_eq_left rfl]⟩
     · have hA0 : DEDEKIND_CUT x ≠ ∅ := fun h0 => hx0 ((lm10 hx).mp h0)
       have hsub : DEDEKIND_CUT x ⊆ DEDEKIND_CUT y := lm37 hx hy h
       have hne : DEDEKIND_CUT x ≠ DEDEKIND_CUT y := fun hEq => hxy (lm22 hx hy hEq)
@@ -1155,7 +1155,7 @@ theorem th9 {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus)
           (lm20 (th1 ∅ ARYTM_3.empty_mem_RATplus) hx (by rw [(lm10 (th1 ∅ ARYTM_3.empty_mem_RATplus)).mpr rfl]; exact XBOOLE_1.th2)))
       refine ⟨z, hz, ?_⟩
       unfold add
-      rw [if_neg hz0, if_neg hx0, lm12 hCD, hAC, lm23 hy]
+      rw [ite_eq_right hz0, ite_eq_right hx0, lm12 hCD, hAC, lm23 hy]
 
 /-- `ARYTM_2:10` (`Th10`). -/
 theorem th10 {x y : TarskiSet.{u}} (hx : x ∈ REALplus) (hy : y ∈ REALplus) :
@@ -1171,10 +1171,10 @@ theorem th11 {x y z : TarskiSet.{u}}
   rcases th10 hy hz with ⟨u, hu, hEq | hEq⟩
   · have h1 : add (add x y) u = add x y := by rw [← th6 hx hy hu, hEq, ← h]
     have hu0 : u = ∅ := lm35 (add_mem_REALplus hx hy) hu h1
-    rw [← hEq, hu0]; unfold add; rw [if_pos rfl]
+    rw [← hEq, hu0]; unfold add; rw [ite_eq_left rfl]
   · have h1 : add (add x z) u = add x z := by rw [← th6 hx hz hu, hEq, h]
     have hu0 : u = ∅ := lm35 (add_mem_REALplus hx hz) hu h1
-    rw [← hEq, hu0]; unfold add; rw [if_pos rfl]
+    rw [← hEq, hu0]; unfold add; rw [ite_eq_left rfl]
 
 /-- `ARYTM_2:Lm38`. -/
 theorem lm38 {A B C : TarskiSet.{u}} :
@@ -1277,18 +1277,18 @@ theorem th13 {x y z : TarskiSet.{u}}
   by_cases hx0 : x = ∅
   · subst hx0
     rw [th4 hx (add_mem_REALplus hy hz) rfl, th4 hx hy rfl, th4 hx hz rfl]
-    unfold add; rw [if_pos rfl]
+    unfold add; rw [ite_eq_left rfl]
   · by_cases hy0 : y = ∅
     · subst hy0
-      have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [if_pos rfl]
+      have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [ite_eq_left rfl]
       have h2 : mul x ∅ = ∅ := by rw [mul_comm]; exact th4 hy hx rfl
-      have h3 : add ∅ (mul x z) = mul x z := by rw [add_comm]; unfold add; rw [if_pos rfl]
+      have h3 : add ∅ (mul x z) = mul x z := by rw [add_comm]; unfold add; rw [ite_eq_left rfl]
       rw [h1, h2, h3]
     · by_cases hz0 : z = ∅
       · subst hz0
-        have h1 : add y ∅ = y := by unfold add; rw [if_pos rfl]
+        have h1 : add y ∅ = y := by unfold add; rw [ite_eq_left rfl]
         have h2 : mul x ∅ = ∅ := by rw [mul_comm]; exact th4 hz hx rfl
-        have h3 : add (mul x y) ∅ = mul x y := by unfold add; rw [if_pos rfl]
+        have h3 : add (mul x y) ∅ = mul x y := by unfold add; rw [ite_eq_left rfl]
         rw [h1, h2, h3]
       · have hxy0 : mul x y ≠ ∅ := fun h => by
           rcases lm40 hx hy h with h1 | h2
@@ -1299,12 +1299,12 @@ theorem th13 {x y z : TarskiSet.{u}}
           · exact hx0 h1
           · exact hz0 h2
         have hyzEq : add y z = GLUED (cutAdd (DEDEKIND_CUT y) (DEDEKIND_CUT z)) := by
-          unfold add; rw [if_neg hz0, if_neg hy0]
+          unfold add; rw [ite_eq_right hz0, ite_eq_right hy0]
         have hR : add (mul x y) (mul x z) =
             GLUED (cutAdd (cutMul (DEDEKIND_CUT x) (DEDEKIND_CUT y))
                           (cutMul (DEDEKIND_CUT x) (DEDEKIND_CUT z))) := by
           unfold add
-          rw [if_neg hxz0, if_neg hxy0]
+          rw [ite_eq_right hxz0, ite_eq_right hxy0]
           unfold mul
           rw [lm12 (cutMul_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hy)),
               lm12 (cutMul_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hx) (DEDEKIND_CUT_mem hz))]
@@ -1711,12 +1711,12 @@ theorem lm47 {x y : TarskiSet.{u}} (hx : x ∈ ARYTM_3.RATplus) (hy : y ∈ ARYT
     add x y = x +ʳ y := by
   by_cases hy0 : y = ∅
   · subst hy0
-    unfold add; rw [if_pos rfl, ARYTM_3.th50 hx]
+    unfold add; rw [ite_eq_left rfl, ARYTM_3.th50 hx]
   · by_cases hx0 : x = ∅
     · subst hx0
-      unfold add; rw [if_neg hy0, if_pos rfl, ARYTM_3.add_comm ARYTM_3.empty_mem_RATplus hy, ARYTM_3.th50 hy]
+      unfold add; rw [ite_eq_right hy0, ite_eq_left rfl, ARYTM_3.add_comm ARYTM_3.empty_mem_RATplus hy, ARYTM_3.th50 hy]
     · unfold add
-      rw [if_neg hy0, if_neg hx0, (def3 (th1 x hx)).1 hx, (def3 (th1 y hy)).1 hy]
+      rw [ite_eq_right hy0, ite_eq_right hx0, (def3 (th1 x hx)).1 hx, (def3 (th1 y hy)).1 hy]
       have hcut : cutAdd (lowerRay x) (lowerRay y) = lowerRay (x +ʳ y) := by
         apply eq_of_mem; intro z
         rw [mem_cutAdd, mem_lowerRay]
@@ -1794,17 +1794,17 @@ theorem th19 {x y z : TarskiSet.{u}}
   subst h
   by_cases hy0 : y = ∅
   · subst hy0
-    have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [if_pos rfl]
+    have h1 : add ∅ z = z := by rw [add_comm]; unfold add; rw [ite_eq_left rfl]
     rw [h1]
     exact lm20 hz hz (TARSKI.subset_refl _)
   · by_cases hz0 : z = ∅
     · subst hz0
-      have h1 : add y ∅ = y := by unfold add; rw [if_pos rfl]
+      have h1 : add y ∅ = y := by unfold add; rw [ite_eq_left rfl]
       rw [h1]
       exact lm20 hz hy (by rw [(lm10 hz).mpr rfl]; exact XBOOLE_1.th2)
     · apply lm20 hz (add_mem_REALplus hy hz)
       have hEq : add y z = GLUED (cutAdd (DEDEKIND_CUT y) (DEDEKIND_CUT z)) := by
-        unfold add; rw [if_neg hz0, if_neg hy0]
+        unfold add; rw [ite_eq_right hz0, ite_eq_right hy0]
       rw [hEq, lm12 (cutAdd_mem_DEDEKIND_CUTS (DEDEKIND_CUT_mem hy) (DEDEKIND_CUT_mem hz))]
       intro s hsZ
       have hsR := (mem_IR.mp (mem_DEDEKIND_CUTS.mp (DEDEKIND_CUT_mem hz)).1).1 s hsZ

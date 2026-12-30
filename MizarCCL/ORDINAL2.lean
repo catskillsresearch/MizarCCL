@@ -501,7 +501,7 @@ private theorem tsStep_succ {B0 C0 : TarskiSet.{u}}
         XBOOLE_0.emptySet_isEmpty)
   have hex : ∃ D0, ORDINAL1.isOrdinal D0 ∧ RELAT_1.dom L = ORDINAL1.succ D0 :=
     ⟨C0, hC0, hdom⟩
-  simp only [dif_neg hne, dif_pos hex]
+  simp only [dite_eq_right hne, dite_eq_left hex]
   have hch := Classical.choose_spec hex
   have heqC : Classical.choose hex = C0 :=
     ORDINAL1.th7 (hch.2.symm.trans hdom)
@@ -525,7 +525,7 @@ private theorem tsStep_limit {B0 A : TarskiSet.{u}}
     have hnL : ¬ ORDINAL1.isLimitOrdinal (ORDINAL1.succ C0) :=
       (ORDINAL1.th29 (ORDINAL1.th17 hC0)).mpr ⟨C0, hC0, rfl⟩
     exact hnL (Eq.subst (motive := ORDINAL1.isLimitOrdinal) hAeq hlim)
-  simp only [dif_neg hdomA, dif_neg hnSucc]
+  simp only [dite_eq_right hdomA, dite_eq_right hnSucc]
   exact congrArg (fun s => D s L) hdom
 
 private theorem relation_eq_empty_of_dom {R : TarskiSet.{u}}
@@ -1386,7 +1386,7 @@ theorem def10 {fi : TarskiSet.{u}}
     Classical.choose_spec hex
   have heq : lim fi = Classical.choose hex := by
     unfold lim
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
   refine ⟨Eq.subst (motive := fun s => isLimesOf s fi) heq.symm hs.2, ?_⟩
   intro A hA hlim
   exact (limes_unique hfi hA hs.1 hlim hs.2).trans heq.symm
@@ -1467,7 +1467,7 @@ theorem def14 {A B : TarskiSet.{u}}
   classical
   have hp : ORDINAL1.isOrdinal A ∧ ORDINAL1.isOrdinal B := ⟨hA, hB⟩
   unfold ordinalAdd
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   exact (Classical.choose_spec (add_exists A B hp.1 hp.2)).2
 
 /-- `ORDINAL2:27` (`Th27`). -/
@@ -1762,7 +1762,7 @@ theorem def15 {A B : TarskiSet.{u}}
   classical
   have hp := And.intro hA hB
   unfold ordinalMul
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   exact (Classical.choose_spec (mul_exists A B hp.1 hp.2)).2
 
 /-- `ORDINAL2:35` (`Th35`). -/
@@ -2119,7 +2119,7 @@ theorem def16 {A B : TarskiSet.{u}}
   classical
   have hp := And.intro hA hB
   unfold ordinalExp
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   exact (Classical.choose_spec (exp_exists A B hp.1 hp.2)).2
 
 /-- `ORDINAL2:43` (`Th43`). -/

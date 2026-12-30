@@ -842,14 +842,14 @@ theorem sch2_FinMono {A D : TarskiSet.{u}} {F G : TarskiSet.{u} → TarskiSet.{u
     have ⟨hdD, hGd⟩ := Classical.choose_spec hex
     rw [hHapp a ha']
     refine ⟨Classical.choose hex, hdD, hGd.symm ▸ haA, ?_⟩
-    unfold Hval; rw [dif_pos hex]
+    unfold Hval; rw [dite_eq_left hex]
   · rintro ⟨d, hdD, hGdA, rfl⟩
     have ha' : G d ∈ A' := (hA' (G d)).mpr ⟨hGdA, d, hdD, rfl⟩
     refine (FUNCT_1.def3 hHf.2).mpr ⟨G d, hHdom.symm ▸ ha', ?_⟩
     rw [hHapp (G d) ha']
     unfold Hval
     have hex : ∃ d', d' ∈ D ∧ G d' = G d := ⟨d, hdD, rfl⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have ⟨hd'D, hGd'⟩ := Classical.choose_spec hex
     rw [hinj _ d hd'D hdD hGd']
 
@@ -936,7 +936,7 @@ noncomputable def In (x y : TarskiSet.{u}) : TarskiSet.{u} :=
   if x ∈ y then x else ∅
 
 theorem def1 {x y : TarskiSet.{u}} (h : x ∈ y) : In x y = x := by
-  unfold In; rw [if_pos h]
+  unfold In; rw [ite_eq_left h]
 
 /-- `FUNCT_7:24` — `x ∈ A ∩ B → In(x, A) = In(x, B)`. -/
 theorem th24 {x A B : TarskiSet.{u}} (h : x ∈ A ∩ B) : In x A = In x B := by
@@ -1000,22 +1000,22 @@ noncomputable def update (f i x : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem update_isFunction {f i x : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) :
     FUNCT_1.isFunction (update f i x) := by
   unfold update; by_cases hi : i ∈ RELAT_1.dom f
-  · rw [if_pos hi]; exact override_isFunction_f hf (dotArrow_isFunction i x)
-  · rw [if_neg hi]; exact hf
+  · rw [ite_eq_left hi]; exact override_isFunction_f hf (dotArrow_isFunction i x)
+  · rw [ite_eq_right hi]; exact hf
 
 /-- `FUNCT_7:30` (`Th30`) — `dom (f +* (i, d)) = dom f`. -/
 theorem th30 {f d i : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) :
     RELAT_1.dom (update f i d) = RELAT_1.dom f := by
   unfold update; by_cases hi : i ∈ RELAT_1.dom f
-  · rw [if_pos hi, override_dom_f hf (dotArrow_isFunction i d), dotArrow_dom]
+  · rw [ite_eq_left hi, override_dom_f hf (dotArrow_isFunction i d), dotArrow_dom]
     apply TARSKI.th1; intro x; rw [XBOOLE_0.def3, TARSKI.def1]
     exact ⟨fun h => h.elim id (fun e => e ▸ hi), Or.inl⟩
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
 
 /-- `FUNCT_7:31` (`Th31`) — `i ∈ dom f → (f +* (i, d)).i = d`. -/
 theorem th31 {f d i : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hi : i ∈ RELAT_1.dom f) :
     FUNCT_1.apply (update f i d) i = d := by
-  unfold update; rw [if_pos hi]
+  unfold update; rw [ite_eq_left hi]
   have hid : i ∈ RELAT_1.dom (FUNCOP_1.dotArrow i d) := by rw [dotArrow_dom]; exact (TARSKI.def1 i i).mpr rfl
   rw [override_apply_mem hf (dotArrow_isFunction i d) hid, dotArrow_apply]
 
@@ -1023,10 +1023,10 @@ theorem th31 {f d i : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hi : i ∈ REL
 theorem th32 {f d i j : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hij : i ≠ j) :
     FUNCT_1.apply (update f i d) j = FUNCT_1.apply f j := by
   unfold update; by_cases hi : i ∈ RELAT_1.dom f
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have hjnot : j ∉ RELAT_1.dom (FUNCOP_1.dotArrow i d) := by rw [dotArrow_dom, TARSKI.def1]; exact fun h => hij h.symm
     rw [override_apply_not_mem hf (dotArrow_isFunction i d) hjnot]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
 
 /-- `FUNCT_7:33` — `i ≠ j → f +* (i, d) +* (j, e) = f +* (j, e) +* (i, d)`. -/
 theorem th33 {f d e i j : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hij : i ≠ j) :
@@ -1584,7 +1584,7 @@ noncomputable def lastrng (F : TarskiSet.{u}) : TarskiSet.{u} :=
 
 /-- `FUNCT_7:57` (`Th57`) — `firstdom {} = {} ∧ lastrng {} = {}`. -/
 theorem th57 : firstdom (∅ : TarskiSet.{u}) = ∅ ∧ lastrng (∅ : TarskiSet.{u}) = ∅ :=
-  ⟨by unfold firstdom; rw [if_pos rfl], by unfold lastrng; rw [if_pos rfl]⟩
+  ⟨by unfold firstdom; rw [ite_eq_left rfl], by unfold lastrng; rw [ite_eq_left rfl]⟩
 
 /-- `FUNCT_7:58` (`Th58`) — `firstdom (<*f*> ^ p) = dom f ∧ lastrng (p ^ <*f*>) = rng f`. -/
 theorem th58 {f p : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f) (hp : FINSEQ_1.isFinSequence p) :
@@ -1607,8 +1607,8 @@ theorem th58 {f p : TarskiSet.{u}} (_hf : FUNCT_1.isFunction f) (hp : FINSEQ_1.i
         zero_lt_one ((add_comm_r one_isReal (nat_isReal (FINSEQ_1.len_isNatural hp))) ▸ NAT_1.th11 one_isNatural (FINSEQ_1.len_isNatural hp))
     exact hpos.2 hlen.symm
   constructor
-  · unfold firstdom; rw [if_neg hne1, (FINSEQ_1.def7 (FINSEQ_1.singletonSeq_isFinSequence f) hp).2.1 FUNCT_3.one h1s, singleton_apply f]; rfl
-  · unfold lastrng; rw [if_neg hne2, FINSEQ_1.th22 hp (FINSEQ_1.singletonSeq_isFinSequence f), singleton_len,
+  · unfold firstdom; rw [ite_eq_right hne1, (FINSEQ_1.def7 (FINSEQ_1.singletonSeq_isFinSequence f) hp).2.1 FUNCT_3.one h1s, singleton_apply f]; rfl
+  · unfold lastrng; rw [ite_eq_right hne2, FINSEQ_1.th22 hp (FINSEQ_1.singletonSeq_isFinSequence f), singleton_len,
       (FINSEQ_1.def7 hp (FINSEQ_1.singletonSeq_isFinSequence f)).2.2 FUNCT_3.one h1s, singleton_apply f]; rfl
 
 /-- `FUNCT_7:59` (`Th59`) — `p ≠ {} → rng compose(p, X) ⊆ lastrng p`. -/
@@ -1739,7 +1739,7 @@ theorem th61 {p X : TarskiSet.{u}} (hp : isFuncSeqLike p) (hpne : p ≠ ∅) :
   have hdom_p1 : RELAT_1.dom (FUNCT_1.apply p FUNCT_3.one) = FUNCT_1.apply r FUNCT_3.one :=
     ((mem_Funcs_iff).mp (hr_step FUNCT_3.one one_isNatural h1p)).2.1
   have hfd : firstdom p = FUNCT_1.apply r FUNCT_3.one := by
-    unfold firstdom; rw [if_neg hpne]; exact hdom_p1
+    unfold firstdom; rw [ite_eq_right hpne]; exact hdom_p1
   have hall : ∀ n, ORDINAL1.isNatural n → FUNCT_3.one ≤ᵉ n → n ≤ᵉ FINSEQ_1.len p →
       FUNCT_1.isFunction (FUNCT_1.apply F n) ∧
       RELAT_1.dom (FUNCT_1.apply F n) = FUNCT_1.apply r FUNCT_3.one ∩ X ∧
@@ -1796,7 +1796,7 @@ theorem th63 {p f : TarskiSet.{u}} (hp : isFuncSeqLike p) (hf : FUNCT_1.isFuncti
       have hne0 : FINSEQ_1.len p ≠ ∅ := fun h0 => hp0 (rel_eq_empty_of_dom_empty hpfs.1.1 (by rw [dom_eq_seg hpfs, h0, FINSEQ_1.seg_zero]))
       exact (mem_dom_iff hpfs).mpr ⟨one_isNatural, XXREAL_0.le_refl (re one_isReal), nat_ge_one_of_ne_zero (FINSEQ_1.len_isNatural hpfs) hne0⟩
     have hr1 : FUNCT_1.apply r FUNCT_3.one = firstdom p := by
-      unfold firstdom; rw [if_neg hp0]
+      unfold firstdom; rw [ite_eq_right hp0]
       exact ((mem_Funcs_iff).mp (hr_step FUNCT_3.one one_isNatural h1p)).2.1.symm
     let r' := FINSEQ_1.concat (FINSEQ_1.singletonSeq (RELAT_1.dom f)) r
     have hr' := FINSEQ_1.concat_isFinSequence (FINSEQ_1.singletonSeq_isFinSequence (RELAT_1.dom f)) hr
@@ -1901,7 +1901,7 @@ theorem th64 {p f : TarskiSet.{u}} (hp : isFuncSeqLike p) (hf : FUNCT_1.isFuncti
           rw [hi1_eq, th31 hr.1 hlp1_dom_r]
           have ⟨hfi, hdi, _⟩ := (mem_Funcs_iff).mp (hr_step i hiN hip)
           refine (mem_Funcs_iff).mpr ⟨hfi, hdi, ?_⟩
-          rw [hi_eq_lp]; unfold lastrng at hrng; rw [if_neg hp0] at hrng; exact hrng
+          rw [hi_eq_lp]; unfold lastrng at hrng; rw [ite_eq_right hp0] at hrng; exact hrng
         · rw [th32 hr.1 (fun h => hi1_eq h.symm)]
           exact hr_step i hiN hip
 
@@ -1919,7 +1919,7 @@ theorem th65 {p x X : TarskiSet.{u}} (hp : isFuncSeqLike p)
     exact (mem_dom_iff hpfs).mpr ⟨one_isNatural, XXREAL_0.le_refl (re one_isReal), nat_ge_one_of_ne_zero (FINSEQ_1.len_isNatural hpfs) hne0⟩
   have hxr1 : x ∈ FUNCT_1.apply r FUNCT_3.one := by
     have hr1 := ((mem_Funcs_iff).mp (hr_step FUNCT_3.one one_isNatural h1p)).2.1
-    unfold firstdom at hx1; rw [if_neg hpne] at hx1; exact hr1 ▸ hx1
+    unfold firstdom at hx1; rw [ite_eq_right hpne] at hx1; exact hr1 ▸ hx1
   have hall : ∀ n, ORDINAL1.isNatural n → n ≤ᵉ FINSEQ_1.len p →
       FUNCT_1.isFunction (FUNCT_1.apply F n) ∧
       x ∈ RELAT_1.dom (FUNCT_1.apply F n) ∧
@@ -2018,9 +2018,9 @@ theorem th66 {q p : TarskiSet.{u}} (_hq : FINSEQ_1.isFinSequence q)
   have hlp : FINSEQ_1.len p ∈ RELAT_1.dom p :=
     (mem_dom_iff hp.1).mpr ⟨FINSEQ_1.len_isNatural hp.1, h1len, XXREAL_0.le_refl (re (nat_isReal (FINSEQ_1.len_isNatural hp.1)))⟩
   constructor
-  · unfold firstdom; rw [if_neg hpne]
+  · unfold firstdom; rw [ite_eq_right hpne]
     exact ((mem_Funcs_iff).mp (hp.2.2 FUNCT_3.one one_isNatural h1p)).2.1
-  · unfold lastrng; rw [if_neg hpne, ← hp.2.1]
+  · unfold lastrng; rw [ite_eq_right hpne, ← hp.2.1]
     exact ((mem_Funcs_iff).mp (hp.2.2 (FINSEQ_1.len p) (FINSEQ_1.len_isNatural hp.1) hlp)).2.2
 
 /-- `FUNCT_7:67` — For `p : FuncSequence of q`, `dom compose(p, q.1) = q.1 ∧ rng compose(p, q.1) ⊆ q.(len q)`. -/
@@ -2390,8 +2390,8 @@ theorem th90 {f g A : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.i
 theorem th91 {f a b A : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (ha : a ∈ A) :
     equalOutside f (update f a b) A := by
   unfold update; by_cases hdom : a ∈ RELAT_1.dom f
-  · rw [if_pos hdom]; exact th29 hf (dotArrow_isFunction a b) (fun x hx => (TARSKI.def1 a x).mp (dotArrow_dom a b ▸ hx) ▸ ha)
-  · rw [if_neg hdom]; exact th25 f A
+  · rw [ite_eq_left hdom]; exact th29 hf (dotArrow_isFunction a b) (fun x hx => (TARSKI.def1 a x).mp (dotArrow_dom a b ▸ hx) ▸ ha)
+  · rw [ite_eq_right hdom]; exact th25 f A
 
 /-- `FUNCT_7:92` (`Th92`) — `a ∈ A ∨ (f +* (a, b)) | A = f | A`. -/
 theorem th92 {f a b A : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) :
@@ -2450,7 +2450,7 @@ theorem th95 (a b : TarskiSet.{u}) :
 theorem th96 {f x : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hx : x ∈ RELAT_1.dom f) :
     FUNCT_4.override f (FUNCOP_1.dotArrow x (FUNCT_1.apply f x)) = f := by
   have h := th35 (i := x) hf
-  unfold update at h; rwa [if_pos hx] at h
+  unfold update at h; rwa [ite_eq_left hx] at h
 
 /-- `FUNCT_7:97` (`Th97`) — `len (w +* (i, r)) = len w`. -/
 theorem th97 {w r i : TarskiSet.{u}} (hw : FINSEQ_1.isFinSequence w) :
@@ -2535,15 +2535,15 @@ noncomputable def Swap (F x y : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem swap_isFunction {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) :
     FUNCT_1.isFunction (Swap F x y) := by
   unfold Swap; by_cases h : x ∈ RELAT_1.dom F ∧ y ∈ RELAT_1.dom F
-  · rw [if_pos h]; exact update_isFunction (update_isFunction hF)
-  · rw [if_neg h]; exact hF
+  · rw [ite_eq_left h]; exact update_isFunction (update_isFunction hF)
+  · rw [ite_eq_right h]; exact hF
 
 /-- `FUNCT_7:99` (`Th99`) — `dom Swap(F, x, y) = dom F`. -/
 theorem th99 {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) :
     RELAT_1.dom (Swap F x y) = RELAT_1.dom F := by
   unfold Swap; by_cases h : x ∈ RELAT_1.dom F ∧ y ∈ RELAT_1.dom F
-  · rw [if_pos h, th30 (update_isFunction hF), th30 hF]
-  · rw [if_neg h]
+  · rw [ite_eq_left h, th30 (update_isFunction hF), th30 hF]
+  · rw [ite_eq_right h]
 
 /-- `FUNCT_7:100` (`Th100`) — `rng (F +* (x, y)) ⊆ rng F ∪ {y}`. -/
 theorem th100 {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) :
@@ -2574,7 +2574,7 @@ theorem th102 {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) (hx : x ∈ RE
 theorem th103 {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) :
     RELAT_1.rng (Swap F x y) = RELAT_1.rng F := by
   unfold Swap; by_cases hxy : x ∈ RELAT_1.dom F ∧ y ∈ RELAT_1.dom F
-  · rw [if_pos hxy]
+  · rw [ite_eq_left hxy]
     obtain ⟨hx, hy⟩ := hxy
     have hu1 := update_isFunction (i := x) (x := FUNCT_1.apply F y) hF
     have hu2 := update_isFunction (i := y) (x := FUNCT_1.apply F x) hu1
@@ -2600,7 +2600,7 @@ theorem th103 {F x y : TarskiSet.{u}} (hF : FUNCT_1.isFunction F) :
           · rw [th32 hu1 (fun h => hxy_eq h.symm), th31 hF hx]
         · refine (FUNCT_1.def3 hu2.2).mpr ⟨k, by rw [th30 hu1, th30 hF]; exact hk, ?_⟩
           rw [th32 hu1 (fun h => hky h.symm), th32 hF (fun h => hkx h.symm)]
-  · rw [if_neg hxy]
+  · rw [ite_eq_right hxy]
 
 /-- `FUNCT_7:sch 6` (unlabeled duplicate of `CardMono9` at L3385). -/
 theorem sch6 {A D : TarskiSet.{u}} {G : TarskiSet.{u} → TarskiSet.{u}}
@@ -2768,7 +2768,7 @@ theorem th110 {X p x y : TarskiSet.{u}} (hp : FUNCT_2.isPermutation p X)
   have hXne : X ≠ ∅ := fun h0 => (XBOOLE_0.empty_iff x).mp (h0 ▸ hx)
   have hdom : RELAT_1.dom p = X := functionOf_dom_eq hp.1 hXne
   have hsw_eq : update (update p x (FUNCT_1.apply p y)) y (FUNCT_1.apply p x) = Swap p x y := by
-    unfold Swap; rw [if_pos ⟨hdom.symm ▸ hx, hdom.symm ▸ hy⟩]
+    unfold Swap; rw [ite_eq_left ⟨hdom.symm ▸ hx, hdom.symm ▸ hy⟩]
   rw [hsw_eq]
   have hsw_fn := swap_isFunction (x := x) (y := y) hp.1.1.1
   have hsw_dom : RELAT_1.dom (Swap p x y) = X := (th99 hp.1.1.1).trans hdom
@@ -2782,49 +2782,49 @@ theorem th110 {X p x y : TarskiSet.{u}} (hp : FUNCT_2.isPermutation p X)
       rw [← hsw_eq]
       have hu1 := update_isFunction (i := x) (x := FUNCT_1.apply p y) hp.1.1.1
       by_cases hzy : z = y
-      · rw [if_pos hzy, hzy, th31 hu1 (by rw [th30 hp.1.1.1, hdom]; exact hy)]
-      · rw [if_neg hzy, th32 hu1 (fun h => hzy h.symm)]
+      · rw [ite_eq_left hzy, hzy, th31 hu1 (by rw [th30 hp.1.1.1, hdom]; exact hy)]
+      · rw [ite_eq_right hzy, th32 hu1 (fun h => hzy h.symm)]
         by_cases hzx : z = x
-        · rw [if_pos hzx, hzx, th31 hp.1.1.1 (hdom.symm ▸ hx)]
-        · rw [if_neg hzx, th32 hp.1.1.1 (fun h => hzx h.symm)]
+        · rw [ite_eq_left hzx, hzx, th31 hp.1.1.1 (hdom.symm ▸ hx)]
+        · rw [ite_eq_right hzx, th32 hp.1.1.1 (fun h => hzx h.symm)]
     rw [hval a haX, hval b hbX] at heq
     have hp11 := hp.2.1
     by_cases hay : a = y
-    · rw [if_pos hay] at heq
+    · rw [ite_eq_left hay] at heq
       by_cases hby : b = y
       · exact hay.trans hby.symm
-      · rw [if_neg hby] at heq
+      · rw [ite_eq_right hby] at heq
         by_cases hbx : b = x
-        · rw [if_pos hbx] at heq
+        · rw [ite_eq_left hbx] at heq
           have := hp11 x y (hdom.symm ▸ hx) (hdom.symm ▸ hy) heq
           exact hay.trans (this.symm.trans hbx.symm)
-        · rw [if_neg hbx] at heq
+        · rw [ite_eq_right hbx] at heq
           have := hp11 x b (hdom.symm ▸ hx) (hdom.symm ▸ hbX) heq
           exact (hbx this.symm).elim
-    · rw [if_neg hay] at heq
+    · rw [ite_eq_right hay] at heq
       by_cases hax : a = x
-      · rw [if_pos hax] at heq
+      · rw [ite_eq_left hax] at heq
         by_cases hby : b = y
-        · rw [if_pos hby] at heq
+        · rw [ite_eq_left hby] at heq
           have := hp11 y x (hdom.symm ▸ hy) (hdom.symm ▸ hx) heq
           exact hax.trans (this.symm.trans hby.symm)
-        · rw [if_neg hby] at heq
+        · rw [ite_eq_right hby] at heq
           by_cases hbx : b = x
           · exact hax.trans hbx.symm
-          · rw [if_neg hbx] at heq
+          · rw [ite_eq_right hbx] at heq
             have := hp11 y b (hdom.symm ▸ hy) (hdom.symm ▸ hbX) heq
             exact (hby this.symm).elim
-      · rw [if_neg hax] at heq
+      · rw [ite_eq_right hax] at heq
         by_cases hby : b = y
-        · rw [if_pos hby] at heq
+        · rw [ite_eq_left hby] at heq
           have := hp11 a x (hdom.symm ▸ haX) (hdom.symm ▸ hx) heq
           exact (hax this).elim
-        · rw [if_neg hby] at heq
+        · rw [ite_eq_right hby] at heq
           by_cases hbx : b = x
-          · rw [if_pos hbx] at heq
+          · rw [ite_eq_left hbx] at heq
             have := hp11 a y (hdom.symm ▸ haX) (hdom.symm ▸ hy) heq
             exact (hay this).elim
-          · rw [if_neg hbx] at heq
+          · rw [ite_eq_right hbx] at heq
             exact hp11 a b (hdom.symm ▸ haX) (hdom.symm ▸ hbX) heq
   exact ⟨mk_isFunctionOf hsw_fn hsw_dom (hsw_rng ▸ fun _ h => h), hsw_11, hsw_rng⟩
 
@@ -2867,7 +2867,7 @@ theorem th111 {f x y : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
 theorem th112 {f d r : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hd : d ∈ RELAT_1.dom f) :
     RELAT_1.dom f = RELAT_1.dom (FUNCT_4.override f (FUNCOP_1.dotArrow d r)) := by
   have h := (th30 (d := r) (i := d) hf).symm
-  unfold update at h; rwa [if_pos hd] at h
+  unfold update at h; rwa [ite_eq_left hd] at h
 
 /-- `FUNCT_7:113` — Swapping two positions of a `FinSequence of INT` preserves values and fiberwise equipotence. -/
 theorem th113 {f g m n : TarskiSet.{u}}
@@ -3243,9 +3243,9 @@ theorem th139 {I X l1 l2 i1 i2 : TarskiSet.{u}} (_hI : I ≠ ∅)
   have hl2d : l2 ∈ RELAT_1.dom (update X l1 i1) := by rw [th30 hX.1, hX.2]; exact hl2
   show FUNCT_4.override X (FUNCT_4.override (FUNCOP_1.dotArrow l1 i1) (FUNCOP_1.dotArrow l2 i2)) = _
   rw [← FUNCT_4.th14 X (FUNCOP_1.dotArrow l1 i1) (FUNCOP_1.dotArrow l2 i2)]
-  unfold update; rw [if_pos hl1d]
+  unfold update; rw [ite_eq_left hl1d]
   have hl2d' : l2 ∈ RELAT_1.dom (FUNCT_4.override X (FUNCOP_1.dotArrow l1 i1)) := by
-    unfold update at hl2d; rwa [if_pos hl1d] at hl2d
-  rw [if_pos hl2d']
+    unfold update at hl2d; rwa [ite_eq_left hl1d] at hl2d
+  rw [ite_eq_left hl2d']
 
 end FUNCT_7

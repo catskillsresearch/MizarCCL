@@ -73,13 +73,13 @@ private theorem pair_inj {a b c d : TarskiSet.{u}}
 
 private theorem pfst_pair (a b : TarskiSet.{u}) : pfst (TARSKI.pair a b) = a := by
   have h : ∃ a' b', TARSKI.pair a b = TARSKI.pair a' b' := ⟨a, b, rfl⟩
-  unfold pfst; rw [dif_pos h]
+  unfold pfst; rw [dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact (pair_inj hs.symm).1
 
 private theorem psnd_pair (a b : TarskiSet.{u}) : psnd (TARSKI.pair a b) = b := by
   have h : ∃ a' b', TARSKI.pair a b = TARSKI.pair a' b' := ⟨a, b, rfl⟩
-  unfold psnd; rw [dif_pos h]
+  unfold psnd; rw [dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact (pair_inj hs.symm).2
 
@@ -1344,7 +1344,7 @@ theorem th33 {M X : TarskiSet.{u}} (hM : CARD_5.isAleph M)
       have hp : TARSKI.pair Y k ∈ ZFMISC_1.product X K := ZFMISC_1.th87.mpr ⟨hYX, hkK⟩
       refine (FUNCT_1.def3 hH.2).mpr ⟨TARSKI.pair Y k, hdomH.symm ▸ hp, ?_⟩
       rw [happH _ hp]
-      simp only [F, pfst_pair, psnd_pair]; rw [dif_pos ⟨hYX, hYne⟩]
+      simp only [F, pfst_pair, psnd_pair]; rw [dite_eq_left ⟨hYX, hYne⟩]
       exact hgz
     have hc1 : CARD_1.card (TARSKI.union X) ⊆ CARD_1.card (ZFMISC_1.product X K) := by
       have ha := CARD_1.th11 hUsub
@@ -1490,7 +1490,7 @@ theorem th35 {M : TarskiSet.{u}} (hM : CARD_5.isAleph M)
       have hp : TARSKI.pair A k ∈ ZFMISC_1.product M M := ZFMISC_1.th87.mpr ⟨hAM, hkM⟩
       refine (FUNCT_1.def3 hH.2).mpr ⟨TARSKI.pair A k, hdomH.symm ▸ hp, ?_⟩
       rw [happH _ hp]
-      simp only [F, pfst_pair, psnd_pair]; rw [dif_pos ⟨hAM, hRne⟩]
+      simp only [F, pfst_pair, psnd_pair]; rw [dite_eq_left ⟨hAM, hRne⟩]
       exact hgx
     have hc1 : CARD_1.card (CLASSES1.Rank M) ⊆ CARD_1.card (ZFMISC_1.product M M) := by
       have ha := CARD_1.th11 hRMsub
@@ -1553,7 +1553,7 @@ theorem th36 {M : TarskiSet.{u}} (hM : CARD_5.isAleph M)
         obtain ⟨B0, _, hB0M, hxB0⟩ := (CLASSES1.th31 hMO hMne hMlim x).mp (hXsub x hxX)
         have hex : ∃ B, B ∈ M ∧ x ∈ CLASSES1.Rank B := ⟨B0, hB0M, hxB0⟩
         have hspec := Classical.choose_spec hex
-        have hrk_eq : rk x = Classical.choose hex := dif_pos hex
+        have hrk_eq : rk x = Classical.choose hex := dite_eq_left hex
         have hBM : Classical.choose hex ∈ M := hspec.1
         have hBO := mem_ord_isOrdinal hMO hBM
         have hBinA : Classical.choose hex ∈ A :=

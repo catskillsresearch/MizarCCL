@@ -828,7 +828,7 @@ theorem imageSorts_isOpersClosed {S : MSUALG_1.ManySortedSign.{u}} {U1 U2 : MSUA
       show (if h : ∃ z, z ∈ FUNCT_1.apply U1.Sorts (FUNCT_1.apply (MSUALG_1.theArityOf S o) n) ∧
         FUNCT_1.apply a n = FUNCT_1.apply (FUNCT_1.apply F (FUNCT_1.apply (MSUALG_1.theArityOf S o) n)) z
         then Classical.choose h else ∅) = Classical.choose hex
-      exact dif_pos hex
+      exact dite_eq_left hex
     rw [hd]
     exact Classical.choose_spec hex
   have hfArgs : f ∈ MSUALG_1.Args o U1 := by

@@ -356,7 +356,7 @@ theorem def3 {f y : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (h : justOnceValu
     invAt f y ∈ RELAT_1.dom f ∧ FUNCT_1.apply f (invAt f y) = y := by
   obtain ⟨x, hxd, heq, _⟩ := (th7 hf).mp h
   have hex : ∃ x, x ∈ RELAT_1.dom f ∧ FUNCT_1.apply f x = y := ⟨x, hxd, heq.symm⟩
-  unfold invAt; rw [dif_pos hex]
+  unfold invAt; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem def3_unique {f y x : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (h : justOnceValues f y)
@@ -1613,11 +1613,11 @@ theorem sch_Sch1 {D N : TarskiSet.{u}} (P : TarskiSet.{u} → TarskiSet.{u} → 
   have hf_rng : RELAT_1.rng f ⊆ D := fun y hy => by
     obtain ⟨n, hn, rfl⟩ := (FUNCT_1.def3 hf_fn.2).mp hy
     have hnS : n ∈ FINSEQ_1.Seg N := hf_dom ▸ hn
-    rw [hf_app n hnS]; dsimp only [F]; rw [dif_pos hnS]
+    rw [hf_app n hnS]; dsimp only [F]; rw [dite_eq_left hnS]
     exact (Classical.choose_spec (hEx n hnS)).1
   refine ⟨f, ⟨hf_fs, hf_rng⟩, hf_len, fun n hnS => ?_⟩
   change P n (FUNCT_1.apply f n)
-  rw [hf_app n hnS]; dsimp only [F]; rw [dif_pos hnS]
+  rw [hf_app n hnS]; dsimp only [F]; rw [dite_eq_left hnS]
   exact (Classical.choose_spec (hEx n hnS)).2
 
 /-- `FINSEQ_4:82` (`Th82`) — `p ⊆ q → ∃ p', p ^ p' = q`. -/
@@ -1808,13 +1808,13 @@ theorem th88 {X PX : TarskiSet.{u}} (hX : X ≠ ∅) (hXf : FINSET_1.isFinite X)
   have hf_rng : RELAT_1.rng f ⊆ X := fun y hy => by
     obtain ⟨Pi, hPi, rfl⟩ := (FUNCT_1.def3 hf_fn.2).mp hy
     have hPi' : Pi ∈ PX := hf_dom ▸ hPi
-    rw [hf_app Pi hPi']; dsimp only [choose_x]; rw [dif_pos hPi']
+    rw [hf_app Pi hPi']; dsimp only [choose_x]; rw [dite_eq_left hPi']
     exact (Classical.choose_spec (th87 hX hP hPi')).1
   have hf_11 : FUNCT_1.isOneToOne f := (FUNCT_1.def4 f).mpr fun A B hA hB heq => by
     have hA' : A ∈ PX := hf_dom ▸ hA
     have hB' : B ∈ PX := hf_dom ▸ hB
     rw [hf_app A hA', hf_app B hB'] at heq
-    dsimp only [choose_x] at heq; rw [dif_pos hA', dif_pos hB'] at heq
+    dsimp only [choose_x] at heq; rw [dite_eq_left hA', dite_eq_left hB'] at heq
     have hxA := (Classical.choose_spec (th87 hX hP hA')).2
     have hxB : Classical.choose (th87 hX hP hA') ∈ B := heq ▸ (Classical.choose_spec (th87 hX hP hB')).2
     rcases (hP.2.2 A hA').2 B hB' with hEq | hmiss
@@ -1852,7 +1852,7 @@ theorem th89 {A PA1 PA2 : TarskiSet.{u}} (hA : A ≠ ∅) (hAf : FINSET_1.isFini
         rw [(XBOOLE_0.def7 _ _).mp hmiss] at hm
         exact (XBOOLE_0.empty_iff x).mp hm
     refine (FUNCT_1.def3 hf_fn.2).mpr ⟨p1, hf_dom.symm ▸ hp1, ?_⟩
-    rw [hf_app p1 hp1]; dsimp only [F]; rw [dif_pos hp1]; exact hEq.symm
+    rw [hf_app p1 hp1]; dsimp only [F]; rw [dite_eq_left hp1]; exact hEq.symm
   have hsub : CARD_1.card PA2 ⊆ CARD_1.card PA1 :=
     XBOOLE_1.th1 (CARD_1.th11 hrng) (hf_dom ▸ CARD_2.th61 hf_fn)
   exact (NAT_1.th39 (card_isNatural_of_finite h2f) (card_isNatural_of_finite h1f)).mpr hsub
@@ -1887,7 +1887,7 @@ theorem th91 {A PA1 PA2 : TarskiSet.{u}} (hA : A ≠ ∅) (hAf : FINSET_1.isFini
   have hf_rng_sub : RELAT_1.rng f ⊆ PA2 := fun y hy => by
     obtain ⟨p1, hp1, rfl⟩ := (FUNCT_1.def3 hf_fn.2).mp hy
     have hp1' : p1 ∈ PA1 := hf_dom ▸ hp1
-    rw [hf_app p1 hp1']; dsimp only [F]; rw [dif_pos hp1']
+    rw [hf_app p1 hp1']; dsimp only [F]; rw [dite_eq_left hp1']
     exact (Classical.choose_spec (hfiner p1 hp1')).1
   have hf_rng_sup : PA2 ⊆ RELAT_1.rng f := fun p2 hp2 => by
     obtain ⟨p1, hp1, hsub⟩ := th90 hA hP1 hP2 hfiner hp2
@@ -1901,7 +1901,7 @@ theorem th91 {A PA1 PA2 : TarskiSet.{u}} (hA : A ≠ ∅) (hAf : FINSET_1.isFini
         rw [(XBOOLE_0.def7 _ _).mp hmiss] at hm
         exact (XBOOLE_0.empty_iff x).mp hm
     refine (FUNCT_1.def3 hf_fn.2).mpr ⟨p1, hf_dom.symm ▸ hp1, ?_⟩
-    rw [hf_app p1 hp1]; dsimp only [F]; rw [dif_pos hp1]; exact hEq.symm
+    rw [hf_app p1 hp1]; dsimp only [F]; rw [dite_eq_left hp1]; exact hEq.symm
   have hf_rng : RELAT_1.rng f = PA2 := eq_of_mem fun z => ⟨fun h => hf_rng_sub z h, fun h => hf_rng_sup z h⟩
   have hf_rel : RELSET_1.isRelationOf f PA1 PA2 := fun z hz => by
     obtain ⟨a, b, rfl⟩ := hf_fn.1 z hz
@@ -1918,14 +1918,14 @@ theorem th91 {A PA1 PA2 : TarskiSet.{u}} (hA : A ≠ ∅) (hAf : FINSET_1.isFini
   have hf_11 : FUNCT_1.isOneToOne f := th64 h1f h2f hf_fun hcard hf_rng
   have h1_eq_2 : ∀ p1, p1 ∈ PA1 → p1 = FUNCT_1.apply f p1 := fun p1 hp1 => by
     have hsub : p1 ⊆ FUNCT_1.apply f p1 := by
-      rw [hf_app p1 hp1]; dsimp only [F]; rw [dif_pos hp1]
+      rw [hf_app p1 hp1]; dsimp only [F]; rw [dite_eq_left hp1]
       exact (Classical.choose_spec (hfiner p1 hp1)).2
     refine eq_of_mem fun x => ⟨fun h => hsub x h, fun hxf => ?_⟩
     have hfp2 : FUNCT_1.apply f p1 ∈ PA2 := hf_rng_sub _ ((FUNCT_1.def3 hf_fn.2).mpr ⟨p1, hf_dom.symm ▸ hp1, rfl⟩)
     have hxA : x ∈ A := ((ZFMISC_1.def1 A _).mp (hP2.1 _ hfp2)) x hxf
     obtain ⟨q1, hxq1, hq1⟩ := (TARSKI.def4 PA1 x).mp (hP1.2.1.symm ▸ hxA)
     have hfq_sub : q1 ⊆ FUNCT_1.apply f q1 := by
-      rw [hf_app q1 hq1]; dsimp only [F]; rw [dif_pos hq1]
+      rw [hf_app q1 hq1]; dsimp only [F]; rw [dite_eq_left hq1]
       exact (Classical.choose_spec (hfiner q1 hq1)).2
     have hfq2 : FUNCT_1.apply f q1 ∈ PA2 := hf_rng_sub _ ((FUNCT_1.def3 hf_fn.2).mpr ⟨q1, hf_dom.symm ▸ hq1, rfl⟩)
     have hfeq : FUNCT_1.apply f q1 = FUNCT_1.apply f p1 := by

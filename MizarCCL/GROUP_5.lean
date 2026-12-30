@@ -293,7 +293,7 @@ theorem conjSeq_spec {G : ALGSTR_0.MultMagma.{u}} (hG : GROUP_1.isGroup G)
         FUNCT_1.apply (conjSeq G F a) k = GROUP_3.conj G (FUNCT_1.apply F k) a := by
   classical
   unfold conjSeq
-  rw [dif_pos ⟨hG, hF, ha⟩]
+  rw [dite_eq_left ⟨hG, hF, ha⟩]
   exact Classical.choose_spec (conjSeq_exists hG hF ha)
 
 private theorem conjSeq_dom {G : ALGSTR_0.MultMagma.{u}} (hG : GROUP_1.isGroup G)

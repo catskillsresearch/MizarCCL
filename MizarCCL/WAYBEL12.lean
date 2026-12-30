@@ -1045,7 +1045,7 @@ theorem th33 {L : ORDERS_2.RelStr.{u}} (hL : WAYBEL_0.isLATTICE L)
       (fun x => if h : x ∈ (ORDINAL1.omega : TarskiSet.{u})
                 then gNat (Classical.choose (mem_omega_exists_ofNat h)) else v)
     have hgAt : ∀ n : Nat, FUNCT_1.apply g (ofNat n) = gNat n := fun n => by
-      rw [happg _ (ofNat_mem_omega n), dif_pos (ofNat_mem_omega n)]
+      rw [happg _ (ofNat_mem_omega n), dite_eq_left (ofNat_mem_omega n)]
       have heq := Classical.choose_spec (mem_omega_exists_ofNat (ofNat_mem_omega n))
       have hkn : Classical.choose (mem_omega_exists_ofNat (ofNat_mem_omega n)) = n :=
         ofNat_inj heq.symm

@@ -1106,11 +1106,11 @@ noncomputable def theInverseOpWrt (D F : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem theInverseOpWrt_isUnOp {D F : TarskiSet.{u}} (hinv : isHavingAnInverseOp D F) :
     BINOP_1.isUnOp (theInverseOpWrt D F) D := by
-  unfold theInverseOpWrt; rw [dif_pos hinv]; exact (Classical.choose_spec hinv).1
+  unfold theInverseOpWrt; rw [dite_eq_left hinv]; exact (Classical.choose_spec hinv).1
 
 theorem theInverseOpWrt_spec {D F : TarskiSet.{u}} (hinv : isHavingAnInverseOp D F) :
     isInverseOpWrt D (theInverseOpWrt D F) F := by
-  unfold theInverseOpWrt; rw [dif_pos hinv]; exact (Classical.choose_spec hinv).2
+  unfold theInverseOpWrt; rw [dite_eq_left hinv]; exact (Classical.choose_spec hinv).2
 
 /-- `FINSEQOP:def 3` characterization. -/
 theorem def3 {D F u : TarskiSet.{u}} (hD : D ≠ ∅) (hF : BINOP_1.isBinOp F D)

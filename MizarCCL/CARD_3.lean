@@ -800,7 +800,7 @@ theorem th41 {F G : TarskiSet.{u}}
     refine ⟨p, hdS.symm ▸ hp, ?_⟩
     rw [happS p hp, ← hap]
     have haP : a ∈ Product G := ha
-    rw [if_pos haP]
+    rw [ite_eq_left haP]
   obtain ⟨S, hS, hdS, hrS⟩ := hsurj
   -- Diagonalization: for each x ∈ dom F, pi(S.:([:F.x, {x}:]), x) has card ≤ F.x < G.x
   have hdiag : ∀ x, x ∈ RELAT_1.dom F →
@@ -970,7 +970,7 @@ theorem th46 {X M : TarskiSet.{u}} (hM : CARD_1.isCardinal M)
     have hleast : ∀ x, x ∈ TARSKI.union Y →
         leastZ x ∈ Y ∧ x ∈ leastZ x ∧ ∀ Z, Z ∈ Y → x ∈ Z → leastZ x ⊆ Z := by
       intro x hx
-      simp only [leastZ, dif_pos hx]
+      simp only [leastZ, dite_eq_left hx]
       have hspec := Classical.choose_spec (hmin (CLASSES1.sep Y (fun Z => x ∈ Z))
         (fun Z hZ => ((Classical.choose_spec (CLASSES1.sep_exists Y _) Z).mp hZ).1)
         (fun h0 => by
@@ -1912,7 +1912,7 @@ theorem th93 (X : TarskiSet.{u}) :
       rw [hdb] at hn
       rw [FUNCT_1.def3 hf.2]
       refine ⟨n, hdf.symm ▸ hc n hn, ?_⟩
-      rw [happf n (hc n hn), if_pos hn]
+      rw [happf n (hc n hn), ite_eq_left hn]
   · rintro ⟨f, hf, hdf, hsub⟩
     exact XBOOLE_1.th1 (CARD_1.th11 hsub) (CARD_1.th47 ▸ hdf ▸ card_rng_sub_dom hf)
 
@@ -1939,13 +1939,13 @@ theorem th96 {A : TarskiSet.{u}} (hAne : A ≠ (∅ : TarskiSet.{u})) (hAc : isC
     · rintro ⟨n, hn, rfl⟩
       rw [hdf] at hn; rw [happf n hn]
       rcases Classical.em (n ∈ CARD_1.card A) with h | h
-      · rw [if_pos h]; exact hrb ▸ (FUNCT_1.def3 hb.2).mpr ⟨n, hdb.symm ▸ h, rfl⟩
-      · rw [if_neg h]; exact ha0
+      · rw [ite_eq_left h]; exact hrb ▸ (FUNCT_1.def3 hb.2).mpr ⟨n, hdb.symm ▸ h, rfl⟩
+      · rw [ite_eq_right h]; exact ha0
     · intro hy
       obtain ⟨n, hn, rfl⟩ := (FUNCT_1.def3 hb.2).mp (hrb.symm ▸ hy)
       rw [hdb] at hn
       refine ⟨n, hdf.symm ▸ hAc n hn, ?_⟩
-      rw [happf n (hAc n hn), if_pos hn]
+      rw [happf n (hAc n hn), ite_eq_left hn]
   refine ⟨f, ⟨⟨hf, ?_⟩, ⟨fun _ => hdf, fun h0 => (hAne h0).elim⟩⟩, hrng⟩
   intro p hp
   obtain ⟨x, y, rfl⟩ := hf.1 p hp

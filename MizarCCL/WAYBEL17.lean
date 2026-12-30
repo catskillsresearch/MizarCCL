@@ -119,7 +119,7 @@ theorem def1 {a b i : TarskiSet.{u}} (hi : i ∈ ORDINAL1.omega) :
   classical
   unfold altSeq
   rw [PBOOLE.msLambda_apply _ hi]
-  exact ⟨fun h => if_pos h, fun h => if_neg h⟩
+  exact ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
 
 theorem altSeq_isFunctionOf {S a b : TarskiSet.{u}} (ha : a ∈ S) (hb : b ∈ S) :
     FUNCT_2.isFunctionOf (altSeq a b) ORDINAL1.omega S := by
@@ -132,8 +132,8 @@ theorem altSeq_isFunctionOf {S a b : TarskiSet.{u}} (ha : a ∈ S) (hb : b ∈ S
   refine ZFMISC_1.th87.mpr ⟨hx, ?_⟩
   rw [hyEq, PBOOLE.msLambda_apply _ hx]
   by_cases h : isEvenNat x
-  · rw [if_pos h]; exact ha
-  · rw [if_neg h]; exact hb
+  · rw [ite_eq_left h]; exact ha
+  · rw [ite_eq_right h]; exact hb
 
 /-- `WAYBEL17:sch 1` (`FuncFraenkelS`) — image of a Fraenkel set under a function `f`. -/
 theorem sch_FuncFraenkelS {B C : TopRelStr.{u}} {A : TarskiSet.{u} → TarskiSet.{u}}

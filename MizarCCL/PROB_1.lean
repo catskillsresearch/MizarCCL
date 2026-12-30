@@ -588,7 +588,7 @@ theorem th27 (Sigma p : TarskiSet.{u}) :
   obtain ⟨f, hff, hfdom, hfapp⟩ := FUNCT_1.sch_Lambda Sigma g
   refine ⟨f, hff, hfdom, fun D hD => ?_⟩
   rw [hfapp D hD]; dsimp [g]
-  exact ⟨fun hp => if_pos hp, fun hnp => if_neg hnp⟩
+  exact ⟨fun hp => ite_eq_left hp, fun hnp => ite_eq_right hnp⟩
 
 /-- PROB_1:28 (Th28): existence of the Dirac function P : Sigma → REAL for a point p. -/
 theorem th28 (Sigma p : TarskiSet.{u}) :

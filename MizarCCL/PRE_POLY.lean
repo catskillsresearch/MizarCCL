@@ -800,7 +800,7 @@ theorem def2 {X R A : TarskiSet.{u}} (hAX : A ⊆ X) (hAfin : FINSET_1.isFinite 
       PARTFUN1.apply_at (SgmX X R A) n ≠ PARTFUN1.apply_at (SgmX X R A) m ∧
       TARSKI.pair (PARTFUN1.apply_at (SgmX X R A) n) (PARTFUN1.apply_at (SgmX X R A) m) ∈ R := by
   unfold SgmX
-  rw [dif_pos ⟨hAX, hAfin, hLin⟩]
+  rw [dite_eq_left ⟨hAX, hAfin, hLin⟩]
   exact Classical.choose_spec (sgmX_exists hAX hAfin hLin)
 
 /-- `PRE_POLY:9` — uniqueness of `SgmX (R, A)` for any order `R` on `X`. -/
@@ -1531,7 +1531,7 @@ private theorem real_sub_trunc_eq_zero {a b : TarskiSet.{u}} (ha : XREAL_0.isRea
     (hb : XREAL_0.isReal b) (hle : a ≤ᵉ b) : (a -' b) = ∅ := by
   by_cases heq : a = b
   · subst heq; exact XREAL_1.th232 ha
-  · rw [XREAL_0.def2 a b, if_neg]
+  · rw [XREAL_0.def2 a b, ite_eq_right]
     intro h0
     have hlt : (∅ : TarskiSet.{u}) <ᵉ (b -ᶜ a) := XREAL_1.th50 ha hb ⟨hle, heq⟩
     have hge : b ≤ᵉ a := by
@@ -1754,17 +1754,17 @@ theorem reg_update_isNaturalValued {f x n : TarskiSet.{u}} (hf : FUNCT_1.isFunct
   · subst hzx
     by_cases hxd : z ∈ RELAT_1.dom f
     · rw [FUNCT_7.th31 hf hxd]; exact (ORDINAL1.def12 _).mp hn
-    · have hu : FUNCT_7.update f z n = f := by unfold FUNCT_7.update; rw [if_neg hxd]
+    · have hu : FUNCT_7.update f z n = f := by unfold FUNCT_7.update; rw [ite_eq_right hxd]
       rw [hu]; exact hnat _ ((FUNCT_1.def3 hf.2).mpr ⟨z, hu ▸ hz, rfl⟩)
   · rw [FUNCT_7.th32 hf (fun h => hzx h.symm)]
     have hzd : z ∈ RELAT_1.dom f := by
       unfold FUNCT_7.update at hz
       by_cases hxd : x ∈ RELAT_1.dom f
-      · rw [if_pos hxd, (FUNCT_4.def1 _ _).2.1] at hz
+      · rw [ite_eq_left hxd, (FUNCT_4.def1 _ _).2.1] at hz
         rcases (XBOOLE_0.def3 _ _ _).mp hz with h1 | h2
         · exact h1
         · rw [FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom] at h2; exact absurd ((TARSKI.def1 _ _).mp h2) hzx
-      · rwa [if_neg hxd] at hz
+      · rwa [ite_eq_right hxd] at hz
     exact hnat _ ((FUNCT_1.def3 hf.2).mpr ⟨z, hzd, rfl⟩)
 
 /-- Registration: `f +* (x, r)` is `real-valued` when `f` is `real-valued` and `r : Real`. -/
@@ -1778,17 +1778,17 @@ theorem reg_update_isRealValued {f x r : TarskiSet.{u}} (hf : FUNCT_1.isFunction
   · subst hzx
     by_cases hxd : z ∈ RELAT_1.dom f
     · rw [FUNCT_7.th31 hf hxd]; exact (XREAL_0.def1 _).mp hr
-    · have hu : FUNCT_7.update f z r = f := by unfold FUNCT_7.update; rw [if_neg hxd]
+    · have hu : FUNCT_7.update f z r = f := by unfold FUNCT_7.update; rw [ite_eq_right hxd]
       rw [hu]; exact hreal _ ((FUNCT_1.def3 hf.2).mpr ⟨z, hu ▸ hz, rfl⟩)
   · rw [FUNCT_7.th32 hf (fun h => hzx h.symm)]
     have hzd : z ∈ RELAT_1.dom f := by
       unfold FUNCT_7.update at hz
       by_cases hxd : x ∈ RELAT_1.dom f
-      · rw [if_pos hxd, (FUNCT_4.def1 _ _).2.1] at hz
+      · rw [ite_eq_left hxd, (FUNCT_4.def1 _ _).2.1] at hz
         rcases (XBOOLE_0.def3 _ _ _).mp hz with h1 | h2
         · exact h1
         · rw [FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom] at h2; exact absurd ((TARSKI.def1 _ _).mp h2) hzx
-      · rwa [if_neg hxd] at hz
+      · rwa [ite_eq_right hxd] at hz
     exact hreal _ ((FUNCT_1.def3 hf.2).mpr ⟨z, hzd, rfl⟩)
 
 /-- Helper: `FUNCT_1.apply f x = ∅` whenever `x ∉ dom f`. -/
@@ -2758,7 +2758,7 @@ theorem th63 {X f : TarskiSet.{u}} (hX : X ≠ ∅) (hf : FUNCT_2.isFunctionOf f
       let f' := FUNCT_7.update f x ∅
       have hf'fun := FUNCT_7.update_isFunction (i := x) (x := ∅) hmss.1
       have hf'dom : RELAT_1.dom f' = X := by
-        dsimp only [f']; unfold FUNCT_7.update; rw [if_pos (hmss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
+        dsimp only [f']; unfold FUNCT_7.update; rw [ite_eq_left (hmss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
           hmss.2, FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom]
         apply TARSKI.th1; intro z; rw [XBOOLE_0.def3, TARSKI.def1]
         exact ⟨fun h => h.elim id (fun heq => heq ▸ hxX), fun h => Or.inl h⟩
@@ -2798,7 +2798,7 @@ theorem th63 {X f : TarskiSet.{u}} (hX : X ≠ ∅) (hf : FUNCT_2.isFunctionOf f
           let g' := FUNCT_7.update g x ∅
           have hg'fun := FUNCT_7.update_isFunction (i := x) (x := ∅) hgfun
           have hg'dom : RELAT_1.dom g' = X := by
-            dsimp only [g']; unfold FUNCT_7.update; rw [if_pos (hgmss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
+            dsimp only [g']; unfold FUNCT_7.update; rw [ite_eq_left (hgmss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
               hgmss.2, FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom]
             apply TARSKI.th1; intro z; rw [XBOOLE_0.def3, TARSKI.def1]
             exact ⟨fun h => h.elim id (fun heq => heq ▸ hxX), fun h => Or.inl h⟩
@@ -2825,7 +2825,7 @@ theorem th63 {X f : TarskiSet.{u}} (hX : X ≠ ∅) (hf : FUNCT_2.isFunctionOf f
           let g := FUNCT_7.update g' x m
           have hgfun := FUNCT_7.update_isFunction (i := x) (x := m) hg'fun
           have hgdom : RELAT_1.dom g = X := by
-            dsimp only [g]; unfold FUNCT_7.update; rw [if_pos (hg'mss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
+            dsimp only [g]; unfold FUNCT_7.update; rw [ite_eq_left (hg'mss.2.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
               hg'mss.2, FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom]
             apply TARSKI.th1; intro z; rw [XBOOLE_0.def3, TARSKI.def1]
             exact ⟨fun h => h.elim id (fun heq => heq ▸ hxX), fun h => Or.inl h⟩
@@ -2839,7 +2839,7 @@ theorem th63 {X f : TarskiSet.{u}} (hX : X ≠ ∅) (hf : FUNCT_2.isFunctionOf f
           have hgg' : FUNCT_7.update g x ∅ = g' := by
             have hu1 := FUNCT_7.update_isFunction (i := x) (x := ∅) hgfun
             have hu1dom : RELAT_1.dom (FUNCT_7.update g x ∅) = X := by
-              unfold FUNCT_7.update; rw [if_pos (hgdom.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
+              unfold FUNCT_7.update; rw [ite_eq_left (hgdom.symm ▸ hxX), (FUNCT_4.def1 _ _).2.1,
                 hgdom, FUNCOP_1.dotArrow_eq, FUNCOP_1.mapsTo_dom]
               apply TARSKI.th1; intro z; rw [XBOOLE_0.def3, TARSKI.def1]
               exact ⟨fun h => h.elim id (fun heq => heq ▸ hxX), fun h => Or.inl h⟩

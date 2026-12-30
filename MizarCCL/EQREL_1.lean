@@ -364,7 +364,7 @@ theorem eqJoin_spec {X EqR1 EqR2 : TarskiSet.{u}}
     (EqR1 ∪ EqR2) ⊆ eqJoin X EqR1 EqR2 ∧
     ∀ EqR, isEquivalenceRelation X EqR → (EqR1 ∪ EqR2) ⊆ EqR → eqJoin X EqR1 EqR2 ⊆ EqR := by
   have hu : RELSET_1.isRelationOf (EqR1 ∪ EqR2) X X := XBOOLE_1.th8 h1.1 h2.1
-  unfold eqJoin; rw [dif_pos hu]
+  unfold eqJoin; rw [dite_eq_left hu]
   exact Classical.choose_spec (th12 hu)
 
 theorem def2 {X EqR1 EqR2 IT : TarskiSet.{u}}
@@ -984,7 +984,7 @@ noncomputable def EqClass (X x S1 : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem EqClass_spec {X x S1 : TarskiSet.{u}} (hx : x ∈ X) (hS : isPartition X S1) :
     x ∈ EqClass X x S1 ∧ EqClass X x S1 ∈ S1 := by
-  unfold EqClass; rw [dif_pos ⟨hx, hS⟩]
+  unfold EqClass; rw [dite_eq_left ⟨hx, hS⟩]
   exact Classical.choose_spec (EqClass_exists hx hS)
 
 theorem def6 {X x S1 A : TarskiSet.{u}} (hx : x ∈ X) (hS : isPartition X S1) :
@@ -1380,8 +1380,8 @@ theorem th56 {X Y Z F G : TarskiSet.{u}} (hY : Y ≠ ∅) (hZ : Z ≠ ∅)
     rw [VALUED_1.mkFun_apply (hHdom ▸ hy)]
     dsimp only [hfun]
     by_cases h : ∃ x, x ∈ X ∧ FUNCT_1.apply F x = y
-    · rw [dif_pos h]; exact hGrng _ (Classical.choose_spec h).1
-    · rw [dif_neg h]; exact hz0
+    · rw [dite_eq_left h]; exact hGrng _ (Classical.choose_spec h).1
+    · rw [dite_eq_right h]; exact hz0
   have hHO : FUNCT_2.isFunctionOf H Y Z :=
     ⟨⟨hHfun, RELSET_1.th4 hHfun.1 (fun _ hx => hHdom ▸ hx) hHrng⟩,
      ⟨fun _ => hHdom, fun h => (hZ h).elim⟩⟩
@@ -1397,7 +1397,7 @@ theorem th56 {X Y Z F G : TarskiSet.{u}} (hY : Y ≠ ∅) (hZ : Z ≠ ∅)
     rw [FUNCT_1.th12 hF.1.1.2 hHfun.2 hx, VALUED_1.mkFun_apply (hFrng x hxX)]
     dsimp only [hfun]
     have hex : ∃ x', x' ∈ X ∧ FUNCT_1.apply F x' = FUNCT_1.apply F x := ⟨x, hxX, rfl⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact hfac _ x (Classical.choose_spec hex).1 hxX (Classical.choose_spec hex).2
 
 /-- `EQREL_1:57` (`Th57`) — `F"{y} ⊆ (G * F)"{G.y}`. -/

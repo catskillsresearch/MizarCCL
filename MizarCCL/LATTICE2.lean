@@ -642,9 +642,9 @@ private theorem setwiseFold_mem_any {F X Y B f : TarskiSet.{u}}
     change SETWISEO.finishFold F Y hY none ∈ Y
     unfold SETWISEO.finishFold
     by_cases hu : SETWISEO.isHavingAUnity F Y
-    · rw [dif_pos hu]
+    · rw [dite_eq_left hu]
       exact mem_of_isElement hY (SETWISEO.unity_isElement hu)
-    · rw [dif_neg hu]
+    · rw [dite_eq_right hu]
       exact Classical.choose_spec (XBOOLE_0.th7 hY)
   · exact SETWISEO.setwiseFold_mem hY hB hBne hF hf
 

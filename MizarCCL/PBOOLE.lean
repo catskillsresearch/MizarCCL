@@ -1165,10 +1165,10 @@ theorem th132 {I X Y : TarskiSet.{u}}
     intro u hu
     rw [msLambda_apply _ hu]
     rcases Classical.em (u = i) with rfl | hne
-    · rw [if_pos rfl]; exact he
-    · rw [if_neg hne]; exact hfm u hu
+    · rw [ite_eq_left rfl]; exact he
+    · rw [ite_eq_right hne]; exact hfm u hu
   have hgy := hsub g (msLambda_isManySortedSet _ _) hgm i hi
-  rw [msLambda_apply _ hi, if_pos rfl] at hgy
+  rw [msLambda_apply _ hi, ite_eq_left rfl] at hgy
   exact hgy
 
 /-- `PBOOLE:133` (`Th133`): `X is non-empty ∧ X [= Y → Y is non-empty`. -/

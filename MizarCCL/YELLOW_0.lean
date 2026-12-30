@@ -280,7 +280,7 @@ theorem th18 {L : RelStr.{u}} (ha : ORDERS_2.isAntisymmetric L) {a b c : TarskiS
         ∀ d, d ∈ L.carrier → ORDERS_2.le L a d → ORDERS_2.le L b d → ORDERS_2.le L z' d :=
       ⟨z, hz, h1.1, h1.2, fun d hd had hbd => hl d hd ((th8 ham hbm).2.mpr ⟨had, hbd⟩)⟩
     have hj : LATTICE3.posetJoin L a b = Classical.choose hex' := by
-      unfold LATTICE3.posetJoin; rw [dif_pos hex']
+      unfold LATTICE3.posetJoin; rw [dite_eq_left hex']
     rw [hj]; exact (Classical.choose_spec hex').2
   · rintro ⟨hac, hbc, hl⟩
     have hex' : ∃ z', z' ∈ L.carrier ∧ ORDERS_2.le L a z' ∧ ORDERS_2.le L b z' ∧
@@ -288,7 +288,7 @@ theorem th18 {L : RelStr.{u}} (ha : ORDERS_2.isAntisymmetric L) {a b c : TarskiS
       ⟨c, hcm, hac, hbc, hl⟩
     have hspec := Classical.choose_spec hex'
     have hj : LATTICE3.posetJoin L a b = Classical.choose hex' := by
-      unfold LATTICE3.posetJoin; rw [dif_pos hex']
+      unfold LATTICE3.posetJoin; rw [dite_eq_left hex']
     have hceq : c = LATTICE3.posetJoin L a b := by
       rw [hj]
       exact ha c _ hcm hspec.1 (hl _ hspec.1 hspec.2.1 hspec.2.2.1) (hspec.2.2.2 c hcm hac hbc)
@@ -309,7 +309,7 @@ theorem th19 {L : RelStr.{u}} (ha : ORDERS_2.isAntisymmetric L) {a b c : TarskiS
         ∀ d, d ∈ L.carrier → ORDERS_2.le L d a → ORDERS_2.le L d b → ORDERS_2.le L d z' :=
       ⟨z, hz, h1.1, h1.2, fun d hd hda hdb => hg d hd ((th8 ham hbm).1.mpr ⟨hda, hdb⟩)⟩
     have hm : LATTICE3.posetMeet L a b = Classical.choose hex' := by
-      unfold LATTICE3.posetMeet; rw [dif_pos hex']
+      unfold LATTICE3.posetMeet; rw [dite_eq_left hex']
     rw [hm]; exact (Classical.choose_spec hex').2
   · rintro ⟨hca, hcb, hg⟩
     have hex' : ∃ z', z' ∈ L.carrier ∧ ORDERS_2.le L z' a ∧ ORDERS_2.le L z' b ∧
@@ -317,7 +317,7 @@ theorem th19 {L : RelStr.{u}} (ha : ORDERS_2.isAntisymmetric L) {a b c : TarskiS
       ⟨c, hcm, hca, hcb, hg⟩
     have hspec := Classical.choose_spec hex'
     have hm : LATTICE3.posetMeet L a b = Classical.choose hex' := by
-      unfold LATTICE3.posetMeet; rw [dif_pos hex']
+      unfold LATTICE3.posetMeet; rw [dite_eq_left hex']
     have hceq : c = LATTICE3.posetMeet L a b := by
       rw [hm]
       exact ha c _ hcm hspec.1 (hspec.2.2.2 c hcm hca hcb) (hg _ hspec.1 hspec.2.1 hspec.2.2.1)
@@ -395,7 +395,7 @@ theorem def9 {X : TarskiSet.{u}} {L : RelStr.{u}} (h : exSupOf X L) :
     (∀ a, a ∈ L.carrier → LATTICE3.isSetLEThan L X a → ORDERS_2.le L (sup X L) a) ∧
     ∀ c, c ∈ L.carrier → LATTICE3.isSetLEThan L X c →
       (∀ a, a ∈ L.carrier → LATTICE3.isSetLEThan L X a → ORDERS_2.le L c a) → c = sup X L := by
-  unfold sup; rw [dif_pos h]; exact Classical.choose_spec h
+  unfold sup; rw [dite_eq_left h]; exact Classical.choose_spec h
 
 /-- Mizar `YELLOW_0:def 10`: `"/"(X, L)` (infimum of `X` in `L`). -/
 noncomputable def inf (X : TarskiSet.{u}) (L : RelStr.{u}) : TarskiSet.{u} :=
@@ -406,7 +406,7 @@ theorem def10 {X : TarskiSet.{u}} {L : RelStr.{u}} (h : exInfOf X L) :
     (∀ a, a ∈ L.carrier → LATTICE3.isLEThan L a X → ORDERS_2.le L a (inf X L)) ∧
     ∀ c, c ∈ L.carrier → LATTICE3.isLEThan L c X →
       (∀ a, a ∈ L.carrier → LATTICE3.isLEThan L a X → ORDERS_2.le L a c) → c = inf X L := by
-  unfold inf; rw [dif_pos h]; exact Classical.choose_spec h
+  unfold inf; rw [dite_eq_left h]; exact Classical.choose_spec h
 
 /-- Mizar `YELLOW_0:26`: equality of `RelStr` preserves `sup`. -/
 theorem th26 {L1 L2 : RelStr.{u}} (hL : L1 = L2) (X : TarskiSet.{u}) (_h : exSupOf X L1) :

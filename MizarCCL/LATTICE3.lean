@@ -613,7 +613,7 @@ theorem posetJoin_spec {A : ORDERS_2.RelStr.{u}} (hS : withSuprema A)
     ∀ c, c ∈ A.carrier → ORDERS_2.le A a c → ORDERS_2.le A b c → ORDERS_2.le A (posetJoin A a b) c := by
   classical
   have hex := hS.2 a b ha hb
-  unfold posetJoin; rw [dif_pos hex]
+  unfold posetJoin; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem posetJoin_unique {A : ORDERS_2.RelStr.{u}} (hAnti : ORDERS_2.isAntisymmetric A)
@@ -637,7 +637,7 @@ theorem posetMeet_spec {A : ORDERS_2.RelStr.{u}} (hI : withInfima A)
     ∀ c, c ∈ A.carrier → ORDERS_2.le A c a → ORDERS_2.le A c b → ORDERS_2.le A c (posetMeet A a b) := by
   classical
   have hex := hI.2 a b ha hb
-  unfold posetMeet; rw [dif_pos hex]
+  unfold posetMeet; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem posetMeet_unique {A : ORDERS_2.RelStr.{u}} (hAnti : ORDERS_2.isAntisymmetric A)
@@ -1031,7 +1031,7 @@ theorem Sup_spec {L : LATTICES.LattStr.{u}} (hC : isCompleteLattice L) (X : Tars
     ∀ r, r ∈ L.carrier → isSetLessThan L X r → LATTICES.le L.toJoinSemiLattStr (Sup X L) r := by
   classical
   have hex := hC X
-  unfold Sup; rw [dif_pos hex]
+  unfold Sup; rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem Sup_unique {L : LATTICES.LattStr.{u}} (hL : LATTICES.isLattice L) (hC : isCompleteLattice L)

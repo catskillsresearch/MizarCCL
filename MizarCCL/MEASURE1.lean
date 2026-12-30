@@ -745,17 +745,17 @@ theorem th17 {X A B C : TarskiSet.{u}} (hA : A ⊆ X) (hB : B ⊆ X) (hC : C ⊆
     intro n _
     dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact (ZFMISC_1.def1 X A).mpr hA
-    · rw [if_neg h0]
+    · rw [ite_eq_left h0]; exact (ZFMISC_1.def1 X A).mpr hA
+    · rw [ite_eq_right h0]
       by_cases h1 : n = FUNCT_3.one
-      · rw [if_pos h1]; exact (ZFMISC_1.def1 X B).mpr hB
-      · rw [if_neg h1]; exact (ZFMISC_1.def1 X C).mpr hC
+      · rw [ite_eq_left h1]; exact (ZFMISC_1.def1 X B).mpr hB
+      · rw [ite_eq_right h1]; exact (ZFMISC_1.def1 X C).mpr hC
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT (ZFMISC_1.bool X) g hg
   have hF0 : FUNCT_1.apply F (∅ : TarskiSet.{u}) = A := by
-    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   have h1ne0 : (FUNCT_3.one : TarskiSet.{u}) ≠ ∅ := Ne.symm zero_lt_one.2
   have hF1 : FUNCT_1.apply F FUNCT_3.one = B := by
-    rw [hFapp FUNCT_3.one one_mem_NAT]; dsimp [g]; rw [if_neg h1ne0, if_pos rfl]
+    rw [hFapp FUNCT_3.one one_mem_NAT]; dsimp [g]; rw [ite_eq_right h1ne0, ite_eq_left rfl]
   have hFgt1 : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → (FUNCT_3.one : TarskiSet.{u}) <ᵉ n →
       FUNCT_1.apply F n = C := by
     intro n hn hgt
@@ -763,7 +763,7 @@ theorem th17 {X A B C : TarskiSet.{u}} (hA : A ⊆ X) (hB : B ⊆ X) (hC : C ⊆
       intro h; rw [h] at hgt
       exact hgt.2 (XXREAL_0.th1 one_isExtReal zero_isExtReal hgt.1 (NAT_1.nat_nonneg one_isNatural))
     have hn1 : n ≠ FUNCT_3.one := Ne.symm hgt.2
-    rw [hFapp n hn]; dsimp [g]; rw [if_neg hn0, if_neg hn1]
+    rw [hFapp n hn]; dsimp [g]; rw [ite_eq_right hn0, ite_eq_right hn1]
   have hrng : RELAT_1.rng F = ENUMSET1.enumset3 A B C := by
     apply eq_of_mem; intro y
     rw [FUNCT_1.def3 hF.1.1.2, funcOf_dom (bool_ne_empty X) hF, ENUMSET1.def1]
@@ -798,15 +798,15 @@ theorem th19 {X A B : TarskiSet.{u}} (hA : A ⊆ X) (hB : B ⊆ X) :
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ ZFMISC_1.bool X := by
     intro n _; dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact (ZFMISC_1.def1 X A).mpr hA
-    · rw [if_neg h0]; exact (ZFMISC_1.def1 X B).mpr hB
+    · rw [ite_eq_left h0]; exact (ZFMISC_1.def1 X A).mpr hA
+    · rw [ite_eq_right h0]; exact (ZFMISC_1.def1 X B).mpr hB
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT (ZFMISC_1.bool X) g hg
   have hF0 : FUNCT_1.apply F (∅ : TarskiSet.{u}) = A := by
-    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   have hFgt0 : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → (∅ : TarskiSet.{u}) <ᵉ n →
       FUNCT_1.apply F n = B := by
     intro n hn hgt
-    rw [hFapp n hn]; dsimp [g]; rw [if_neg (Ne.symm hgt.2)]
+    rw [hFapp n hn]; dsimp [g]; rw [ite_eq_right (Ne.symm hgt.2)]
   have hrng : RELAT_1.rng F = TARSKI.upair A B := by
     apply eq_of_mem; intro y
     rw [FUNCT_1.def3 hF.1.1.2, funcOf_dom (bool_ne_empty X) hF, TARSKI.def2]
@@ -909,9 +909,9 @@ theorem reg_complClosed_sigmaMultiplicative_sigmaAdditive {X S : TarskiSet.{u}}
   let g : TarskiSet.{u} → TarskiSet.{u} := fun n =>
     if FUNCT_1.apply f n ∈ M then X \ FUNCT_1.apply f n else X \ A0
   have hg_pos : ∀ n, FUNCT_1.apply f n ∈ M → g n = X \ FUNCT_1.apply f n :=
-    fun _ h => if_pos h
+    fun _ h => ite_eq_left h
   have hg_neg : ∀ n, FUNCT_1.apply f n ∉ M → g n = X \ A0 :=
-    fun _ h => if_neg h
+    fun _ h => ite_eq_right h
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ ZFMISC_1.bool X := by
     intro n _
     by_cases h : FUNCT_1.apply f n ∈ M
@@ -1089,12 +1089,12 @@ theorem th26 {X S a b : TarskiSet.{u}}
   have hg : ∀ A, A ∈ S → g A ∈ (NUMBERS.ExtREAL : TarskiSet.{u}) := by
     intro A _; dsimp [g]
     by_cases h0 : A = ∅
-    · rw [if_pos h0]; exact (XXREAL_0.def1 _).mp ha
-    · rw [if_neg h0]; exact (XXREAL_0.def1 _).mp hb
+    · rw [ite_eq_left h0]; exact (XXREAL_0.def1 _).mp ha
+    · rw [ite_eq_right h0]; exact (XXREAL_0.def1 _).mp hb
   obtain ⟨M, hM, hMapp⟩ := FUNCT_2.sch_Lambda1 S NUMBERS.ExtREAL g hg
   refine ⟨M, hM, fun A hA => ⟨fun h0 => ?_, fun hne => ?_⟩⟩
-  · rw [hMapp A hA]; dsimp [g]; rw [if_pos h0]
-  · rw [hMapp A hA]; dsimp [g]; rw [if_neg hne]
+  · rw [hMapp A hA]; dsimp [g]; rw [ite_eq_left h0]
+  · rw [hMapp A hA]; dsimp [g]; rw [ite_eq_right hne]
 
 /-- MEASURE1:27: Existence of M : S → ExtREAL taking 0. on ∅ and +infty on A ≠ ∅. -/
 theorem th27 {X S : TarskiSet.{u}} (hS : PROB_1.isSigmaField X S) :
@@ -1168,24 +1168,24 @@ theorem th29 {X S M : TarskiSet.{u}}
   have hg : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → g n ∈ S := by
     intro n _; dsimp [g]
     by_cases h0 : n = ∅
-    · rw [if_pos h0]; exact hA
-    · rw [if_neg h0]
+    · rw [ite_eq_left h0]; exact hA
+    · rw [ite_eq_right h0]
       by_cases h1 : n = FUNCT_3.one
-      · rw [if_pos h1]; exact hB
-      · rw [if_neg h1]; exact h0S
+      · rw [ite_eq_left h1]; exact hB
+      · rw [ite_eq_right h1]; exact h0S
   obtain ⟨F, hF, hFapp⟩ := FUNCT_2.sch_Lambda1 NUMBERS.NAT S g hg
   have h1ne0 : (FUNCT_3.one : TarskiSet.{u}) ≠ ∅ := Ne.symm zero_lt_one.2
   have hF0 : FUNCT_1.apply F (∅ : TarskiSet.{u}) = A := by
-    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [if_pos rfl]
+    rw [hFapp ∅ NUMBERS.zero_mem_NAT]; dsimp [g]; rw [ite_eq_left rfl]
   have hF1 : FUNCT_1.apply F FUNCT_3.one = B := by
-    rw [hFapp FUNCT_3.one one_mem_NAT]; dsimp [g]; rw [if_neg h1ne0, if_pos rfl]
+    rw [hFapp FUNCT_3.one one_mem_NAT]; dsimp [g]; rw [ite_eq_right h1ne0, ite_eq_left rfl]
   have hFgt1 : ∀ n, n ∈ (NUMBERS.NAT : TarskiSet.{u}) → (FUNCT_3.one : TarskiSet.{u}) <ᵉ n →
       FUNCT_1.apply F n = ∅ := by
     intro n hn hgt
     have hn0 : n ≠ ∅ := by
       intro h; rw [h] at hgt
       exact hgt.2 (XXREAL_0.th1 one_isExtReal zero_isExtReal hgt.1 (NAT_1.nat_nonneg one_isNatural))
-    rw [hFapp n hn]; dsimp [g]; rw [if_neg hn0, if_neg (Ne.symm hgt.2)]
+    rw [hFapp n hn]; dsimp [g]; rw [ite_eq_right hn0, ite_eq_right (Ne.symm hgt.2)]
   have hFsep : isSepSequence S F := by
     refine ⟨hF, ?_⟩
     intro x y hxy

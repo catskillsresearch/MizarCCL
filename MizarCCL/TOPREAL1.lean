@@ -1330,19 +1330,19 @@ theorem LSegSeq_subset {n f i : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) :
     LSegSeq n hn f i ⊆ (EUCLID.TOP_REAL n hn).carrier := by
   unfold LSegSeq
   by_cases h : (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ i ∧ i +ᶜ FUNCT_3.one ≤ᵉ FINSEQ_1.len f
-  · rw [if_pos h]; exact RLTOPSP1.LSeg_sub _ _ _
-  · rw [if_neg h]; exact fun _ hx => absurd hx (XBOOLE_0.empty_iff _).mp
+  · rw [ite_eq_left h]; exact RLTOPSP1.LSeg_sub _ _ _
+  · rw [ite_eq_right h]; exact fun _ hx => absurd hx (XBOOLE_0.empty_iff _).mp
 
 theorem LSegSeq_of_bounds {n f i : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
     (h1 : (FUNCT_3.one : TarskiSet.{u}) ≤ᵉ i)
     (h2 : i +ᶜ FUNCT_3.one ≤ᵉ FINSEQ_1.len f) :
     LSegSeq n hn f i = LSegN n hn (PARTFUN1.apply_at f i) (PARTFUN1.apply_at f (i +ᶜ FUNCT_3.one)) := by
-  unfold LSegSeq; rw [if_pos ⟨h1, h2⟩]
+  unfold LSegSeq; rw [ite_eq_left ⟨h1, h2⟩]
 
 theorem LSegSeq_of_not_bounds {n f i : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
     (h : ¬((FUNCT_3.one : TarskiSet.{u}) ≤ᵉ i ∧ i +ᶜ FUNCT_3.one ≤ᵉ FINSEQ_1.len f)) :
     LSegSeq n hn f i = (∅ : TarskiSet.{u}) := by
-  unfold LSegSeq; rw [if_neg h]
+  unfold LSegSeq; rw [ite_eq_right h]
 
 /-- `TOPREAL1:21` (`Th21`): if `1 ≤ i ∧ i + 1 ≤ len f`, then
     `f/.i ∈ LSeg(f, i) ∧ f/.(i+1) ∈ LSeg(f, i)`. -/

@@ -1039,12 +1039,12 @@ theorem th37 {seq : TarskiSet.{u}} (hs : SEQ_1.isRealSequence seq) :
     constructor
     · rintro ⟨r, hr, hrpos, hbound⟩
       refine ⟨r, hr, hrpos, fun n hn => ?_⟩
-      rw [fabs_apply, ABSVALUE.def1 (COMPLEX1.cabs_isReal _), if_pos (COMPLEX1.th46 (realSeq_apply_isComplex hs))]
+      rw [fabs_apply, ABSVALUE.def1 (COMPLEX1.cabs_isReal _), ite_eq_left (COMPLEX1.th46 (realSeq_apply_isComplex hs))]
       exact hbound n hn
     · rintro ⟨r, hr, hrpos, hbound⟩
       refine ⟨r, hr, hrpos, fun n hn => ?_⟩
       have h := hbound n hn
-      rwa [fabs_apply, ABSVALUE.def1 (COMPLEX1.cabs_isReal _), if_pos (COMPLEX1.th46 (realSeq_apply_isComplex hs))] at h
+      rwa [fabs_apply, ABSVALUE.def1 (COMPLEX1.cabs_isReal _), ite_eq_left (COMPLEX1.th46 (realSeq_apply_isComplex hs))] at h
 
 /-- SEQM_3:38 (Th38) — Sum of a bounded-above sequence and a non-increasing sequence is bounded above. -/
 theorem th38 {seq seq1 : TarskiSet.{u}} (hs : SEQ_1.isRealSequence seq)
@@ -1087,13 +1087,13 @@ theorem th40 :
 /-! ## Discrete Step Theorems (Th41-Th46) and FinSequence Constant Redefinition (Def10) -/
 
 private theorem cabs_eq_of_nonneg {x : TarskiSet.{u}} (hx : XREAL_0.isReal x) (h : (∅ : TarskiSet.{u}) ≤ᵉ x) :
-    COMPLEX1.cabs x = x := by rw [ABSVALUE.def1 hx, if_pos h]
+    COMPLEX1.cabs x = x := by rw [ABSVALUE.def1 hx, ite_eq_left h]
 
 private theorem cabs_eq_neg_of_nonpos {x : TarskiSet.{u}} (hx : XREAL_0.isReal x) (h : x ≤ᵉ (∅ : TarskiSet.{u})) :
     COMPLEX1.cabs x = -ᶜ x := by
   by_cases h0 : x = ∅
   · subst h0; rw [COMPLEX1.th44, neg_zero_c]
-  · rw [ABSVALUE.def1 hx, if_neg (fun hnn => h0 (le_antisymm_r hx zero_isReal h hnn))]
+  · rw [ABSVALUE.def1 hx, ite_eq_right (fun hnn => h0 (le_antisymm_r hx zero_isReal h hnn))]
 
 /-- SEQM_3:41 (Th41) — |r - s| = 1 ↔ (s < r ∧ r = s + 1) ∨ (r < s ∧ s = r + 1). -/
 theorem th41 {r s : TarskiSet.{u}} (hr : XREAL_0.isReal r) (hs : XREAL_0.isReal s) :

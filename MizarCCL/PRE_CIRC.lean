@@ -292,8 +292,8 @@ theorem sch_MSSLambda2Part (I : TarskiSet.{u}) (P : TarskiSet.{u} → Prop)
       ∀ i, i ∈ I → (P i → FUNCT_1.apply f i = F i) ∧ (¬ P i → FUNCT_1.apply f i = G i) := by
   obtain ⟨f, hff, hfdom, hfapp⟩ := FUNCT_1.sch_Lambda I (fun i => if P i then F i else G i)
   refine ⟨f, ⟨hff, hfdom⟩, fun i hi => ⟨fun hPi => ?_, fun hnPi => ?_⟩⟩
-  · rw [hfapp i hi, if_pos hPi]
-  · rw [hfapp i hi, if_neg hnPi]
+  · rw [hfapp i hi, ite_eq_left hPi]
+  · rw [hfapp i hi, ite_eq_right hnPi]
 
 /-- Registration: there exists a non-empty, finite-yielding `ManySortedSet of I`. -/
 theorem exists_nonempty_finiteYielding_MSS (I : TarskiSet.{u}) :
@@ -814,8 +814,8 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
     obtain ⟨i, hi, rfl⟩ := (FUNCT_1.def3 hqf.2).mp hy
     rw [hqdom] at hi; rw [hqapp i hi]
     by_cases h : i = k +ᶜ FUNCT_3.one
-    · rw [if_pos h]; exact he2
-    · rw [if_neg h]; exact hdt _ ((FUNCT_1.def3 hp.1.2).mpr ⟨i, hi, rfl⟩)
+    · rw [ite_eq_left h]; exact he2
+    · rw [ite_eq_right h]; exact hdt _ ((FUNCT_1.def3 hp.1.2).mpr ⟨i, hi, rfl⟩)
   obtain ⟨hdoms_q_seq, hdoms_q_ty⟩ := TREES_3.doms_isFinSequence hqseq hqdt
   have hW := TREES_2.def11 he1 he2 hk_in
   have hJ := TREES_4.def4 (x := x) hqseq hqdt
@@ -829,11 +829,11 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
     · rw [(doms_len_eq hp hdt).1] at hi
       rw [(FUNCT_6.th22 hp.1 (hdt _ ((FUNCT_1.def3 hp.1.2).mpr ⟨i, hi, rfl⟩)).1 hi rfl).2.1,
           (FUNCT_6.th22 hqf (hqdt _ ((FUNCT_1.def3 hqf.2).mpr ⟨i, hqdom.symm ▸ hi, rfl⟩)).1 (hqdom.symm ▸ hi) rfl).2.1,
-          hqapp i hi, if_neg hne]
+          hqapp i hi, ite_eq_right hne]
     · rw [(FUNCT_6.th22 hqf (hqdt _ ((FUNCT_1.def3 hqf.2).mpr ⟨_, hqdom.symm ▸ hk1_dom_p, rfl⟩)).1 (hqdom.symm ▸ hk1_dom_p) rfl).2.1,
-          hqapp _ hk1_dom_p, if_pos rfl]
-  refine ⟨q, hqseq, hqdt, ?_, hqlen, by rw [hqapp _ hk1_dom_p, if_pos rfl],
-    fun i _ hi hne => by rw [hqapp i hi, if_neg hne]⟩
+          hqapp _ hk1_dom_p, ite_eq_left rfl]
+  refine ⟨q, hqseq, hqdt, ?_, hqlen, by rw [hqapp _ hk1_dom_p, ite_eq_left rfl],
+    fun i _ hi hne => by rw [hqapp i hi, ite_eq_right hne]⟩
   refine FUNCT_1.th2 hW.1.1 hJ.1.1 hdom_eq fun s hs => ?_
   have hs_dom : s ∈ TREES_3.treeSeq (FUNCT_6.doms q) := by rw [← hJ.2.1, ← hdom_eq]; exact hs
   rcases (TREES_3.def15 hdoms_q_seq hdoms_q_ty s).mp hs_dom with
@@ -848,7 +848,7 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
     · subst hnk
       have hr_e2 : r ∈ RELAT_1.dom e2 := by
         rw [(FUNCT_6.th22 hqf (hqdt _ ((FUNCT_1.def3 hqf.2).mpr ⟨_, hqdom.symm ▸ hk1_dom_p, rfl⟩)).1 (hqdom.symm ▸ hk1_dom_p) rfl).2.1,
-            hqapp _ hk1_dom_p, if_pos rfl] at hr_in
+            hqapp _ hk1_dom_p, ite_eq_left rfl] at hr_in
         exact hr_in
       have hcatW := hW.2.2 (FINSEQ_1.concat (FINSEQ_1.singletonSeq n) r) (hW.2.1 ▸ hs)
       have hw_val : FUNCT_1.apply (TREES_2.withReplacement e1 (FINSEQ_1.singletonSeq n) e2) (FINSEQ_1.concat (FINSEQ_1.singletonSeq n) r) = FUNCT_1.apply e2 r := by
@@ -865,7 +865,7 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
         rw [hJ.2.1]; exact th13 hqseq hqdt hn (hqdom.symm ▸ hk1_dom_p)
       have hsub_q := (TREES_2.def10 hJ.1 hn_mem_Jq).2.2 r
         (by rw [hJ.2.1, th12 hdoms_q_seq hdoms_q_ty hn ((doms_len_eq hqseq hqdt).1.symm ▸ hqdom.symm ▸ hk1_dom_p)]; exact hr_in)
-      rw [hw_val, ← hsub_q, hJ.2.2.2 n hn (by rw [← (doms_len_eq hqseq hqdt).2]; exact hn_lt), hqapp _ hk1_dom_p, if_pos rfl]
+      rw [hw_val, ← hsub_q, hJ.2.2.2 n hn (by rw [← (doms_len_eq hqseq hqdt).2]; exact hn_lt), hqapp _ hk1_dom_p, ite_eq_left rfl]
     · have hn_lt_p : n <ᵉ FINSEQ_1.len p := by rw [← hqlen, ← (doms_len_eq hqseq hqdt).2]; exact hn_lt
       have hn1_dom_p : n +ᶜ FUNCT_3.one ∈ RELAT_1.dom p := by
         rw [← FINSEQ_1.def3 hp]
@@ -876,7 +876,7 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
         hnk (XCMPLX_1.th2 (nat_isComplex hn) (nat_isComplex hk) (nat_isComplex one_isNatural) heq)
       have hr_p : r ∈ RELAT_1.dom (FUNCT_1.apply p (n +ᶜ FUNCT_3.one)) := by
         rw [(FUNCT_6.th22 hqf (hqdt _ ((FUNCT_1.def3 hqf.2).mpr ⟨_, hqdom.symm ▸ hn1_dom_p, rfl⟩)).1 (hqdom.symm ▸ hn1_dom_p) rfl).2.1,
-            hqapp _ hn1_dom_p, if_neg hneq1] at hr_in
+            hqapp _ hn1_dom_p, ite_eq_right hneq1] at hr_in
         exact hr_in
       have hnp : ¬ (FINSEQ_1.singletonSeq k) ⊆ (FINSEQ_1.concat (FINSEQ_1.singletonSeq n) r) := by
         intro hpref
@@ -918,7 +918,7 @@ theorem th15 {e1 e2 x k p : TarskiSet.{u}}
       rw [hw_val, he1_eq, ← hsub_p, ← hsub_q,
           hJp.2.2.2 n hn hn_lt_p,
           hJ.2.2.2 n hn (by rw [← (doms_len_eq hqseq hqdt).2]; exact hn_lt),
-          hqapp _ hn1_dom_p, if_neg hneq1]
+          hqapp _ hn1_dom_p, ite_eq_right hneq1]
 
 /-- `PRE_CIRC:16`: for finite tree `T` and `p ∈ T` with `p ≠ ∅`, `card (T | p) < card T`. -/
 theorem th16 {T p : TarskiSet.{u}} (hT : TREES_1.isTree T) (hTfin : FINSET_1.isFinite T)
@@ -1071,7 +1071,7 @@ theorem th20 {F : TarskiSet.{u}} (hF : FINSET_1.isFinite F) (hFne : F ≠ ∅) :
     hc0 (NAT_1.th14 hcN ⟨(XXREAL_0.le_connected (XREAL_0.real_isExtReal (nat_isReal hcN))
       (XREAL_0.real_isExtReal (nat_isReal one_isNatural))).resolve_right h,
       fun heq => h (heq ▸ XXREAL_0.le_refl (XREAL_0.real_isExtReal (nat_isReal hcN)))⟩)
-  rw [XREAL_0.def2, if_pos (XREAL_1.th48 (nat_isReal one_isNatural) (nat_isReal hcN) h1le)]
+  rw [XREAL_0.def2, ite_eq_left (XREAL_1.th48 (nat_isReal one_isNatural) (nat_isReal hcN) h1le)]
 
 /-- `PRE_CIRC:21`: `dom f, dom g are_equipotent ↔ f, g are_equipotent`. -/
 theorem th21 {f g : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g) :

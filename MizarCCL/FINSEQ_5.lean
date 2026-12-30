@@ -189,9 +189,9 @@ private theorem subPlus_eq_zero_of_le {a b : TarskiSet.{u}} (ha : XREAL_0.isReal
     (hle : a ≤ᵉ b) : a -' b = ∅ := by
   unfold XREAL_0.subPlus
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ a -ᶜ b
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact le_antisymm_r (XREAL_0.sub_isReal ha hb) zero_isReal (XREAL_1.th47 ha hb hle) h
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
 
 private theorem concat_isOneToOne_aux {p q : TarskiSet.{u}}
     (hp : FINSEQ_1.isFinSequence p) (hq : FINSEQ_1.isFinSequence q)
@@ -962,7 +962,7 @@ noncomputable def Rev (f : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def3 {f : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) :
     FINSEQ_1.isFinSequence (Rev f) ∧ FINSEQ_1.len (Rev f) = FINSEQ_1.len f ∧
     ∀ i, i ∈ RELAT_1.dom (Rev f) → FUNCT_1.apply (Rev f) i = FUNCT_1.apply f ((FINSEQ_1.len f -ᶜ i) +ᶜ FUNCT_3.one) := by
-  unfold Rev; rw [dif_pos hf]; exact Classical.choose_spec (rev_exists hf)
+  unfold Rev; rw [dite_eq_left hf]; exact Classical.choose_spec (rev_exists hf)
 
 theorem rev_isFinSequence {f : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequence f) : FINSEQ_1.isFinSequence (Rev f) :=
   (def3 hf).1

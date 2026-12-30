@@ -145,7 +145,7 @@ theorem def3 {L : ORDERS_2.RelStr.{u}} {x : TarskiSet.{u}}
     (∃ A, isChainBetween L (YELLOW_0.Bottom L) x A ∧ height L x = CARD_1.card A) ∧
       ∀ A, isChainBetween L (YELLOW_0.Bottom L) x A → CARD_1.card A ⊆ height L x := by
   unfold height
-  rw [dif_pos (exists_height hL hf hx)]
+  rw [dite_eq_left (exists_height hL hf hx)]
   exact Classical.choose_spec (exists_height hL hf hx)
 
 private theorem height_cardinal {L : ORDERS_2.RelStr.{u}} {x : TarskiSet.{u}}
@@ -372,7 +372,7 @@ theorem def5 {L : ORDERS_2.RelStr.{u}} {A : TarskiSet.{u}}
     chainMax L A ∈ L.carrier ∧
       (∀ x, x ∈ L.carrier → x ∈ A → ORDERS_2.le L x (chainMax L A)) ∧ chainMax L A ∈ A := by
   unfold chainMax
-  rw [dif_pos (exists_chainMax hL hf hA hne)]
+  rw [dite_eq_left (exists_chainMax hL hf hA hne)]
   exact Classical.choose_spec (exists_chainMax hL hf hA hne)
 
 theorem th9 {L : ORDERS_2.RelStr.{u}} {y : TarskiSet.{u}}

@@ -471,7 +471,7 @@ private theorem extend_finseq_to_omega {V : ALGSTR_0.AddLoopStr.{u}} (hne : V.ca
   have hko : k ∈ ORDINAL1.omega := by
     rw [finseq_dom_eq_Seg hF.1] at hk
     exact ((FINSEQ_1.def1 _ k).mp hk).1
-  rw [happ k hko, if_pos hk]
+  rw [happ k hko, ite_eq_left hk]
 
 private theorem omega_ne_empty : (ORDINAL1.omega : TarskiSet.{u}) ≠ ∅ := by
   intro h
@@ -676,7 +676,7 @@ theorem SumSet_eq_fold {V : ALGSTR_0.AddLoopStr.{u}} (hne : V.carrier ≠ ∅)
     {T : TarskiSet.{u}} (hT : T ∈ FINSUB_1.Fin V.carrier) :
     SumSet V T = SETWISEO.setwiseFold V.addF T (RELAT_1.id V.carrier) V.carrier V.carrier hne hT := by
   unfold SumSet
-  rw [dif_pos ⟨hne, hT⟩]
+  rw [dite_eq_left ⟨hne, hT⟩]
 
 private theorem setwiseFold_mem_any {F X Y B f : TarskiSet.{u}}
     (hY : Y ≠ ∅) (hB : B ∈ FINSUB_1.Fin X)
@@ -701,9 +701,9 @@ private theorem setwiseFold_mem_any {F X Y B f : TarskiSet.{u}}
     change SETWISEO.finishFold F Y hY none ∈ Y
     unfold SETWISEO.finishFold
     by_cases hu : SETWISEO.isHavingAUnity F Y
-    · rw [dif_pos hu]
+    · rw [dite_eq_left hu]
       exact mem_of_isElem hY (SETWISEO.unity_isElement hu)
-    · rw [dif_neg hu]
+    · rw [dite_eq_right hu]
       exact Classical.choose_spec (XBOOLE_0.th7 hY)
   · exact SETWISEO.setwiseFold_mem hY hB hBne hF hf
 
@@ -1309,7 +1309,7 @@ theorem SumLC_eq_fold {V : RLVECT_1.RLSStruct.{u}} (hne : V.carrier ≠ ∅)
     SumLC V L =
       SETWISEO.setwiseFold V.addF (Carrier V.toOneSorted L) (lcTermFn V L) V.carrier V.carrier hne hC := by
   unfold SumLC
-  rw [dif_pos ⟨hne, hC⟩]
+  rw [dite_eq_left ⟨hne, hC⟩]
 
 theorem SumLC_isElement {V : RLVECT_1.RLSStruct.{u}} (hne : V.carrier ≠ ∅)
     {L : TarskiSet.{u}} (hL : isLinearCombination V.toZeroStr L) :
@@ -1585,20 +1585,20 @@ theorem th29 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
           exact ⟨⟨hLfn, hrel⟩, fun _ => hLdom, fun h => absurd h REAL_ne_empty⟩
         have hLC : isLinearCombinationOf V.toZeroStr A L := by
           refine ⟨⟨hLof, TARSKI.singleton v, SETWISEO.singleton_mem_Fin_aux hvV, fun x hx hnv => ?_⟩, ?_⟩
-          · rw [hLapp x hx, if_neg (fun h => hnv ((TARSKI.def1 v x).mpr h))]
+          · rw [hLapp x hx, ite_eq_right (fun h => hnv ((TARSKI.def1 v x).mpr h))]
           · intro x hx
             have ⟨hxV, hne0⟩ := mem_Carrier_iff.mp hx
             by_cases hxv : x = v
             · rwa [hxv]
-            · rw [hLapp x hxV, if_neg hxv] at hne0; exact False.elim (hne0 rfl)
+            · rw [hLapp x hxV, ite_eq_right hxv] at hne0; exact False.elim (hne0 rfl)
         have hLCv : isLinearCombinationOf V.toZeroStr (TARSKI.singleton v) L := by
           refine ⟨hLC.1, fun x hx => ?_⟩
           have ⟨hxV, hne0⟩ := mem_Carrier_iff.mp hx
           by_cases hxv : x = v
           · exact (TARSKI.def1 v x).mpr hxv
-          · rw [hLapp x hxV, if_neg hxv] at hne0; exact False.elim (hne0 rfl)
+          · rw [hLapp x hxV, ite_eq_right hxv] at hne0; exact False.elim (hne0 rfl)
         have hmem := hall L hLC
-        rw [th32 hV hvV hLCv, hLapp v hvV, if_pos rfl,
+        rw [th32 hV hvV hLCv, hLapp v hvV, ite_eq_left rfl,
             hV.2.2.2.2.2.2.1 FUNCT_3.one FUNCT_3.one v one_isReal one_isReal (mem_elem hvV),
             hV.2.2.2.2.2.2.2.2 v (mem_elem hvV)] at hmem
         exact hmem
@@ -1625,16 +1625,16 @@ theorem th29 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
           exact SETWISEO.union_mem_Fin (SETWISEO.singleton_mem_Fin_aux hvV) (SETWISEO.singleton_mem_Fin_aux huV)
         have hLCvu : isLinearCombinationOf V.toZeroStr (TARSKI.upair v u) L := by
           refine ⟨⟨hLof, TARSKI.upair v u, hTvu, fun x hx hnot => ?_⟩, fun x hx => ?_⟩
-          · rw [hLapp x hx, if_neg (fun h => hnot ((TARSKI.def2 v u x).mpr h))]
+          · rw [hLapp x hx, ite_eq_right (fun h => hnot ((TARSKI.def2 v u x).mpr h))]
           · have ⟨hxV, hne0⟩ := mem_Carrier_iff.mp hx
             by_cases h : x = v ∨ x = u
             · exact (TARSKI.def2 v u x).mpr h
-            · rw [hLapp x hxV, if_neg h] at hne0; exact False.elim (hne0 rfl)
+            · rw [hLapp x hxV, ite_eq_right h] at hne0; exact False.elim (hne0 rfl)
         have hLC : isLinearCombinationOf V.toZeroStr A L :=
           th21 (fun x hx => ((TARSKI.def2 v u x).mp hx).elim (fun h => h ▸ hvA) (fun h => h ▸ huA)) hLCvu
         have hmem := hall L hLC
         rw [th33 hV hvV huV hvu hLCvu,
-            hLapp v hvV, if_pos (Or.inl rfl), hLapp u huV, if_pos (Or.inr rfl),
+            hLapp v hvV, ite_eq_left (Or.inl rfl), hLapp u huV, ite_eq_left (Or.inr rfl),
             hV.2.2.2.2.2.2.2.2 v (mem_elem hvV), hV.2.2.2.2.2.2.2.2 u (mem_elem huV)] at hmem
         exact hmem
     · -- closed under scalar multiplication
@@ -1655,15 +1655,15 @@ theorem th29 {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
         exact ⟨⟨hLfn, hrel⟩, fun _ => hLdom, fun h => absurd h REAL_ne_empty⟩
       have hLCv : isLinearCombinationOf V.toZeroStr (TARSKI.singleton v) L := by
         refine ⟨⟨hLof, TARSKI.singleton v, SETWISEO.singleton_mem_Fin_aux hvV, fun x hx hnot => ?_⟩, fun x hx => ?_⟩
-        · rw [hLapp x hx, if_neg (fun h => hnot ((TARSKI.def1 v x).mpr h))]
+        · rw [hLapp x hx, ite_eq_right (fun h => hnot ((TARSKI.def1 v x).mpr h))]
         · have ⟨hxV, hne0⟩ := mem_Carrier_iff.mp hx
           by_cases h : x = v
           · exact (TARSKI.def1 v x).mpr h
-          · rw [hLapp x hxV, if_neg h] at hne0; exact False.elim (hne0 rfl)
+          · rw [hLapp x hxV, ite_eq_right h] at hne0; exact False.elim (hne0 rfl)
       have hLC : isLinearCombinationOf V.toZeroStr A L :=
         th21 (fun x hx => ((TARSKI.def1 v x).mp hx) ▸ hvA) hLCv
       have hmem := hall L hLC
-      rw [th32 hV hvV hLCv, hLapp v hvV, if_pos rfl] at hmem
+      rw [th32 hV hvV hLCv, hLapp v hvV, ite_eq_left rfl] at hmem
       exact hmem
 
 -- ============================================================================

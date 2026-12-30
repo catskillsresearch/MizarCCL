@@ -203,14 +203,14 @@ private theorem prod_mem_exists {X Y z : TarskiSet.{u}} (hz : z ∈ ZFMISC_1.pro
   ⟨x, y, hxy⟩
 
 private theorem min_eq_left {a b : TarskiSet.{u}} (h : a ≤ᵉ b) : XXREAL_0.min a b = a := by
-  rw [XXREAL_0.def9, if_pos h]
+  rw [XXREAL_0.def9, ite_eq_left h]
 
 private theorem min_eq_right {a b : TarskiSet.{u}} (ha : XXREAL_0.isExtReal a) (hb : XXREAL_0.isExtReal b)
     (h : b ≤ᵉ a) : XXREAL_0.min a b = b := by
   rw [XXREAL_0.min_comm ha hb, min_eq_left h]
 
 private theorem max_eq_left {a b : TarskiSet.{u}} (h : b ≤ᵉ a) : XXREAL_0.max a b = a := by
-  rw [XXREAL_0.def10, if_pos h]
+  rw [XXREAL_0.def10, ite_eq_left h]
 
 private theorem max_eq_right {a b : TarskiSet.{u}} (ha : XXREAL_0.isExtReal a) (hb : XXREAL_0.isExtReal b)
     (h : a ≤ᵉ b) : XXREAL_0.max a b = b := by

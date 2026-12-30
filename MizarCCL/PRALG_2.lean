@@ -673,7 +673,7 @@ theorem OPS_isManySortedFunctionOf {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedS
     rw [FUNCT_1.th12 hrfun.2 hS.1.2 (hdomR.symm ▸ ho)]
     exact def10 (MSUALG_1.theResultSortOf_mem hSne ho)
   by_cases hI : I = (∅ : TarskiSet.{u})
-  · rw [if_pos hI, hRo]
+  · rw [ite_eq_left hI, hRo]
     have hC0 : Carrier I (MSUALG_1.theResultSortOf S o) A = ∅ := by
       have hC := Carrier_isManySortedSet I (MSUALG_1.theResultSortOf S o) A
       exact RELAT_1.th41 hC.1.1 (Or.inl (hC.2.trans hI))
@@ -681,14 +681,14 @@ theorem OPS_isManySortedFunctionOf {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedS
     refine FUNCT_2.functionOf_of (FUNCOP_1.mapsTo_isFunction _ ∅) (FUNCOP_1.th13 _ ∅).1 fun y hy => ?_
     rcases (FUNCT_1.def3 (FUNCOP_1.mapsTo_isFunction _ ∅).2).mp hy with ⟨x, hx, rfl⟩
     rw [(FUNCOP_1.th13 _ ∅).1] at hx; rw [FUNCOP_1.th7 hx]; exact zero_mem_singleton
-  · rw [if_neg hI, hDo, hRo]
+  · rw [ite_eq_right hI, hDo, hRo]
     have hIne : I ≠ ∅ := hI
     have hexI : ∃ i0, i0 ∈ I := Classical.byContradiction fun h => hIne (XBOOLE_0.empty_eq fun ⟨i0, hi0⟩ => h ⟨i0, hi0⟩)
     rcases hexI with ⟨i0, hi0⟩
     rcases hA.2 i0 hi0 with ⟨U00, _, hU00⟩
     have hfam_ms : PBOOLE.isManySortedSet I (familyOp I A o) := (th7 hIne hSnv hA hi0 ho hU00).2
     by_cases har : MSUALG_1.theArityOf S o = (∅ : TarskiSet.{u})
-    · rw [if_pos har]
+    · rw [ite_eq_left har]
       have hcomp0 : RELAT_1.comp (∅ : TarskiSet.{u}) (SORTS I S A) = ∅ := by
         have hfun := FUNCT_1.comp_isFunction FUNCT_1.empty_isFunction hS.1
         have hd : RELAT_1.dom (RELAT_1.comp (∅ : TarskiSet.{u}) (SORTS I S A)) = ∅ := by
@@ -735,7 +735,7 @@ theorem OPS_isManySortedFunctionOf {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedS
       have h0args : (∅ : TarskiSet.{u}) ∈ MSUALG_1.Args o Ui := (th4 ho har).symm ▸ zero_mem_singleton
       rw [← MSUALG_1.Result_eq hSne ho]
       exact FUNCT_2.th5 hfn (MSUALG_1.Result_nonEmpty hSne hUine ho) h0args
-    · rw [if_neg har]
+    · rw [ite_eq_right har]
       have ha_fs : FINSEQ_1.isFinSequenceOf S.carrier (MSUALG_1.theArityOf S o) :=
         (FINSEQ_1.def11 S.carrier _).mp (MSUALG_1.theArityOf_mem ho)
       have hdom_ar_ne : RELAT_1.dom (MSUALG_1.theArityOf S o) ≠ ∅ :=

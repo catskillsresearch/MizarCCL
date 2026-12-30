@@ -269,7 +269,7 @@ theorem th8 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {A o : TarskiS
       FUNCT_6.commute (PRALG_2.familyOp I A o) := by
     unfold MSUALG_1.Den PRALG_2.product PRALG_2.OPS
     dsimp only
-    rw [PBOOLE.msLambda_apply _ ho, if_neg hIne, if_pos har]
+    rw [PBOOLE.msLambda_apply _ ho, ite_eq_right hIne, ite_eq_left har]
   unfold const
   rw [hden]
   rcases (FUNCT_2.def2 _ _ _).mp h55 with ⟨_, hcfun, rfl, hcdom, hcrng⟩
@@ -322,7 +322,7 @@ theorem th9 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {A o i : Tarsk
       FUNCT_6.commute (PRALG_2.familyOp I A o) := by
     unfold MSUALG_1.Den PRALG_2.product PRALG_2.OPS
     dsimp only
-    rw [PBOOLE.msLambda_apply _ ho, if_neg hIne, if_pos har]
+    rw [PBOOLE.msLambda_apply _ ho, ite_eq_right hIne, ite_eq_left har]
   have h56 := FUNCT_6.th56 hIne MSUALG_1.singleton_zero_nonEmpty h7 hi
     ((TARSKI.singleton_iff (∅ : TarskiSet.{u}) ∅).mpr rfl) rfl rfl
   unfold const
@@ -611,7 +611,7 @@ theorem th22 {I : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {A o y i' g :
       PRALG_2.Commute (FUNCT_6.Frege (PRALG_2.familyOp I A o)) := by
     unfold MSUALG_1.Den PRALG_2.product PRALG_2.OPS
     dsimp only
-    rw [PBOOLE.msLambda_apply _ ho, if_neg hIne, if_neg har]
+    rw [PBOOLE.msLambda_apply _ ho, ite_eq_right hIne, ite_eq_right har]
   have hy_dom := th18 hSne hIne hSnv hA ho har hy
   rw [hg, hden, (PRALG_2.def1 _).2 y hy_dom]
   have hcy_p := th17 hSne hIne hSnv hA ho har hy
@@ -1027,7 +1027,7 @@ theorem def5 {I J : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {C i : Tars
     FUNCT_1.apply (prodClass I J S C hSne hSnv hC) i =
       PRALG_2.encodeMSAlgebra (PRALG_2.product (FUNCT_1.apply J i) S (FUNCT_1.apply C i) hSne hSnv (hC.2 i hi)) := by
   unfold prodClass
-  rw [PBOOLE.msLambda_apply _ hi, dif_pos hi]
+  rw [PBOOLE.msLambda_apply _ hi, dite_eq_left hi]
 
 theorem prodClass_isMSAlgebraFamily {I J : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {C : TarskiSet.{u}}
     (hSne : S.carrier ≠ (∅ : TarskiSet.{u})) (hSnv : STRUCT_0.isNonVoid S.toTwoSorted)
@@ -1104,7 +1104,7 @@ theorem th30 {I EqR : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {A : Tars
     intro c hc Uc hUc
     have hEqU : Uc = PRALG_2.product (FUNCT_1.apply (RELAT_1.id Q) c) S (FUNCT_1.apply C c) hSne hSnv (hC.2 c hc) :=
       PRALG_2.encodeMSAlgebra_inj (hUc.trans (def5 hSne hSnv hC hc))
-    rw [hEqU, PBOOLE.msLambda_apply _ hc, dif_pos hc]
+    rw [hEqU, PBOOLE.msLambda_apply _ hc, dite_eq_left hc]
     exact ⟨(Classical.choose_spec (hClassHom c hc)).1, (Classical.choose_spec (hClassHom c hc)).2.1⟩
   rcases th29 hSne hQne hSnv hPne hPC hF_mss hF_hom with ⟨H, hH_msf, hH_hom, hH_proj⟩
   -- Key evaluation identity: for s ∈ S.carrier, x ∈ P.Sorts.s, c ∈ Q, i ∈ c, ((H.s.x).c).i = x.i
@@ -1145,7 +1145,7 @@ theorem th30 {I EqR : TarskiSet.{u}} {S : MSUALG_1.ManySortedSign.{u}} {A : Tars
       rw [← hcomp_eq, FUNCT_1.th12 hHs_fun.2 (CARD_3.proj_isFunction _ _).2 hx_comp,
           (CARD_3.def16 _ _).2 _ (hPr_dom.symm ▸ hHx_prod)]
     -- Step 2: ((F.c.s).x).i = x.i
-    rw [hStep1, PBOOLE.msLambda_apply _ hc, dif_pos hc]
+    rw [hStep1, PBOOLE.msLambda_apply _ hc, dite_eq_left hc]
     let Hc := Classical.choose (hClassHom c hc)
     have hHc_spec := Classical.choose_spec (hClassHom c hc)
     let Uc := PRALG_2.product (FUNCT_1.apply (RELAT_1.id Q) c) S (FUNCT_1.apply C c) hSne hSnv (hC.2 c hc)

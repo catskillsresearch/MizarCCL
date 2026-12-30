@@ -223,9 +223,9 @@ private theorem unity_mem_total {D g : TarskiSet.{u}} (hD : D ≠ ∅) :
   classical
   unfold SETWISEO.unity
   by_cases hu : SETWISEO.isHavingAUnity g D
-  · rw [dif_pos hu]
+  · rw [dite_eq_left hu]
     exact SUBSET_1.isElement_mem (fun he => hD (XBOOLE_0.empty_eq he)) (BINOP_1.the_unity_wrt_isElement hu)
-  · rw [dif_neg hu]
+  · rw [dite_eq_right hu]
     exact SUBSET_1.isElement_mem (fun he => hD (XBOOLE_0.empty_eq he)) (SUBSET_1.choose_isElement D)
 
 private theorem binop_assoc_mem {D g a b c : TarskiSet.{u}} (hassoc : BINOP_1.isAssociative g D)
@@ -366,26 +366,26 @@ private theorem foldStep_exists {D g F : TarskiSet.{u}} (hD : D ≠ ∅)
         obtain ⟨f, hf_fun, hf_app⟩ := mk_nat_fun hD V fun n hn => by
           dsimp only [V]
           by_cases he : n = k +ᶜ FUNCT_3.one
-          · rw [if_pos he]; exact hnew_mem
-          · rw [if_neg he]
+          · rw [ite_eq_left he]; exact hnew_mem
+          · rw [ite_eq_right he]
             have hndom : n ∈ RELAT_1.dom f0 := (hf0_fun.2.1 hD).symm ▸ hn
             exact (ZFMISC_1.th87.mp (hf0_fun.1.2 _ ((FUNCT_1.th1 hf0_fun.1.1.2).mpr ⟨hndom, rfl⟩))).2
         have h1ne : FUNCT_3.one ≠ k +ᶜ FUNCT_3.one :=
           (nat_lt_of_le_of_lt one_isNatural hk hk1N h1k (nat_lt_add_one hk)).2
         refine ⟨f, hf_fun, ?_, fun n hn hne hlt => ?_⟩
-        · rw [hf_app FUNCT_3.one (isNat_iff_omega.mp one_isNatural)]; dsimp only [V]; rw [if_neg h1ne]; exact hf0_1
+        · rw [hf_app FUNCT_3.one (isNat_iff_omega.mp one_isNatural)]; dsimp only [V]; rw [ite_eq_right h1ne]; exact hf0_1
         · have hnle : n ≤ᵉ k := (NAT_1.th13 hn hk).mp hlt
           have hn_ne_k1 : n ≠ k +ᶜ FUNCT_3.one := (nat_lt_of_le_of_lt hn hk hk1N hnle (nat_lt_add_one hk)).2
-          rw [hf_app n (isNat_iff_omega.mp hn)]; dsimp only [V]; rw [if_neg hn_ne_k1]
+          rw [hf_app n (isNat_iff_omega.mp hn)]; dsimp only [V]; rw [ite_eq_right hn_ne_k1]
           rw [hf_app (n +ᶜ FUNCT_3.one) (isNat_iff_omega.mp (NAT_1.add_isNatural hn one_isNatural))]; dsimp only [V]
           by_cases hnk : n = k
-          · subst hnk; rw [if_pos rfl]
+          · subst hnk; rw [ite_eq_left rfl]
           · have hlt_k : n <ᵉ k := ⟨hnle, hnk⟩
             have hn1_ne : n +ᶜ FUNCT_3.one ≠ k +ᶜ FUNCT_3.one := fun h => by
               have h1 := (XREAL_1.th6 (nat_isReal hn) (nat_isReal hk) (nat_isReal one_isNatural)).mpr (by rw [h]; exact nat_le_refl hk1N)
               have h2 := (XREAL_1.th6 (nat_isReal hk) (nat_isReal hn) (nat_isReal one_isNatural)).mpr (by rw [← h]; exact nat_le_refl (NAT_1.add_isNatural hn one_isNatural))
               exact hnk (nat_le_antisymm hn hk h1 h2)
-            rw [if_neg hn1_ne]; exact hf0_step n hn hne hlt_k)
+            rw [ite_eq_right hn1_ne]; exact hf0_step n hn hne hlt_k)
   exact hP (FINSEQ_1.len F) (FINSEQ_1.len_isNatural hF.1) h1 (nat_le_refl (FINSEQ_1.len_isNatural hF.1))
 
 private theorem foldStep_agree {D g F f1 f2 : TarskiSet.{u}}
@@ -418,7 +418,7 @@ theorem def1 {D g F : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g D)
       ∃ f, FoldStepWitness D g F f ∧ foldOp D g F = FUNCT_1.apply f (FINSEQ_1.len F)) := by
   classical
   constructor
-  · intro h; unfold foldOp; rw [if_pos h]
+  · intro h; unfold foldOp; rw [ite_eq_left h]
   · intro hnot
     have h1 : FUNCT_3.one ≤ᵉ FINSEQ_1.len F := by
       rcases hcond with hu | h1
@@ -426,7 +426,7 @@ theorem def1 {D g F : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g D)
       · exact h1
     have hex := foldStep_exists hD hg hF h1
     refine ⟨Classical.choose hex, Classical.choose_spec hex, ?_⟩
-    unfold foldOp; rw [if_neg hnot, dif_pos hex]
+    unfold foldOp; rw [ite_eq_right hnot, dite_eq_left hex]
 
 theorem foldOp_mem {D g F : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g D)
     (hF : FINSEQ_1.isFinSequenceOf D F)
@@ -549,31 +549,31 @@ theorem th4 {D g F d : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g D
     obtain ⟨f, hf_fun, hf_app⟩ := mk_nat_fun hD V fun n hn => by
       dsimp only [V]
       by_cases he : n = FINSEQ_1.len F +ᶜ FUNCT_3.one
-      · rw [if_pos he]; exact hnew_mem
-      · rw [if_neg he]
+      · rw [ite_eq_left he]; exact hnew_mem
+      · rw [ite_eq_right he]
         have hndom : n ∈ RELAT_1.dom f0 := (hw0.1.2.1 hD).symm ▸ hn
         exact (ZFMISC_1.th87.mp (hw0.1.1.2 _ ((FUNCT_1.th1 hw0.1.1.1.2).mpr ⟨hndom, rfl⟩))).2
     have h1ne : FUNCT_3.one ≠ FINSEQ_1.len F +ᶜ FUNCT_3.one :=
       (nat_lt_of_le_of_lt one_isNatural hlenN (NAT_1.add_isNatural hlenN one_isNatural) h1F (nat_lt_add_one hlenN)).2
     have hw : FoldStepWitness D g (FINSEQ_1.concat F (FINSEQ_1.singletonSeq d)) f := by
       refine ⟨hf_fun, ?_, fun n hn hne hlt => ?_⟩
-      · rw [hf_app FUNCT_3.one (isNat_iff_omega.mp one_isNatural)]; dsimp only [V]; rw [if_neg h1ne, hw0.2.1]
+      · rw [hf_app FUNCT_3.one (isNat_iff_omega.mp one_isNatural)]; dsimp only [V]; rw [ite_eq_right h1ne, hw0.2.1]
         have h1d : FUNCT_3.one ∈ RELAT_1.dom F := (FINSEQ_3.th25 hF.1 one_isNatural).mpr ⟨nat_le_refl one_isNatural, h1F⟩
         exact ((FINSEQ_1.def7 hF.1 hs).2.1 FUNCT_3.one h1d).symm
       · rw [hFc_len] at hlt
         have hnle : n ≤ᵉ FINSEQ_1.len F := (NAT_1.th13 hn hlenN).mp hlt
         have hn_ne : n ≠ FINSEQ_1.len F +ᶜ FUNCT_3.one :=
           (nat_lt_of_le_of_lt hn hlenN (NAT_1.add_isNatural hlenN one_isNatural) hnle (nat_lt_add_one hlenN)).2
-        rw [hf_app n (isNat_iff_omega.mp hn)]; dsimp only [V]; rw [if_neg hn_ne]
+        rw [hf_app n (isNat_iff_omega.mp hn)]; dsimp only [V]; rw [ite_eq_right hn_ne]
         rw [hf_app (n +ᶜ FUNCT_3.one) (isNat_iff_omega.mp (NAT_1.add_isNatural hn one_isNatural))]; dsimp only [V]
         by_cases hneq : n = FINSEQ_1.len F
-        · subst hneq; rw [if_pos rfl, FINSEQ_1.th42 hF.1 d]
+        · subst hneq; rw [ite_eq_left rfl, FINSEQ_1.th42 hF.1 d]
         · have hltF : n <ᵉ FINSEQ_1.len F := ⟨hnle, hneq⟩
           have hn1_ne : n +ᶜ FUNCT_3.one ≠ FINSEQ_1.len F +ᶜ FUNCT_3.one := fun h => by
             have h1 := (XREAL_1.th6 (nat_isReal hn) (nat_isReal hlenN) (nat_isReal one_isNatural)).mpr (by rw [h]; exact nat_le_refl (NAT_1.add_isNatural hlenN one_isNatural))
             have h2 := (XREAL_1.th6 (nat_isReal hlenN) (nat_isReal hn) (nat_isReal one_isNatural)).mpr (by rw [← h]; exact nat_le_refl (NAT_1.add_isNatural hn one_isNatural))
             exact hneq (nat_le_antisymm hn hlenN h1 h2)
-          rw [if_neg hn1_ne, hw0.2.2 n hn hne hltF]
+          rw [ite_eq_right hn1_ne, hw0.2.2 n hn hne hltF]
           have hn1N := NAT_1.add_isNatural hn one_isNatural
           have h1n : FUNCT_3.one ≤ᵉ n := one_le_of_ne_zero hn (fun h => hne h.symm)
           have hn1le : n +ᶜ FUNCT_3.one ≤ᵉ FINSEQ_1.len F := by
@@ -588,7 +588,7 @@ theorem th4 {D g F d : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g D
     have heq : BINOP_1.apply2 g (foldOp D g F) d = foldOp D g (FINSEQ_1.concat F (FINSEQ_1.singletonSeq d)) :=
       th2 hD hg hFc_of h1Fc ⟨f, hw, by
         rw [hFc_len, hf_app (FINSEQ_1.len F +ᶜ FUNCT_3.one) (isNat_iff_omega.mp (NAT_1.add_isNatural hlenN one_isNatural))]
-        dsimp only [V]; rw [if_pos rfl, ← hfold0]⟩
+        dsimp only [V]; rw [ite_eq_left rfl, ← hfold0]⟩
     exact heq.symm
 
 /-- FINSOP_1:3 (Th3) — g "**" F = g $$(findom F, (NAT --> the_unity_wrt g) +* F) for associative commutative g. -/
@@ -936,13 +936,13 @@ theorem th7 {D g F G P : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g
           have ⟨h1j, hjk⟩ := ((FINSEQ_1.def1 _ j).mp hj).2
           dsimp only [shift]
           by_cases hle : j ≤ᵉ m1
-          · rw [if_pos hle]
+          · rw [ite_eq_left hle]
             refine ⟨(FINSEQ_3.th25 hF.1 hjN).mpr ⟨h1j, hlen.symm ▸ nat_le_trans hjN hk hk1N hjk (nat_le_add_right hk one_isNatural)⟩, ?_⟩
             intro heq; subst heq
             have hlt := nat_lt_add_one hm1N
             rw [nat_sub_add_cancel hmN one_isNatural h1m] at hlt
             exact (nat_lt_of_lt_of_le hm1N hmN hm1N hlt hle).2 rfl
-          · rw [if_neg hle]
+          · rw [ite_eq_right hle]
             have hmj : m ≤ᵉ j := by
               rcases nat_le_total hmN hjN with h | h
               · exact h
@@ -977,9 +977,9 @@ theorem th7 {D g F G P : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g
           have hj2N := ((FINSEQ_1.def1 _ j2).mp hj2S).1
           dsimp only [shift] at hsh_eq
           by_cases h1 : j1 ≤ᵉ m1 <;> by_cases h2 : j2 ≤ᵉ m1
-          · rwa [if_pos h1, if_pos h2] at hsh_eq
+          · rwa [ite_eq_left h1, ite_eq_left h2] at hsh_eq
           · exfalso
-            rw [if_pos h1, if_neg h2] at hsh_eq
+            rw [ite_eq_left h1, ite_eq_right h2] at hsh_eq
             have hmj2 : m ≤ᵉ j2 := by
               rcases nat_le_total hmN hj2N with h | h
               · exact h
@@ -993,7 +993,7 @@ theorem th7 {D g F G P : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g
             rw [← hsh_eq] at hlt2
             exact (nat_lt_of_lt_of_le hm1N hj1N hm1N hlt2 h1).2 rfl
           · exfalso
-            rw [if_neg h1, if_pos h2] at hsh_eq
+            rw [ite_eq_right h1, ite_eq_left h2] at hsh_eq
             have hmj1 : m ≤ᵉ j1 := by
               rcases nat_le_total hmN hj1N with h | h
               · exact h
@@ -1006,7 +1006,7 @@ theorem th7 {D g F G P : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g
               (nat_le_trans hmN hj1N (NAT_1.add_isNatural hj1N one_isNatural) hmj1 (nat_le_add_right hj1N one_isNatural))
             rw [hsh_eq] at hlt2
             exact (nat_lt_of_lt_of_le hm1N hj2N hm1N hlt2 h2).2 rfl
-          · rw [if_neg h1, if_neg h2] at hsh_eq
+          · rw [ite_eq_right h1, ite_eq_right h2] at hsh_eq
             have ha := (XREAL_1.th6 (nat_isReal hj1N) (nat_isReal hj2N) (nat_isReal one_isNatural)).mpr (by rw [hsh_eq]; exact nat_le_refl (NAT_1.add_isNatural hj2N one_isNatural))
             have hb := (XREAL_1.th6 (nat_isReal hj2N) (nat_isReal hj1N) (nat_isReal one_isNatural)).mpr (by rw [← hsh_eq]; exact nat_le_refl (NAT_1.add_isNatural hj1N one_isNatural))
             exact nat_le_antisymm hj1N hj2N ha hb
@@ -1044,11 +1044,11 @@ theorem th7 {D g F G P : TarskiSet.{u}} (hD : D ≠ ∅) (hg : BINOP_1.isBinOp g
           rw [hF'_app, ← FUNCT_1.th13 hP_fn.2 hF.1.1.2 (hP_dom.symm ▸ (hshift_in j hj).1), ← hcomp]
           dsimp only [shift]
           by_cases hle : j ≤ᵉ m1
-          · rw [if_pos hle]
+          · rw [ite_eq_left hle]
             have hjG1 : j ∈ RELAT_1.dom G1 := (FINSEQ_3.th25 hG1fs hjN).mpr ⟨h1j, hG1len.symm ▸ hle⟩
             rw [(FINSEQ_1.def7 hG1fs hG2fs).2.1 j hjG1]
             exact FUNCT_1.th49 hG.1.1.2 ((FINSEQ_1.def1 _ j).mpr ⟨hjN, h1j, hle⟩)
-          · rw [if_neg hle]
+          · rw [ite_eq_right hle]
             have hm1_lt : m1 <ᵉ j := by
               rcases nat_le_total hm1N hjN with h | h
               · exact ⟨h, fun he => hle (he ▸ nat_le_refl hm1N)⟩

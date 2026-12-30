@@ -96,8 +96,8 @@ theorem sch_SeqLambda1C {n D : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
   have hval_mem : ∀ i, i ∈ FINSEQ_1.Seg n → val i ∈ D := fun i hi => by
     dsimp only [val]
     by_cases hC : C i
-    · rw [if_pos hC]; exact (hFG i hi).1 hC
-    · rw [if_neg hC]; exact (hFG i hi).2 hC
+    · rw [ite_eq_left hC]; exact (hFG i hi).1 hC
+    · rw [ite_eq_right hC]; exact (hFG i hi).2 hC
   have hrel : RELAT_1.isRelation p := fun z hz => by
     obtain ⟨i, _, rfl⟩ := ((AXIOMS.sep_iff _ _ _).mp hz).2
     exact ⟨i, val i, rfl⟩
@@ -125,8 +125,8 @@ theorem sch_SeqLambda1C {n D : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
     (AXIOMS.sep_iff _ _ _).mpr ⟨ZFMISC_1.th87.mpr ⟨hi, hval_mem i hi⟩, i, hi, rfl⟩
   have happ : FUNCT_1.apply p i = val i := FUNCT_1.apply_of_mem hfl hpair
   constructor
-  · intro hC; rw [happ]; dsimp only [val]; rw [if_pos hC]
-  · intro hnC; rw [happ]; dsimp only [val]; rw [if_neg hnC]
+  · intro hC; rw [happ]; dsimp only [val]; rw [ite_eq_left hC]
+  · intro hnC; rw [happ]; dsimp only [val]; rw [ite_eq_right hnC]
 
 -- =========================================================================
 -- Section 2: MergeSequence (Def1, Th4–Th15, Cluster)
@@ -159,9 +159,9 @@ theorem MergeSequence_isFinSequenceOf {X p q : TarskiSet.{u}}
         (FUNCT_1.apply p i) (XBOOLE_0.sdiffSet X (FUNCT_1.apply p i)) ∈ ZFMISC_1.bool X := by
     intro i hi
     by_cases hT : FUNCT_1.apply q i = XBOOLEAN.TRUE
-    · rw [if_pos hT]
+    · rw [ite_eq_left hT]
       exact hrng_p _ ((RELAT_1.rng_iff _ _).mpr ⟨i, FUNCT_1.apply_spec hi⟩)
-    · rw [if_neg hT]
+    · rw [ite_eq_right hT]
       exact (ZFMISC_1.def1 _ _).mpr (fun u hu => ((XBOOLE_0.def5 _ _ _).mp hu).1)
   have hdom : RELAT_1.dom (MergeSequence X p q) = RELAT_1.dom p := by
     apply TARSKI.extensionality; intro i
@@ -190,8 +190,8 @@ theorem MergeSequence_apply {X p q i : TarskiSet.{u}}
   have hval_mem : @ite _ (FUNCT_1.apply q i = XBOOLEAN.TRUE) (Classical.propDecidable _)
         (FUNCT_1.apply p i) (XBOOLE_0.sdiffSet X (FUNCT_1.apply p i)) ∈ ZFMISC_1.bool X := by
     by_cases hT : FUNCT_1.apply q i = XBOOLEAN.TRUE
-    · rw [if_pos hT]; exact hp.2 _ ((RELAT_1.rng_iff _ _).mpr ⟨i, FUNCT_1.apply_spec hi⟩)
-    · rw [if_neg hT]; exact (ZFMISC_1.def1 _ _).mpr (fun u hu => ((XBOOLE_0.def5 _ _ _).mp hu).1)
+    · rw [ite_eq_left hT]; exact hp.2 _ ((RELAT_1.rng_iff _ _).mpr ⟨i, FUNCT_1.apply_spec hi⟩)
+    · rw [ite_eq_right hT]; exact (ZFMISC_1.def1 _ _).mpr (fun u hu => ((XBOOLE_0.def5 _ _ _).mp hu).1)
   have hpair : TARSKI.pair i (@ite _ (FUNCT_1.apply q i = XBOOLEAN.TRUE) (Classical.propDecidable _)
         (FUNCT_1.apply p i) (XBOOLE_0.sdiffSet X (FUNCT_1.apply p i))) ∈ MergeSequence X p q :=
     (AXIOMS.sep_iff _ _ _).mpr ⟨ZFMISC_1.th87.mpr ⟨hi, hval_mem⟩, i, hi, rfl⟩
@@ -207,7 +207,7 @@ theorem th5 {X p q i : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequenceOf (ZFMISC_1.b
     (hq : FUNCT_1.apply q i = XBOOLEAN.TRUE) :
     FUNCT_1.apply (MergeSequence X p q) i = FUNCT_1.apply p i := by
   by_cases hi : i ∈ RELAT_1.dom p
-  · rw [MergeSequence_apply hp hi, if_pos hq]
+  · rw [MergeSequence_apply hp hi, ite_eq_left hq]
   · have hi' : i ∉ RELAT_1.dom (MergeSequence X p q) := by rwa [th4 hp]
     rw [FUNCT_1.apply_of_not_mem hi', FUNCT_1.apply_of_not_mem hi]
 
@@ -219,7 +219,7 @@ theorem th6 {X p q i : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequenceOf (ZFMISC_1.b
   have hne : FUNCT_1.apply q i ≠ XBOOLEAN.TRUE := fun h => by
     have hm : (∅ : TarskiSet.{u}) ∈ XBOOLEAN.TRUE := (TARSKI.def1 (∅ : TarskiSet.{u}) ∅).mpr rfl
     rw [← h, hq] at hm; exact (XBOOLE_0.empty_iff _).mp hm
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
 private theorem emptySeq_isFinSeqOf (D : TarskiSet.{u}) :
     FINSEQ_1.isFinSequenceOf D (FINSEQ_1.emptySeq D) :=
   ⟨FINSEQ_1.empty_isFinSequence, fun _ h => by

@@ -175,7 +175,7 @@ theorem neg_spec {M : AddLoopStr.{u}} {x : TarskiSet.{u}}
     (hlc : isLeftComplementableElem M x) :
     add M.toAddMagma (neg M x) x = STRUCT_0.zero M.toZeroStr := by
   classical
-  unfold neg; rw [dif_pos hlc]
+  unfold neg; rw [dite_eq_left hlc]
   exact (Classical.choose_spec hlc).2
 
 theorem neg_unique {M : AddLoopStr.{u}} {x y : TarskiSet.{u}}
@@ -342,7 +342,7 @@ theorem inv_spec {M : MultLoopStr.{u}} {x : TarskiSet.{u}}
     (hli : isLeftInvertibleElem M x) :
     mul M.toMultMagma (inv M x) x = STRUCT_0.one M.toOneStr := by
   classical
-  unfold inv; rw [dif_pos hli]
+  unfold inv; rw [dite_eq_left hli]
   exact (Classical.choose_spec hli).2
 
 theorem inv_unique {M : MultLoopStr.{u}} {x y : TarskiSet.{u}}
@@ -424,7 +424,7 @@ theorem inv0_spec_of_inv {M : MultLoopStr0.{u}} {x : TarskiSet.{u}}
     (hrc : isRightMultCancelableElem M.toMultMagma x) :
     mul M.toMultMagma (inv0 M x) x = STRUCT_0.one M.toOneStr := by
   classical
-  unfold inv0; rw [dif_pos ⟨hli, hrc⟩]
+  unfold inv0; rw [dite_eq_left ⟨hli, hrc⟩]
   exact (Classical.choose_spec hli).2
 
 theorem inv0_spec_of_not_inv {M : MultLoopStr0.{u}} {x : TarskiSet.{u}}
@@ -432,7 +432,7 @@ theorem inv0_spec_of_not_inv {M : MultLoopStr0.{u}} {x : TarskiSet.{u}}
       isRightMultCancelableElem M.toMultMagma x)) :
     inv0 M x = STRUCT_0.zero M.toZeroStr := by
   classical
-  unfold inv0; rw [dif_neg h]
+  unfold inv0; rw [dite_eq_right h]
 
 theorem inv0_unique {M : MultLoopStr0.{u}} {x y : TarskiSet.{u}}
     (hli : isLeftInvertibleElem M.toMultLoopStr x)

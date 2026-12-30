@@ -148,15 +148,15 @@ theorem def3_isNatural {p : TarskiSet.{u}} (hp : isRelation p) :
     ORDINAL1.isNatural (theArityOf p) := by
   unfold theArityOf
   by_cases h : ∃ a, a ∈ p
-  · rw [dif_pos h]; exact FINSEQ_1.len_isNatural (hp.1 _ (Classical.choose_spec h))
-  · rw [dif_neg h]; exact zero_isNatural
+  · rw [dite_eq_left h]; exact FINSEQ_1.len_isNatural (hp.1 _ (Classical.choose_spec h))
+  · rw [dite_eq_right h]; exact zero_isNatural
 
 theorem def3 {p : TarskiSet.{u}} (hp : isRelation p) (hne : p ≠ ∅) :
     ∀ a, FINSEQ_1.isFinSequence a → a ∈ p → theArityOf p = FINSEQ_1.len a := by
   intro a ha hap
   unfold theArityOf
   have hex : ∃ x, x ∈ p := nonempty_ex hne
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have hc := Classical.choose_spec hex
   exact (def1 hp.1).mp hp.2 _ a (hp.1 _ hc) ha hc hap
 
@@ -318,18 +318,18 @@ theorem def12 (x : TarskiSet.{u}) : XBOOLEAN.isBoolean x ↔ x ∈ BOOLEAN :=
 theorem def13 {v : TarskiSet.{u}} (hv : XBOOLEAN.isBoolean v) :
     XBOOLEAN.bnot v = @ite _ (v = XBOOLEAN.FALSE) (Classical.propDecidable _) XBOOLEAN.TRUE XBOOLEAN.FALSE := by
   rcases hv with rfl | rfl
-  · rw [if_pos rfl]; exact XBOOLEAN.bnot_FALSE
-  · rw [if_neg (show XBOOLEAN.TRUE ≠ XBOOLEAN.FALSE from one_ne_zero)]; exact XBOOLEAN.bnot_TRUE
+  · rw [ite_eq_left rfl]; exact XBOOLEAN.bnot_FALSE
+  · rw [ite_eq_right (show XBOOLEAN.TRUE ≠ XBOOLEAN.FALSE from one_ne_zero)]; exact XBOOLEAN.bnot_TRUE
 
 /-- `MARGREL1:def 14` — `v '&' w = if v = TRUE ∧ w = TRUE then TRUE else FALSE`. -/
 theorem def14 {v w : TarskiSet.{u}} (hv : XBOOLEAN.isBoolean v) (hw : XBOOLEAN.isBoolean w) :
     XBOOLEAN.band v w =
       @ite _ (v = XBOOLEAN.TRUE ∧ w = XBOOLEAN.TRUE) (Classical.propDecidable _) XBOOLEAN.TRUE XBOOLEAN.FALSE := by
   rcases hv with rfl | rfl <;> rcases hw with rfl | rfl
-  · rw [if_neg (fun h => one_ne_zero h.1.symm)]; exact XBOOLEAN.band_FALSE_FALSE
-  · rw [if_neg (fun h => one_ne_zero h.1.symm)]; exact XBOOLEAN.band_FALSE_TRUE
-  · rw [if_neg (fun h => one_ne_zero h.2.symm)]; exact XBOOLEAN.band_TRUE_FALSE
-  · rw [if_pos ⟨rfl, rfl⟩]; exact XBOOLEAN.band_TRUE_TRUE
+  · rw [ite_eq_right (fun h => one_ne_zero h.1.symm)]; exact XBOOLEAN.band_FALSE_FALSE
+  · rw [ite_eq_right (fun h => one_ne_zero h.1.symm)]; exact XBOOLEAN.band_FALSE_TRUE
+  · rw [ite_eq_right (fun h => one_ne_zero h.2.symm)]; exact XBOOLEAN.band_TRUE_FALSE
+  · rw [ite_eq_left ⟨rfl, rfl⟩]; exact XBOOLEAN.band_TRUE_TRUE
 
 theorem bnot_mem_BOOLEAN {v : TarskiSet.{u}} (hv : v ∈ BOOLEAN) :
     XBOOLEAN.bnot v ∈ BOOLEAN :=
@@ -360,13 +360,13 @@ theorem th12 {v w : TarskiSet.{u}} (hv : v ∈ BOOLEAN) (hw : w ∈ BOOLEAN) :
   rw [def14 hvb hwb]
   constructor
   · by_cases h : v = XBOOLEAN.TRUE ∧ w = XBOOLEAN.TRUE
-    · rw [if_pos h]; exact ⟨fun _ => h, fun _ => rfl⟩
-    · rw [if_neg h]; exact ⟨fun heq => (one_ne_zero heq.symm).elim, fun h' => (h h').elim⟩
+    · rw [ite_eq_left h]; exact ⟨fun _ => h, fun _ => rfl⟩
+    · rw [ite_eq_right h]; exact ⟨fun heq => (one_ne_zero heq.symm).elim, fun h' => (h h').elim⟩
   · rcases hvb with rfl | rfl <;> rcases hwb with rfl | rfl
-    · rw [if_neg (fun h => one_ne_zero h.1.symm)]; exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
-    · rw [if_neg (fun h => one_ne_zero h.1.symm)]; exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
-    · rw [if_neg (fun h => one_ne_zero h.2.symm)]; exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
-    · rw [if_pos ⟨rfl, rfl⟩]; exact ⟨fun h => (one_ne_zero h).elim, fun h => by rcases h with h | h <;> exact (one_ne_zero h).elim⟩
+    · rw [ite_eq_right (fun h => one_ne_zero h.1.symm)]; exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+    · rw [ite_eq_right (fun h => one_ne_zero h.1.symm)]; exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+    · rw [ite_eq_right (fun h => one_ne_zero h.2.symm)]; exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
+    · rw [ite_eq_left ⟨rfl, rfl⟩]; exact ⟨fun h => (one_ne_zero h).elim, fun h => by rcases h with h | h <;> exact (one_ne_zero h).elim⟩
 
 /-- `MARGREL1:13` (`Th13`) — `FALSE '&' v = FALSE`. -/
 theorem th13 {v : TarskiSet.{u}} (hv : v ∈ BOOLEAN) :
@@ -406,8 +406,8 @@ theorem def15 (X : TarskiSet.{u}) :
 theorem ALL_mem_BOOLEAN (X : TarskiSet.{u}) : ALL X ∈ BOOLEAN := by
   unfold ALL
   by_cases h : XBOOLEAN.FALSE ∉ X
-  · rw [if_pos h]; exact TRUE_mem_BOOLEAN
-  · rw [if_neg h]; exact FALSE_mem_BOOLEAN
+  · rw [ite_eq_left h]; exact TRUE_mem_BOOLEAN
+  · rw [ite_eq_right h]; exact FALSE_mem_BOOLEAN
 
 /-- `MARGREL1:17` (`Th17`) — `(FALSE ∉ X ↔ ALL(X) = TRUE) ∧ (FALSE ∈ X ↔ ALL(X) = FALSE)`. -/
 theorem th17 (X : TarskiSet.{u}) :
@@ -415,9 +415,9 @@ theorem th17 (X : TarskiSet.{u}) :
     (XBOOLEAN.FALSE ∈ X ↔ ALL X = XBOOLEAN.FALSE) := by
   unfold ALL
   by_cases h : XBOOLEAN.FALSE ∉ X
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ⟨⟨fun _ => rfl, fun _ => h⟩, ⟨fun hm => (h hm).elim, fun heq => (one_ne_zero heq).elim⟩⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hm : XBOOLEAN.FALSE ∈ X := Classical.not_not.mp h
     exact ⟨⟨fun hn => (hn hm).elim, fun heq => (one_ne_zero heq.symm).elim⟩, ⟨fun _ => rfl, fun _ => hm⟩⟩
 
@@ -631,8 +631,8 @@ noncomputable def arity (f : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem def25_isNatural (f : TarskiSet.{u}) : ORDINAL1.isNatural (arity f) := by
   unfold arity
   by_cases h : ∃ x, FINSEQ_1.isFinSequence x ∧ x ∈ RELAT_1.dom f
-  · rw [dif_pos h]; exact FINSEQ_1.len_isNatural (Classical.choose_spec h).1
-  · rw [dif_neg h]; exact zero_isNatural
+  · rw [dite_eq_left h]; exact FINSEQ_1.len_isNatural (Classical.choose_spec h).1
+  · rw [dite_eq_right h]; exact zero_isNatural
 
 theorem def25 {f : TarskiSet.{u}} (hf : isHomogeneous f) :
     ((∃ x, FINSEQ_1.isFinSequence x ∧ x ∈ RELAT_1.dom f) →
@@ -641,12 +641,12 @@ theorem def25 {f : TarskiSet.{u}} (hf : isHomogeneous f) :
   constructor
   · intro hex x hx hxdom
     unfold arity
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have hc := Classical.choose_spec hex
     exact (FINSEQ_3.th29 hc.1 hx).mpr (hf _ x hc.1.1 hx.1 hc.2 hxdom)
   · intro hnex
     unfold arity
-    rw [dif_neg hnex]
+    rw [dite_eq_right hnex]
 
 /-- `MARGREL1:21` (`Th21`) — For `D1 ⊆ D`, `n-tuples_on D ∩ n-tuples_on D1 = n-tuples_on D1`. -/
 theorem th21 {n D D1 : TarskiSet.{u}} (hsub : D1 ⊆ D) :

@@ -86,7 +86,7 @@ private theorem tildeVal_of_pair {f x y z : TarskiSet.{u}}
       TARSKI.pair (XTUPLE_0.snd (FUNCT_1.apply f x))
         (XTUPLE_0.fst (FUNCT_1.apply f x))
       else FUNCT_1.apply f x) = TARSKI.pair z y
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   have hf : XTUPLE_0.fst (FUNCT_1.apply f x) = y :=
     Eq.subst (motive := fun s => XTUPLE_0.fst s = y) heq.symm
       (XTUPLE_0.fst_pair y z)
@@ -107,7 +107,7 @@ private theorem tildeVal_of_not_pair {f x : TarskiSet.{u}}
       TARSKI.pair (XTUPLE_0.snd (FUNCT_1.apply f x))
         (XTUPLE_0.fst (FUNCT_1.apply f x))
       else FUNCT_1.apply f x) = FUNCT_1.apply f x
-  rw [dif_neg hp]
+  rw [dite_eq_right hp]
 
 /-- `FUNCOP_1:def 1` characterization. -/
 theorem def1 {f x : TarskiSet.{u}} (hx : x ∈ RELAT_1.dom f) :
@@ -1793,10 +1793,10 @@ theorem def8 (x y a b : TarskiSet.{u}) :
   constructor
   · intro h
     unfold IFEQ
-    exact if_pos h
+    exact ite_eq_left h
   · intro h
     unfold IFEQ
-    exact if_neg h
+    exact ite_eq_right h
 
 theorem IFEQ_isElement {D x y a b : TarskiSet.{u}}
     (ha : SUBSET_1.isElement a D) (hb : SUBSET_1.isElement b D) :
@@ -1804,10 +1804,10 @@ theorem IFEQ_isElement {D x y a b : TarskiSet.{u}}
   classical
   by_cases h : x = y
   · have heq : IFEQ x y a b = a := by
-      unfold IFEQ; exact if_pos h
+      unfold IFEQ; exact ite_eq_left h
     exact Eq.subst (motive := fun s => SUBSET_1.isElement s D) heq.symm ha
   · have heq : IFEQ x y a b = b := by
-      unfold IFEQ; exact if_neg h
+      unfold IFEQ; exact ite_eq_right h
     exact Eq.subst (motive := fun s => SUBSET_1.isElement s D) heq.symm hb
 
 /-! ## `x .--> y` -/

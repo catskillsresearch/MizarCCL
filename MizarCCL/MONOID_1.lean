@@ -250,7 +250,7 @@ theorem sch_NonUniqFuncDEx (X Y : TarskiSet.{u}) (hY : Y ≠ (∅ : TarskiSet.{u
     if hx : x ∈ X then Classical.choose (h x hx) else Classical.choose (exists_mem_of_ne_empty hY)
   obtain ⟨f, hfun, hdom, happ⟩ := FUNCT_1.sch_Lambda X F
   have hmem : ∀ x, x ∈ X → F x ∈ Y ∧ P x (F x) := fun x hx => by
-    simp only [F, dif_pos hx]
+    simp only [F, dite_eq_left hx]
     exact Classical.choose_spec (h x hx)
   refine ⟨f, ⟨PARTFUN1.partFunc_of hfun (hdom ▸ fun _ hx => hx) ?_,
     ⟨fun _ => hdom, fun he => absurd he hY⟩⟩, fun x hx => ?_⟩
@@ -1345,8 +1345,8 @@ theorem th43 {A x : TarskiSet.{u}} (hx : x ∈ (finiteMultiSet_over A).carrier) 
       rcases (FUNCT_1.def3 hgfun.2).mp hy with ⟨b, hb, rfl⟩
       rw [hgdom] at hb; rw [hgapp b hb]
       by_cases hba : b = a
-      · simp only [G, if_pos hba]; exact ORDINAL1.empty_isNatural
-      · simp only [G, if_neg hba]; exact FUNCT_2.th5 ((th27 A f).mp hf) nat_ne_empty hb
+      · simp only [G, ite_eq_left hba]; exact ORDINAL1.empty_isNatural
+      · simp only [G, ite_eq_right hba]; exact FUNCT_2.th5 ((th27 A f).mp hf) nat_ne_empty hb
     have hgsupp : multisetSupport g = B := by
       apply eq_of_mem; intro b
       rw [mem_multisetSupport hgM]
@@ -1354,8 +1354,8 @@ theorem th43 {A x : TarskiSet.{u}} (hx : x ∈ (finiteMultiSet_over A).carrier) 
       · rintro ⟨hbA, hne⟩
         rw [hgapp b hbA] at hne
         by_cases hba : b = a
-        · simp only [G, if_pos hba] at hne; exact (hne rfl).elim
-        · simp only [G, if_neg hba] at hne
+        · simp only [G, ite_eq_left hba] at hne; exact (hne rfl).elim
+        · simp only [G, ite_eq_right hba] at hne
           have hbS : b ∈ multisetSupport f := (mem_multisetSupport hf).mpr ⟨hbA, hne⟩
           rw [hsupp, XBOOLE_0.def3, TARSKI.def1] at hbS
           exact hbS.elim id (fun h => absurd h hba)
@@ -1365,7 +1365,7 @@ theorem th43 {A x : TarskiSet.{u}} (hx : x ∈ (finiteMultiSet_over A).carrier) 
           rw [hsupp]; exact (XBOOLE_0.def3 _ _ _).mpr (Or.inl hbB)
         have ⟨hbA, hne⟩ := (mem_multisetSupport hf).mp hbS
         refine ⟨hbA, ?_⟩
-        rw [hgapp b hbA]; simp only [G, if_neg hba]; exact hne
+        rw [hgapp b hbA]; simp only [G, ite_eq_right hba]; exact hne
     obtain ⟨p, hp, rfl⟩ := ih g hgM hgsupp
     have hq : FINSEQ_1.isFinSequenceOf A (FINSEQ_2.constSeq n a) := FINSEQ_2.th63 hn haA
     refine ⟨FINSEQ_1.concat p (FINSEQ_2.constSeq n a),
@@ -1378,10 +1378,10 @@ theorem th43 {A x : TarskiSet.{u}} (hx : x ∈ (finiteMultiSet_over A).carrier) 
     rw [th29 hgM (seqMultiset_isMultiset A hq.1) hb, hgapp b hb]
     by_cases hba : b = a
     · subst hba
-      simp only [G, if_pos rfl]
+      simp only [G, ite_eq_left rfl]
       rw [(th41 hn haA).1]
       exact (zero_add_nat hn).symm
-    · simp only [G, if_neg hba]
+    · simp only [G, ite_eq_right hba]
       rw [(th41 hn haA).2 b hb hba]
       have hfbN : ORDINAL1.isNatural (FUNCT_1.apply f b) :=
         FUNCT_2.th5 ((th27 A f).mp hf) nat_ne_empty hb

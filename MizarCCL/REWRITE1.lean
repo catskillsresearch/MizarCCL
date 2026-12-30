@@ -316,8 +316,8 @@ theorem forgetConcat_isFinSequence {p q : TarskiSet.{u}}
     FINSEQ_1.isFinSequence (forgetConcat p q) := by
   unfold forgetConcat
   by_cases h : p = ∅ ∨ q = ∅
-  · rw [if_pos h]; exact FINSEQ_1.concat_isFinSequence hp hq
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact FINSEQ_1.concat_isFinSequence hp hq
+  · rw [ite_eq_right h]
     have hpne : p ≠ ∅ := fun h0 => h (Or.inl h0)
     obtain ⟨i, hiN, hi_eq⟩ := NAT_1.th10 one_isNatural (FINSEQ_1.len_isNatural hp) (len_ge_one_of_nonempty hp hpne)
     have hsub : FINSEQ_1.len p -ᶜ FUNCT_3.one = i := by
@@ -331,8 +331,8 @@ theorem def1 {p q : TarskiSet.{u}} (hp : FINSEQ_1.isFinSequence p) (_hq : FINSEQ
       FINSEQ_1.len p = i +ᶜ FUNCT_3.one ∧ r = FINSEQ_1.cut p i ∧
       forgetConcat p q = FINSEQ_1.concat r q) := by
   constructor
-  · intro h; unfold forgetConcat; rw [if_pos h]
-  · intro h; unfold forgetConcat; rw [if_neg h]
+  · intro h; unfold forgetConcat; rw [ite_eq_left h]
+  · intro h; unfold forgetConcat; rw [ite_eq_right h]
     have hpne : p ≠ ∅ := fun h0 => h (Or.inl h0)
     obtain ⟨i, hiN, hi_eq⟩ := NAT_1.th10 one_isNatural (FINSEQ_1.len_isNatural hp) (len_ge_one_of_nonempty hp hpne)
     have hsub : FINSEQ_1.len p -ᶜ FUNCT_3.one = i := by
@@ -1055,7 +1055,7 @@ noncomputable def nf (a R : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem def12 {R a : TarskiSet.{u}} (hex : hasNormalForm R a) :
     isNormalFormOf R a (nf a R) := by
-  unfold nf; rw [dif_pos hex]; exact Classical.choose_spec hex
+  unfold nf; rw [dite_eq_left hex]; exact Classical.choose_spec hex
 
 theorem def12_unique {R a b : TarskiSet.{u}}
     (hex : hasNormalForm R a)
@@ -1236,7 +1236,7 @@ private theorem iter_manySortedSet_exists {Y a0 : TarskiSet.{u}} {step : TarskiS
   have hval_eq : ∀ n g, ORDINAL1.isNatural n → isPrefix n g →
       ∀ i, ORDINAL1.isNatural i → i ≤ᵉ n → val i = FUNCT_1.apply g i := by
     intro n g hn hg i hi hin
-    unfold val; rw [dif_pos hi]
+    unfold val; rw [dite_eq_left hi]
     exact huniq i n _ g hi hn (Classical.choose_spec (hex i hi)).1 hg i hi (XXREAL_0.le_refl (re (nat_isReal hi))) hin
   obtain ⟨f, hf, hdomf, happf⟩ := FUNCT_1.sch_Lambda NUMBERS.NAT val
   refine ⟨f, ⟨hf, hdomf⟩, ?_, fun i hi => ?_⟩
@@ -1249,7 +1249,7 @@ private theorem iter_manySortedSet_exists {Y a0 : TarskiSet.{u}} {step : TarskiS
     have hi1mem : i +ᶜ FUNCT_3.one ∈ NUMBERS.NAT := (ORDINAL1.def12 (i +ᶜ FUNCT_3.one)).mp hi1N
     rw [happf i himem, happf (i +ᶜ FUNCT_3.one) hi1mem]
     constructor
-    · unfold val; rw [dif_pos hi]; exact (Classical.choose_spec (hex i hi)).2
+    · unfold val; rw [dite_eq_left hi]; exact (Classical.choose_spec (hex i hi)).2
     · obtain ⟨g, hg, _⟩ := hex (i +ᶜ FUNCT_3.one) hi1N
       rw [hval_eq _ g hi1N hg _ hi1N (XXREAL_0.le_refl (re (nat_isReal hi1N))),
           hval_eq _ g hi1N hg i hi (NAT_1.th11 hi one_isNatural)]
@@ -1277,9 +1277,9 @@ theorem stronglyNormalizing_irreflexive_coWellFounded {R : TarskiSet.{u}}
     let step (a : TarskiSet.{u}) : TarskiSet.{u} :=
       if ha : a ∈ Y then Classical.choose (hall a ha) else a0
     have hstep_Y : ∀ a, a ∈ Y → step a ∈ Y := fun a ha => by
-      unfold step; rw [dif_pos ha]; exact (Classical.choose_spec (hall a ha)).1
+      unfold step; rw [dite_eq_left ha]; exact (Classical.choose_spec (hall a ha)).1
     have hstep_R : ∀ a, a ∈ Y → TARSKI.pair a (step a) ∈ R := fun a ha => by
-      unfold step; rw [dif_pos ha]; exact (Classical.choose_spec (hall a ha)).2
+      unfold step; rw [dite_eq_left ha]; exact (Classical.choose_spec (hall a ha)).2
     obtain ⟨f, hf, _, hf_step⟩ := iter_manySortedSet_exists ha0 hstep_Y
     obtain ⟨i, hiN, hnot⟩ := hsn f hf
     have ⟨hfiY, hfi1⟩ := hf_step i hiN

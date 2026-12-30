@@ -610,7 +610,7 @@ theorem th10 {X Y : PRE_TOPC.TopStruct.{u}} {G x : TarskiSet.{u}}
     FUNCT_1.sch_Lambda Y.carrier (fun i =>
       if h : i ∈ Y.carrier then Classical.choose (hex i h) else ∅)
   refine ⟨f, ⟨hfn, hdom⟩, fun i hi => ?_⟩
-  rw [hspec i hi, dif_pos hi]
+  rw [hspec i hi, dite_eq_left hi]
   exact Classical.choose_spec (hex i hi)
 
 /-- `BORSUK_3:11` — For compact `Y` and open `G ⊆ [:Y, X:]`, if `[:Y, {x}:] ⊆ G`
@@ -948,7 +948,7 @@ theorem th20 {X Y : PRE_TOPC.TopStruct.{u}} {F : TarskiSet.{u}}
     have hQC : Q ∈ C := hdom ▸ (RELAT_1.dom_iff f Q).mpr ⟨FQ, hQ⟩
     have hFQeq : FQ = Classical.choose (hex Q hQC) := by
       have := ((FUNCT_1.th1 hfn.2).mp hQ).2
-      rw [hspec Q hQC, dif_pos hQC] at this; exact this
+      rw [hspec Q hQC, dite_eq_left hQC] at this; exact this
     rw [hFQeq] at hUFQ
     exact (Classical.choose_spec (hex Q hQC)).1 U hUFQ
   have hGfam : SETFAM_1.isSubsetFamily G (BORSUK_1.prodTop Y X).carrier :=
@@ -959,7 +959,7 @@ theorem th20 {X Y : PRE_TOPC.TopStruct.{u}} {F : TarskiSet.{u}}
     have hQC : Q ∈ C := hdom ▸ (RELAT_1.dom_iff f Q).mpr ⟨FQ, hQ⟩
     have hFQeq : FQ = Classical.choose (hex Q hQC) := by
       have := ((FUNCT_1.th1 hfn.2).mp hQ).2
-      rw [hspec Q hQC, dif_pos hQC] at this; exact this
+      rw [hspec Q hQC, dite_eq_left hQC] at this; exact this
     rw [hFQeq]; exact (Classical.choose_spec (hex Q hQC)).2.1
   have hGcov : SETFAM_1.isCover G (BORSUK_1.prodTop Y X).carrier := by
     intro p hp
@@ -971,7 +971,7 @@ theorem th20 {X Y : PRE_TOPC.TopStruct.{u}} {F : TarskiSet.{u}}
     rcases (TARSKI.def4 _ _).mp hpU with ⟨U, hpU', hUFQ⟩
     have hFQrng : Classical.choose (hex Q hQC) ∈ RELAT_1.rng f := by
       have h1 := FUNCT_1.th3 hfn.2 (hdom.symm ▸ hQC)
-      rwa [hspec Q hQC, dif_pos hQC] at h1
+      rwa [hspec Q hQC, dite_eq_left hQC] at h1
     exact (TARSKI.def4 G _).mpr ⟨U, hpU', (TARSKI.def4 _ U).mpr ⟨_, hUFQ, hFQrng⟩⟩
   exact ⟨G, hGfam, hGsubF, hGcov, hGfin⟩
 

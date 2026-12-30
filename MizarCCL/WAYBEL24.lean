@@ -1184,7 +1184,7 @@ theorem th23 {I J X i : TarskiSet.{u}}
     have hv : FUNCT_1.apply J j ∈ RELAT_1.rng J := (FUNCT_1.def3 hJ.1.2).mpr ⟨j, hJ.2.symm ▸ hj, rfl⟩
     have hJS : FUNCT_1.apply J j = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J j) := by
       unfold WAYBEL_3.relAt
-      rw [dif_pos (hRY _ hv)]
+      rw [dite_eq_left (hRY _ hv)]
       exact Classical.choose_spec (hRY _ hv)
     have hpair : TARSKI.pair (WAYBEL_3.relAt J j).carrier (WAYBEL_3.relAt J j).InternalRel =
         TARSKI.pair S.carrier _ := hJS.symm.trans hSj

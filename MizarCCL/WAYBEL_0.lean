@@ -677,7 +677,7 @@ theorem posetJoin_spec {L : RelStr.{u}} (hS : LATTICE3.withSuprema L)
         ORDERS_2.le L (LATTICE3.posetJoin L x y) c := by
   have hex := hS.2 x y hx hy
   unfold LATTICE3.posetJoin
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 theorem posetMeet_spec {L : RelStr.{u}} (hI : LATTICE3.withInfima L)
@@ -689,7 +689,7 @@ theorem posetMeet_spec {L : RelStr.{u}} (hI : LATTICE3.withInfima L)
         ORDERS_2.le L c (LATTICE3.posetMeet L x y) := by
   have hex := hI.2 x y hx hy
   unfold LATTICE3.posetMeet
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 /-- Mizar `WAYBEL_0:mode Ideal of L`. -/

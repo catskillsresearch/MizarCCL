@@ -590,7 +590,7 @@ theorem def4 {A V : TarskiSet.{u}} (hA : QC_LANG1.isQCAlphabet A) :
   have hmem := FUNCT_2.th8 hspec.1 (fun h => False.elim (hDne h))
   obtain ⟨_, hFfun, rfl, hFdom, hFrng⟩ := (FUNCT_2.def2 _ _ _).mp hmem
   have hEq : ∀ q, Vars A q V = FUNCT_1.apply (Classical.choose (vars_func_exists (V := V) hA)) q := fun q => by
-    unfold Vars; exact dif_pos hA
+    unfold Vars; exact dite_eq_left hA
   refine ⟨(hEq _).trans ((hspec.2 _ (QC_LANG1.VERUM_mem hA)).1 rfl), fun p hp => ?_⟩
   have hsub : Vars A p V ⊆ V := by
     rw [hEq p]

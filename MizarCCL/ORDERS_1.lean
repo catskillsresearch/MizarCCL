@@ -2115,7 +2115,7 @@ theorem th85 {f Z : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
   have hFmem : ∀ z, z ∈ Z →
       FUNCT_1.apply g z ∈ RELAT_1.invimage f (TARSKI.singleton z) := by
     intro z hz
-    have hF : F z = Classical.choose (exists_mem_of_ne (hfib z hz)) := dif_pos hz
+    have hF : F z = Classical.choose (exists_mem_of_ne (hfib z hz)) := dite_eq_left hz
     exact Eq.subst (motive := fun s => s ∈ RELAT_1.invimage f (TARSKI.singleton z))
       ((hgv z hz).trans hF).symm
       (Classical.choose_spec (exists_mem_of_ne (hfib z hz)))

@@ -289,7 +289,7 @@ private noncomputable def sqPt (t : TarskiSet.{u}) : TarskiSet.{u} :=
   else EUCLID.point2 (num4 -ᶜ t) ∅
 
 private theorem sqPt_of_0_1 {t : TarskiSet.{u}} (h1 : t ≤ᵉ FUNCT_3.one) :
-    sqPt t = EUCLID.point2 ∅ t := if_pos h1
+    sqPt t = EUCLID.point2 ∅ t := ite_eq_left h1
 
 private theorem sqPt_of_1_2 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
     (h1 : FUNCT_3.one ≤ᵉ t) (h2 : t ≤ᵉ CARD_1.num2) :
@@ -297,8 +297,8 @@ private theorem sqPt_of_1_2 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
   unfold sqPt
   by_cases hle1 : t ≤ᵉ FUNCT_3.one
   · have ht1 : t = FUNCT_3.one := XXREAL_0.th1 (realE ht) (realE one_isReal) hle1 h1
-    rw [if_pos hle1, ht1, sub_self_c one_isReal]
-  · rw [if_neg hle1, if_pos h2]
+    rw [ite_eq_left hle1, ht1, sub_self_c one_isReal]
+  · rw [ite_eq_right hle1, ite_eq_left h2]
 
 private theorem sqPt_of_2_3 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
     (h2 : CARD_1.num2 ≤ᵉ t) (h3 : t ≤ᵉ CARD_1.num3) :
@@ -306,7 +306,7 @@ private theorem sqPt_of_2_3 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
   unfold sqPt
   have hnot1 : ¬ (t ≤ᵉ FUNCT_3.one) := (not_le_iff_lt_r ht one_isReal).mpr
     (lt_of_lt_of_le_r one_isReal two_isReal ht one_lt_two h2)
-  rw [if_neg hnot1]
+  rw [ite_eq_right hnot1]
   by_cases hle2 : t ≤ᵉ CARD_1.num2
   · have ht2 : t = CARD_1.num2 := XXREAL_0.th1 (realE ht) (realE two_isReal) hle2 h2
     have h21 : CARD_1.num2 -ᶜ FUNCT_3.one = FUNCT_3.one := by
@@ -314,8 +314,8 @@ private theorem sqPt_of_2_3 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
     have h32 : CARD_1.num3 -ᶜ CARD_1.num2 = FUNCT_3.one := by
       rw [← two_add_one, XCMPLX_0.add_comm two_isComplex one_isComplex,
           ← XCMPLX_1.th26 one_isComplex two_isComplex]
-    rw [if_pos hle2, ht2, h21, h32]
-  · rw [if_neg hle2, if_pos h3]
+    rw [ite_eq_left hle2, ht2, h21, h32]
+  · rw [ite_eq_right hle2, ite_eq_left h3]
 
 private theorem sqPt_of_3_4 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
     (h3 : CARD_1.num3 ≤ᵉ t) :
@@ -325,14 +325,14 @@ private theorem sqPt_of_3_4 {t : TarskiSet.{u}} (ht : XREAL_0.isReal t)
     (lt_of_lt_of_le_r one_isReal three_isReal ht (lt_trans_r one_isReal two_isReal three_isReal one_lt_two two_lt_three) h3)
   have hnot2 : ¬ (t ≤ᵉ CARD_1.num2) := (not_le_iff_lt_r ht two_isReal).mpr
     (lt_of_lt_of_le_r two_isReal three_isReal ht two_lt_three h3)
-  rw [if_neg hnot1, if_neg hnot2]
+  rw [ite_eq_right hnot1, ite_eq_right hnot2]
   by_cases hle3 : t ≤ᵉ CARD_1.num3
   · have ht3 : t = CARD_1.num3 := XXREAL_0.th1 (realE ht) (realE three_isReal) hle3 h3
     have h43 : num4 -ᶜ CARD_1.num3 = FUNCT_3.one := by
       unfold num4
       rw [XCMPLX_0.add_comm three_isComplex one_isComplex, ← XCMPLX_1.th26 one_isComplex three_isComplex]
-    rw [if_pos hle3, ht3, sub_self_c three_isReal, h43]
-  · rw [if_neg hle3]
+    rw [ite_eq_left hle3, ht3, sub_self_c three_isReal, h43]
+  · rw [ite_eq_right hle3]
 
 private theorem sqPt_0 : sqPt (∅ : TarskiSet.{u}) = EUCLID.point2 ∅ ∅ :=
   sqPt_of_0_1 XREAL_0.lm8

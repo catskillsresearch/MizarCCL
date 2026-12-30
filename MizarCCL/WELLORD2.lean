@@ -1187,7 +1187,7 @@ theorem th17 (X : TarskiSet.{u}) :
     have hval : FUNCT_1.apply ot R = order_type_of hRwo := by
       have hif := hvot R hRW
       have := Classical.propDecidable (R ∈ W)
-      exact hif.trans (dif_pos hRW)
+      exact hif.trans (dite_eq_left hRW)
     exact Eq.subst (motive := ORDINAL1.isOrdinal) heq.symm
       (Eq.subst (motive := ORDINAL1.isOrdinal) hval.symm
         (order_type_of_ordinal hRwo))
@@ -1251,7 +1251,7 @@ theorem th17 (X : TarskiSet.{u}) :
           have := Classical.propDecidable
             (X \ RELAT_1.rng (RELAT_1.restrict L γ) =
               (∅ : TarskiSet.{u}))
-          exact hneX (hLγ.trans (dif_pos hempty))
+          exact hneX (hLγ.trans (dite_eq_left hempty))
         have hpick : H (RELAT_1.restrict L γ) ∈
             X \ RELAT_1.rng (RELAT_1.restrict L γ) := by
           have := Classical.propDecidable
@@ -1259,7 +1259,7 @@ theorem th17 (X : TarskiSet.{u}) :
               (∅ : TarskiSet.{u}))
           exact Eq.subst (motive := fun s => s ∈
               X \ RELAT_1.rng (RELAT_1.restrict L γ))
-            (dif_neg hrestne).symm
+            (dite_eq_right hrestne).symm
             (Classical.choose_spec (exists_mem_of_ne hrestne))
         have hnotin : H (RELAT_1.restrict L γ) ∉
             RELAT_1.rng (RELAT_1.restrict L γ) :=
@@ -1292,7 +1292,7 @@ theorem th17 (X : TarskiSet.{u}) :
         have := Classical.propDecidable
           (X \ RELAT_1.rng (RELAT_1.restrict L β) =
             (∅ : TarskiSet.{u}))
-        exact hneX (hLβ.trans (dif_pos hempty))
+        exact hneX (hLβ.trans (dite_eq_left hempty))
       have hpick : H (RELAT_1.restrict L β) ∈ X :=
         ((XBOOLE_0.def5 X (RELAT_1.rng (RELAT_1.restrict L β))
           (H (RELAT_1.restrict L β))).mp
@@ -1302,7 +1302,7 @@ theorem th17 (X : TarskiSet.{u}) :
                 (∅ : TarskiSet.{u}))
             exact Eq.subst (motive := fun s => s ∈
                 X \ RELAT_1.rng (RELAT_1.restrict L β))
-              (dif_neg hrestne).symm
+              (dite_eq_right hrestne).symm
               (Classical.choose_spec (exists_mem_of_ne hrestne)))).1
       exact Eq.subst (motive := fun s => s ∈ X) (heq.trans hLβ).symm
         hpick
@@ -1381,7 +1381,7 @@ theorem th17 (X : TarskiSet.{u}) :
     have hval : FUNCT_1.apply ot Q = order_type_of hRwoW := by
       have hif := hvot Q hQW
       have := Classical.propDecidable (Q ∈ W)
-      exact hif.trans (dif_pos hQW)
+      exact hif.trans (dite_eq_left hQW)
     have heqot : order_type_of hRwoW = α :=
       order_type_unique hRwoW hα
         ⟨FUNCT_1.inv L, hFiso⟩
@@ -1412,7 +1412,7 @@ theorem th17 (X : TarskiSet.{u}) :
           X \ RELAT_1.rng (RELAT_1.restrict L β) :=
         Eq.subst (motive := fun s => s ∈
             X \ RELAT_1.rng (RELAT_1.restrict L β))
-          (dif_neg hne).symm hpick
+          (dite_eq_right hne).symm hpick
       have hinX : H (RELAT_1.restrict L β) ∈ X :=
         ((XBOOLE_0.def5 X (RELAT_1.rng (RELAT_1.restrict L β))
           (H (RELAT_1.restrict L β))).mp hin).1
@@ -1447,7 +1447,7 @@ theorem th17 (X : TarskiSet.{u}) :
         have := Classical.propDecidable
           (X \ RELAT_1.rng (RELAT_1.restrict L γ) =
             (∅ : TarskiSet.{u}))
-        exact hneX (hLγ.trans (dif_pos hempty))
+        exact hneX (hLγ.trans (dite_eq_left hempty))
       have hpick : H (RELAT_1.restrict L γ) ∈ X :=
         ((XBOOLE_0.def5 X (RELAT_1.rng (RELAT_1.restrict L γ))
           (H (RELAT_1.restrict L γ))).mp
@@ -1457,7 +1457,7 @@ theorem th17 (X : TarskiSet.{u}) :
                 (∅ : TarskiSet.{u}))
             exact Eq.subst (motive := fun s => s ∈
                 X \ RELAT_1.rng (RELAT_1.restrict L γ))
-              (dif_neg hrestne).symm
+              (dite_eq_right hrestne).symm
               (Classical.choose_spec (exists_mem_of_ne hrestne)))).1
       exact Eq.subst (motive := fun s => s ∈ X)
         (heq.trans (happ.trans hLγ)).symm hpick
@@ -1514,7 +1514,7 @@ theorem th17 (X : TarskiSet.{u}) :
           have := Classical.propDecidable
             (X \ RELAT_1.rng (RELAT_1.restrict L ε) =
               (∅ : TarskiSet.{u}))
-          exact hneX (hLε.trans (dif_pos hempty))
+          exact hneX (hLε.trans (dite_eq_left hempty))
         have hpick : H (RELAT_1.restrict L ε) ∈
             X \ RELAT_1.rng (RELAT_1.restrict L ε) := by
           have := Classical.propDecidable
@@ -1522,7 +1522,7 @@ theorem th17 (X : TarskiSet.{u}) :
               (∅ : TarskiSet.{u}))
           exact Eq.subst (motive := fun s => s ∈
               X \ RELAT_1.rng (RELAT_1.restrict L ε))
-            (dif_neg hrestne).symm
+            (dite_eq_right hrestne).symm
             (Classical.choose_spec (exists_mem_of_ne hrestne))
         have hnotin : H (RELAT_1.restrict L ε) ∉
             RELAT_1.rng (RELAT_1.restrict L ε) :=

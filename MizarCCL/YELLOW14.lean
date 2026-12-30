@@ -641,7 +641,7 @@ private theorem constTop_manySorted (I : TarskiSet.{u}) (T : PRE_TOPC.TopStruct.
   have hJi : FUNCT_1.apply J i = WAYBEL18.encodeTopStruct T := FUNCOP_1.th7 hi
   have hex : ∃ S : PRE_TOPC.TopStruct.{u}, FUNCT_1.apply J i = WAYBEL18.encodeTopStruct S := ⟨T, hJi⟩
   have hspec : FUNCT_1.apply J i = WAYBEL18.encodeTopStruct (WAYBEL18.topAt J i) := by
-    unfold WAYBEL18.topAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold WAYBEL18.topAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   exact WAYBEL18.encodeTopStruct_inj (hspec.symm.trans hJi)
 
 /-- `YELLOW14:def 4` (redefinition) — for `x ∈ product (I --> T)` and `i ∈ I`, `x.i ∈ T.carrier`. -/
@@ -669,7 +669,7 @@ private theorem carrier_topAt_eq {I J i : TarskiSet.{u}}
   obtain ⟨S, _, hSj, hSeq⟩ := (PRALG_1.def13 hJ h1s).2 i hi
   have hv : FUNCT_1.apply J i ∈ RELAT_1.rng J := (FUNCT_1.def3 hJ.1.2).mpr ⟨i, hJ.2.symm ▸ hi, rfl⟩
   have hJS : FUNCT_1.apply J i = WAYBEL18.encodeTopStruct (WAYBEL18.topAt J i) := by
-    unfold WAYBEL18.topAt; rw [dif_pos (hTop _ hv)]; exact Classical.choose_spec (hTop _ hv)
+    unfold WAYBEL18.topAt; rw [dite_eq_left (hTop _ hv)]; exact Classical.choose_spec (hTop _ hv)
   exact hSeq.trans (XTUPLE_0.th1 (hSj.symm.trans hJS)).1
 
 /-- Helper: a cylinder `product (update (Carrier M J) i V)` is a subset of `(productTop M J).carrier`

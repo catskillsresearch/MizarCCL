@@ -246,19 +246,19 @@ private theorem unity_isElement_total (F Y : TarskiSet.{u}) :
     SUBSET_1.isElement (unity F Y) Y := by
   classical
   by_cases h : isHavingAUnity F Y
-  · rw [unity, dif_pos h]
+  · rw [unity, dite_eq_left h]
     exact BINOP_1.the_unity_wrt_isElement h
-  · rw [unity, dif_neg h]
+  · rw [unity, dite_eq_right h]
     exact SUBSET_1.choose_isElement Y
 
 theorem unity_isElement {F Y : TarskiSet.{u}} (h : isHavingAUnity F Y) :
     SUBSET_1.isElement (unity F Y) Y := by
-  rw [unity, dif_pos h]
+  rw [unity, dite_eq_left h]
   exact BINOP_1.the_unity_wrt_isElement h
 
 theorem unity_spec {F Y : TarskiSet.{u}} (h : isHavingAUnity F Y) :
     BINOP_1.is_a_unity_wrt (unity F Y) F Y := by
-  rw [unity, dif_pos h]
+  rw [unity, dite_eq_left h]
   exact BINOP_1.def8 h
 
 /-- `SETWISEO:14` (`Th14`). -/
@@ -487,14 +487,14 @@ private theorem norm_mem (Y : TarskiSet.{u})
     norm Y hY x ∈ Y := by
   classical
   by_cases hx : x ∈ Y
-  · rw [norm, if_pos hx]; exact hx
-  · rw [norm, if_neg hx]; exact defaultElement_mem Y hY
+  · rw [norm, ite_eq_left hx]; exact hx
+  · rw [norm, ite_eq_right hx]; exact defaultElement_mem Y hY
 
 private theorem norm_eq {Y x : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hx : x ∈ Y) :
     norm Y hY x = x := by
   classical
-  rw [norm, if_pos hx]
+  rw [norm, ite_eq_left hx]
 
 noncomputable def mul (F Y : TarskiSet.{u})
     (hY : Y ≠ (∅ : TarskiSet.{u})) (x y : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -602,7 +602,7 @@ theorem finishFold_none_of_unity {F Y : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hu : isHavingAUnity F Y) :
     finishFold F Y hY none = unity F Y := by
   unfold finishFold
-  exact dif_pos hu
+  exact dite_eq_left hu
 
 /-- `SETWISEO:def 3`: `F $$ (B,f)`. -/
 noncomputable def setwiseFold (F B f X Y : TarskiSet.{u})
@@ -709,14 +709,14 @@ private theorem support_mem (x : TarskiSet.{u}) :
   | nil => rfl
   | cons a xs ih =>
       by_cases ha : a ∈ xs
-      · rw [support, if_pos ha, ih]
+      · rw [support, ite_eq_left ha, ih]
         constructor
         · exact fun h => List.mem_cons.mpr (Or.inr h)
         · intro h
           rcases List.mem_cons.mp h with h | h
           · exact h ▸ ha
           · exact h
-      · rw [support, if_neg ha]
+      · rw [support, ite_eq_right ha]
         simp only [List.mem_cons, ih]
 
 private theorem support_nodup :
@@ -727,8 +727,8 @@ private theorem support_nodup :
   | nil => exact List.nodup_nil
   | cons a xs ih =>
       by_cases ha : a ∈ xs
-      · rw [support, if_pos ha]; exact ih
-      · rw [support, if_neg ha]
+      · rw [support, ite_eq_left ha]; exact ih
+      · rw [support, ite_eq_right ha]
         exact List.nodup_cons.mpr
           ⟨fun h => ha ((support_mem a xs).mp h), ih⟩
 
@@ -749,9 +749,9 @@ private theorem foldValues_support {F X Y f : TarskiSet.{u}}
       have ht : ∀ z, z ∈ xs → z ∈ X :=
         fun z hz => hxs z (List.mem_cons.mpr (Or.inr hz))
       by_cases hx : x ∈ xs
-      · rw [support, if_pos hx, ih ht]
+      · rw [support, ite_eq_left hx, ih ht]
         exact (foldValues_absorb hY hF hf hc ha hi ht hxX hx).symm
-      · rw [support, if_neg hx, foldValues_cons, ih ht, foldValues_cons]
+      · rw [support, ite_eq_right hx, foldValues_cons, ih ht, foldValues_cons]
 
 private theorem foldValues_ext {F X Y f : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u}))
@@ -1745,7 +1745,7 @@ theorem finishFold_none_of_no_unity {F Y : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hu : ¬ isHavingAUnity F Y) :
     finishFold F Y hY none = defaultElement Y hY := by
   unfold finishFold
-  exact dif_neg hu
+  exact dite_eq_right hu
 
 private theorem setwiseFold_mem_all {F X Y C f : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hC : C ∈ FINSUB_1.Fin X)
@@ -1809,7 +1809,7 @@ private theorem foldFamily_apply {F f X Y C : TarskiSet.{u}}
   rw [(Classical.choose_spec (FUNCT_1.sch_Lambda (FINSUB_1.Fin X)
     (fun C => if hC : C ∈ FINSUB_1.Fin X
       then setwiseFold F C f X Y hY hC else defaultElement Y hY))).2.2 C hC,
-    dif_pos hC]
+    dite_eq_left hC]
 
 private theorem foldFamily_isFunctionOf {F f X Y : TarskiSet.{u}}
     (hY : Y ≠ (∅ : TarskiSet.{u})) (hF : BINOP_1.isBinOp F Y)

@@ -389,7 +389,7 @@ theorem width_eq_zero {x : TarskiSet.{u}} (h0 : FINSEQ_1.len x = (∅ : TarskiSe
     width x = (∅ : TarskiSet.{u}) := by
   classical
   unfold width
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨hlt, _⟩
   rw [h0] at hlt
   exact hlt.2 rfl
@@ -401,7 +401,7 @@ theorem width_eq_len_of_mem {x s : TarskiSet.{u}} (htab : isTabular x)
   classical
   have hex : ∃ s', FINSEQ_1.isFinSequence s' ∧ s' ∈ RELAT_1.rng x := ⟨s, hs, hs_rng⟩
   unfold width
-  rw [dif_pos ⟨hpos, hex⟩]
+  rw [dite_eq_left ⟨hpos, hex⟩]
   rcases htab with ⟨n, _, hall⟩
   have h1 := hall _ (Classical.choose_spec hex).2
   rcases h1 with ⟨s1, _, hs1eq, hs1len⟩
@@ -604,7 +604,7 @@ theorem sch_MatrixEx {D n m : TarskiSet.{u}}
   have hF : ∀ i j, i ∈ FINSEQ_1.Seg n → j ∈ FINSEQ_1.Seg m → F i j ∈ D := by
     intro i j hi hj
     dsimp only [F]
-    rw [dif_pos ⟨hi, hj⟩]
+    rw [dite_eq_left ⟨hi, hj⟩]
     exact (Classical.choose_spec (hP i j hi hj)).1
   rcases sch_MatrixLambda hn hm F hF with ⟨M, hM, hMent⟩
   refine ⟨M, hM, fun i j hij => ?_⟩
@@ -618,7 +618,7 @@ theorem sch_MatrixEx {D n m : TarskiSet.{u}}
   have hi' : i ∈ FINSEQ_1.Seg n := by rw [← hM.2.1, FINSEQ_1.def3 hM.1.1.1]; exact hi
   have hj' : j ∈ FINSEQ_1.Seg m := hw ▸ hj
   dsimp only [F]
-  rw [dif_pos ⟨hi', hj'⟩]
+  rw [dite_eq_left ⟨hi', hj'⟩]
   exact (Classical.choose_spec (hP i j hi' hj')).2
 
 -- ============================================================================
@@ -670,7 +670,7 @@ theorem transpose_spec {D M : TarskiSet.{u}} (hM : isMatrix D M) :
     (∀ i j, TARSKI.pair j i ∈ Indices M → entry (transpose D M) i j = entry M j i) := by
   classical
   unfold transpose
-  rw [dif_pos hM]
+  rw [dite_eq_left hM]
   exact Classical.choose_spec (transpose_exists hM)
 
 theorem transpose_isMatrixOf {D n M : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
@@ -714,7 +714,7 @@ theorem Line_spec {D M i : TarskiSet.{u}} (hM : isMatrix D M) (hi : i ∈ RELAT_
     Line D M i ∈ FINSEQ_2.tuplesOn (width M) D := by
   classical
   unfold Line
-  rw [dif_pos ⟨hM, hi⟩]
+  rw [dite_eq_left ⟨hM, hi⟩]
   let p := Classical.choose (FINSEQ_1.sch_SeqLambda (width_isNatural M) (fun j => entry M i j))
   have ⟨hp, hplen, hpapp⟩ : FINSEQ_1.isFinSequence p ∧ FINSEQ_1.len p = width M ∧
       ∀ k, k ∈ RELAT_1.dom p → FUNCT_1.apply p k = entry M i k :=
@@ -742,7 +742,7 @@ theorem Col_spec {D M i : TarskiSet.{u}} (hM : isMatrix D M) (hi : i ∈ FINSEQ_
     Col D M i ∈ FINSEQ_2.tuplesOn (FINSEQ_1.len M) D := by
   classical
   unfold Col
-  rw [dif_pos ⟨hM, hi⟩]
+  rw [dite_eq_left ⟨hM, hi⟩]
   let p := Classical.choose (FINSEQ_1.sch_SeqLambda (FINSEQ_1.len_isNatural hM.1.1) (fun j => entry M j i))
   have ⟨hp, hplen, hpapp⟩ : FINSEQ_1.isFinSequence p ∧ FINSEQ_1.len p = FINSEQ_1.len M ∧
       ∀ k, k ∈ RELAT_1.dom p → FUNCT_1.apply p k = entry M k i :=
@@ -834,8 +834,8 @@ theorem oneMat_exists {K : ALGSTR_0.DoubleLoopStr.{u}}
     dsimp only [f]; split <;> assumption
   rcases sch_MatrixLambda hn hn f hf with ⟨M, hM, hMent⟩
   refine ⟨M, hM, fun i hii => ?_, fun i j hij hne => ?_⟩
-  · rw [hMent i i hii]; dsimp only [f]; rw [if_pos rfl]
-  · rw [hMent i j hij]; dsimp only [f]; rw [if_neg hne]
+  · rw [hMent i i hii]; dsimp only [f]; rw [ite_eq_left rfl]
+  · rw [hMent i j hij]; dsimp only [f]; rw [ite_eq_right hne]
 
 noncomputable def oneMat (K : ALGSTR_0.DoubleLoopStr.{u}) (n : TarskiSet.{u}) : TarskiSet.{u} := by
   classical
@@ -851,7 +851,7 @@ theorem oneMat_spec {K : ALGSTR_0.DoubleLoopStr.{u}}
     (∀ i j, TARSKI.pair i j ∈ Indices (oneMat K n) → i ≠ j → entry (oneMat K n) i j = K.ZeroF) := by
   classical
   unfold oneMat
-  rw [dif_pos ⟨h0, h1, hn⟩]
+  rw [dite_eq_left ⟨h0, h1, hn⟩]
   exact Classical.choose_spec (oneMat_exists h0 h1 hn)
 
 /-- Mizar MATRIX_1:def 12: -A, the entrywise additive inverse of an n × n matrix A over K. -/
@@ -881,7 +881,7 @@ theorem negMat_spec {K : ALGSTR_0.AddLoopStr.{u}}
     ∀ i j, TARSKI.pair i j ∈ Indices A → entry (negMat K n A) i j = ALGSTR_0.neg K (entry A i j) := by
   classical
   unfold negMat
-  rw [dif_pos ⟨hneg, hn, hA⟩]
+  rw [dite_eq_left ⟨hneg, hn, hA⟩]
   exact Classical.choose_spec (negMat_exists hneg hn hA)
 
 /-- Mizar MATRIX_1:def 13: A + B, the entrywise sum of n × n matrices A, B over K. -/
@@ -917,7 +917,7 @@ theorem addMat_spec {K : ALGSTR_0.AddMagma.{u}}
       entry (addMat K n A B) i j = ALGSTR_0.add K (entry A i j) (entry B i j) := by
   classical
   unfold addMat
-  rw [dif_pos ⟨hadd, hn, hA, hB⟩]
+  rw [dite_eq_left ⟨hadd, hn, hA, hB⟩]
   exact Classical.choose_spec (addMat_exists hadd hn hA hB)
 
 /-- Mizar MATRIX_1:def 14: M is diagonal. -/

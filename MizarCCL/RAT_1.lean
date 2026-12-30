@@ -189,7 +189,7 @@ theorem lm2 {i1 j1 : TarskiSet.{u}} (hi1 : i1 ∈ NUMBERS.NAT) (hj1 : j1 ∈ NUM
   have hj_r := nat_isReal (omega_isNatural hj1)
   by_cases hj0 : j1 = ∅
   · rw [hj0, XCMPLX_1.th49 (rC hi_r)]
-    unfold ARYTM_3.quotient; rw [if_pos rfl]
+    unfold ARYTM_3.quotient; rw [ite_eq_left rfl]
   · have hi_q : i1 ∈ ARYTM_3.RATplus := lm1 i1 hi1
     have hj_q : j1 ∈ ARYTM_3.RATplus := lm1 j1 hj1
     have hq_mem : ARYTM_3.quotient i1 j1 ∈ ARYTM_3.RATplus :=
@@ -520,8 +520,8 @@ noncomputable def denominator (p : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem denominator_mem_NAT (p : TarskiSet.{u}) : denominator p ∈ NUMBERS.NAT := by
   unfold denominator
   by_cases h : isRational p
-  · rw [dif_pos h]; exact (Classical.choose_spec (denominator_exists h)).1
-  · rw [dif_neg h]; exact NUMBERS.zero_mem_NAT
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (denominator_exists h)).1
+  · rw [dite_eq_right h]; exact NUMBERS.zero_mem_NAT
 
 /-- `RAT_1:def 3` (spec): characterizing properties of `denominator p` for rational `p`. -/
 theorem def3_spec {p : TarskiSet.{u}} (hp : isRational p) :
@@ -530,7 +530,7 @@ theorem def3_spec {p : TarskiSet.{u}} (hp : isRational p) :
       (∀ n k : TarskiSet.{u}, INT_1.isInteger n → k ∈ NUMBERS.NAT → k ≠ ∅ →
         p = n /ᶜ k → denominator p ≤ᵉ k) := by
   unfold denominator
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   exact (Classical.choose_spec (denominator_exists hp)).2
 
 /-- `RAT_1:def 3` (uniqueness/characterization): `k = denominator p` iff `k` satisfies the spec. -/

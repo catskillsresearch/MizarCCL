@@ -279,7 +279,7 @@ theorem th8 {A C : CAT_1.CatStr.{u}} (hA : CAT_1.isCategory A)
     rw [FUNCT_1.th49 A.source_fun.1.1.2 hf]
     have h := (CAT_2.th9 hsub hf).1
     unfold CAT_1.dom GRAPH_1.dom at h
-    rw [if_pos ⟨hC.2.1, hC.1⟩, if_pos ⟨hA.2.1, hA.1⟩] at h
+    rw [ite_eq_left ⟨hC.2.1, hC.1⟩, ite_eq_left ⟨hA.2.1, hA.1⟩] at h
     exact h
   have hT : C.Target = RELAT_1.restrict A.Target C.carrier' := by
     have hdomL : RELAT_1.dom C.Target = C.carrier' := FUNCT_2.functionOf_dom_eq C.target_fun hC.1
@@ -291,7 +291,7 @@ theorem th8 {A C : CAT_1.CatStr.{u}} (hA : CAT_1.isCategory A)
     rw [FUNCT_1.th49 A.target_fun.1.1.2 hf]
     have h := (CAT_2.th9 hsub hf).2
     unfold CAT_1.cod GRAPH_1.cod at h
-    rw [if_pos ⟨hC.2.1, hC.1⟩, if_pos ⟨hA.2.1, hA.1⟩] at h
+    rw [ite_eq_left ⟨hC.2.1, hC.1⟩, ite_eq_left ⟨hA.2.1, hA.1⟩] at h
     exact h
   have hComp : C.Comp = REALSET1.restrictBinOp A.Comp C.carrier' := by
     have hfnR := REALSET1.restrictBinOp_isFunction A.hComp.1 C.carrier'
@@ -343,12 +343,12 @@ theorem th9 {A : CAT_1.CatStr.{u}} (hA : CAT_1.isCategory A)
       source_fun := hDOM_fn, target_fun := hCOD_fn, hComp := hCOMP_pf }
   have hdomC : ∀ f, f ∈ M → CAT_1.dom C f = CAT_1.dom A f := fun f hf => by
     unfold CAT_1.dom GRAPH_1.dom
-    rw [if_pos ⟨hM_ne, hO_ne⟩, if_pos ⟨hA.2.1, hA.1⟩]
+    rw [ite_eq_left ⟨hM_ne, hO_ne⟩, ite_eq_left ⟨hA.2.1, hA.1⟩]
     change FUNCT_1.apply DOM f = FUNCT_1.apply A.Source f
     rw [hDOM_eq, FUNCT_1.th49 A.source_fun.1.1.2 hf]
   have hcodC : ∀ f, f ∈ M → CAT_1.cod C f = CAT_1.cod A f := fun f hf => by
     unfold CAT_1.cod GRAPH_1.cod
-    rw [if_pos ⟨hM_ne, hO_ne⟩, if_pos ⟨hA.2.1, hA.1⟩]
+    rw [ite_eq_left ⟨hM_ne, hO_ne⟩, ite_eq_left ⟨hA.2.1, hA.1⟩]
     change FUNCT_1.apply COD f = FUNCT_1.apply A.Target f
     rw [hCOD_eq, FUNCT_1.th49 A.target_fun.1.1.2 hf]
   have hcompDom : ∀ f g, f ∈ M → g ∈ M →
@@ -552,11 +552,11 @@ theorem isTransformation_exists {A B : CAT_1.CatStr.{u}} (hB : CAT_1.isCategory 
       (if h : a ∈ A.carrier then Classical.choose (CAT_1.isMorphismOf_exists (htr a h))
        else Classical.choose (XBOOLE_0.th7 hB.2.1)) ∈ B.carrier' := by
     intro a ha
-    rw [dif_pos ha]
+    rw [dite_eq_left ha]
     exact (CAT_1.mem_Hom.mp (Classical.choose_spec (CAT_1.isMorphismOf_exists (htr a ha)))).1
   rcases CAT_3.mk_func hB.2.1 _ hval with ⟨t, htfn, htapp⟩
   refine ⟨t, htfn, fun a ha => ?_⟩
-  rw [htapp a ha, dif_pos ha]
+  rw [htapp a ha, dite_eq_left ha]
   exact Classical.choose_spec (CAT_1.isMorphismOf_exists (htr a ha))
 
 /-- Mizar NATTRA_1:def 4: id F, the identity transformation of F. -/
@@ -567,7 +567,7 @@ noncomputable def idTrans (A B : CAT_1.CatStr.{u}) (F : TarskiSet.{u}) : TarskiS
       (fun a => if ha : a ∈ A.carrier then CAT_1.idM B (CAT_1.objApply A B F a)
         else Classical.choose (XBOOLE_0.th7 h.1.2.1))
       (fun _a ha => by
-        rw [dif_pos ha]
+        rw [dite_eq_left ha]
         exact (CAT_1.mem_Hom.mp (CAT_1.th27 h.1 (CAT_1.objApply_mem h.1 h.2 ha))).1))
   else (∅ : TarskiSet.{u})
 
@@ -577,16 +577,16 @@ theorem idTrans_spec {A B : CAT_1.CatStr.{u}} (hB : CAT_1.isCategory B)
     ∀ a, a ∈ A.carrier → FUNCT_1.apply (idTrans A B F) a = CAT_1.idM B (CAT_1.objApply A B F a) := by
   classical
   unfold idTrans
-  rw [dif_pos ⟨hB, hF⟩]
+  rw [dite_eq_left ⟨hB, hF⟩]
   have ⟨hfn, happ⟩ := Classical.choose_spec (CAT_3.mk_func (I := A.carrier) hB.2.1
     (fun a => if ha : a ∈ A.carrier then CAT_1.idM B (CAT_1.objApply A B F a)
       else Classical.choose (XBOOLE_0.th7 hB.2.1))
     (fun a ha => by
-      rw [dif_pos ha]
+      rw [dite_eq_left ha]
       exact (CAT_1.mem_Hom.mp (CAT_1.th27 hB (CAT_1.objApply_mem hB hF ha))).1))
   have hpt : ∀ a, a ∈ A.carrier →
       FUNCT_1.apply (Classical.choose _) a = CAT_1.idM B (CAT_1.objApply A B F a) := fun a ha => by
-    rw [happ a ha, dif_pos ha]
+    rw [happ a ha, dite_eq_left ha]
   refine ⟨⟨hfn, fun a ha => ?_⟩, hpt⟩
   rw [hpt a ha]
   exact CAT_1.th27 hB (CAT_1.objApply_mem hB hF ha)
@@ -615,7 +615,7 @@ theorem compTrans_spec {A B : CAT_1.CatStr.{u}} (hB : CAT_1.isCategory B)
         CAT_1.comp B (FUNCT_1.apply t2 a) (FUNCT_1.apply t1 a) := by
   classical
   unfold compTrans
-  rw [dif_pos hB]
+  rw [dite_eq_left hB]
   have ⟨hfn, happ⟩ := Classical.choose_spec (CAT_3.mk_func (I := A.carrier) hB.2.1
     (fun a => if FUNCT_1.apply t2 a ∈ B.carrier' ∧ FUNCT_1.apply t1 a ∈ B.carrier' ∧
         CAT_1.dom B (FUNCT_1.apply t2 a) = CAT_1.cod B (FUNCT_1.apply t1 a) then
@@ -635,7 +635,7 @@ theorem compTrans_spec {A B : CAT_1.CatStr.{u}} (hB : CAT_1.isCategory B)
     intro a ha
     have ⟨h1M, _, h1c⟩ := CAT_1.mem_Hom.mp (ht1.2 a ha)
     have ⟨h2M, h2d, _⟩ := CAT_1.mem_Hom.mp (ht2.2 a ha)
-    rw [happ a ha, if_pos ⟨h2M, h1M, h2d.trans h1c.symm⟩]
+    rw [happ a ha, ite_eq_left ⟨h2M, h1M, h2d.trans h1c.symm⟩]
   refine ⟨⟨hfn, fun a ha => ?_⟩, hpt⟩
   rw [hpt a ha]
   exact CAT_1.th23 hB (ht1.2 a ha) (ht2.2 a ha)
@@ -801,7 +801,7 @@ noncomputable def invTrans (A B : CAT_1.CatStr.{u}) (F1 F2 t1 : TarskiSet.{u}) :
         CAT_1.invM B (CAT_1.objApply A B F1 a) (CAT_1.objApply A B F2 a) (FUNCT_1.apply t1 a)
       else Classical.choose (XBOOLE_0.th7 h.1.2.1))
       (fun a ha => by
-        rw [dif_pos ha]
+        rw [dite_eq_left ha]
         exact (CAT_1.mem_Hom.mp (CAT_1.invM_spec (h.2 a ha)).1).1))
   else (∅ : TarskiSet.{u})
 
@@ -813,18 +813,18 @@ theorem invTrans_spec {A B : CAT_1.CatStr.{u}} (hB : CAT_1.isCategory B)
         CAT_1.invM B (CAT_1.objApply A B F1 a) (CAT_1.objApply A B F2 a) (FUNCT_1.apply t1 a) := by
   classical
   unfold invTrans
-  rw [dif_pos ⟨hB, hinv⟩]
+  rw [dite_eq_left ⟨hB, hinv⟩]
   have ⟨hfn, happ⟩ := Classical.choose_spec (CAT_3.mk_func (I := A.carrier) hB.2.1
     (fun a => if ha : a ∈ A.carrier then
       CAT_1.invM B (CAT_1.objApply A B F1 a) (CAT_1.objApply A B F2 a) (FUNCT_1.apply t1 a)
     else Classical.choose (XBOOLE_0.th7 hB.2.1))
     (fun a ha => by
-      rw [dif_pos ha]
+      rw [dite_eq_left ha]
       exact (CAT_1.mem_Hom.mp (CAT_1.invM_spec (hinv a ha)).1).1))
   have hpt : ∀ a, a ∈ A.carrier →
       FUNCT_1.apply (Classical.choose _) a =
         CAT_1.invM B (CAT_1.objApply A B F1 a) (CAT_1.objApply A B F2 a) (FUNCT_1.apply t1 a) :=
-    fun a ha => by rw [happ a ha, dif_pos ha]
+    fun a ha => by rw [happ a ha, dite_eq_left ha]
   refine ⟨⟨hfn, fun a ha => ?_⟩, hpt⟩
   rw [hpt a ha]
   exact (CAT_1.invM_spec (hinv a ha)).1
@@ -1151,7 +1151,7 @@ theorem Functors_dom {A B : CAT_1.CatStr.{u}} (hA : CAT_1.isCategory A)
     (hB : CAT_1.isCategory B) {f : TarskiSet.{u}} (hf : f ∈ NatTrans A B) :
     CAT_1.dom (Functors A B hA hB) f = XTUPLE_0.fst (XTUPLE_0.fst f) := by
   unfold CAT_1.dom GRAPH_1.dom Functors functorsDom
-  rw [if_pos ⟨(NatTrans_isNatTransDomain hA hB).1, CAT_2.Funct_ne_empty hA hB⟩]
+  rw [ite_eq_left ⟨(NatTrans_isNatTransDomain hA hB).1, CAT_2.Funct_ne_empty hA hB⟩]
   exact (Classical.choose_spec (FUNCT_1.sch_Lambda (NatTrans A B)
     (fun x => XTUPLE_0.fst (XTUPLE_0.fst x)))).2.2 f hf
 
@@ -1159,7 +1159,7 @@ theorem Functors_cod {A B : CAT_1.CatStr.{u}} (hA : CAT_1.isCategory A)
     (hB : CAT_1.isCategory B) {f : TarskiSet.{u}} (hf : f ∈ NatTrans A B) :
     CAT_1.cod (Functors A B hA hB) f = XTUPLE_0.snd (XTUPLE_0.fst f) := by
   unfold CAT_1.cod GRAPH_1.cod Functors functorsCod
-  rw [if_pos ⟨(NatTrans_isNatTransDomain hA hB).1, CAT_2.Funct_ne_empty hA hB⟩]
+  rw [ite_eq_left ⟨(NatTrans_isNatTransDomain hA hB).1, CAT_2.Funct_ne_empty hA hB⟩]
   exact (Classical.choose_spec (FUNCT_1.sch_Lambda (NatTrans A B)
     (fun x => XTUPLE_0.snd (XTUPLE_0.fst x)))).2.2 f hf
 

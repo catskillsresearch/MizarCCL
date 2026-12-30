@@ -94,7 +94,7 @@ private theorem ms_exists_mem {I M : TarskiSet.{u}}
     else ∅
   refine ⟨PBOOLE.msLambda I F, PBOOLE.msLambda_isManySortedSet I F, fun i hi => ?_⟩
   rw [PBOOLE.msLambda_apply F hi]
-  simp only [F, dif_pos hi]
+  simp only [F, dite_eq_left hi]
   exact Classical.choose_spec (ne_empty_exists (ms_nonempty_at hM hMne hi))
 
 private theorem ms_override_mem {I M A i a : TarskiSet.{u}}
@@ -108,11 +108,11 @@ private theorem ms_override_mem {I M A i a : TarskiSet.{u}}
     rw [PBOOLE.msLambda_apply F hj]
     dsimp [F]
     by_cases hji : j = i
-    · rw [if_pos hji]; subst hji; exact ha
-    · rw [if_neg hji]; exact hAM j hj
-  · rw [PBOOLE.msLambda_apply F hi]; dsimp [F]; rw [if_pos rfl]
+    · rw [ite_eq_left hji]; subst hji; exact ha
+    · rw [ite_eq_right hji]; exact hAM j hj
+  · rw [PBOOLE.msLambda_apply F hi]; dsimp [F]; rw [ite_eq_left rfl]
   · intro j hj hji
-    rw [PBOOLE.msLambda_apply F hj]; dsimp [F]; rw [if_neg hji]
+    rw [PBOOLE.msLambda_apply F hj]; dsimp [F]; rw [ite_eq_right hji]
 
 /-! ## Preliminaries: doms registrations and MSFExFunc scheme -/
 
@@ -147,7 +147,7 @@ theorem sch_MSFExFunc {I A B : TarskiSet.{u}}
       intro y hy
       obtain ⟨x, hx, rfl⟩ := (FUNCT_1.def3 hff.2).mp hy
       have hxA : x ∈ FUNCT_1.apply A i := hfdom ▸ hx
-      rw [hfapp x hxA]; simp only [g, dif_pos hxA]
+      rw [hfapp x hxA]; simp only [g, dite_eq_left hxA]
       exact (Classical.choose_spec (h i hi x hxA)).1
     have hrel : f ⊆ ZFMISC_1.product (FUNCT_1.apply A i) (FUNCT_1.apply B i) := by
       intro z hz
@@ -166,18 +166,18 @@ theorem sch_MSFExFunc {I A B : TarskiSet.{u}}
         rw [hB0] at hy
         exact ((XBOOLE_0.empty_iff y).mp hy).elim
     refine ⟨f, hfof, fun x hx => ?_⟩
-    rw [hfapp x hx]; simp only [g, dif_pos hx]
+    rw [hfapp x hx]; simp only [g, dite_eq_left hx]
     exact (Classical.choose_spec (h i hi x hx)).2
   let G : TarskiSet.{u} → TarskiSet.{u} := fun i =>
     if hi : i ∈ I then Classical.choose (hfi i hi) else ∅
   refine ⟨PBOOLE.msLambda I G, ⟨PBOOLE.msLambda_isManySortedSet I G, fun i hi => ?_⟩, fun i hi => ?_⟩
-  · rw [PBOOLE.msLambda_apply G hi]; simp only [G, dif_pos hi]
+  · rw [PBOOLE.msLambda_apply G hi]; simp only [G, dite_eq_left hi]
     exact (Classical.choose_spec (hfi i hi)).1
   · refine ⟨FUNCT_1.apply (PBOOLE.msLambda I G) i, ?_, rfl, ?_⟩
-    · rw [PBOOLE.msLambda_apply G hi]; simp only [G, dif_pos hi]
+    · rw [PBOOLE.msLambda_apply G hi]; simp only [G, dite_eq_left hi]
       exact (Classical.choose_spec (hfi i hi)).1
     · intro x hx
-      rw [PBOOLE.msLambda_apply G hi]; simp only [G, dif_pos hi]
+      rw [PBOOLE.msLambda_apply G hi]; simp only [G, dite_eq_left hi]
       exact (Classical.choose_spec (hfi i hi)).2 x hx
 
 /-! ## Intersect for ordinary Subset-Family of I (Th1-Th10) -/
@@ -614,21 +614,21 @@ theorem th26 {I X Y Z : TarskiSet.{u}}
   refine ⟨PBOOLE.msLambda I FA, PBOOLE.msLambda I FB,
     PBOOLE.msLambda_isManySortedSet I FA, PBOOLE.msLambda_isManySortedSet I FB, ?_, ?_, ?_, ?_, ?_⟩
   · exact ms_isFiniteYielding_of (PBOOLE.msLambda_isManySortedSet I FA) fun i hi => by
-      rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dif_pos hi]
+      rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dite_eq_left hi]
       exact (Classical.choose_spec (Classical.choose_spec (h13 i hi))).1
   · intro i hi
-    rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dif_pos hi]
+    rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dite_eq_left hi]
     exact (Classical.choose_spec (Classical.choose_spec (h13 i hi))).2.1
   · exact ms_isFiniteYielding_of (PBOOLE.msLambda_isManySortedSet I FB) fun i hi => by
-      rw [PBOOLE.msLambda_apply FB hi]; simp only [FB, dif_pos hi]
+      rw [PBOOLE.msLambda_apply FB hi]; simp only [FB, dite_eq_left hi]
       exact (Classical.choose_spec (Classical.choose_spec (h13 i hi))).2.2.1
   · intro i hi
-    rw [PBOOLE.msLambda_apply FB hi]; simp only [FB, dif_pos hi]
+    rw [PBOOLE.msLambda_apply FB hi]; simp only [FB, dite_eq_left hi]
     exact (Classical.choose_spec (Classical.choose_spec (h13 i hi))).2.2.2.1
   · intro i hi
     rw [PBOOLE.msProd, PBOOLE.msLambda_apply _ hi]
     rw [PBOOLE.msLambda_apply FA hi, PBOOLE.msLambda_apply FB hi]
-    simp only [FA, FB, dif_pos hi]
+    simp only [FA, FB, dite_eq_left hi]
     exact (Classical.choose_spec (Classical.choose_spec (h13 i hi))).2.2.2.2
 
 /-- MSSUBFAM:27 (cf. CQC_THE1:14): finite-yielding X c= [|Y, Z|] is contained in [|A, Z|]
@@ -650,14 +650,14 @@ theorem th27 {I X Y Z : TarskiSet.{u}}
     if hi : i ∈ I then Classical.choose (h14 i hi) else ∅
   refine ⟨PBOOLE.msLambda I FA, PBOOLE.msLambda_isManySortedSet I FA, ?_, ?_, ?_⟩
   · exact ms_isFiniteYielding_of (PBOOLE.msLambda_isManySortedSet I FA) fun i hi => by
-      rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dif_pos hi]
+      rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dite_eq_left hi]
       exact (Classical.choose_spec (h14 i hi)).1
   · intro i hi
-    rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dif_pos hi]
+    rw [PBOOLE.msLambda_apply FA hi]; simp only [FA, dite_eq_left hi]
     exact (Classical.choose_spec (h14 i hi)).2.1
   · intro i hi
     rw [PBOOLE.msProd, PBOOLE.msLambda_apply _ hi, PBOOLE.msLambda_apply FA hi]
-    simp only [FA, dif_pos hi]
+    simp only [FA, dite_eq_left hi]
     exact (Classical.choose_spec (h14 i hi)).2.2
 
 /-- MSSUBFAM:28: a non-empty finite-yielding inclusion-chain M has a least element m in M. -/
@@ -681,10 +681,10 @@ theorem th28 {I M : TarskiSet.{u}}
     if hi : i ∈ I then Classical.choose (hmin i hi) else ∅
   refine ⟨PBOOLE.msLambda I Fm, PBOOLE.msLambda_isManySortedSet I Fm, ?_, ?_⟩
   · intro i hi
-    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dif_pos hi]
+    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dite_eq_left hi]
     exact (Classical.choose_spec (hmin i hi)).1
   · intro K _ hKM i hi
-    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dif_pos hi]
+    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dite_eq_left hi]
     exact (Classical.choose_spec (hmin i hi)).2 _ (hKM i hi)
 
 /-- MSSUBFAM:29 (cf. FIN_TOPO:3): a non-empty finite-yielding inclusion-chain M has a
@@ -709,10 +709,10 @@ theorem th29 {I M : TarskiSet.{u}}
     if hi : i ∈ I then Classical.choose (hmax i hi) else ∅
   refine ⟨PBOOLE.msLambda I Fm, PBOOLE.msLambda_isManySortedSet I Fm, ?_, ?_⟩
   · intro i hi
-    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dif_pos hi]
+    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dite_eq_left hi]
     exact (Classical.choose_spec (hmax i hi)).1
   · intro K _ hKM i hi
-    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dif_pos hi]
+    rw [PBOOLE.msLambda_apply Fm hi]; simp only [Fm, dite_eq_left hi]
     exact (Classical.choose_spec (hmax i hi)).2 _ (hKM i hi)
 
 /-- MSSUBFAM:30 (cf. COMPTS_1:1): if Z is finite-yielding and Z c= rngs F, then there is
@@ -742,14 +742,14 @@ theorem th30 {I F Z : TarskiSet.{u}}
     · intro x hx
       obtain ⟨z, hz, rfl⟩ := (FUNCT_1.def3 hpf.2).mp hx
       have hzZ : z ∈ FUNCT_1.apply Z i := hpdom ▸ hz
-      rw [hpapp z hzZ]; simp only [g, dif_pos hzZ]
+      rw [hpapp z hzZ]; simp only [g, dite_eq_left hzZ]
       exact (Classical.choose_spec (hex z hzZ)).1
     · refine XBOOLE_0.eq_iff_subset.mpr ⟨?_, ?_⟩
       · intro w hw
         obtain ⟨x, hx, hxp⟩ := (RELAT_1.def13 _ _ _).mp hw
         obtain ⟨z, hz, hzx⟩ := (FUNCT_1.def3 hpf.2).mp hxp
         have hzZ : z ∈ FUNCT_1.apply Z i := hpdom ▸ hz
-        rw [hpapp z hzZ] at hzx; simp only [g, dif_pos hzZ] at hzx
+        rw [hpapp z hzZ] at hzx; simp only [g, dite_eq_left hzZ] at hzx
         have hspec := Classical.choose_spec (hex z hzZ)
         have hwf : w = FUNCT_1.apply (FUNCT_1.apply F i) x := ((FUNCT_1.th1 hfi.2).mp hx).2
         rw [hwf, hzx, hspec.2]; exact hzZ
@@ -757,7 +757,7 @@ theorem th30 {I F Z : TarskiSet.{u}}
         have hspec := Classical.choose_spec (hex z hz)
         have hxmem : Classical.choose (hex z hz) ∈ RELAT_1.rng p := by
           refine (FUNCT_1.def3 hpf.2).mpr ⟨z, hpdom.symm ▸ hz, ?_⟩
-          rw [hpapp z hz]; simp only [g, dif_pos hz]
+          rw [hpapp z hz]; simp only [g, dite_eq_left hz]
         exact (RELAT_1.def13 _ _ _).mpr ⟨Classical.choose (hex z hz),
           (FUNCT_1.th1 hfi.2).mpr ⟨hspec.1, hspec.2.symm⟩, hxmem⟩
   let FY : TarskiSet.{u} → TarskiSet.{u} := fun i =>
@@ -765,14 +765,14 @@ theorem th30 {I F Z : TarskiSet.{u}}
   refine ⟨PBOOLE.msLambda I FY, PBOOLE.msLambda_isManySortedSet I FY, ?_, ?_, ?_⟩
   · intro i hi
     have hfi : FUNCT_1.isFunction (FUNCT_1.apply F i) := hF.2 i (hF.1.2.symm ▸ hi)
-    rw [th14 hF hfi hi rfl, PBOOLE.msLambda_apply FY hi]; simp only [FY, dif_pos hi]
+    rw [th14 hF hfi hi rfl, PBOOLE.msLambda_apply FY hi]; simp only [FY, dite_eq_left hi]
     exact (Classical.choose_spec (hAt i hi)).1
   · exact ms_isFiniteYielding_of (PBOOLE.msLambda_isManySortedSet I FY) fun i hi => by
-      rw [PBOOLE.msLambda_apply FY hi]; simp only [FY, dif_pos hi]
+      rw [PBOOLE.msLambda_apply FY hi]; simp only [FY, dite_eq_left hi]
       exact (Classical.choose_spec (hAt i hi)).2.1
   · refine PBOOLE.th3 (PBOOLE.msImage_isManySortedSet I F _) hZ fun i hi => ?_
     rw [PBOOLE.msImage, PBOOLE.msLambda_apply _ hi, PBOOLE.msLambda_apply FY hi]
-    simp only [FY, dif_pos hi]
+    simp only [FY, dite_eq_left hi]
     exact (Classical.choose_spec (hAt i hi)).2.2
 
 /-! ## Mode MSSubsetFamily of M (Th31-Th40 and registrations) -/

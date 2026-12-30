@@ -589,16 +589,16 @@ theorem th7 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
   have hG : ∀ x, x ∈ V.carrier → G x ∈ NUMBERS.REAL := by
     intro x hx; dsimp only [G]
     by_cases hxr : x ∈ RELAT_1.rng F
-    · rw [if_pos hxr]; exact FUNCT_2.th5 hL.1 REAL_ne_empty hx
-    · rw [if_neg hxr]; exact zero_mem_REAL
+    · rw [ite_eq_left hxr]; exact FUNCT_2.th5 hL.1 REAL_ne_empty hx
+    · rw [ite_eq_right hxr]; exact zero_mem_REAL
   rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G hG with ⟨K, hKfn, hKapp⟩
   have hK : RLVECT_2.isLinearCombination V.toZeroStr K := by
     rcases hL.2 with ⟨T, hT, hT0⟩
     refine ⟨hKfn, T, hT, fun x hxV hxT => ?_⟩
     rw [hKapp x hxV]; dsimp only [G]
     by_cases hxr : x ∈ RELAT_1.rng F
-    · rw [if_pos hxr]; exact hT0 x hxV hxT
-    · rw [if_neg hxr]
+    · rw [ite_eq_left hxr]; exact hT0 x hxV hxT
+    · rw [ite_eq_right hxr]
   have hCK : RLVECT_2.Carrier V.toOneSorted K = RELAT_1.rng F ∩ RLVECT_2.Carrier V.toOneSorted L := by
     apply TARSKI.extensionality; intro x
     rw [RLVECT_2.mem_Carrier_iff, XBOOLE_0.def4, RLVECT_2.mem_Carrier_iff]
@@ -606,11 +606,11 @@ theorem th7 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
     · rintro ⟨hxV, hne⟩
       rw [hKapp x hxV] at hne; dsimp only [G] at hne
       by_cases hxr : x ∈ RELAT_1.rng F
-      · rw [if_pos hxr] at hne; exact ⟨hxr, hxV, hne⟩
-      · rw [if_neg hxr] at hne; exact absurd rfl hne
+      · rw [ite_eq_left hxr] at hne; exact ⟨hxr, hxV, hne⟩
+      · rw [ite_eq_right hxr] at hne; exact absurd rfl hne
     · rintro ⟨hxr, hxV, hne⟩
       refine ⟨hxV, ?_⟩
-      rw [hKapp x hxV]; dsimp only [G]; rw [if_pos hxr]; exact hne
+      rw [hKapp x hxV]; dsimp only [G]; rw [ite_eq_left hxr]; exact hne
   have hEq : RLVECT_2.lcApply V L F = RLVECT_2.lcApply V K F := by
     have hS1 := RLVECT_2.lcApply_spec V L F
     have hS2 := RLVECT_2.lcApply_spec V K F
@@ -620,7 +620,7 @@ theorem th7 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
     rw [hS1.2.2 i hi, hS2.2.2 i hi]
     have hFiR : FUNCT_1.apply F i ∈ RELAT_1.rng F :=
       (RELAT_1.rng_iff F _).mpr ⟨i, (FUNCT_1.th1 hF.1.1.2).mpr ⟨hi, rfl⟩⟩
-    rw [hKapp _ (hF.2 _ hFiR)]; dsimp only [G]; rw [if_pos hFiR]
+    rw [hKapp _ (hF.2 _ hFiR)]; dsimp only [G]; rw [ite_eq_left hFiR]
   exact ⟨K, hK, hCK, hEq⟩
 
 /-- Mizar `RLVECT_5:8`: If `rng F ⊆ Lin(A)`, then `Sum(L (#) F) = Sum(K)` for some linear combination `K` of `A`. -/
@@ -704,8 +704,8 @@ theorem th11 {V W : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
   have hG : ∀ x, x ∈ V.carrier → G x ∈ NUMBERS.REAL := by
     intro x _; dsimp only [G]
     by_cases hxW : x ∈ W.carrier
-    · rw [if_pos hxW]; exact FUNCT_2.th5 hK.1 REAL_ne_empty hxW
-    · rw [if_neg hxW]; exact zero_mem_REAL
+    · rw [ite_eq_left hxW]; exact FUNCT_2.th5 hK.1 REAL_ne_empty hxW
+    · rw [ite_eq_right hxW]; exact zero_mem_REAL
   rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G hG with ⟨L, hLfn, happ⟩
   have hKeq : K = RELAT_1.restrict L W.carrier := by
     have hfnR := FUNCT_1.restrict_isFunction hLfn.1.1 (X := W.carrier)
@@ -714,12 +714,12 @@ theorem th11 {V W : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
     apply FUNCT_1.th2 hK.1.1.1 hfnR ((hK.1.2.1 REAL_ne_empty).trans hdomR.symm)
     intro x hx
     rw [hK.1.2.1 REAL_ne_empty] at hx
-    rw [FUNCT_1.th49 hLfn.1.1.2 hx, happ x (hW.2.1 x hx)]; dsimp only [G]; rw [if_pos hx]
+    rw [FUNCT_1.th49 hLfn.1.1.2 hx, happ x (hW.2.1 x hx)]; dsimp only [G]; rw [ite_eq_left hx]
   have hCsubW : RLVECT_2.Carrier V.toOneSorted L ⊆ W.carrier := by
     intro x hx
     rcases (RLVECT_2.mem_Carrier_iff).mp hx with ⟨hxV, hne⟩
     rw [happ x hxV] at hne; dsimp only [G] at hne
-    exact Classical.byContradiction fun hnot => by rw [if_neg hnot] at hne; exact hne rfl
+    exact Classical.byContradiction fun hnot => by rw [ite_eq_right hnot] at hne; exact hne rfl
   rcases hK.2 with ⟨T, hT, hTzero⟩
   have hTV : T ∈ FINSUB_1.Fin V.carrier :=
     (FINSUB_1.def5 V.carrier T).mpr
@@ -729,8 +729,8 @@ theorem th11 {V W : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace V)
     refine ⟨hLfn, T, hTV, fun x hxV hxT => ?_⟩
     rw [happ x hxV]; dsimp only [G]
     by_cases hxW : x ∈ W.carrier
-    · rw [if_pos hxW]; exact hTzero x hxW hxT
-    · rw [if_neg hxW]
+    · rw [ite_eq_left hxW]; exact hTzero x hxW hxT
+    · rw [ite_eq_right hxW]
   have ⟨hCeq, hSumEq⟩ := th10 hV hW hL hCsubW hK hKeq
   exact ⟨L, hL, hCeq.symm, hSumEq.symm⟩
 
@@ -1304,21 +1304,21 @@ theorem th35 {V W1 W2 : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace
     have hG1 : ∀ x, x ∈ V.carrier → G1 x ∈ NUMBERS.REAL := by
       intro x hx; dsimp only [G1]
       by_cases hx1 : x ∈ I1
-      · rw [if_pos hx1]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hx
-      · rw [if_neg hx1]; exact zero_mem_REAL
+      · rw [ite_eq_left hx1]; exact FUNCT_2.th5 hL.1.1 REAL_ne_empty hx
+      · rw [ite_eq_right hx1]; exact zero_mem_REAL
     rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G1 hG1 with ⟨L1, hL1fn, hL1app⟩
     have hL1 : RLVECT_2.isLinearCombination V.toZeroStr L1 := by
       rcases hL.1.2 with ⟨T, hT, hT0⟩
       refine ⟨hL1fn, T, hT, fun x hxV hxT => ?_⟩
       rw [hL1app x hxV]; dsimp only [G1]
       by_cases hx1 : x ∈ I1
-      · rw [if_pos hx1]; exact hT0 x hxV hxT
-      · rw [if_neg hx1]
+      · rw [ite_eq_left hx1]; exact hT0 x hxV hxT
+      · rw [ite_eq_right hx1]
     have hL1sub : RLVECT_2.Carrier V.toOneSorted L1 ⊆ I1 := by
       intro x hx
       rcases (RLVECT_2.mem_Carrier_iff).mp hx with ⟨hxV, hne⟩
       rw [hL1app x hxV] at hne; dsimp only [G1] at hne
-      exact Classical.byContradiction fun hnot => by rw [if_neg hnot] at hne; exact hne rfl
+      exact Classical.byContradiction fun hnot => by rw [ite_eq_right hnot] at hne; exact hne rfl
     let L2 := RLVECT_2.lcSub V.toOneSorted L L1
     have hL2 := RLVECT_2.lcSub_isLinearCombination hL.1 hL1
     have hL2sub : RLVECT_2.Carrier V.toOneSorted L2 ⊆ I2 \ I := by
@@ -1327,7 +1327,7 @@ theorem th35 {V W1 W2 : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace
       have hne := ((RLVECT_2.mem_Carrier_iff).mp hx).2
       have hnot1 : x ∉ I1 := fun hx1 => by
         have h0 : FUNCT_1.apply L2 x = ∅ := by
-          rw [RLVECT_2.th54 hL.1 hL1 hxV, hL1app x hxV]; dsimp only [G1]; rw [if_pos hx1]
+          rw [RLVECT_2.th54 hL.1 hL1 hxV, hL1app x hxV]; dsimp only [G1]; rw [ite_eq_left hx1]
           exact XCMPLX_1.th14 (XREAL_0.real_isComplex (lc_apply_isReal hL.1 hxV))
         exact hne h0
       have hxL : x ∈ RLVECT_2.Carrier V.toOneSorted L := by

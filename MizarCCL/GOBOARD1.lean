@@ -175,7 +175,7 @@ theorem X_axis_spec {f : TarskiSet.{u}}
     ∀ n, n ∈ RELAT_1.dom (X_axis f) →
       FUNCT_1.apply (X_axis f) n = EUCLID.coord1 (PARTFUN1.apply_at f n) := by
   classical
-  unfold X_axis; rw [dif_pos hf.1]
+  unfold X_axis; rw [dite_eq_left hf.1]
   have hspec := Classical.choose_spec (FINSEQ_1.sch_SeqLambda (FINSEQ_1.len_isNatural hf.1)
     (fun k => EUCLID.coord1 (PARTFUN1.apply_at f k)))
   refine ⟨⟨hspec.1, fun y hy => ?_⟩, hspec.2.1, hspec.2.2⟩
@@ -200,7 +200,7 @@ theorem Y_axis_spec {f : TarskiSet.{u}}
     ∀ n, n ∈ RELAT_1.dom (Y_axis f) →
       FUNCT_1.apply (Y_axis f) n = EUCLID.coord2 (PARTFUN1.apply_at f n) := by
   classical
-  unfold Y_axis; rw [dif_pos hf.1]
+  unfold Y_axis; rw [dite_eq_left hf.1]
   have hspec := Classical.choose_spec (FINSEQ_1.sch_SeqLambda (FINSEQ_1.len_isNatural hf.1)
     (fun k => EUCLID.coord2 (PARTFUN1.apply_at f k)))
   refine ⟨⟨hspec.1, fun y hy => ?_⟩, hspec.2.1, hspec.2.2⟩
@@ -848,10 +848,10 @@ theorem DelCol_isGoBoard {G i : TarskiSet.{u}}
     have hnD : n ∈ RELAT_1.dom (DelCol G i) := by
       rw [← FINSEQ_1.def3 hD.1.1.1, hD.2.1, FINSEQ_1.def3 hG.1.1.1]; exact hn
     by_cases hlt : k <ᵉ i
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       have h13 := th13 hG hi_nat hm_nat hkn hi hwm hm0 hkb.1 hlt
       rw [← (MATRIX_1.Col_spec hD.1 hkD).2.2.1 n hnD, h13.1, (MATRIX_1.Col_spec hG.1 h13.2.2).2.2.1 n hn]
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       have hge : i ≤ᵉ k := by
         rcases XXREAL_0.le_connected (realE (nat_isReal hkn)) (realE (nat_isReal hi_nat)) with h1 | h2
         · rcases nat_lt_or_eq_of_le h1 with hlt' | rfl
@@ -910,15 +910,15 @@ theorem DelCol_isGoBoard {G i : TarskiSet.{u}}
         FINSEQ_1.Seg (MATRIX_1.width G) := by
       rw [← FINSEQ_1.def3 hYG.1.1, hYG.2.1, hLG.2.1]
     by_cases h1 : e1 <ᵉ i
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       have he1G := (th13 hG hi_nat hm_nat he1n hi hwm hm0 he1b.1 h1).2.2
       by_cases h2 : e2 <ᵉ i
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         have he2G := (th13 hG hi_nat hm_nat he2n hi hwm hm0 he2b.1 h2).2.2
         have hinc := hG.2.2.2.2.1 n hnG e1 e2 (realE (nat_isReal he1n)) (realE (nat_isReal he2n))
           (hdomYG.symm ▸ he1G) (hdomYG.symm ▸ he2G) hlt
         rwa [Y_axis_Line_apply hG.1 hnG he1G, Y_axis_Line_apply hG.1 hnG he2G] at hinc
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         have h2ge : i ≤ᵉ e2 := by
           rcases XXREAL_0.le_connected (realE (nat_isReal he2n)) (realE (nat_isReal hi_nat)) with hle | hge
           · rcases nat_lt_or_eq_of_le hle with hlt' | rfl
@@ -933,7 +933,7 @@ theorem DelCol_isGoBoard {G i : TarskiSet.{u}}
           (realE (XREAL_0.add_isReal (nat_isReal he2n) one_isReal))
           (hdomYG.symm ▸ he1G) (hdomYG.symm ▸ he2G) hlt'
         rwa [Y_axis_Line_apply hG.1 hnG he1G, Y_axis_Line_apply hG.1 hnG he2G] at hinc
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       have h1ge : i ≤ᵉ e1 := by
         rcases XXREAL_0.le_connected (realE (nat_isReal he1n)) (realE (nat_isReal hi_nat)) with hle | hge
         · rcases nat_lt_or_eq_of_le hle with hlt' | rfl
@@ -944,7 +944,7 @@ theorem DelCol_isGoBoard {G i : TarskiSet.{u}}
         XXREAL_0.th2 (realE (nat_isReal hi_nat)) (realE (nat_isReal he1n)) (realE (nat_isReal he2n)) h1ge hlt.1
       have h2not : ¬ e2 <ᵉ i := fun h2lt =>
         h2lt.2 (XXREAL_0.th1 (realE (nat_isReal he2n)) (realE (nat_isReal hi_nat)) h2lt.1 h2ge)
-      rw [if_neg h2not]
+      rw [ite_eq_right h2not]
       have he1G := (th14 hG hi_nat hm_nat he1n hi hwm hm0 h1ge he1b.2).2.2
       have he2G := (th14 hG hi_nat hm_nat he2n hi hwm hm0 h2ge he2b.2).2.2
       have hlt' : e1 +ᶜ FUNCT_3.one <ᵉ e2 +ᶜ FUNCT_3.one :=
@@ -1843,7 +1843,7 @@ theorem th28 {f G i m : TarskiSet.{u}}
       if h : t ∈ RELAT_1.dom f then Classical.choose (th26 hG hseq h) else (∅ : TarskiSet.{u})
     have hR_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
         R t ∈ RELAT_1.dom G ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G (R t)) := by
-      intro t ht; simp only [R, dif_pos ht]; exact Classical.choose_spec (th26 hG hseq ht)
+      intro t ht; simp only [R, dite_eq_left ht]; exact Classical.choose_spec (th26 hG hseq ht)
     have hR_eq : ∀ t r, (ht : t ∈ RELAT_1.dom f) → r ∈ RELAT_1.dom G →
         PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G r) → R t = r := by
       intro t r ht hr hfr
@@ -1906,7 +1906,7 @@ theorem th29 {f G : TarskiSet.{u}}
     if h : t ∈ RELAT_1.dom f then Classical.choose (th26 hG hseq h) else (∅ : TarskiSet.{u})
   have hR_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
       R t ∈ RELAT_1.dom G ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G (R t)) := by
-    intro t ht; simp only [R, dif_pos ht]; exact Classical.choose_spec (th26 hG hseq ht)
+    intro t ht; simp only [R, dite_eq_left ht]; exact Classical.choose_spec (th26 hG hseq ht)
   have hR_eq : ∀ t r, (ht : t ∈ RELAT_1.dom f) → r ∈ RELAT_1.dom G →
       PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G r) → R t = r := by
     intro t r ht hr hfr
@@ -2054,7 +2054,7 @@ theorem th32 {f G i m : TarskiSet.{u}}
       if h : t ∈ RELAT_1.dom f then Classical.choose (th30 hG hseq h) else (∅ : TarskiSet.{u})
     have hC_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
         C t ∈ FINSEQ_1.Seg (MATRIX_1.width G) ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G (C t)) := by
-      intro t ht; simp only [C, dif_pos ht]; exact Classical.choose_spec (th30 hG hseq ht)
+      intro t ht; simp only [C, dite_eq_left ht]; exact Classical.choose_spec (th30 hG hseq ht)
     have hC_eq : ∀ t c, (ht : t ∈ RELAT_1.dom f) → c ∈ FINSEQ_1.Seg (MATRIX_1.width G) →
         PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G c) → C t = c := by
       intro t c ht hc hfc
@@ -2113,7 +2113,7 @@ theorem th33 {f G : TarskiSet.{u}}
     if h : t ∈ RELAT_1.dom f then Classical.choose (th30 hG hseq h) else (∅ : TarskiSet.{u})
   have hC_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
       C t ∈ FINSEQ_1.Seg (MATRIX_1.width G) ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G (C t)) := by
-    intro t ht; simp only [C, dif_pos ht]; exact Classical.choose_spec (th30 hG hseq ht)
+    intro t ht; simp only [C, dite_eq_left ht]; exact Classical.choose_spec (th30 hG hseq ht)
   have hC_eq : ∀ t c, (ht : t ∈ RELAT_1.dom f) → c ∈ FINSEQ_1.Seg (MATRIX_1.width G) →
       PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G c) → C t = c := by
     intro t c ht hc hfc
@@ -2213,7 +2213,7 @@ theorem th34 {f G k n : TarskiSet.{u}}
         if h : t ∈ RELAT_1.dom f then Classical.choose (th30 hG hseq h) else (∅ : TarskiSet.{u})
       have hC_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
           C t ∈ FINSEQ_1.Seg (MATRIX_1.width G) ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G (C t)) := by
-        intro t ht; simp only [C, dif_pos ht]; exact Classical.choose_spec (th30 hG hseq ht)
+        intro t ht; simp only [C, dite_eq_left ht]; exact Classical.choose_spec (th30 hG hseq ht)
       have hC_eq : ∀ t c, (ht : t ∈ RELAT_1.dom f) → c ∈ FINSEQ_1.Seg (MATRIX_1.width G) →
           PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Col TOPREAL1.TOP_REAL_2.{u}.carrier G c) → C t = c := by
         intro t c ht hc hfc; have hs := hC_spec t ht; exact th4 hG.1 hG.2.2.2.2.1 hG.2.2.2.1 hs.2 hfc hs.1 hc
@@ -2544,7 +2544,7 @@ theorem th37 {f G k n : TarskiSet.{u}}
     if h : t ∈ RELAT_1.dom f then Classical.choose (th26 hG hseq h) else (∅ : TarskiSet.{u})
   have hR_spec : ∀ t, (ht : t ∈ RELAT_1.dom f) →
       R t ∈ RELAT_1.dom G ∧ PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G (R t)) := by
-    intro t ht; simp only [R, dif_pos ht]; exact Classical.choose_spec (th26 hG hseq ht)
+    intro t ht; simp only [R, dite_eq_left ht]; exact Classical.choose_spec (th26 hG hseq ht)
   have hR_eq : ∀ t r, (ht : t ∈ RELAT_1.dom f) → r ∈ RELAT_1.dom G →
       PARTFUN1.apply_at f t ∈ RELAT_1.rng (MATRIX_1.Line TOPREAL1.TOP_REAL_2.{u}.carrier G r) → R t = r := by
     intro t r ht hr hfr; have hs := hR_spec t ht; exact th3 hG.1 hG.2.2.2.2.2 hG.2.2.1 hs.2 hfr hs.1 hr

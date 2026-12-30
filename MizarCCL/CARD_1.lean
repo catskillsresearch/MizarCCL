@@ -327,7 +327,7 @@ theorem th12 (X Y : TarskiSet.{u}) :
       have hfgx : FUNCT_1.apply f (FUNCT_1.apply g x) = x := by
         rw [hvf _ hgx_Y]
         have := Classical.propDecidable (FUNCT_1.apply g x ∈ RELAT_1.rng g)
-        simp only [F, if_pos hgx_rng]
+        simp only [F, ite_eq_left hgx_rng]
         have hp : TARSKI.pair x (FUNCT_1.apply g x) ∈ g := (FUNCT_1.th1 hg.2).mpr ⟨hxd, rfl⟩
         have hpinv : TARSKI.pair (FUNCT_1.apply g x) x ∈ ginv := (RELAT_1.def7 g _ _).mpr hp
         exact ((FUNCT_1.th1 hginv.2).mp hpinv).2.symm
@@ -490,7 +490,7 @@ theorem def5 {A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) (x : TarskiSet.{u})
     x = alef A ↔ ORDINAL2.RecWitness A x (card ORDINAL1.omega) alefC alefD := by
   have hspec : ORDINAL2.RecWitness A (alef A) (card ORDINAL1.omega) alefC alefD := by
     unfold alef
-    rw [dif_pos hA]
+    rw [dite_eq_left hA]
     exact Classical.choose_spec (alef_rec_exists A hA)
   constructor
   · rintro rfl; exact hspec
@@ -802,11 +802,11 @@ theorem th32 {X x y : TarskiSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
       simp only [F] at heq
       by_cases hay : a = y <;> by_cases hby : b = y
       · exact hay.trans hby.symm
-      · simp only [if_pos hay, if_neg hby] at heq
+      · simp only [ite_eq_left hay, ite_eq_right hby] at heq
         exact (hbx heq.symm).elim
-      · simp only [if_neg hay, if_pos hby] at heq
+      · simp only [ite_eq_right hay, ite_eq_left hby] at heq
         exact (hax heq).elim
-      · simp only [if_neg hay, if_neg hby] at heq
+      · simp only [ite_eq_right hay, ite_eq_right hby] at heq
         exact heq
     · apply eq_of_mem
       intro w
@@ -817,9 +817,9 @@ theorem th32 {X x y : TarskiSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
         rw [hvf a (hdf ▸ had)]
         simp only [F]
         by_cases hay : a = y
-        · simp only [if_pos hay]
+        · simp only [ite_eq_left hay]
           exact ⟨hx, fun h => hxy ((singleton_iff y x).mp h)⟩
-        · simp only [if_neg hay]
+        · simp only [ite_eq_right hay]
           exact ⟨ha'.1, fun h => hay ((singleton_iff y a).mp h)⟩
       · rintro ⟨hwX, hwy⟩
         have hwy' : w ≠ y := fun h => hwy ((singleton_iff y w).mpr h)
@@ -827,11 +827,11 @@ theorem th32 {X x y : TarskiSet.{u}} (hx : x ∈ X) (hy : y ∈ X) :
         · have hyD : y ∈ X \ TARSKI.singleton x :=
             (XBOOLE_0.def5 X _ y).mpr ⟨hy, fun h => hxy ((singleton_iff x y).mp h).symm⟩
           refine ⟨y, hdf.symm ▸ hyD, ?_⟩
-          rw [hvf y hyD, hwx]; simp only [F, if_pos rfl]
+          rw [hvf y hyD, hwx]; simp only [F, ite_eq_left rfl]
         · have hwD : w ∈ X \ TARSKI.singleton x :=
             (XBOOLE_0.def5 X _ w).mpr ⟨hwX, fun h => hwx ((singleton_iff x w).mp h)⟩
           refine ⟨w, hdf.symm ▸ hwD, ?_⟩
-          rw [hvf w hwD]; simp only [F, if_neg hwy']
+          rw [hvf w hwD]; simp only [F, ite_eq_right hwy']
 
 /-- `CARD_1:33` (`Th33`): injective image of a subset of `dom f` is equipotent to it. -/
 theorem th33 {X f : TarskiSet.{u}}

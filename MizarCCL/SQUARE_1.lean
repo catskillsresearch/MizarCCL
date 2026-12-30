@@ -268,7 +268,7 @@ private theorem not_lt_iff_le {a b : TarskiSet.{u}}
     exact hab.2 (le_antisymm ha hb hab.1 hba)
 
 private theorem min_eq_left {a b : TarskiSet.{u}} (h : a ≤ᵉ b) : XXREAL_0.min a b = a := by
-  rw [XXREAL_0.def9, if_pos h]
+  rw [XXREAL_0.def9, ite_eq_left h]
 
 private theorem min_eq_right {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isReal b) (h : b ≤ᵉ a) :
     XXREAL_0.min a b = b := by
@@ -277,7 +277,7 @@ private theorem min_eq_right {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb :
   · rfl
 
 private theorem max_eq_left {a b : TarskiSet.{u}} (h : b ≤ᵉ a) : XXREAL_0.max a b = a := by
-  rw [XXREAL_0.def10, if_pos h]
+  rw [XXREAL_0.def10, ite_eq_left h]
 
 private theorem max_eq_right {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isReal b) (h : a ≤ᵉ b) :
     XXREAL_0.max a b = b := by
@@ -679,8 +679,8 @@ noncomputable def sqrt (a : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem sqrt_isReal (a : TarskiSet.{u}) : XREAL_0.isReal (sqrt a) := by
   unfold sqrt
   by_cases h : XREAL_0.isReal a ∧ (∅ : TarskiSet.{u}) ≤ᵉ a
-  · rw [dif_pos h]; exact (Classical.choose_spec (sqrt_exists h.1 h.2)).1
-  · rw [dif_neg h]; exact zero_isReal
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (sqrt_exists h.1 h.2)).1
+  · rw [dite_eq_right h]; exact zero_isReal
 
 /-- `SQUARE_1` redefinition: `sqrt a -> Element of REAL`. -/
 theorem sqrt_REAL (a : TarskiSet.{u}) : sqrt a ∈ NUMBERS.REAL :=
@@ -691,7 +691,7 @@ theorem sqrt_REAL (a : TarskiSet.{u}) : sqrt a ∈ NUMBERS.REAL :=
 theorem def2 {a : TarskiSet.{u}} (ha : XREAL_0.isReal a) (ha0 : (∅ : TarskiSet.{u}) ≤ᵉ a) :
     (∅ : TarskiSet.{u}) ≤ᵉ sqrt a ∧ sq (sqrt a) = a := by
   unfold sqrt
-  rw [dif_pos ⟨ha, ha0⟩]
+  rw [dite_eq_left ⟨ha, ha0⟩]
   exact (Classical.choose_spec (sqrt_exists ha ha0)).2
 
 /-- Uniqueness half of `SQUARE_1:def 2`: `0 ≤ a ∧ 0 ≤ x ∧ x^2 = a → sqrt a = x`. -/

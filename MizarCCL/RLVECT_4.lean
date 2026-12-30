@@ -276,14 +276,14 @@ theorem sch_LambdaSep3 {D R A1 A2 A3 B1 B2 B3 : TarskiSet.{u}}
     intro x hx
     dsimp only [G]
     by_cases h1 : x = A1
-    · rw [if_pos h1]; exact hB1
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact hB1
+    · rw [ite_eq_right h1]
       by_cases h2 : x = A2
-      · rw [if_pos h2]; exact hB2
-      · rw [if_neg h2]
+      · rw [ite_eq_left h2]; exact hB2
+      · rw [ite_eq_right h2]
         by_cases h3 : x = A3
-        · rw [if_pos h3]; exact hB3
-        · rw [if_neg h3]; exact hF x hx
+        · rw [ite_eq_left h3]; exact hB3
+        · rw [ite_eq_right h3]; exact hF x hx
   rcases FUNCT_2.sch_Lambda1 D R G hG with ⟨f, hf, happ⟩
   refine ⟨f, hf, ?_, ?_, ?_, ?_⟩
   · rw [happ A1 hA1]; dsimp only [G]; simp
@@ -303,8 +303,8 @@ theorem th37 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
   have hG : ∀ x, x ∈ V.carrier → G x ∈ NUMBERS.REAL := by
     intro x _; dsimp only [G]
     by_cases h1 : x = v
-    · rw [if_pos h1]; exact (XREAL_0.def1 a).mp ha
-    · rw [if_neg h1]; exact zero_mem_REAL
+    · rw [ite_eq_left h1]; exact (XREAL_0.def1 a).mp ha
+    · rw [ite_eq_right h1]; exact zero_mem_REAL
   rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G hG with ⟨L, hLfn, happ⟩
   have hCsub : RLVECT_2.Carrier V.toOneSorted L ⊆ TARSKI.singleton v := by
     intro x hx
@@ -313,13 +313,13 @@ theorem th37 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
     dsimp only [G] at hne
     by_cases hxv : x = v
     · exact (TARSKI.def1 v x).mpr hxv
-    · rw [if_neg hxv] at hne; exact absurd rfl hne
+    · rw [ite_eq_right hxv] at hne; exact absurd rfl hne
   have hLC : RLVECT_2.isLinearCombination V.toZeroStr L := by
     refine ⟨hLfn, TARSKI.singleton v, ?_, ?_⟩
     · exact SETWISEO.singleton_mem_Fin_aux hv
     · intro x hxV hxnot
       rw [happ x hxV]; dsimp only [G]
-      rw [if_neg (fun h => hxnot ((TARSKI.def1 v x).mpr h))]
+      rw [ite_eq_right (fun h => hxnot ((TARSKI.def1 v x).mpr h))]
   exact ⟨L, ⟨hLC, hCsub⟩, by rw [happ v hv]; dsimp only [G]; simp⟩
 
 /-- Mizar `RLVECT_4:38`: For `v1 ≠ v2 ∈ V` and `a, b ∈ ℝ`, there exists a linear combination `L`
@@ -334,11 +334,11 @@ theorem th38 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
   have hG : ∀ x, x ∈ V.carrier → G x ∈ NUMBERS.REAL := by
     intro x _; dsimp only [G]
     by_cases h1 : x = v1
-    · rw [if_pos h1]; exact (XREAL_0.def1 a).mp ha
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact (XREAL_0.def1 a).mp ha
+    · rw [ite_eq_right h1]
       by_cases h2 : x = v2
-      · rw [if_pos h2]; exact (XREAL_0.def1 b).mp hb
-      · rw [if_neg h2]; exact zero_mem_REAL
+      · rw [ite_eq_left h2]; exact (XREAL_0.def1 b).mp hb
+      · rw [ite_eq_right h2]; exact zero_mem_REAL
   rcases FUNCT_2.sch_Lambda1 V.carrier NUMBERS.REAL G hG with ⟨L, hLfn, happ⟩
   have hCsub : RLVECT_2.Carrier V.toOneSorted L ⊆ TARSKI.upair v1 v2 := by
     intro x hx
@@ -348,7 +348,7 @@ theorem th38 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
     · exact (TARSKI.def2 v1 v2 x).mpr (Or.inl h1)
     · by_cases h2 : x = v2
       · exact (TARSKI.def2 v1 v2 x).mpr (Or.inr h2)
-      · rw [if_neg h1, if_neg h2] at hne; exact absurd rfl hne
+      · rw [ite_eq_right h1, ite_eq_right h2] at hne; exact absurd rfl hne
   have hTfin : TARSKI.upair v1 v2 ∈ FINSUB_1.Fin V.carrier := by
     have heq : TARSKI.upair v1 v2 = TARSKI.singleton v1 ∪ TARSKI.singleton v2 := by
       apply TARSKI.extensionality; intro x; rw [XBOOLE_0.def3, TARSKI.def2, TARSKI.def1, TARSKI.def1]
@@ -357,8 +357,8 @@ theorem th38 {V : RLVECT_1.RLSStruct.{u}} (_hV : RLVECT_1.isRealLinearSpace V)
     refine ⟨hLfn, TARSKI.upair v1 v2, hTfin, ?_⟩
     intro x hxV hxnot
     rw [happ x hxV]; dsimp only [G]
-    rw [if_neg (fun h => hxnot ((TARSKI.def2 v1 v2 x).mpr (Or.inl h))),
-        if_neg (fun h => hxnot ((TARSKI.def2 v1 v2 x).mpr (Or.inr h)))]
+    rw [ite_eq_right (fun h => hxnot ((TARSKI.def2 v1 v2 x).mpr (Or.inl h))),
+        ite_eq_right (fun h => hxnot ((TARSKI.def2 v1 v2 x).mpr (Or.inr h)))]
   refine ⟨L, ⟨hLC, hCsub⟩, ?_, ?_⟩
   · rw [happ v1 hv1]; dsimp only [G]; simp
   · rw [happ v2 hv2]; dsimp only [G]; simp [h12.symm]

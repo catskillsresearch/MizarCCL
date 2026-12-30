@@ -493,7 +493,7 @@ theorem th11 {f : TarskiSet.{u}} (hf : FUNCT_1.isFunction f)
       refine (FUNCT_1.def3 hFfun.2).mpr ⟨TARSKI.pair n1 n2, hFdom.symm ▸ hpair, ?_⟩
       rw [VALUED_1.mkFun_apply hpair]
       dsimp only [G]
-      rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, ← hgn1, dif_pos hx, dif_pos hne, hhn2]
+      rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, ← hgn1, dite_eq_left hx, dite_eq_left hne, hhn2]
     exact countable_of_surj hFfun hFdom hFrng (th7 th2 th2)
 
 /-- CARD_4:12 — (X countable & ∀ Y ∈ X, Y countable) -> union X is countable. -/
@@ -1242,7 +1242,7 @@ theorem th24 {D : TarskiSet.{u}} (hinf : ¬ FINSET_1.isFinite D) :
       have hpair : TARSKI.pair (FINSEQ_1.len p) d ∈ ZFMISC_1.product ORDINAL1.omega D :=
         (ZFMISC_1.def2 _ _ _).mpr ⟨FINSEQ_1.len p, d, hn, hd, rfl⟩
       refine (FUNCT_1.def3 hFfun.2).mpr ⟨TARSKI.pair (FINSEQ_1.len p) d, hFdom.symm ▸ hpair, ?_⟩
-      rw [VALUED_1.mkFun_apply hpair, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_pos hn]
+      rw [VALUED_1.mkFun_apply hpair, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_left hn]
       exact hgd
     have h1 := CARD_1.th11 hFrng
     have h2 := card_rng_le_dom hFfun

@@ -523,7 +523,7 @@ theorem vecAdd_spec {M : MidStr.{u}} (hM : isMidSp M) {u v : TarskiSet.{u}}
       vecAdd M u v = equivClass M (TARSKI.pair (XTUPLE_0.fst p) (XTUPLE_0.snd q)) := by
   have hex := vecAdd_exists hM hu hv
   unfold vecAdd
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem vecAdd_isVector {M : MidStr.{u}} (hM : isMidSp M) {u v : TarskiSet.{u}}
@@ -663,7 +663,7 @@ theorem vecNeg_spec {M : MidStr.{u}} (hM : isMidSp M) {u : TarskiSet.{u}} (hu : 
     isVector M (vecNeg M u) ∧ vecAdd M u (vecNeg M u) = ID M := by
   have hex := th45 hM hu
   unfold vecNeg
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem vecNeg_unique {M : MidStr.{u}} (hM : isMidSp M) {u v : TarskiSet.{u}}

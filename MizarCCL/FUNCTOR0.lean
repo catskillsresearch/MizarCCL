@@ -611,7 +611,7 @@ def isMSUnTrans (I1 I2 f A B F : TarskiSet.{u}) : Prop :=
 theorem def4 {I1 I2 f A B F : TarskiSet.{u}} (hI2 : I2 ≠ (∅ : TarskiSet.{u})) :
     isMSUnTrans I1 I2 f A B F ↔ PBOOLE.isManySortedFunctionOf I1 A (RELAT_1.comp f B) F := by
   unfold isMSUnTrans
-  rw [if_pos hI2]
+  rw [ite_eq_left hI2]
   exact ⟨fun h => h.2, fun h => ⟨h.1, h⟩⟩
 
 /-- Cluster registration: every `MSUnTrans` is `Function-yielding`. -/
@@ -623,7 +623,7 @@ theorem isMSUnTrans_isFunctionYielding {I1 I2 f A B F : TarskiSet.{u}}
     intro x hx
     exact FUNCT_2.functionOf_isFunction (hm.2 x (hm.1.2 ▸ hx))
   · have heq : F = PBOOLE.msEmpty I1 := by
-      unfold isMSUnTrans at hF; rw [if_neg hI2] at hF; exact hF.2
+      unfold isMSUnTrans at hF; rw [ite_eq_right hI2] at hF; exact hF.2
     rw [heq]
     exact ALTCAT_2.msEmpty_isFunctionYielding I1
 
@@ -862,7 +862,7 @@ private theorem exists_MSUnTrans (I1 I2 f A B : TarskiSet.{u})
     exact Classical.choose_spec (hex i)
   · refine ⟨PBOOLE.msEmpty I1, ?_⟩
     unfold isMSUnTrans
-    rw [if_neg hI2]
+    rw [ite_eq_right hI2]
     exact ⟨PBOOLE.msEmpty_isManySortedSet I1, rfl⟩
 
 /-- Cluster registration: existence of Covariant and Contravariant `FunctorStr over C1, C2`. -/
@@ -1302,7 +1302,7 @@ noncomputable def inclFunctor {A B : ALTCAT_1.AltCatStr.{u}}
           XBOOLE_0.def10.mpr ⟨hA0 ▸ hBA, XBOOLE_1.th2⟩
         exact h1.2.2 hB0
     · unfold isMSUnTrans
-      rw [if_neg hAp]
+      rw [ite_eq_right hAp]
       have hBp : ZFMISC_1.product B.carrier B.carrier = (∅ : TarskiSet.{u}) := by
         have hAp0 : ZFMISC_1.product A.carrier A.carrier = (∅ : TarskiSet.{u}) := Classical.not_not.mp hAp
         exact XBOOLE_0.def10.mpr ⟨hAp0 ▸ ZFMISC_1.th96 hSub.1 hSub.1, XBOOLE_1.th2⟩
@@ -1333,7 +1333,7 @@ noncomputable def idFunctor (A : ALTCAT_1.AltGraph.{u}) : FunctorStr A A where
     · rw [def4 hAp, th2 A.arrows_mss]
       exact MSUALG_3.msId_isMSFunOf (ZFMISC_1.product A.carrier A.carrier) A.arrows_mss
     · unfold isMSUnTrans
-      rw [if_neg hAp]
+      rw [ite_eq_right hAp]
       have hAp0 : ZFMISC_1.product A.carrier A.carrier = (∅ : TarskiSet.{u}) := Classical.not_not.mp hAp
       have hms := (MSUALG_3.msId_isMSFunOf (ZFMISC_1.product A.carrier A.carrier) A.arrows_mss).1
       refine ⟨hms, FUNCT_1.th2 hms.1 (PBOOLE.msEmpty_isManySortedSet _).1

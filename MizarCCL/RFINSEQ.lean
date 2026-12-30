@@ -700,7 +700,7 @@ theorem def2_last {R : TarskiSet.{u}} (hR : FINSEQ_1.isFinSequence R)
       (by rw [MIM_len hR]; exact le_refl_r (nat_isReal hl))
   rw [MIM_len hR, MIM_apply hR hmem]
   unfold mimVal
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 /-- RFINSEQ:def 2, earlier terms. -/
 theorem def2_apply {R m : TarskiSet.{u}} (hR : FINSEQ_1.isFinSequence R)
@@ -736,7 +736,7 @@ theorem def2_apply {R m : TarskiSet.{u}} (hR : FINSEQ_1.isFinSequence R)
     rw [he] at hml
     exact (lt_succ_self hl).2 (le_antisymm_r (nat_isReal hl)
       (nat_isReal (NAT_1.add_isNatural hl one_isNatural)) (le_succ_self hl) hml)
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
 
 private theorem dom_MIM_eq {R : TarskiSet.{u}} (hR : FINSEQ_1.isFinSequence R) :
     RELAT_1.dom (MIM R) = RELAT_1.dom R := by
@@ -753,9 +753,9 @@ theorem MIM_isFinSequenceOf_REAL {R : TarskiSet.{u}} (hR : FINSEQ_1.isFinSequenc
   rw [← hmy, MIM_apply hR.1 hmd]
   unfold mimVal
   by_cases hlast : m = FINSEQ_1.len R
-  · rw [if_pos hlast]
+  · rw [ite_eq_left hlast]
     exact hR.2 _ (FUNCT_1.th3 hR.1.1.2 (hlast ▸ hmR))
-  · rw [if_neg hlast]
+  · rw [ite_eq_right hlast]
     have hlt : m <ᵉ FINSEQ_1.len R := ⟨by rw [← MIM_len hR.1]; exact hmm.2.2, hlast⟩
     have hm1 : m +ᶜ FUNCT_3.one ∈ RELAT_1.dom R :=
       mem_dom_of hR.1 (NAT_1.add_isNatural hm one_isNatural)
@@ -1955,8 +1955,8 @@ private theorem union_singleton_equipotent {D a b : TarskiSet.{u}} (ha : a ∉ D
       FUNCT_1.apply F x = (if x = a then b else x) := by
     intro x hx
     by_cases hxa : x = a
-    · rw [if_pos hxa]; exact (hFv x hx).1 hxa
-    · rw [if_neg hxa]; exact (hFv x hx).2 hxa
+    · rw [ite_eq_left hxa]; exact (hFv x hx).1 hxa
+    · rw [ite_eq_right hxa]; exact (hFv x hx).2 hxa
   have haU : a ∈ D ∪ TARSKI.singleton a := (XBOOLE_0.def3 _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl))
   refine (WELLORD2.are_equipotent_fun _ _).mpr ⟨F, hF, ?_, hFd, ?_⟩
   · intro x y hx hy hxy
@@ -1964,19 +1964,19 @@ private theorem union_singleton_equipotent {D a b : TarskiSet.{u}} (ha : a ∉ D
     rw [hval x hx, hval y hy] at hxy
     by_cases hxa : x = a <;> by_cases hya : y = a
     · rw [hxa, hya]
-    · rw [if_pos hxa, if_neg hya] at hxy
+    · rw [ite_eq_left hxa, ite_eq_right hya] at hxy
       have hyD : y ∈ D := by
         rcases (XBOOLE_0.def3 _ _ _).mp hy with h | h
         · exact h
         · exact (hya ((TARSKI.def1 _ _).mp h)).elim
       exact (hb (hxy ▸ hyD)).elim
-    · rw [if_neg hxa, if_pos hya] at hxy
+    · rw [ite_eq_right hxa, ite_eq_left hya] at hxy
       have hxD : x ∈ D := by
         rcases (XBOOLE_0.def3 _ _ _).mp hx with h | h
         · exact h
         · exact (hxa ((TARSKI.def1 _ _).mp h)).elim
       exact (hb (hxy ▸ hxD)).elim
-    · rw [if_neg hxa, if_neg hya] at hxy; exact hxy
+    · rw [ite_eq_right hxa, ite_eq_right hya] at hxy; exact hxy
   · apply eq_of_mem
     intro y
     constructor
@@ -1986,9 +1986,9 @@ private theorem union_singleton_equipotent {D a b : TarskiSet.{u}} (ha : a ∉ D
       rw [hxv]
       have hv := hval x hxd
       by_cases hxa : x = a
-      · rw [hv, if_pos hxa]
+      · rw [hv, ite_eq_left hxa]
         exact (XBOOLE_0.def3 _ _ _).mpr (Or.inr ((TARSKI.def1 _ _).mpr rfl))
-      · rw [hv, if_neg hxa]
+      · rw [hv, ite_eq_right hxa]
         rcases (XBOOLE_0.def3 _ _ _).mp hxd with h | h
         · exact (XBOOLE_0.def3 _ _ _).mpr (Or.inl h)
         · exact (hxa ((TARSKI.def1 _ _).mp h)).elim
@@ -1997,10 +1997,10 @@ private theorem union_singleton_equipotent {D a b : TarskiSet.{u}} (ha : a ∉ D
       · have hyU : y ∈ D ∪ TARSKI.singleton a := (XBOOLE_0.def3 _ _ _).mpr (Or.inl hyD)
         have hya : y ≠ a := fun h => ha (h ▸ hyD)
         refine (FUNCT_1.def3 hF.2).mpr ⟨y, hFd.symm ▸ hyU, ?_⟩
-        rw [hval y hyU, if_neg hya]
+        rw [hval y hyU, ite_eq_right hya]
       · have hyb' : y = b := (TARSKI.def1 _ _).mp hyb
         refine (FUNCT_1.def3 hF.2).mpr ⟨a, hFd.symm ▸ haU, ?_⟩
-        rw [hval a haU, if_pos rfl, hyb']
+        rw [hval a haU, ite_eq_left rfl, hyb']
 
 /-- RFINSEQ:28 (Th28) — swapping the values at two arguments preserves fiberwise equipotence. -/
 theorem th28 {f g m n : TarskiSet.{u}} (hf : FUNCT_1.isFunction f) (hg : FUNCT_1.isFunction g)
@@ -2132,7 +2132,7 @@ theorem th29 {D f k : TarskiSet.{u}} (hf : FINSEQ_1.isFinSequenceOf D f) (hk : O
   · have hlt : FINSEQ_1.len f <ᵉ k := lt_of_not_le (nat_isReal hk) (nat_isReal hlf) hle
     rw [drop_eq_empty_of_lt hf.1 hk hlt, FINSEQ_1.len_empty, XREAL_0.def2]
     have hneg := XREAL_1.th49 (nat_isReal hlf) (nat_isReal hk) hlt
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h0
     exact hneg.2 (le_antisymm_r (XREAL_0.sub_isReal (nat_isReal hlf) (nat_isReal hk)) zero_isReal hneg.1 h0)
 

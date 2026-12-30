@@ -1243,7 +1243,7 @@ theorem decomp_spec {F : ALGSTR_0.DoubleLoopStr.{u}}
     XTUPLE_0.fst (decomp hF hV h1 h2 hds v) ∈ W1.carrier ∧
     XTUPLE_0.snd (decomp hF hV h1 h2 hds v) ∈ W2.carrier := by
   unfold decomp
-  rw [dif_pos hv]
+  rw [dite_eq_left hv]
   exact Classical.choose_spec (show ∃ t, t ∈ ZFMISC_1.product V.carrier V.carrier ∧
       v = ALGSTR_0.add V.toAddMagma (XTUPLE_0.fst t) (XTUPLE_0.snd t) ∧
       XTUPLE_0.fst t ∈ W1.carrier ∧ XTUPLE_0.snd t ∈ W2.carrier by
@@ -1363,7 +1363,7 @@ theorem SubJoin_ex {F : ALGSTR_0.DoubleLoopStr.{u}} {V : VECTSP_1.VectSpStr.{u} 
     intro p hp
     rcases (ZFMISC_1.def2 _ _ _).mp hp with ⟨A1, A2, hA1, hA2, rfl⟩
     rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-    dsimp only [G]; rw [dif_pos ⟨hA1, hA2⟩]
+    dsimp only [G]; rw [dite_eq_left ⟨hA1, hA2⟩]
     exact Subspaces_mem.mpr ⟨_, subAdd_isSubspace hF hV _ _, rfl⟩
   have hSne : Subspaces V ≠ (∅ : TarskiSet.{u}) := Subspaces_nonempty hV
   have hPne : ZFMISC_1.product (Subspaces V) (Subspaces V) ≠ (∅ : TarskiSet.{u}) := by
@@ -1379,7 +1379,7 @@ theorem SubJoin_ex {F : ALGSTR_0.DoubleLoopStr.{u}} {V : VECTSP_1.VectSpStr.{u} 
     (ZFMISC_1.def2 _ _ _).mpr ⟨W1.carrier, W2.carrier, hW1S, hW2S, rfl⟩
   unfold BINOP_1.apply2
   rw [hfapp _ hp, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-  dsimp only [G]; rw [dif_pos ⟨hW1S, hW2S⟩]
+  dsimp only [G]; rw [dite_eq_left ⟨hW1S, hW2S⟩]
   have h1' := Classical.choose_spec (Subspaces_mem.mp hW1S)
   have h2' := Classical.choose_spec (Subspaces_mem.mp hW2S)
   have hW1eq : Classical.choose (Subspaces_mem.mp hW1S) = W1 := VECTSP_4.th29 h1'.1 h1 h1'.2
@@ -1424,7 +1424,7 @@ theorem SubMeet_ex {F : ALGSTR_0.DoubleLoopStr.{u}} {V : VECTSP_1.VectSpStr.{u} 
     intro p hp
     rcases (ZFMISC_1.def2 _ _ _).mp hp with ⟨A1, A2, hA1, hA2, rfl⟩
     rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-    dsimp only [G]; rw [dif_pos ⟨hA1, hA2⟩]
+    dsimp only [G]; rw [dite_eq_left ⟨hA1, hA2⟩]
     exact Subspaces_mem.mpr ⟨_, subMeet_isSubspace hF hV _ _, rfl⟩
   have hSne : Subspaces V ≠ (∅ : TarskiSet.{u}) := Subspaces_nonempty hV
   have hPne : ZFMISC_1.product (Subspaces V) (Subspaces V) ≠ (∅ : TarskiSet.{u}) := by
@@ -1440,7 +1440,7 @@ theorem SubMeet_ex {F : ALGSTR_0.DoubleLoopStr.{u}} {V : VECTSP_1.VectSpStr.{u} 
     (ZFMISC_1.def2 _ _ _).mpr ⟨W1.carrier, W2.carrier, hW1S, hW2S, rfl⟩
   unfold BINOP_1.apply2
   rw [hfapp _ hp, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-  dsimp only [G]; rw [dif_pos ⟨hW1S, hW2S⟩]
+  dsimp only [G]; rw [dite_eq_left ⟨hW1S, hW2S⟩]
   have h1' := Classical.choose_spec (Subspaces_mem.mp hW1S)
   have h2' := Classical.choose_spec (Subspaces_mem.mp hW2S)
   rw [subMeet_carrier, subMeet_carrier, h1'.2, h2'.2]

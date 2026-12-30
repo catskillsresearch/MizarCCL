@@ -660,7 +660,7 @@ theorem def1 {z : TarskiSet.{u}} (hz : XCMPLX_0.isComplex z) :
     COMSEQ_1.isComplexSequence (GeoSeq z) ∧
     FUNCT_1.apply (GeoSeq z) (∅ : TarskiSet.{u}) = COMPLEX1.one_r ∧
     ∀ n, ORDINAL1.isNatural n → FUNCT_1.apply (GeoSeq z) (n +ᶜ FUNCT_3.one) = FUNCT_1.apply (GeoSeq z) n *ᶜ z := by
-  unfold GeoSeq; rw [dif_pos hz]; exact Classical.choose_spec (cGeoSeq_exists hz)
+  unfold GeoSeq; rw [dite_eq_left hz]; exact Classical.choose_spec (cGeoSeq_exists hz)
 
 theorem def1_unique {z f : TarskiSet.{u}} (hz : XCMPLX_0.isComplex z) (hf : COMSEQ_1.isComplexSequence f)
     (h0 : FUNCT_1.apply f (∅ : TarskiSet.{u}) = COMPLEX1.one_r)

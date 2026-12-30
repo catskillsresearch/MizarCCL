@@ -183,7 +183,7 @@ theorem def1 {IIG : MSUALG_1.ManySortedSign.{u}}
       ⟨hres ▸ hres_eq ▸ FUNCT_2.th5 hden hres_ne (hArgs_eq.symm ▸ (TARSKI.def1 _ _).mpr rfl),
        o, ho, har, hres, (FUNCT_1.def3 hden.1.1.2).mpr ⟨∅, h0dom, rfl⟩⟩⟩
   unfold SetConstants
-  rw [PBOOLE.msLambda_apply _ hv, dif_pos hex]
+  rw [PBOOLE.msLambda_apply _ hv, dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- `CIRCUIT1:1` (`Th1`) — for `v ∈ SortsWithConstants IIG` and `e ∈ Constants(SCS, v)`,
@@ -744,7 +744,7 @@ theorem th10 {IIG : MSUALG_1.ManySortedSign.{u}}
       have ⟨ho, hres⟩ := MSAFREE2.actionAt_spec hSne hvInner
       have har_ne : MSUALG_1.theArityOf IIG o ≠ (∅ : TarskiSet.{u}) := by
         intro h0; apply hnot_swc
-        unfold MSAFREE2.SortsWithConstants; rw [if_pos hvoid]
+        unfold MSAFREE2.SortsWithConstants; rw [ite_eq_left hvoid]
         exact (AXIOMS.sep_iff _ _ _).mpr ⟨hv, o, ho, h0, hres⟩
       obtain ⟨p, hp_fs, hp_dt, hlen, htree⟩ := exists_operTree_in_FreeEnv hSne hvoid hAne ho
       rw [hres] at htree
@@ -801,7 +801,7 @@ theorem th10 {IIG : MSUALG_1.ManySortedSign.{u}}
           rw [heq, PRE_CIRC.th19]; exact XXREAL_0.le_refl (nat_isExtReal one_isNat)
         · have hwc : MSUALG_2.isWithConstOp IIG v := by
             unfold MSAFREE2.SortsWithConstants at hvSwc
-            rw [if_pos hvoid] at hvSwc
+            rw [ite_eq_left hvoid] at hvSwc
             exact ((AXIOMS.sep_iff _ _ _).mp hvSwc).2
           rcases hwc with ⟨o0, ho0, har0, hres0⟩
           have hoo0 : o = o0 := hCL o o0 ho ho0 (hres.trans hres0.symm)
@@ -972,7 +972,7 @@ theorem th14 {IIG : MSUALG_1.ManySortedSign.{u}}
   have hwS : w ∈ IIG.carrier := har.2 w hw_rng
   have hvNotSwc : v ∉ MSAFREE2.SortsWithConstants IIG := by
     intro hswc
-    unfold MSAFREE2.SortsWithConstants at hswc; rw [if_pos hvoid] at hswc
+    unfold MSAFREE2.SortsWithConstants at hswc; rw [ite_eq_left hvoid] at hswc
     rcases ((AXIOMS.sep_iff _ _ _).mp hswc).2 with ⟨o0, ho0, har0, hres0⟩
     have hoo0 : o = o0 := hCL o o0 ho ho0 (hres.trans hres0.symm)
     change w ∈ RELAT_1.rng (MSUALG_1.theArityOf IIG o) at hw_rng; rw [hoo0, har0, RELAT_1.th38.2] at hw_rng

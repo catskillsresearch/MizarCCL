@@ -532,7 +532,7 @@ theorem def1 {s : TarskiSet.{u}}
     ∀ n, ORDINAL1.isNatural n →
       FUNCT_1.apply (PartialSums s) (n +ᶜ FUNCT_3.one) =
         FUNCT_1.apply (PartialSums s) n +ᶜ FUNCT_1.apply s (n +ᶜ FUNCT_3.one) := by
-  unfold PartialSums; rw [dif_pos ⟨hs, hcv⟩]
+  unfold PartialSums; rw [dite_eq_left ⟨hs, hcv⟩]
   exact Classical.choose_spec (partialSums_exists hs hcv)
 
 /-- Uniqueness of `PartialSums` (`SERIES_1:def 1`). -/
@@ -1750,20 +1750,20 @@ theorem th32 {p s : TarskiSet.{u}} (hp : XREAL_0.isReal p) (hp1 : FUNCT_3.one <�
     if n = ∅ then FUNCT_3.one else FUNCT_3.one /ᶜ POWER.toPower n p)
     (fun n hn => by
       by_cases h0 : n = ∅
-      · rw [if_pos h0]; exact one_isReal
-      · rw [if_neg h0]; exact XREAL_0.div_isReal one_isReal (POWER.toPower_isReal (mem_NAT_isReal hn)))
+      · rw [ite_eq_left h0]; exact one_isReal
+      · rw [ite_eq_right h0]; exact XREAL_0.div_isReal one_isReal (POWER.toPower_isReal (mem_NAT_isReal hn)))
   have ht_ge1 : ∀ n, n ∈ NUMBERS.NAT → FUNCT_3.one ≤ᵉ n →
       FUNCT_1.apply t n = FUNCT_3.one /ᶜ POWER.toPower n p := by
     intro n hn hn1
     have hne : n ≠ ∅ := fun h => not_le_of_lt_r zero_isReal one_isReal zero_lt_one (h ▸ hn1)
-    rw [ht_app n hn, if_neg hne]
+    rw [ht_app n hn, ite_eq_right hne]
   have hp_pos : (∅ : TarskiSet.{u}) <ᵉ p := lt_trans_r zero_isReal one_isReal hp zero_lt_one hp1
   have ht_ni : VALUED_0.isNonIncreasing t := by
     refine (SEQM_3.th8 ht).mpr fun n m hn hm hnm => ?_
     by_cases hn0 : n = ∅
-    · rw [hn0, ht_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]
+    · rw [hn0, ht_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]
       by_cases hm0 : m = ∅
-      · rw [hm0, ht_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]; exact le_refl_r one_isReal
+      · rw [hm0, ht_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]; exact le_refl_r one_isReal
       · have hm1 : FUNCT_3.one ≤ᵉ m := nat_ge_one_of_ne_zero (mem_NAT_nat hm) hm0
         rw [ht_ge1 m hm hm1]
         have hmp_ge1 : FUNCT_3.one ≤ᵉ POWER.toPower m p := by
@@ -1806,7 +1806,7 @@ theorem th32 {p s : TarskiSet.{u}} (hp : XREAL_0.isReal p) (hp1 : FUNCT_3.one <�
     have hnN := mem_NAT_nat hn
     constructor
     · by_cases h0 : n = ∅
-      · rw [h0, ht_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]; exact zero_lt_one.1
+      · rw [h0, ht_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]; exact zero_lt_one.1
       · have hn1 : FUNCT_3.one ≤ᵉ n := nat_ge_one_of_ne_zero hnN h0
         rw [ht_ge1 n hn hn1]
         exact (XREAL_1.th139 one_isReal (POWER.toPower_isReal (mem_NAT_isReal hn)) zero_lt_one
@@ -1850,18 +1850,18 @@ theorem th33 {p s : TarskiSet.{u}} (hp : XREAL_0.isReal p) (hp1 : p ≤ᵉ FUNCT
     if n = ∅ then FUNCT_3.one else FUNCT_3.one /ᶜ n)
     (fun n hn => by
       by_cases h0 : n = ∅
-      · rw [if_pos h0]; exact one_isReal
-      · rw [if_neg h0]; exact XREAL_0.div_isReal one_isReal (mem_NAT_isReal hn))
+      · rw [ite_eq_left h0]; exact one_isReal
+      · rw [ite_eq_right h0]; exact XREAL_0.div_isReal one_isReal (mem_NAT_isReal hn))
   have hh_ge1 : ∀ n, n ∈ NUMBERS.NAT → FUNCT_3.one ≤ᵉ n → FUNCT_1.apply h n = FUNCT_3.one /ᶜ n := by
     intro n hn hn1
     have hne : n ≠ ∅ := fun h => not_le_of_lt_r zero_isReal one_isReal zero_lt_one (h ▸ hn1)
-    rw [hh_app n hn, if_neg hne]
+    rw [hh_app n hn, ite_eq_right hne]
   have hh_ni : VALUED_0.isNonIncreasing h := by
     refine (SEQM_3.th8 hh).mpr fun n m hn hm hnm => ?_
     by_cases hn0 : n = ∅
-    · rw [hn0, hh_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]
+    · rw [hn0, hh_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]
       by_cases hm0 : m = ∅
-      · rw [hm0, hh_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]; exact le_refl_r one_isReal
+      · rw [hm0, hh_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]; exact le_refl_r one_isReal
       · have hm1 : FUNCT_3.one ≤ᵉ m := nat_ge_one_of_ne_zero (mem_NAT_nat hm) hm0
         rw [hh_ge1 m hm hm1]
         have hdiv := XREAL_1.th85 one_isReal (mem_NAT_isReal hm) zero_lt_one hm1
@@ -1882,7 +1882,7 @@ theorem th33 {p s : TarskiSet.{u}} (hp : XREAL_0.isReal p) (hp1 : p ≤ᵉ FUNCT
     have hnN := mem_NAT_nat hn
     constructor
     · by_cases h0 : n = ∅
-      · rw [h0, hh_app ∅ NUMBERS.zero_mem_NAT, if_pos rfl]; exact zero_lt_one.1
+      · rw [h0, hh_app ∅ NUMBERS.zero_mem_NAT, ite_eq_left rfl]; exact zero_lt_one.1
       · have hn1 : FUNCT_3.one ≤ᵉ n := nat_ge_one_of_ne_zero hnN h0
         rw [hh_ge1 n hn hn1]
         exact (XREAL_1.th139 one_isReal (mem_NAT_isReal hn) zero_lt_one

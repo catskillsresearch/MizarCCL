@@ -359,7 +359,7 @@ theorem def1 {n x : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
     FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN (notTuple n x) ∧
     ∀ i, i ∈ FINSEQ_1.Seg n → FUNCT_1.apply (notTuple n x) i = XBOOLEAN.bnot (FUNCT_1.apply x i) := by
   have h : ORDINAL1.isNatural n ∧ FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN x := ⟨hn, hx⟩
-  simpa [notTuple, dif_pos h] using
+  simpa [notTuple, dite_eq_left h] using
     Classical.choose_spec (mk_tuple h.1 (fun i => XBOOLEAN.bnot (FUNCT_1.apply x i))
       (fun i hi => bnot_mem_BOOLEAN (tuple_apply_mem h.2 hi)))
 
@@ -463,7 +463,7 @@ theorem def2 {n x y : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ �
   have h : ORDINAL1.isNatural n ∧ n ≠ ∅ ∧
       FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN x ∧ FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN y :=
     ⟨hn, hn0, hx, hy⟩
-  simpa [carry, dif_pos h] using Classical.choose_spec (carry_exists h.1 h.2.1 h.2.2.1 h.2.2.2)
+  simpa [carry, dite_eq_left h] using Classical.choose_spec (carry_exists h.1 h.2.1 h.2.2.1 h.2.2.2)
 
 /-- Uniqueness of `carry(x, y)`. -/
 theorem carry_unique {n x y c : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ ∅)
@@ -502,8 +502,8 @@ noncomputable def Binary (n x : TarskiSet.{u}) : TarskiSet.{u} :=
                 else POWER.toPower two (XREAL_0.subPlus i FUNCT_3.one))
       (fun i hi => by
         by_cases h0 : FUNCT_1.apply x i = XBOOLEAN.FALSE
-        · rw [if_pos h0]; exact nat_mem_NAT ORDINAL1.empty_isNatural
-        · rw [if_neg h0]
+        · rw [ite_eq_left h0]; exact nat_mem_NAT ORDINAL1.empty_isNatural
+        · rw [ite_eq_right h0]
           exact nat_mem_NAT (two_pow_isNatural (NAT_D.subPlus_isNatural (seg_isNatural hi) one_isNatural))))
   else ∅
 
@@ -515,14 +515,14 @@ theorem def3 {n x : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
         if FUNCT_1.apply x i = XBOOLEAN.FALSE then ∅
         else POWER.toPower two (XREAL_0.subPlus i FUNCT_3.one) := by
   have h : ORDINAL1.isNatural n ∧ FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN x := ⟨hn, hx⟩
-  simpa [Binary, dif_pos h] using
+  simpa [Binary, dite_eq_left h] using
     Classical.choose_spec (mk_tuple h.1
       (fun i => if FUNCT_1.apply x i = XBOOLEAN.FALSE then ∅
                 else POWER.toPower two (XREAL_0.subPlus i FUNCT_3.one))
       (fun i hi => by
         by_cases h0 : FUNCT_1.apply x i = XBOOLEAN.FALSE
-        · rw [if_pos h0]; exact nat_mem_NAT ORDINAL1.empty_isNatural
-        · rw [if_neg h0]
+        · rw [ite_eq_left h0]; exact nat_mem_NAT ORDINAL1.empty_isNatural
+        · rw [ite_eq_right h0]
           exact nat_mem_NAT (two_pow_isNatural (NAT_D.subPlus_isNatural (seg_isNatural hi) one_isNatural))))
 
 /-- `BINARITH:def 4`: `Absval(x) = addnat $$ Binary(x)`. -/
@@ -557,7 +557,7 @@ theorem def5 {n x y : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ �
   have h : ORDINAL1.isNatural n ∧ n ≠ ∅ ∧
       FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN x ∧ FINSEQ_2.isTupleOf n MARGREL1.BOOLEAN y :=
     ⟨hn, hn0, hx, hy⟩
-  simpa [addTuple, dif_pos h] using
+  simpa [addTuple, dite_eq_left h] using
     Classical.choose_spec (mk_tuple h.1
       (fun i => XBOOLEAN.bxor (XBOOLEAN.bxor (FUNCT_1.apply x i) (FUNCT_1.apply y i))
         (FUNCT_1.apply (carry n x y) i))
@@ -622,7 +622,7 @@ theorem th15 {z1 : TarskiSet.{u}} (hz1 : FINSEQ_2.isTupleOf FUNCT_3.one MARGREL1
       have ⟨h1, h2⟩ := (FINSEQ_1.th1 (seg_isNatural hi)).mp hi
       exact le_antisymm_nat (seg_isNatural hi) one_isNatural h2 h1
     rw [hi1, (def3 one_isNatural hz1).2 FUNCT_3.one (hi1 ▸ hi), heq, singletonSeq_apply XBOOLEAN.FALSE,
-        if_pos rfl, singletonSeq_apply ∅]
+        ite_eq_left rfl, singletonSeq_apply ∅]
   rw [Absval, hbin]
   exact FINSOP_1.th11 NAT_ne_empty BINOP_2.addnat_isBinOp (nat_mem_NAT ORDINAL1.empty_isNatural)
 
@@ -636,7 +636,7 @@ theorem th16 {z1 : TarskiSet.{u}} (hz1 : FINSEQ_2.isTupleOf FUNCT_3.one MARGREL1
       have ⟨h1, h2⟩ := (FINSEQ_1.th1 (seg_isNatural hi)).mp hi
       exact le_antisymm_nat (seg_isNatural hi) one_isNatural h2 h1
     rw [hi1, (def3 one_isNatural hz1).2 FUNCT_3.one (hi1 ▸ hi), heq, singletonSeq_apply XBOOLEAN.TRUE,
-        if_neg XBOOLEAN.TRUE_ne_FALSE]
+        ite_eq_right XBOOLEAN.TRUE_ne_FALSE]
     have hsub0 : XREAL_0.subPlus FUNCT_3.one FUNCT_3.one = ∅ := by
       have h := NAT_D.th34 ORDINAL1.empty_isNatural one_isNatural
       rwa [real_zero_add (nat_isReal one_isNatural)] at h
@@ -740,8 +740,8 @@ theorem th20 {n z d : TarskiSet.{u}} (hn : ORDINAL1.isNatural n)
   let tail := if d = XBOOLEAN.FALSE then ∅ else POWER.toPower two n
   have htail_nat : ORDINAL1.isNatural tail := by
     by_cases h0 : d = XBOOLEAN.FALSE
-    · simp only [tail, if_pos h0]; exact ORDINAL1.empty_isNatural
-    · simp only [tail, if_neg h0]; exact two_pow_isNatural hn
+    · simp only [tail, ite_eq_left h0]; exact ORDINAL1.empty_isNatural
+    · simp only [tail, ite_eq_right h0]; exact two_pow_isNatural hn
   have hbin_eq : Binary (n +ᶜ FUNCT_3.one) (FINSEQ_1.concat z (FINSEQ_1.singletonSeq d)) =
       FINSEQ_1.concat (Binary n z) (FINSEQ_1.singletonSeq tail) := by
     refine tuple_ext (def3 hn1 hzd).1
@@ -803,14 +803,14 @@ theorem th21 {n z1 z2 : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ 
         rw [XBOOLEAN.bxor_FALSE_FALSE, XBOOLEAN.bxor_FALSE_FALSE] at hs
         have ho : addOvfl FUNCT_3.one z1 z2 = XBOOLEAN.FALSE := by
           rw [addOvfl, hc1, e1, e2, singletonSeq_apply, maj3, XBOOLEAN.band_FALSE_FALSE, XBOOLEAN.bor_FALSE_FALSE, XBOOLEAN.bor_FALSE_FALSE]
-        rw [ho, if_pos rfl, th15 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th15 hz1 e1, th15 hz2 e2]
+        rw [ho, ite_eq_left rfl, th15 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th15 hz1 e1, th15 hz2 e2]
       · have hs := hsum_eq _ _ FALSE_mem_BOOLEAN TRUE_mem_BOOLEAN e1 e2
         rw [XBOOLEAN.bxor_FALSE_TRUE, XBOOLEAN.bxor_TRUE_FALSE] at hs
         have ho : addOvfl FUNCT_3.one z1 z2 = XBOOLEAN.FALSE := by
           rw [addOvfl, hc1, e1, e2, singletonSeq_apply, singletonSeq_apply, maj3,
               XBOOLEAN.band_FALSE_TRUE, XBOOLEAN.band_FALSE_FALSE, XBOOLEAN.band_TRUE_FALSE,
               XBOOLEAN.bor_FALSE_FALSE, XBOOLEAN.bor_FALSE_FALSE]
-        rw [ho, if_pos rfl, th16 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th15 hz1 e1, th16 hz2 e2,
+        rw [ho, ite_eq_left rfl, th16 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th15 hz1 e1, th16 hz2 e2,
             real_add_zero h1r, real_zero_add h1r]
       · have hs := hsum_eq _ _ TRUE_mem_BOOLEAN FALSE_mem_BOOLEAN e1 e2
         rw [XBOOLEAN.bxor_TRUE_FALSE, XBOOLEAN.bxor_TRUE_FALSE] at hs
@@ -818,14 +818,14 @@ theorem th21 {n z1 z2 : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ 
           rw [addOvfl, hc1, e1, e2, singletonSeq_apply, singletonSeq_apply, maj3,
               XBOOLEAN.band_TRUE_FALSE, XBOOLEAN.band_FALSE_FALSE,
               XBOOLEAN.bor_FALSE_FALSE, XBOOLEAN.bor_FALSE_FALSE]
-        rw [ho, if_pos rfl, th16 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th16 hz1 e1, th15 hz2 e2]
+        rw [ho, ite_eq_left rfl, th16 (def5 one_isNatural h1_0 hz1 hz2).1 hs, th16 hz1 e1, th15 hz2 e2]
       · have hs := hsum_eq _ _ TRUE_mem_BOOLEAN TRUE_mem_BOOLEAN e1 e2
         rw [XBOOLEAN.bxor_TRUE_TRUE, XBOOLEAN.bxor_FALSE_FALSE] at hs
         have ho : addOvfl FUNCT_3.one z1 z2 = XBOOLEAN.TRUE := by
           rw [addOvfl, hc1, e1, e2, singletonSeq_apply, maj3,
               XBOOLEAN.band_TRUE_TRUE, XBOOLEAN.band_TRUE_FALSE,
               XBOOLEAN.bor_TRUE_FALSE, XBOOLEAN.bor_TRUE_FALSE]
-        rw [ho, if_neg XBOOLEAN.TRUE_ne_FALSE, th15 (def5 one_isNatural h1_0 hz1 hz2).1 hs,
+        rw [ho, ite_eq_right XBOOLEAN.TRUE_ne_FALSE, th15 (def5 one_isNatural h1_0 hz1 hz2).1 hs,
             th16 hz1 e1, th16 hz2 e2, POWER.th25 two_isReal, real_zero_add two_isReal]; rfl
     · obtain ⟨u1, d1, hu1m, hd1, rfl⟩ := FINSEQ_2.th117 hm hz1
       obtain ⟨u2, d2, hu2m, hd2, rfl⟩ := FINSEQ_2.th117 hm hz2
@@ -893,7 +893,7 @@ theorem th22 {n z1 z2 : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ 
     (hsumm : areSummable n z1 z2) :
     Absval n (addTuple n z1 z2) = Absval n z1 +ᶜ Absval n z2 := by
   have h := th21 hn hn0 hz1 hz2
-  rw [hsumm, if_pos rfl, real_add_zero
+  rw [hsumm, ite_eq_left rfl, real_add_zero
     (nat_isReal (Absval_isNatural hn (def5 hn hn0 hz1 hz2).1))] at h
   exact h
 

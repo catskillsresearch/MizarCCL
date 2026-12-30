@@ -1056,7 +1056,7 @@ theorem sch_FuncExOfMinNat (X : TarskiSet.{u}) (P : TarskiSet.{u} → TarskiSet.
   have hspec := Classical.choose_spec (hMin x hx)
   refine ⟨Classical.choose (hMin x hx), hspec.1, ?_, hspec.2.1, hspec.2.2⟩
   rw [happ x hx]
-  exact dif_pos hx
+  exact dite_eq_left hx
 
 /-- TREES_2:sch 5 (InfiniteChain) — Existence of an infinite sequence in X satisfying P and Q. -/
 theorem sch_InfiniteChain {X a : TarskiSet.{u}}
@@ -1232,7 +1232,7 @@ theorem th29 {T : TarskiSet.{u}} (hT : TREES_1.isTree T)
     let g : TarskiSet.{u} → TarskiSet.{u} := fun s =>
       if hs : s ∈ succ T t then Classical.choose (hfail s hs) else ∅
     have hgN : ∀ s, s ∈ succ T t → ORDINAL1.isNatural (g s) := fun s hs => by
-      simp only [g, dif_pos hs]; exact (Classical.choose_spec (hfail s hs)).1
+      simp only [g, dite_eq_left hs]; exact (Classical.choose_spec (hfail s hs)).1
     obtain ⟨M, hMN, hMmax⟩ := finite_max_nat (hfb t ht) g hgN
     -- Now take a finite chain C in T|t of cardinality M + 2 = succ (succ M)
     let big := ORDINAL1.succ (ORDINAL1.succ M)
@@ -1344,11 +1344,11 @@ theorem th29 {T : TarskiSet.{u}} (hT : TREES_1.isTree T)
     have hDchain : isChain (TREES_1.subtree T s) D := by
       refine ⟨fun q hq => ?_, fun q1 q2 hq1 hq2 => ?_⟩
       · obtain ⟨p, hpC', rfl⟩ := (mem_replaceSet C' strip q).mp hq
-        simp only [strip, dif_pos hpC']
+        simp only [strip, dite_eq_left hpC']
         exact (Classical.choose_spec (hsplit p hpC')).2.2
       · obtain ⟨p1, hp1, rfl⟩ := (mem_replaceSet C' strip q1).mp hq1
         obtain ⟨p2, hp2, rfl⟩ := (mem_replaceSet C' strip q2).mp hq2
-        simp only [strip, dif_pos hp1, dif_pos hp2]
+        simp only [strip, dite_eq_left hp1, dite_eq_left hp2]
         have ⟨hq1N, hp1eq, _⟩ := Classical.choose_spec (hsplit p1 hp1)
         have ⟨hq2N, hp2eq, _⟩ := Classical.choose_spec (hsplit p2 hp2)
         have h12 := hCchain.2 p1 p2 ((XBOOLE_0.def5 _ _ _).mp hp1).1 ((XBOOLE_0.def5 _ _ _).mp hp2).1
@@ -1387,7 +1387,7 @@ theorem th29 {T : TarskiSet.{u}} (hT : TREES_1.isTree T)
         have hzC' : z ∈ C' := hdom ▸ hz
         refine ⟨fun hxz => hy.trans ((congrArg (FUNCT_1.apply f) hxz).trans hu.symm), fun hyu => ?_⟩
         have hst : strip x = strip z := by rw [← happ x hxC', ← happ z hzC', ← hy, hyu, hu]
-        simp only [strip, dif_pos hxC', dif_pos hzC'] at hst
+        simp only [strip, dite_eq_left hxC', dite_eq_left hzC'] at hst
         rw [(Classical.choose_spec (hsplit x hxC')).2.1, (Classical.choose_spec (hsplit z hzC')).2.1, hst]
     -- Now g s ≤ M < succ M ≤ card C' = card D, so shrink D to card (g s), contradicting hfail s!
     have hgs_le_D : g s ≤ᵉ CARD_1.card D := by
@@ -1397,7 +1397,7 @@ theorem th29 {T : TarskiSet.{u}} (hT : TREES_1.isTree T)
         hC'ge
     obtain ⟨D', hD'c, hD'f, hD'card⟩ := hshrink (TREES_1.subtree T s) D (g s) hDchain hDf (hgN s hs_succ) hgs_le_D
     have hspec := Classical.choose_spec (hfail s hs_succ)
-    have hgs_eq : g s = Classical.choose (hfail s hs_succ) := dif_pos hs_succ
+    have hgs_eq : g s = Classical.choose (hfail s hs_succ) := dite_eq_left hs_succ
     exact hspec.2 D' hD'c hD'f (hgs_eq ▸ hD'card)
   -- Apply sch_InfiniteChain!
   obtain ⟨f, hfun, hdom, hrng, hf0, hfstep⟩ :=
@@ -1502,7 +1502,7 @@ theorem sch_DTreeEx {T : TarskiSet.{u}} (hT : TREES_1.isTree T)
   obtain ⟨DT, hfun, hdom, happ⟩ := FUNCT_1.sch_Lambda T F
   refine ⟨DT, ⟨hfun, by unfold isDecoratedTreeLike; rw [hdom]; exact hT⟩, hdom, fun p hp => ?_⟩
   rw [happ p hp]
-  simp only [F, dif_pos hp]
+  simp only [F, dite_eq_left hp]
   exact Classical.choose_spec (hEx p hp)
 
 /-- TREES_2:sch 7 (DTreeLambda) — Existence of a DecoratedTree on T with T.p = f(p). -/
@@ -1588,7 +1588,7 @@ theorem def11 {T p T1 : TarskiSet.{u}} (hT : isDecoratedTree T) (hT1 : isDecorat
       FINSEQ_1.th33 (TREES_1.th19 hT1.2 hch.1).1 (TREES_1.th19 hT1.2 hr).1 hpSeq.1
         (Or.inr (hch.2.symm.trans hqr))
     refine ⟨r, hr, hqr, ?_⟩
-    rw [happ q hq, dif_pos hex, hr_eq]
+    rw [happ q hq, dite_eq_left hex, hr_eq]
   · left
     have hnotpq : ¬ p ⊆ q := by
       intro hpq
@@ -1597,7 +1597,7 @@ theorem def11 {T p T1 : TarskiSet.{u}} (hT : isDecoratedTree T) (hT1 : isDecorat
         exact hex ⟨∅, TREES_1.th22 hT1.2, by rw [← hpeq, (FINSEQ_1.th34 hpSeq.1).1]⟩
       · exact hex ⟨r, hr, hqr⟩
     refine ⟨hnotpq, ?_⟩
-    rw [happ q hq, dif_neg hex]
+    rw [happ q hq, dite_eq_right hex]
 
 /-- TREES_2:33 (Th33) — The union of a nonempty set of Trees is a Tree. -/
 theorem th33 {D : TarskiSet.{u}} (hDne : D ≠ (∅ : TarskiSet.{u}))
@@ -1860,7 +1860,7 @@ theorem sch_DTreeStructEx_pred {D d0 S : TarskiSet.{u}}
   have heval_eq : ∀ t s, FINSEQ_1.isFinSequenceOf ORDINAL1.omega t → isPathTrace D d0 S t s →
       eval t = FUNCT_1.apply s (ORDINAL1.succ (FINSEQ_1.len t)) := by
     intro t s ht hs
-    simp only [eval, dif_pos ht]
+    simp only [eval, dite_eq_left ht]
     rw [pathTrace_unique ht.1 (Classical.choose_spec (pathTrace_exists hd0 hS ht)) hs]
   -- Key step characterization: valid (t ^ <*k*>) ↔ valid t ∧ Q k (eval t), and eval (t ^ <*k*>) = S(eval t, k)
   have hstep_char : ∀ t k, FINSEQ_1.isFinSequenceOf ORDINAL1.omega t → ORDINAL1.isNatural k →

@@ -106,18 +106,18 @@ private theorem exists_singleton_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carri
     refine ⟨hLof, TARSKI.singleton u, fun x hx => (TARSKI.def1 u x).mp hx ▸ hu,
       FINSET_1.singleton_isFinite u, fun v hv hnv => ?_⟩
     rw [hLapp v hv]
-    unfold gfn; rw [dif_neg (fun h => hnv ((TARSKI.def1 u v).mpr h))]
+    unfold gfn; rw [dite_eq_right (fun h => hnv ((TARSKI.def1 u v).mpr h))]
   have hCsub : VECTSP_6.Carrier GF V L ⊆ TARSKI.singleton u := by
     intro v hv
     rcases VECTSP_6.mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
     rw [hLapp v hvV] at hne
     unfold gfn at hne
     exact Classical.byContradiction fun hnu => by
-      rw [dif_neg (fun h => hnu ((TARSKI.def1 u v).mpr h))] at hne
+      rw [dite_eq_right (fun h => hnu ((TARSKI.def1 u v).mpr h))] at hne
       exact hne rfl
   refine ⟨L, ⟨hLlc, hCsub⟩, ?_, fun v hv hvu => ?_⟩
-  · rw [hLapp u hu]; unfold gfn; rw [dif_pos rfl]
-  · rw [hLapp v hv]; unfold gfn; rw [dif_neg hvu]
+  · rw [hLapp u hu]; unfold gfn; rw [dite_eq_left rfl]
+  · rw [hLapp v hv]; unfold gfn; rw [dite_eq_right hvu]
 
 /-- Two-point linear combination sending `u ↦ a`, `w ↦ b` for `u ≠ w`. -/
 private theorem exists_pair_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carrier ≠ ∅)
@@ -149,20 +149,20 @@ private theorem exists_pair_lc {GF : STRUCT_0.ZeroStr.{u}} (hFne : GF.carrier �
     refine ⟨hLof, TARSKI.upair u w, hPsub, FINSET_1.upair_isFinite u w, fun v hv hnv => ?_⟩
     rw [hLapp v hv]
     unfold gfn
-    rw [dif_neg (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inl h))),
-        dif_neg (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inr h)))]
+    rw [dite_eq_right (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inl h))),
+        dite_eq_right (fun h => hnv ((TARSKI.def2 u w v).mpr (Or.inr h)))]
   have hCsub : VECTSP_6.Carrier GF V L ⊆ TARSKI.upair u w := by
     intro v hv
     rcases VECTSP_6.mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
     rw [hLapp v hvV] at hne
     unfold gfn at hne
     exact Classical.byContradiction fun hnp => by
-      rw [dif_neg (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inl h))),
-          dif_neg (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inr h)))] at hne
+      rw [dite_eq_right (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inl h))),
+          dite_eq_right (fun h => hnp ((TARSKI.def2 u w v).mpr (Or.inr h)))] at hne
       exact hne rfl
   refine ⟨L, ⟨hLlc, hCsub⟩, ?_, ?_⟩
-  · rw [hLapp u hu]; unfold gfn; rw [dif_pos rfl]
-  · rw [hLapp w hw]; unfold gfn; rw [dif_neg huw.symm, dif_pos rfl]
+  · rw [hLapp u hu]; unfold gfn; rw [dite_eq_left rfl]
+  · rw [hLapp w hw]; unfold gfn; rw [dite_eq_right huw.symm, dite_eq_left rfl]
 
 -- ============================================================================
 -- Section 1: Linear Independence (Def1, Registrations, Th1 - Th6)
@@ -571,13 +571,13 @@ theorem th15 {GF : ALGSTR_0.DoubleLoopStr.{u}} (hF : VECTSP_1.isField GF)
       refine ⟨hLAlc, fun v hv => ?_⟩
       rcases VECTSP_6.mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
       rw [hLAapp v hvV] at hne; unfold gA at hne
-      exact Classical.byContradiction fun hna => by rw [dif_neg hna] at hne; exact hne rfl
+      exact Classical.byContradiction fun hna => by rw [dite_eq_right hna] at hne; exact hne rfl
     have hLBofB : VECTSP_6.isLinearCombinationOf GF.toZeroStr V B LB := by
       refine ⟨hLBlc, fun v hv => ?_⟩
       rcases VECTSP_6.mem_Carrier_iff.mp hv with ⟨hvV, hne⟩
       rw [hLBapp v hvV] at hne; unfold gB at hne
-      have hna : v ∉ A := fun ha => by rw [dif_pos ha] at hne; exact hne rfl
-      rw [dif_neg hna] at hne
+      have hna : v ∉ A := fun ha => by rw [dite_eq_left ha] at hne; exact hne rfl
+      rw [dite_eq_right hna] at hne
       have hvC : v ∈ VECTSP_6.Carrier GF.toZeroStr V L := VECTSP_6.mem_Carrier_iff.mpr ⟨hvV, hne⟩
       exact ((XBOOLE_0.def3 A B v).mp (hL.2 v hvC)).elim (fun ha => absurd ha hna) id
     have hLeq : L = VECTSP_6.lcAdd GF.toAddLoopStr V LA LB := by
@@ -586,9 +586,9 @@ theorem th15 {GF : ALGSTR_0.DoubleLoopStr.{u}} (hF : VECTSP_1.isField GF)
       rw [VECTSP_6.th22 hv, hLAapp v hv, hLBapp v hv]
       unfold gA gB
       by_cases hvA : v ∈ A
-      · rw [dif_pos hvA, dif_pos hvA]
+      · rw [dite_eq_left hvA, dite_eq_left hvA]
         exact (hF.2.2.1 _ (mem_elem (VECTSP_6.lc_apply_mem hF.1 hL.1 hv))).symm
-      · rw [dif_neg hvA, dif_neg hvA]
+      · rw [dite_eq_right hvA, dite_eq_right hvA]
         exact ((hF.2.2.2.2.1 _ _ (mem_elem (zero_mem_F hF.1)) (mem_elem (VECTSP_6.lc_apply_mem hF.1 hL.1 hv))).trans
           (hF.2.2.1 _ (mem_elem (VECTSP_6.lc_apply_mem hF.1 hL.1 hv)))).symm
     refine ⟨VECTSP_6.SumLC GF.toZeroStr V LA, VECTSP_6.SumLC GF.toZeroStr V LB,

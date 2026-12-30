@@ -463,7 +463,7 @@ theorem def2 {T P T1 : TarskiSet.{u}}
     have hqr0' : q = FINSEQ_1.concat p r0 := hqr0.trans (congrArg (fun a => FINSEQ_1.concat a r0) hp_eq)
     have hr_eq : r0 = r := FINSEQ_1.th33 hr0Seq hrSeq hpSeq (Or.inr (hqr0'.symm.trans hqr))
     refine ⟨p, r, hpP, hrT1, hqr, ?_⟩
-    rw [happ q hq, dif_pos hex]
+    rw [happ q hq, dite_eq_left hex]
     exact congrArg (FUNCT_1.apply T1) hr_eq
   · left
     have hq_un : q ∈ notPrefixExt (RELAT_1.dom T) P ∪ pastedPart P (RELAT_1.dom T1) :=
@@ -471,7 +471,7 @@ theorem def2 {T P T1 : TarskiSet.{u}}
     rw [XBOOLE_0.def3, mem_notPrefixExt, mem_pastedPart hT.2 hP hT1.2] at hq_un
     rcases hq_un with ⟨_, hnot⟩ | hpast
     · intro p hpP
-      exact ⟨hnot p hpP, by rw [happ q hq, dif_neg hex]⟩
+      exact ⟨hnot p hpP, by rw [happ q hq, dite_eq_right hex]⟩
     · exact (hex hpast).elim
 
 -- Let's make def2's left branch super clean without nested rw!

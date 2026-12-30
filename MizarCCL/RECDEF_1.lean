@@ -179,7 +179,7 @@ theorem sch_RecEx (A : TarskiSet.{u})
   obtain ⟨f, hfun, hdom, h0, hstep⟩ := NAT_1.sch_LambdaRecEx A RecFun
   refine ⟨f, hfun, hdom, h0, fun n hn => ?_⟩
   rw [hstep n hn]
-  simp only [RecFun, dif_pos hn]
+  simp only [RecFun, dite_eq_left hn]
   exact Classical.choose_spec (hP n hn (FUNCT_1.apply f n))
 
 /-- `RECDEF_1:sch 2` (`RecExD`) — Existence of a `Function of NAT, D` defined by a recursive relation. -/
@@ -194,7 +194,7 @@ theorem sch_RecExD {D A : TarskiSet.{u}} (hD : D ≠ ∅) (hA : A ∈ D)
     if h : ORDINAL1.isNatural n ∧ x ∈ D then Classical.choose (hP n h.1 x h.2) else A
   have hRec : ∀ n x, ORDINAL1.isNatural n → x ∈ D → RecFun n x ∈ D := by
     intro n x hn hx
-    simp only [RecFun, dif_pos (And.intro hn hx)]
+    simp only [RecFun, dite_eq_left (And.intro hn hx)]
     exact (Classical.choose_spec (hP n hn x hx)).1
   obtain ⟨f, hf, h0, hstep⟩ := NAT_1.sch_LambdaRecExD hD hA RecFun hRec
   have hdom : RELAT_1.dom f = NUMBERS.NAT := hf.2.1 hD
@@ -203,7 +203,7 @@ theorem sch_RecExD {D A : TarskiSet.{u}} (hD : D ≠ ∅) (hA : A ∈ D)
     have hmem : n ∈ RELAT_1.dom f := hdom ▸ nat_mem_omega hn
     exact rng_sub_of_relOf hf.1.2 (FUNCT_1.apply f n) (apply_mem_rng hf.1.1 hmem)
   rw [hstep n hn]
-  simp only [RecFun, dif_pos (And.intro hn hfnD)]
+  simp only [RecFun, dite_eq_left (And.intro hn hfnD)]
   exact (Classical.choose_spec (hP n hn (FUNCT_1.apply f n) hfnD)).2
 
 /-! ## Finite recursive existence schemes (`FinRecEx`, `FinRecExD`) -/

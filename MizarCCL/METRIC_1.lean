@@ -387,11 +387,11 @@ theorem def10 {A x y : TarskiSet.{u}}
     constructor
     · change FUNCT_1.apply (discrete_dist A) (TARSKI.pair x x) = ∅
       unfold discrete_dist
-      rw [happ _ (ZFMISC_1.th87.mpr ⟨hxA, hxA⟩), XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, if_pos rfl]
+      rw [happ _ (ZFMISC_1.th87.mpr ⟨hxA, hxA⟩), XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, ite_eq_left rfl]
     · intro hne
       change FUNCT_1.apply (discrete_dist A) (TARSKI.pair x y) = FUNCT_3.one
       unfold discrete_dist
-      rw [happ _ (ZFMISC_1.th87.mpr ⟨hxA, hyA⟩), XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, if_neg hne]
+      rw [happ _ (ZFMISC_1.th87.mpr ⟨hxA, hyA⟩), XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, ite_eq_right hne]
 
 /-- Mizar `METRIC_1:def 11`: `DiscreteSpace A = MetrStruct(# A, discrete_dist A #)`. -/
 noncomputable def DiscreteSpace (A : TarskiSet.{u}) : MetrStruct.{u} where

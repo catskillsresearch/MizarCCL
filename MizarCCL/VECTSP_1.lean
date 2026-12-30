@@ -661,14 +661,14 @@ noncomputable def comp (F : ALGSTR_0.AddLoopStr.{u}) : TarskiSet.{u} := by
 theorem comp_isUnOp {F : ALGSTR_0.AddLoopStr.{u}} (hne : F.carrier ≠ (∅ : TarskiSet.{u})) :
     BINOP_1.isUnOp (comp F) F.carrier := by
   classical
-  unfold comp; rw [dif_pos hne]
+  unfold comp; rw [dite_eq_left hne]
   exact (Classical.choose_spec (comp_ex F hne)).1
 
 theorem comp_apply {F : ALGSTR_0.AddLoopStr.{u}} (hne : F.carrier ≠ (∅ : TarskiSet.{u}))
     {x : TarskiSet.{u}} (hx : STRUCT_0.isElement x F.toOneSorted) :
     FUNCT_1.apply (comp F) x = ALGSTR_0.neg F x := by
   classical
-  unfold comp; rw [dif_pos hne]
+  unfold comp; rw [dite_eq_left hne]
   exact (Classical.choose_spec (comp_ex F hne)).2 x (elem_mem hne hx)
 
 /-- Mizar `VECTSP_1:def 14`: `IT is vector-distributive`. -/

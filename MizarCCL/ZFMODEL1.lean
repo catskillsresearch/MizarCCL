@@ -174,8 +174,8 @@ private theorem update2 {E f x y a b : TarskiSet.{u}} (hE : E ≠ ∅)
   obtain ⟨g1, hg1, hg1app, hg1diff⟩ := update1 hE hf ha (x := x)
   obtain ⟨g2, hg2, hg2app, hg2diff⟩ := update1 hE hg1 hb (x := y)
   refine ⟨g2, hg2, ?_, ?_, ?_⟩
-  · intro hx; rw [hg2app x hx, if_neg hxy, hg1app x hx, if_pos rfl]
-  · intro hy; rw [hg2app y hy, if_pos rfl]
+  · intro hx; rw [hg2app x hx, ite_eq_right hxy, hg1app x hx, ite_eq_left rfl]
+  · intro hy; rw [hg2app y hy, ite_eq_left rfl]
   · intro z hz hne
     by_cases h21 : FUNCT_1.apply g2 z = FUNCT_1.apply g1 z
     · exact Or.inl (hg1diff z hz (h21 ▸ hne))
@@ -259,8 +259,8 @@ theorem th13 {E H f g : TarskiSet.{u}} (hE : E ≠ ∅) (hH : ZF_LANG.isZFFormul
           intro y hy hne hm
           rw [hf2app y hy] at hne
           by_cases hyx : y = x
-          · subst hyx; rw [if_pos rfl] at hne; exact hne rfl
-          · rw [if_neg hyx] at hne
+          · subst hyx; rw [ite_eq_left rfl] at hne; exact hne rfl
+          · rw [ite_eq_right hyx] at hne
             have hg2y : FUNCT_1.apply g2 y = FUNCT_1.apply g1 y := Classical.byContradiction fun h =>
               hyx (hg2diff y hy h).symm
             rw [hg2y] at hne
@@ -272,8 +272,8 @@ theorem th13 {E H f g : TarskiSet.{u}} (hE : E ≠ ∅) (hH : ZF_LANG.isZFFormul
           intro y hy hne hm
           rw [hg2app y hy] at hne
           by_cases hyx : y = x
-          · subst hyx; rw [if_pos rfl] at hne; exact hne rfl
-          · rw [if_neg hyx] at hne
+          · subst hyx; rw [ite_eq_left rfl] at hne; exact hne rfl
+          · rw [ite_eq_right hyx] at hne
             have hf2y : FUNCT_1.apply f2 y = FUNCT_1.apply f1 y := Classical.byContradiction fun h =>
               hyx (hf2diff y hy h).symm
             rw [hf2y] at hne
@@ -369,7 +369,7 @@ theorem th1 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     have hiff := (ZF_MODEL.th16 hE hx2 (ZF_LANG.iffForm_zf (ZF_LANG.reg_inForm_zf hx2 hx0) (ZF_LANG.reg_inForm_zf hx2 hx1)) hg).mp hall h hh hhdiff
     have hiff' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx2 hx0) (ZF_LANG.reg_inForm_zf hx2 hx1) hh).mp hiff
     rw [ZF_MODEL.th13 hE hx2 hx0 hh, ZF_MODEL.th13 hE hx2 hx1 hh] at hiff'
-    rw [hhapp x2 hx2, if_pos rfl, hhapp x0 hx0, if_neg x0_ne_x2, hhapp x1 hx1, if_neg x1_ne_x2] at hiff'
+    rw [hhapp x2 hx2, ite_eq_left rfl, hhapp x0 hx0, ite_eq_right x0_ne_x2, hhapp x1 hx1, ite_eq_right x1_ne_x2] at hiff'
     exact hiff'
   exact ⟨fun hz => (hmem_iff z (htr _ hgx0 z hz)).mp hz, fun hz => (hmem_iff z (htr _ hgx1 z hz)).mpr hz⟩
 
@@ -405,8 +405,8 @@ theorem th2 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
           (ZF_LANG.orForm_zf (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1)) hk).mp h3
         rw [ZF_MODEL.th13 hE hx3 hx2 hk, ZF_MODEL.th17 hE (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1) hk,
             ZF_MODEL.th12 hE hx3 hx0 hk, ZF_MODEL.th12 hE hx3 hx1 hk] at h3'
-        rw [hkapp x3 hx3, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x3,
-            hkapp x0 hx0, if_neg x0_ne_x3, hkapp x1 hx1, if_neg x1_ne_x3, hhx0, hhx1] at h3'
+        rw [hkapp x3 hx3, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x3,
+            hkapp x0 hx0, ite_eq_right x0_ne_x3, hkapp x1 hx1, ite_eq_right x1_ne_x3, hhx0, hhx1] at h3'
         exact h3'.mp hz
       · rintro (rfl | rfl)
         · obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hu (x := x3)
@@ -415,8 +415,8 @@ theorem th2 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
             (ZF_LANG.orForm_zf (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1)) hk).mp h3
           rw [ZF_MODEL.th13 hE hx3 hx2 hk, ZF_MODEL.th17 hE (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1) hk,
               ZF_MODEL.th12 hE hx3 hx0 hk, ZF_MODEL.th12 hE hx3 hx1 hk] at h3'
-          rw [hkapp x3 hx3, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x3,
-              hkapp x0 hx0, if_neg x0_ne_x3, hkapp x1 hx1, if_neg x1_ne_x3, hhx0, hhx1] at h3'
+          rw [hkapp x3 hx3, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x3,
+              hkapp x0 hx0, ite_eq_right x0_ne_x3, hkapp x1 hx1, ite_eq_right x1_ne_x3, hhx0, hhx1] at h3'
           exact h3'.mpr (Or.inl rfl)
         · obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hv (x := x3)
           have h3 := (ZF_MODEL.th16 hE hx3 hF3 hh).mp hall k hk hkdiff
@@ -424,8 +424,8 @@ theorem th2 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
             (ZF_LANG.orForm_zf (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1)) hk).mp h3
           rw [ZF_MODEL.th13 hE hx3 hx2 hk, ZF_MODEL.th17 hE (ZF_LANG.reg_eqForm_zf hx3 hx0) (ZF_LANG.reg_eqForm_zf hx3 hx1) hk,
               ZF_MODEL.th12 hE hx3 hx0 hk, ZF_MODEL.th12 hE hx3 hx1 hk] at h3'
-          rw [hkapp x3 hx3, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x3,
-              hkapp x0 hx0, if_neg x0_ne_x3, hkapp x1 hx1, if_neg x1_ne_x3, hhx0, hhx1] at h3'
+          rw [hkapp x3 hx3, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x3,
+              hkapp x0 hx0, ite_eq_right x0_ne_x3, hkapp x1 hx1, ite_eq_right x1_ne_x3, hhx0, hhx1] at h3'
           exact h3'.mpr (Or.inr rfl)
     exact heq ▸ hhx2
   · intro hpairs f hf
@@ -442,13 +442,13 @@ theorem th2 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         ZF_MODEL.th12 hE hx3 hx0 hk, ZF_MODEL.th12 hE hx3 hx1 hk]
     have hkx2 : FUNCT_1.apply k x2 = TARSKI.upair (FUNCT_1.apply g x0) (FUNCT_1.apply g x1) := by
       have : FUNCT_1.apply k x2 = FUNCT_1.apply h x2 := Classical.byContradiction fun hne => x2_ne_x3 (hkdiff x2 hx2 hne).symm
-      rw [this, hhapp x2 hx2, if_pos rfl]
+      rw [this, hhapp x2 hx2, ite_eq_left rfl]
     have hkx0 : FUNCT_1.apply k x0 = FUNCT_1.apply g x0 := by
       have : FUNCT_1.apply k x0 = FUNCT_1.apply h x0 := Classical.byContradiction fun hne => x0_ne_x3 (hkdiff x0 hx0 hne).symm
-      rw [this, hhapp x0 hx0, if_neg x0_ne_x2]
+      rw [this, hhapp x0 hx0, ite_eq_right x0_ne_x2]
     have hkx1 : FUNCT_1.apply k x1 = FUNCT_1.apply g x1 := by
       have : FUNCT_1.apply k x1 = FUNCT_1.apply h x1 := Classical.byContradiction fun hne => x1_ne_x3 (hkdiff x1 hx1 hne).symm
-      rw [this, hhapp x1 hx1, if_neg x1_ne_x2]
+      rw [this, hhapp x1 hx1, ite_eq_right x1_ne_x2]
     rw [hkx2, hkx0, hkx1, TARSKI.def2]
 
 /-- `ZFMODEL1:3` (unlabeled): same as `th2` for arbitrary sets `X, Y ∈ E`. -/
@@ -471,7 +471,7 @@ theorem th4 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     obtain ⟨h, hh, hhdiff, hall⟩ := (ZF_MODEL.th20 hE hx1 hF2 hg).mp hsat
     have hhx0 : FUNCT_1.apply h x0 = u := by
       have : FUNCT_1.apply h x0 = FUNCT_1.apply g x0 := Classical.byContradiction fun hne => x0_ne_x1 (hhdiff x0 hx0 hne).symm
-      rw [this, hgapp x0 hx0, if_pos rfl]
+      rw [this, hgapp x0 hx0, ite_eq_left rfl]
     have hhx1 : FUNCT_1.apply h x1 ∈ E := val_apply_mem hE hh hx1
     have heq : FUNCT_1.apply h x1 = TARSKI.union u := by
       apply TARSKI.th1; intro z
@@ -481,17 +481,17 @@ theorem th4 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh (htr _ hhx1 z hz) (x := x2)
         have h3 := (ZF_MODEL.th16 hE hx2 hF3 hh).mp hall k hk hkdiff
         have h3' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx2 hx1) (ZF_LANG.exForm_zf hx3 hF4) hk).mp h3
-        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, if_pos rfl, hkapp x1 hx1, if_neg x1_ne_x2] at h3'
+        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, ite_eq_left rfl, hkapp x1 hx1, ite_eq_right x1_ne_x2] at h3'
         obtain ⟨m, hm, hmdiff, hconj⟩ := (ZF_MODEL.th20 hE hx3 hF4 hk).mp (h3'.mp hz)
         obtain ⟨hm1, hm2⟩ := (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx2 hx3) (ZF_LANG.reg_inForm_zf hx3 hx0)).mp hconj
         rw [ZF_MODEL.th13 hE hx2 hx3 hm] at hm1
         rw [ZF_MODEL.th13 hE hx3 hx0 hm] at hm2
         have hmx2 : FUNCT_1.apply m x2 = z := by
           have : FUNCT_1.apply m x2 = FUNCT_1.apply k x2 := Classical.byContradiction fun hne => x2_ne_x3 (hmdiff x2 hx2 hne).symm
-          rw [this, hkapp x2 hx2, if_pos rfl]
+          rw [this, hkapp x2 hx2, ite_eq_left rfl]
         have hmx0 : FUNCT_1.apply m x0 = u := by
           have : FUNCT_1.apply m x0 = FUNCT_1.apply k x0 := Classical.byContradiction fun hne => x0_ne_x3 (hmdiff x0 hx0 hne).symm
-          rw [this, hkapp x0 hx0, if_neg x0_ne_x2, hhx0]
+          rw [this, hkapp x0 hx0, ite_eq_right x0_ne_x2, hhx0]
         exact ⟨FUNCT_1.apply m x3, hmx2 ▸ hm1, hmx0 ▸ hm2⟩
       · rintro ⟨Y, hzY, hYu⟩
         have hYE : Y ∈ E := htr u hu Y hYu
@@ -499,13 +499,13 @@ theorem th4 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hzE (x := x2)
         have h3 := (ZF_MODEL.th16 hE hx2 hF3 hh).mp hall k hk hkdiff
         have h3' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx2 hx1) (ZF_LANG.exForm_zf hx3 hF4) hk).mp h3
-        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, if_pos rfl, hkapp x1 hx1, if_neg x1_ne_x2] at h3'
+        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, ite_eq_left rfl, hkapp x1 hx1, ite_eq_right x1_ne_x2] at h3'
         refine h3'.mpr ((ZF_MODEL.th20 hE hx3 hF4 hk).mpr ?_)
         obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk hYE (x := x3)
         refine ⟨m, hm, hmdiff, (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx2 hx3) (ZF_LANG.reg_inForm_zf hx3 hx0)).mpr ⟨?_, ?_⟩⟩
-        · rw [ZF_MODEL.th13 hE hx2 hx3 hm, hmapp x2 hx2, if_neg x2_ne_x3, hkapp x2 hx2, if_pos rfl, hmapp x3 hx3, if_pos rfl]
+        · rw [ZF_MODEL.th13 hE hx2 hx3 hm, hmapp x2 hx2, ite_eq_right x2_ne_x3, hkapp x2 hx2, ite_eq_left rfl, hmapp x3 hx3, ite_eq_left rfl]
           exact hzY
-        · rw [ZF_MODEL.th13 hE hx3 hx0 hm, hmapp x3 hx3, if_pos rfl, hmapp x0 hx0, if_neg x0_ne_x3, hkapp x0 hx0, if_neg x0_ne_x2, hhx0]
+        · rw [ZF_MODEL.th13 hE hx3 hx0 hm, hmapp x3 hx3, ite_eq_left rfl, hmapp x0 hx0, ite_eq_right x0_ne_x3, hkapp x0 hx0, ite_eq_right x0_ne_x2, hhx0]
           exact hYu
     exact heq ▸ hhx1
   · intro hunions f hf
@@ -519,17 +519,17 @@ theorem th4 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     rw [ZF_MODEL.th13 hE hx2 hx1 hk, ZF_MODEL.th20 hE hx3 hF4 hk]
     have hkx1 : FUNCT_1.apply k x1 = TARSKI.union (FUNCT_1.apply g x0) := by
       have : FUNCT_1.apply k x1 = FUNCT_1.apply h x1 := Classical.byContradiction fun hne => x1_ne_x2 (hkdiff x1 hx1 hne).symm
-      rw [this, hhapp x1 hx1, if_pos rfl]
+      rw [this, hhapp x1 hx1, ite_eq_left rfl]
     have hkx0 : FUNCT_1.apply k x0 = FUNCT_1.apply g x0 := by
       have : FUNCT_1.apply k x0 = FUNCT_1.apply h x0 := Classical.byContradiction fun hne => x0_ne_x2 (hkdiff x0 hx0 hne).symm
-      rw [this, hhapp x0 hx0, if_neg x0_ne_x1]
+      rw [this, hhapp x0 hx0, ite_eq_right x0_ne_x1]
     rw [hkx1, TARSKI.def4]
     constructor
     · rintro ⟨Y, hzY, hYg⟩
       obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk (htr _ (val_apply_mem hE hg hx0) Y hYg) (x := x3)
       refine ⟨m, hm, hmdiff, (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx2 hx3) (ZF_LANG.reg_inForm_zf hx3 hx0)).mpr ⟨?_, ?_⟩⟩
-      · rw [ZF_MODEL.th13 hE hx2 hx3 hm, hmapp x2 hx2, if_neg x2_ne_x3, hmapp x3 hx3, if_pos rfl]; exact hzY
-      · rw [ZF_MODEL.th13 hE hx3 hx0 hm, hmapp x3 hx3, if_pos rfl, hmapp x0 hx0, if_neg x0_ne_x3, hkx0]; exact hYg
+      · rw [ZF_MODEL.th13 hE hx2 hx3 hm, hmapp x2 hx2, ite_eq_right x2_ne_x3, hmapp x3 hx3, ite_eq_left rfl]; exact hzY
+      · rw [ZF_MODEL.th13 hE hx3 hx0 hm, hmapp x3 hx3, ite_eq_left rfl, hmapp x0 hx0, ite_eq_right x0_ne_x3, hkx0]; exact hYg
     · rintro ⟨m, hm, hmdiff, hconj⟩
       obtain ⟨hm1, hm2⟩ := (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx2 hx3) (ZF_LANG.reg_inForm_zf hx3 hx0)).mp hconj
       rw [ZF_MODEL.th13 hE hx2 hx3 hm] at hm1
@@ -568,8 +568,8 @@ theorem th6 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     have hvE : v ∈ E := htr _ hgx0 v hvu
     obtain ⟨h, hh, hhapp, hhdiff⟩ := update1 hE hg hvE (x := x2)
     have himp := (ZF_MODEL.th16 hE hx2 hImp hg).mp hall h hh hhdiff
-    have hhx0 : FUNCT_1.apply h x0 = FUNCT_1.apply g x0 := by rw [hhapp x0 hx0, if_neg x0_ne_x2]
-    have hhx2 : FUNCT_1.apply h x2 = v := by rw [hhapp x2 hx2, if_pos rfl]
+    have hhx0 : FUNCT_1.apply h x0 = FUNCT_1.apply g x0 := by rw [hhapp x0 hx0, ite_eq_right x0_ne_x2]
+    have hhx2 : FUNCT_1.apply h x2 = v := by rw [hhapp x2 hx2, ite_eq_left rfl]
     have hex := (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx2 hx0) (ZF_LANG.exForm_zf hx3 hStep) hh).mp himp
       ((ZF_MODEL.th13 hE hx2 hx0 hh).mpr (by rw [hhx2, hhx0]; exact hvu))
     obtain ⟨k, hk, hkdiff, hkstep⟩ := (ZF_MODEL.th20 hE hx3 hStep hh).mp hex
@@ -591,7 +591,7 @@ theorem th6 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
       have hmimp := (ZF_MODEL.th16 hE hx4 (ZF_LANG.impForm_zf (ZF_LANG.reg_inForm_zf hx4 hx2) (ZF_LANG.reg_inForm_zf hx4 hx3)) hk).mp hksub m hm hmdiff
       have hm' := (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx4 hx2) (ZF_LANG.reg_inForm_zf hx4 hx3) hm).mp hmimp
       rw [ZF_MODEL.th13 hE hx4 hx2 hm, ZF_MODEL.th13 hE hx4 hx3 hm,
-          hmapp x4 hx4, if_pos rfl, hmapp x2 hx2, if_neg x2_ne_x4, hmapp x3 hx3, if_neg x3_ne_x4, hkx2] at hm'
+          hmapp x4 hx4, ite_eq_left rfl, hmapp x2 hx2, ite_eq_right x2_ne_x4, hmapp x3 hx3, ite_eq_right x3_ne_x4, hkx2] at hm'
       exact hm' hzv
     exact ⟨FUNCT_1.apply k x3, val_apply_mem hE hk hx3, ⟨hsub, hne⟩, hkx0 ▸ hk30⟩
   · rintro ⟨u, huE, hune, hstep⟩ f hf
@@ -614,10 +614,10 @@ theorem th6 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
       refine (ZF_MODEL.th15
         (ZF_LANG.reg_conjForm_zf (ZF_LANG.reg_inForm_zf hx3 hx0) (ZF_LANG.reg_negForm_zf (ZF_LANG.reg_eqForm_zf hx3 hx2))) hSub).mpr ⟨?_, ?_⟩
       · refine (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx3 hx0) (ZF_LANG.reg_negForm_zf (ZF_LANG.reg_eqForm_zf hx3 hx2))).mpr ⟨?_, ?_⟩
-        · rw [ZF_MODEL.th13 hE hx3 hx0 hk, hkapp x3 hx3, if_pos rfl, hkapp x0 hx0, if_neg x0_ne_x3, hhx0]; exact hwu
+        · rw [ZF_MODEL.th13 hE hx3 hx0 hk, hkapp x3 hx3, ite_eq_left rfl, hkapp x0 hx0, ite_eq_right x0_ne_x3, hhx0]; exact hwu
         · refine Classical.byContradiction fun hnn => hvne ?_
           have heq := (ZF_MODEL.th12 hE hx3 hx2 hk).mp ((ZF_MODEL.th14 hE (ZF_LANG.reg_eqForm_zf hx3 hx2) hk).mpr hnn)
-          rw [hkapp x3 hx3, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x3] at heq
+          rw [hkapp x3 hx3, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x3] at heq
           exact heq.symm
       · refine (ZF_MODEL.th16 hE hx4 (ZF_LANG.impForm_zf (ZF_LANG.reg_inForm_zf hx4 hx2) (ZF_LANG.reg_inForm_zf hx4 hx3)) hk).mpr fun m hm hmdiff => ?_
         refine (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx4 hx2) (ZF_LANG.reg_inForm_zf hx4 hx3) hm).mpr fun h42 => ?_
@@ -625,10 +625,10 @@ theorem th6 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         rw [ZF_MODEL.th13 hE hx4 hx3 hm]
         have hmx2 : FUNCT_1.apply m x2 = FUNCT_1.apply h x2 := by
           have : FUNCT_1.apply m x2 = FUNCT_1.apply k x2 := Classical.byContradiction fun hne => x2_ne_x4 (hmdiff x2 hx2 hne).symm
-          rw [this, hkapp x2 hx2, if_neg x2_ne_x3]
+          rw [this, hkapp x2 hx2, ite_eq_right x2_ne_x3]
         have hmx3 : FUNCT_1.apply m x3 = w := by
           have : FUNCT_1.apply m x3 = FUNCT_1.apply k x3 := Classical.byContradiction fun hne => x3_ne_x4 (hmdiff x3 hx3 hne).symm
-          rw [this, hkapp x3 hx3, if_pos rfl]
+          rw [this, hkapp x3 hx3, ite_eq_left rfl]
         rw [hmx3]; exact hvw _ (hmx2 ▸ h42)
 
 /-- `ZFMODEL1:7` (unlabeled): same as `th6` for arbitrary sets `X, Y, Z`. -/
@@ -654,7 +654,7 @@ theorem th8 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     obtain ⟨h, hh, hhdiff, hall⟩ := (ZF_MODEL.th20 hE hx1 hF2 hg).mp hsat
     have hhx0 : FUNCT_1.apply h x0 = u := by
       have : FUNCT_1.apply h x0 = FUNCT_1.apply g x0 := Classical.byContradiction fun hne => x0_ne_x1 (hhdiff x0 hx0 hne).symm
-      rw [this, hgapp x0 hx0, if_pos rfl]
+      rw [this, hgapp x0 hx0, ite_eq_left rfl]
     have hhx1 : FUNCT_1.apply h x1 ∈ E := val_apply_mem hE hh hx1
     have heq : FUNCT_1.apply h x1 = XBOOLE_0.interSet E (ZFMISC_1.bool u) := by
       apply TARSKI.th1; intro z
@@ -666,20 +666,20 @@ theorem th8 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hzE (x := x2)
         have h3 := (ZF_MODEL.th16 hE hx2 hF3 hh).mp hall k hk hkdiff
         have h3' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx2 hx1) hSub hk).mp h3
-        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, if_pos rfl, hkapp x1 hx1, if_neg x1_ne_x2] at h3'
+        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, ite_eq_left rfl, hkapp x1 hx1, ite_eq_right x1_ne_x2] at h3'
         have hsubk := h3'.mp hz
         obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk (htr z hzE w hwz) (x := x3)
         have hmimp := (ZF_MODEL.th16 hE hx3 (ZF_LANG.impForm_zf (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0)) hk).mp hsubk m hm hmdiff
         have hm' := (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0) hm).mp hmimp
         rw [ZF_MODEL.th13 hE hx3 hx2 hm, ZF_MODEL.th13 hE hx3 hx0 hm,
-            hmapp x3 hx3, if_pos rfl, hmapp x2 hx2, if_neg x2_ne_x3, hkapp x2 hx2, if_pos rfl,
-            hmapp x0 hx0, if_neg x0_ne_x3, hkapp x0 hx0, if_neg x0_ne_x2, hhx0] at hm'
+            hmapp x3 hx3, ite_eq_left rfl, hmapp x2 hx2, ite_eq_right x2_ne_x3, hkapp x2 hx2, ite_eq_left rfl,
+            hmapp x0 hx0, ite_eq_right x0_ne_x3, hkapp x0 hx0, ite_eq_right x0_ne_x2, hhx0] at hm'
         exact hm' hwz
       · rintro ⟨hzE, hzu⟩
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hzE (x := x2)
         have h3 := (ZF_MODEL.th16 hE hx2 hF3 hh).mp hall k hk hkdiff
         have h3' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx2 hx1) hSub hk).mp h3
-        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, if_pos rfl, hkapp x1 hx1, if_neg x1_ne_x2] at h3'
+        rw [ZF_MODEL.th13 hE hx2 hx1 hk, hkapp x2 hx2, ite_eq_left rfl, hkapp x1 hx1, ite_eq_right x1_ne_x2] at h3'
         refine h3'.mpr ((ZF_MODEL.th16 hE hx3 (ZF_LANG.impForm_zf (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0)) hk).mpr ?_)
         intro m hm hmdiff
         refine (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0) hm).mpr fun h32 => ?_
@@ -687,10 +687,10 @@ theorem th8 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
         rw [ZF_MODEL.th13 hE hx3 hx0 hm]
         have hmx2 : FUNCT_1.apply m x2 = z := by
           have : FUNCT_1.apply m x2 = FUNCT_1.apply k x2 := Classical.byContradiction fun hne => x2_ne_x3 (hmdiff x2 hx2 hne).symm
-          rw [this, hkapp x2 hx2, if_pos rfl]
+          rw [this, hkapp x2 hx2, ite_eq_left rfl]
         have hmx0 : FUNCT_1.apply m x0 = u := by
           have : FUNCT_1.apply m x0 = FUNCT_1.apply k x0 := Classical.byContradiction fun hne => x0_ne_x3 (hmdiff x0 hx0 hne).symm
-          rw [this, hkapp x0 hx0, if_neg x0_ne_x2, hhx0]
+          rw [this, hkapp x0 hx0, ite_eq_right x0_ne_x2, hhx0]
         rw [hmx0]; exact hzu _ (hmx2 ▸ h32)
     exact heq ▸ hhx1
   · intro hpow f hf
@@ -704,10 +704,10 @@ theorem th8 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
     rw [ZF_MODEL.th13 hE hx2 hx1 hk, ZF_MODEL.th16 hE hx3 (ZF_LANG.impForm_zf (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0)) hk]
     have hkx1 : FUNCT_1.apply k x1 = XBOOLE_0.interSet E (ZFMISC_1.bool (FUNCT_1.apply g x0)) := by
       have : FUNCT_1.apply k x1 = FUNCT_1.apply h x1 := Classical.byContradiction fun hne => x1_ne_x2 (hkdiff x1 hx1 hne).symm
-      rw [this, hhapp x1 hx1, if_pos rfl]
+      rw [this, hhapp x1 hx1, ite_eq_left rfl]
     have hkx0 : FUNCT_1.apply k x0 = FUNCT_1.apply g x0 := by
       have : FUNCT_1.apply k x0 = FUNCT_1.apply h x0 := Classical.byContradiction fun hne => x0_ne_x2 (hkdiff x0 hx0 hne).symm
-      rw [this, hhapp x0 hx0, if_neg x0_ne_x1]
+      rw [this, hhapp x0 hx0, ite_eq_right x0_ne_x1]
     rw [hkx1, XBOOLE_0.interSet_iff, ZFMISC_1.def1]
     constructor
     · rintro ⟨_, hsub⟩ m hm hmdiff
@@ -724,7 +724,7 @@ theorem th8 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTransi
       obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk (htr _ (val_apply_mem hE hk hx2) w hw) (x := x3)
       have hm' := (ZF_MODEL.th18 hE (ZF_LANG.reg_inForm_zf hx3 hx2) (ZF_LANG.reg_inForm_zf hx3 hx0) hm).mp (hall m hm hmdiff)
       rw [ZF_MODEL.th13 hE hx3 hx2 hm, ZF_MODEL.th13 hE hx3 hx0 hm,
-          hmapp x3 hx3, if_pos rfl, hmapp x2 hx2, if_neg x2_ne_x3, hmapp x0 hx0, if_neg x0_ne_x3, hkx0] at hm'
+          hmapp x3 hx3, ite_eq_left rfl, hmapp x2 hx2, ite_eq_right x2_ne_x3, hmapp x0 hx0, ite_eq_right x0_ne_x3, hkx0] at hm'
       exact hm' hw
 
 /-- `ZFMODEL1:9` (unlabeled): same as `th8` for arbitrary set `X ∈ E`. -/
@@ -768,20 +768,20 @@ theorem defFunc'_exists {E H val : TarskiSet.{u}} (hE : E ≠ ∅)
     obtain ⟨g3, hg3, hg3app, hg3diff⟩ := update1 hE hg2 (val_apply_mem hE hg hx4) (x := x4)
     have h4 := (ZF_MODEL.th16 hE hx4 hF4 hg2).mp hall4 g3 hg3 hg3diff
     have h4' := (ZF_MODEL.th19 hE hH (ZF_LANG.reg_eqForm_zf hx4 hx0) hg3).mp h4
-    rw [ZF_MODEL.th12 hE hx4 hx0 hg3, hg3app x4 hx4, if_pos rfl, hg3app x0 hx0, if_neg x0_ne_x4] at h4'
+    rw [ZF_MODEL.th12 hE hx4 hx0 hg3, hg3app x4 hx4, ite_eq_left rfl, hg3app x0 hx0, ite_eq_right x0_ne_x4] at h4'
     -- Show g and g3 agree on all variables in Free H
     have hgg3 : ∀ y, ZF_LANG.isVariable y → FUNCT_1.apply g y ≠ FUNCT_1.apply g3 y → y ∉ ZF_MODEL.Free H := by
       intro y hy hne
       by_cases hy0 : y = x0
       · exact hy0 ▸ hx0nf
       · by_cases hy4 : y = x4
-        · subst hy4; rw [hg3app x4 hx4, if_pos rfl] at hne; exact False.elim (hne rfl)
-        · rw [hg3app y hy, if_neg hy4] at hne
+        · subst hy4; rw [hg3app x4 hx4, ite_eq_left rfl] at hne; exact False.elim (hne rfl)
+        · rw [hg3app y hy, ite_eq_right hy4] at hne
           have hg21 : FUNCT_1.apply g2 y = FUNCT_1.apply g1 y := Classical.byContradiction fun h => hy0 (hg2diff y hy h).symm
           rw [hg21, hg1app y hy] at hne
           by_cases hy3 : y = x3
-          · subst hy3; rw [if_pos rfl] at hne; exact False.elim (hne hgx3)
-          · rw [if_neg hy3] at hne
+          · subst hy3; rw [ite_eq_left rfl] at hne; exact False.elim (hne hgx3)
+          · rw [ite_eq_right hy3] at hne
             rcases hgdiff y hy hne with h | h | h
             · exact False.elim (hy0 h.symm)
             · exact False.elim (hy3 h.symm)
@@ -824,7 +824,7 @@ theorem def1 {E H val : TarskiSet.{u}} (hE : E ≠ ∅)
       x0 ∉ ZF_MODEL.Free H ∧ ZF_MODEL.satisfies E val (funcPremise H) :=
     ⟨hE, hH, hval, hx0nf, hprem⟩
   have hdef : defFunc' E H val = Classical.choose (defFunc'_exists hE hH hval hx0nf hprem) := by
-    unfold defFunc'; exact dif_pos hall
+    unfold defFunc'; exact dite_eq_left hall
   rw [hdef]
   exact Classical.choose_spec (defFunc'_exists hE hH hval hx0nf hprem)
 
@@ -871,7 +871,7 @@ theorem def2 {E H : TarskiSet.{u}} (hE : E ≠ ∅) (hH : ZF_LANG.isZFFormula H)
     · exact x0_ne_x4 h
   let val := Classical.choose (exists_val hE)
   have hval : FUNCT_2.isFunctionOf val ZF_LANG.VAR E := Classical.choose_spec (exists_val hE)
-  have hdef : defFunc H E = defFunc' E H val := by unfold defFunc; exact dif_pos hE
+  have hdef : defFunc H E = defFunc' E H val := by unfold defFunc; exact dite_eq_left hE
   rw [hdef]
   have ⟨hFof, hFspec⟩ := def1 hE hH hval hx0nf (hmod val hval)
   refine ⟨hFof, fun g hg => ?_⟩
@@ -920,7 +920,7 @@ theorem th14 {F E : TarskiSet.{u}} (hE : E ≠ ∅) (hdef : isDefinableIn F E) :
       · exact x1_ne_x4 h.symm
       · exact x2_ne_x4 h.symm
   refine ⟨H, val, hH, hval, hmiss, hmod val hval, ?_⟩
-  unfold defFunc; exact dif_pos hE
+  unfold defFunc; exact dite_eq_left hE
 
 -- ============================================================================
 -- Replacement/Substitution Characterization (Th15-Th16) and Model of ZF (Th17-Th18)
@@ -954,7 +954,7 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
     obtain ⟨h, hh, hhdiff, hall4⟩ := (ZF_MODEL.th20 hE hx2 hF2 hg).mp hex2
     have hhx1 : FUNCT_1.apply h x1 = u := by
       have : FUNCT_1.apply h x1 = FUNCT_1.apply g x1 := Classical.byContradiction fun hne => x1_ne_x2 (hhdiff x1 hx1 hne).symm
-      rw [this, hgapp x1 hx1, if_pos rfl]
+      rw [this, hgapp x1 hx1, ite_eq_left rfl]
     have hhx2 : FUNCT_1.apply h x2 ∈ E := val_apply_mem hE hh hx2
     have ⟨hDof, hDspec⟩ := def1 hE hH hf hx0nf hprem
     have hDmem := FUNCT_2.th8 hDof (fun h0 => False.elim (hE h0))
@@ -968,16 +968,16 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh (htr _ hhx2 z hz) (x := x4)
         have h4 := (ZF_MODEL.th16 hE hx4 hF4 hh).mp hall4 k hk hkdiff
         have h4' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx4 hx2) hEx3 hk).mp h4
-        rw [ZF_MODEL.th13 hE hx4 hx2 hk, hkapp x4 hx4, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x4] at h4'
+        rw [ZF_MODEL.th13 hE hx4 hx2 hk, hkapp x4 hx4, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x4] at h4'
         obtain ⟨m, hm, hmdiff, hmconj⟩ := (ZF_MODEL.th20 hE hx3 (ZF_LANG.reg_conjForm_zf (ZF_LANG.reg_inForm_zf hx3 hx1) hH) hk).mp (h4'.mp hz)
         obtain ⟨hm31, hmH⟩ := (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx3 hx1) hH).mp hmconj
         rw [ZF_MODEL.th13 hE hx3 hx1 hm] at hm31
         have hmx1 : FUNCT_1.apply m x1 = u := by
           have : FUNCT_1.apply m x1 = FUNCT_1.apply k x1 := Classical.byContradiction fun hne => x1_ne_x3 (hmdiff x1 hx1 hne).symm
-          rw [this, hkapp x1 hx1, if_neg x1_ne_x4, hhx1]
+          rw [this, hkapp x1 hx1, ite_eq_right x1_ne_x4, hhx1]
         have hmx4 : FUNCT_1.apply m x4 = z := by
           have : FUNCT_1.apply m x4 = FUNCT_1.apply k x4 := Classical.byContradiction fun hne => x3_ne_x4 (hmdiff x4 hx4 hne)
-          rw [this, hkapp x4 hx4, if_pos rfl]
+          rw [this, hkapp x4 hx4, ite_eq_left rfl]
         -- Build m' from f updating x3 ↦ m.x3, x4 ↦ z
         have hmx3E : FUNCT_1.apply m x3 ∈ E := val_apply_mem hE hm hx3
         have hzE : z ∈ E := htr _ hhx2 z hz
@@ -993,7 +993,7 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
                 · exact hy3 h1.symm
                 · exact hy4 h2.symm
               have hmyk : FUNCT_1.apply m y = FUNCT_1.apply k y := Classical.byContradiction fun h => hy3 (hmdiff y hy h).symm
-              have hkyh : FUNCT_1.apply k y = FUNCT_1.apply h y := by rw [hkapp y hy, if_neg hy4]
+              have hkyh : FUNCT_1.apply k y = FUNCT_1.apply h y := by rw [hkapp y hy, ite_eq_right hy4]
               rw [hmyk, hkyh, hm'y] at hne
               by_cases hy2 : y = x2
               · exact hy2 ▸ hx2nf
@@ -1001,7 +1001,7 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
                 rw [hhyg, hgapp y hy] at hne
                 by_cases hy1 : y = x1
                 · exact hy1 ▸ hx1nf
-                · rw [if_neg hy1] at hne; exact False.elim (hne rfl)
+                · rw [ite_eq_right hy1] at hne; exact False.elim (hne rfl)
         have hm'H := th13 hE hH hm hm' hm_m' hmH
         have hfeq := (hDspec m' hm' (fun y hy hne => Or.inr (hm'diff y hy hne))).mp hm'H
         rw [hm'x3 hx3, hm'x4 hx4] at hfeq
@@ -1012,32 +1012,32 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
         obtain ⟨k, hk, hkapp, hkdiff⟩ := update1 hE hh hDaE (x := x4)
         have h4 := (ZF_MODEL.th16 hE hx4 hF4 hh).mp hall4 k hk hkdiff
         have h4' := (ZF_MODEL.th19 hE (ZF_LANG.reg_inForm_zf hx4 hx2) hEx3 hk).mp h4
-        rw [ZF_MODEL.th13 hE hx4 hx2 hk, hkapp x4 hx4, if_pos rfl, hkapp x2 hx2, if_neg x2_ne_x4] at h4'
+        rw [ZF_MODEL.th13 hE hx4 hx2 hk, hkapp x4 hx4, ite_eq_left rfl, hkapp x2 hx2, ite_eq_right x2_ne_x4] at h4'
         refine h4'.mpr ((ZF_MODEL.th20 hE hx3 (ZF_LANG.reg_conjForm_zf (ZF_LANG.reg_inForm_zf hx3 hx1) hH) hk).mpr ?_)
         obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk haE (x := x3)
         refine ⟨m, hm, hmdiff, (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx3 hx1) hH).mpr ⟨?_, ?_⟩⟩
-        · rw [ZF_MODEL.th13 hE hx3 hx1 hm, hmapp x3 hx3, if_pos rfl, hmapp x1 hx1, if_neg x1_ne_x3,
-              hkapp x1 hx1, if_neg x1_ne_x4, hhx1]; exact hau
+        · rw [ZF_MODEL.th13 hE hx3 hx1 hm, hmapp x3 hx3, ite_eq_left rfl, hmapp x1 hx1, ite_eq_right x1_ne_x3,
+              hkapp x1 hx1, ite_eq_right x1_ne_x4, hhx1]; exact hau
         · obtain ⟨m', hm', hm'x3, hm'x4, hm'diff⟩ := update2 hE hf haE hDaE x3_ne_x4
           have hm'H : ZF_MODEL.satisfies E m' H :=
             (hDspec m' hm' (fun y hy hne => Or.inr (hm'diff y hy hne))).mpr (by rw [hm'x3 hx3, hm'x4 hx4])
           refine th13 hE hH hm' hm (fun y hy hne => ?_) hm'H
           by_cases hy3 : y = x3
-          · subst hy3; rw [hm'x3 hx3, hmapp x3 hx3, if_pos rfl] at hne; exact False.elim (hne rfl)
+          · subst hy3; rw [hm'x3 hx3, hmapp x3 hx3, ite_eq_left rfl] at hne; exact False.elim (hne rfl)
           · by_cases hy4 : y = x4
-            · subst hy4; rw [hm'x4 hx4, hmapp x4 hx4, if_neg x3_ne_x4.symm, hkapp x4 hx4, if_pos rfl] at hne; exact False.elim (hne rfl)
+            · subst hy4; rw [hm'x4 hx4, hmapp x4 hx4, ite_eq_right x3_ne_x4.symm, hkapp x4 hx4, ite_eq_left rfl] at hne; exact False.elim (hne rfl)
             · have hm'y : FUNCT_1.apply m' y = FUNCT_1.apply f y := Classical.byContradiction fun h => by
                 rcases hm'diff y hy h with h1 | h2
                 · exact hy3 h1.symm
                 · exact hy4 h2.symm
-              rw [hm'y, hmapp y hy, if_neg hy3, hkapp y hy, if_neg hy4] at hne
+              rw [hm'y, hmapp y hy, ite_eq_right hy3, hkapp y hy, ite_eq_right hy4] at hne
               by_cases hy2 : y = x2
               · exact hy2 ▸ hx2nf
               · have hhyg : FUNCT_1.apply h y = FUNCT_1.apply g y := Classical.byContradiction fun h => hy2 (hhdiff y hy h).symm
                 rw [hhyg, hgapp y hy] at hne
                 by_cases hy1 : y = x1
                 · exact hy1 ▸ hx1nf
-                · rw [if_neg hy1] at hne; exact False.elim (hne rfl)
+                · rw [ite_eq_right hy1] at hne; exact False.elim (hne rfl)
     exact heq ▸ hhx2
   · intro himg H hH hmiss f hf
     have hdisj := (misses_iff _ _).mp hmiss
@@ -1066,35 +1066,35 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
     rw [ZF_MODEL.th13 hE hx4 hx2 hk, ZF_MODEL.th20 hE hx3 (ZF_LANG.reg_conjForm_zf (ZF_LANG.reg_inForm_zf hx3 hx1) hH) hk]
     have hkx2 : FUNCT_1.apply k x2 = RELAT_1.image (defFunc' E H f) (FUNCT_1.apply g x1) := by
       have : FUNCT_1.apply k x2 = FUNCT_1.apply h x2 := Classical.byContradiction fun hne => x2_ne_x4 (hkdiff x2 hx2 hne).symm
-      rw [this, hhapp x2 hx2, if_pos rfl]
+      rw [this, hhapp x2 hx2, ite_eq_left rfl]
     have hkx1 : FUNCT_1.apply k x1 = FUNCT_1.apply g x1 := by
       have : FUNCT_1.apply k x1 = FUNCT_1.apply h x1 := Classical.byContradiction fun hne => x1_ne_x4 (hkdiff x1 hx1 hne).symm
-      rw [this, hhapp x1 hx1, if_neg x1_ne_x2]
+      rw [this, hhapp x1 hx1, ite_eq_right x1_ne_x2]
     rw [hkx2, FUNCT_1.def6 hDfun.2]
     constructor
     · rintro ⟨a, haD, hag, hkeq⟩
       have haE : a ∈ E := hDdom ▸ haD
       obtain ⟨m, hm, hmapp, hmdiff⟩ := update1 hE hk haE (x := x3)
       refine ⟨m, hm, hmdiff, (ZF_MODEL.th15 (ZF_LANG.reg_inForm_zf hx3 hx1) hH).mpr ⟨?_, ?_⟩⟩
-      · rw [ZF_MODEL.th13 hE hx3 hx1 hm, hmapp x3 hx3, if_pos rfl, hmapp x1 hx1, if_neg x1_ne_x3, hkx1]; exact hag
+      · rw [ZF_MODEL.th13 hE hx3 hx1 hm, hmapp x3 hx3, ite_eq_left rfl, hmapp x1 hx1, ite_eq_right x1_ne_x3, hkx1]; exact hag
       · obtain ⟨m', hm', hm'x3, hm'x4, hm'diff⟩ := update2 hE hf haE (val_apply_mem hE hk hx4) x3_ne_x4
         have hm'H : ZF_MODEL.satisfies E m' H :=
           (hDspec m' hm' (fun y hy hne => Or.inr (hm'diff y hy hne))).mpr (by rw [hm'x3 hx3, hm'x4 hx4, hkeq])
         refine th13 hE hH hm' hm (fun y hy hne => ?_) hm'H
         by_cases hy3 : y = x3
-        · subst hy3; rw [hm'x3 hx3, hmapp x3 hx3, if_pos rfl] at hne; exact False.elim (hne rfl)
+        · subst hy3; rw [hm'x3 hx3, hmapp x3 hx3, ite_eq_left rfl] at hne; exact False.elim (hne rfl)
         · by_cases hy4 : y = x4
-          · subst hy4; rw [hm'x4 hx4, hmapp x4 hx4, if_neg x3_ne_x4.symm] at hne; exact False.elim (hne rfl)
+          · subst hy4; rw [hm'x4 hx4, hmapp x4 hx4, ite_eq_right x3_ne_x4.symm] at hne; exact False.elim (hne rfl)
           · have hm'y : FUNCT_1.apply m' y = FUNCT_1.apply f y := Classical.byContradiction fun h => by
               rcases hm'diff y hy h with h1 | h2
               · exact hy3 h1.symm
               · exact hy4 h2.symm
-            rw [hm'y, hmapp y hy, if_neg hy3] at hne
+            rw [hm'y, hmapp y hy, ite_eq_right hy3] at hne
             have hkyh : FUNCT_1.apply k y = FUNCT_1.apply h y := Classical.byContradiction fun h => hy4 (hkdiff y hy h).symm
             rw [hkyh, hhapp y hy] at hne
             by_cases hy2 : y = x2
             · exact hy2 ▸ hx2nf
-            · rw [if_neg hy2] at hne
+            · rw [ite_eq_right hy2] at hne
               by_cases hy1 : y = x1
               · exact hy1 ▸ hx1nf
               · have hgyf : FUNCT_1.apply g y = FUNCT_1.apply f y := Classical.byContradiction fun h => hy1 (hgdiff y hy h).symm
@@ -1123,7 +1123,7 @@ theorem th15 {E : TarskiSet.{u}} (hE : E ≠ ∅) (htr : ORDINAL1.isEpsilonTrans
             rw [hmyk, hkyh, hhapp y hy, hm'y] at hne
             by_cases hy2 : y = x2
             · exact hy2 ▸ hx2nf
-            · rw [if_neg hy2] at hne
+            · rw [ite_eq_right hy2] at hne
               by_cases hy1 : y = x1
               · exact hy1 ▸ hx1nf
               · have hgyf : FUNCT_1.apply g y = FUNCT_1.apply f y := Classical.byContradiction fun h => hy1 (hgdiff y hy h).symm

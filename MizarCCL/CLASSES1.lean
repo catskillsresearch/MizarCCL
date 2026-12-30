@@ -227,7 +227,7 @@ theorem def4 {A : TarskiSet.{u}} (hEx : hasTarskiClass A) :
     isTarskiClassOf (TarskiClass A) A ∧
       ∀ D, isTarskiClassOf D A → TarskiClass A ⊆ D := by
   unfold TarskiClass
-  rw [dif_pos hEx]
+  rw [dite_eq_left hEx]
   let B0 := Classical.choose hEx
   have hB0 : isTarskiClassOf B0 A := Classical.choose_spec hEx
   let S := sep (ZFMISC_1.bool B0) (fun D => isTarskiClassOf D A)
@@ -346,7 +346,7 @@ theorem def5 {X A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) :
     ORDINAL2.RecWitness A (TarskiClassAt X A) (TARSKI.singleton X)
       (tarskiStep X) (tarskiLim X) := by
   unfold TarskiClassAt
-  rw [dif_pos hA]
+  rw [dite_eq_left hA]
   exact Classical.choose_spec
     (ORDINAL2.sch_TSDef (A := A) (B0 := TARSKI.singleton X) hA
       (tarskiStep X) (tarskiLim X)).1
@@ -547,7 +547,7 @@ theorem th17 {X : TarskiSet.{u}} (hEx : hasTarskiClass X) :
       pick A ∈ TarskiClassAt X (ORDINAL1.succ A) ∧
       pick A ∉ TarskiClassAt X A := by
     intro A hA
-    simp only [pick, dif_pos hA]
+    simp only [pick, dite_eq_left hA]
     exact Classical.choose_spec (hstrict A hA)
   obtain ⟨f, hf, hdom, happ⟩ := FUNCT_1.sch_Lambda K pick
   have hinj : FUNCT_1.isOneToOne f := by
@@ -773,8 +773,8 @@ theorem th26 {X x y : TarskiSet.{u}} (hEx : hasTarskiClass X)
         rcases (TARSKI.def2 x y a).mp ha with hax | hay <;>
         rcases (TARSKI.def2 x y b).mp hb with hbx | hby
         · exact hax.trans hbx.symm
-        · rw [if_pos hax, if_neg (fun h => hne (h.symm.trans hby))] at heq; exact (hne0 heq).elim
-        · rw [if_neg (fun h => hne (h.symm.trans hay)), if_pos hbx] at heq; exact (hne0 heq.symm).elim
+        · rw [ite_eq_left hax, ite_eq_right (fun h => hne (h.symm.trans hby))] at heq; exact (hne0 heq).elim
+        · rw [ite_eq_right (fun h => hne (h.symm.trans hay)), ite_eq_left hbx] at heq; exact (hne0 heq.symm).elim
         · exact hay.trans hby.symm
       · apply eq_of_mem; intro z
         rw [FUNCT_1.def3 hf.2, TARSKI.def2]
@@ -782,13 +782,13 @@ theorem th26 {X x y : TarskiSet.{u}} (hEx : hasTarskiClass X)
         · rintro ⟨a, ha, rfl⟩
           rw [hdom] at ha; rw [happ a ha]
           rcases (TARSKI.def2 x y a).mp ha with rfl | rfl
-          · exact Or.inl (if_pos rfl)
-          · exact Or.inr (if_neg (Ne.symm hne))
+          · exact Or.inl (ite_eq_left rfl)
+          · exact Or.inr (ite_eq_right (Ne.symm hne))
         · rintro (rfl | rfl)
           · refine ⟨x, hdom.symm ▸ (TARSKI.def2 x y x).mpr (Or.inl rfl), ?_⟩
-            rw [happ x ((TARSKI.def2 x y x).mpr (Or.inl rfl)), if_pos rfl]
+            rw [happ x ((TARSKI.def2 x y x).mpr (Or.inl rfl)), ite_eq_left rfl]
           · refine ⟨y, hdom.symm ▸ (TARSKI.def2 x y y).mpr (Or.inr rfl), ?_⟩
-            rw [happ y ((TARSKI.def2 x y y).mpr (Or.inr rfl)), if_neg (Ne.symm hne)]
+            rw [happ y ((TARSKI.def2 x y y).mpr (Or.inr rfl)), ite_eq_right (Ne.symm hne)]
     rw [(CARD_1.th5 _ _).mp heq]
     exact th24 hEx hb1
 
@@ -827,7 +827,7 @@ theorem def6 {A : TarskiSet.{u}} (hA : ORDINAL1.isOrdinal A) :
       (fun _ S => ZFMISC_1.bool S)
       (fun _ L => TARSKI.union (RELAT_1.rng L)) := by
   unfold Rank
-  rw [dif_pos hA]
+  rw [dite_eq_left hA]
   exact Classical.choose_spec
     (ORDINAL2.sch_TSDef (A := A) (B0 := (∅ : TarskiSet.{u})) hA
       (fun _ S => ZFMISC_1.bool S)
@@ -1155,7 +1155,7 @@ theorem th47 {X : TarskiSet.{u}} (hEx : hasTarskiClass X)
   have hpick : ∀ A, ORDINAL1.isOrdinal A →
       pick A ∈ (Rank (ORDINAL1.succ A) ∩ TarskiClass X) ∧
       pick A ∉ (Rank A ∩ TarskiClass X) := by
-    intro A hA; simp only [pick, dif_pos hA]; exact Classical.choose_spec (hstrict A hA)
+    intro A hA; simp only [pick, dite_eq_left hA]; exact Classical.choose_spec (hstrict A hA)
   obtain ⟨f, hf, hdom, happ⟩ := FUNCT_1.sch_Lambda K pick
   have hinj : FUNCT_1.isOneToOne f := by
     rw [FUNCT_1.def4 f]
@@ -1435,7 +1435,7 @@ theorem th62 (X : TarskiSet.{u}) :
     have hyin : y ∈ Rank (ORDINAL1.succ A0) := (th32 hA0).mp hyA0
     have hfy : FUNCT_1.apply f y = ORDINAL1.succ A0 := by
       rw [happ y hy]
-      simp only [rOf, dif_pos (hmem y hy)]
+      simp only [rOf, dite_eq_left (hmem y hy)]
       rfl
     have hfrng : ORDINAL1.succ A0 ∈ RELAT_1.rng f := by
       rw [FUNCT_1.def3 hf.2]
@@ -1634,7 +1634,7 @@ theorem sch_NonUniqFuncEx (X : TarskiSet.{u})
   obtain ⟨f, hf, hdom, happ⟩ := FUNCT_1.sch_Lambda X F
   refine ⟨f, hf, hdom, fun e he => ?_⟩
   rw [happ e he]
-  simp only [F, dif_pos he]
+  simp only [F, dite_eq_left he]
   exact Classical.choose_spec (h e he)
 
 /-! ## Fiberwise equipotence (`Def9`, `Lm3`, `Th75`–`Th83`) -/

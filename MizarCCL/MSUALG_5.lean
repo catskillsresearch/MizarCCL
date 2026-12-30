@@ -231,7 +231,7 @@ noncomputable def EqCl (X R : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem EqCl_spec {X R : TarskiSet.{u}} (hR : RELSET_1.isRelationOf R X X) :
     EQREL_1.isEquivalenceRelation X (EqCl X R) ∧ R ⊆ EqCl X R ∧
       ∀ EqR2, EQREL_1.isEquivalenceRelation X EqR2 → R ⊆ EqR2 → EqCl X R ⊆ EqR2 := by
-  unfold EqCl; rw [dif_pos hR]
+  unfold EqCl; rw [dite_eq_left hR]
   exact Classical.choose_spec (EQREL_1.th12 hR)
 
 theorem EqCl_uniq {X R E : TarskiSet.{u}} (hR : RELSET_1.isRelationOf R X X)
@@ -548,14 +548,14 @@ private theorem updateArg_apply_eq {x k v : TarskiSet.{u}} (hk : k ∈ RELAT_1.d
   unfold updateArg MSAFREE.mkFunc
   have hspec := Classical.choose_spec (MSAFREE.mkFunc_exists (RELAT_1.dom x)
     (open Classical in fun i => if i = k then v else FUNCT_1.apply x i))
-  rw [hspec.2.2 k hk, if_pos rfl]
+  rw [hspec.2.2 k hk, ite_eq_left rfl]
 
 private theorem updateArg_apply_ne {x k v i : TarskiSet.{u}} (hi : i ∈ RELAT_1.dom x) (hne : i ≠ k) :
     FUNCT_1.apply (updateArg x k v) i = FUNCT_1.apply x i := by
   unfold updateArg MSAFREE.mkFunc
   have hspec := Classical.choose_spec (MSAFREE.mkFunc_exists (RELAT_1.dom x)
     (open Classical in fun j => if j = k then v else FUNCT_1.apply x j))
-  rw [hspec.2.2 i hi, if_neg hne]
+  rw [hspec.2.2 i hi, ite_eq_right hne]
 
 private theorem updateArg_mem_Args {S : MSUALG_1.ManySortedSign.{u}}
     (hSne : S.carrier ≠ (∅ : TarskiSet.{u})) {A : MSUALG_1.MSAlgebra S}
@@ -584,8 +584,8 @@ private theorem updateArg_mem_Args {S : MSUALG_1.ManySortedSign.{u}}
   rw [FUNCT_1.th12 hArOf.1.1.2 A.sorts_ms.1.2 hm]
   rw [hspec.2.2 m hmx]
   by_cases hmk : m = k
-  · subst hmk; rw [if_pos rfl]; exact hv
-  · rw [if_neg hmk]
+  · subst hmk; rw [ite_eq_left rfl]; exact hv
+  · rw [ite_eq_right hmk]
     have hxm := h6.2.2 m hm
     rwa [FUNCT_1.th12 hArOf.1.1.2 A.sorts_ms.1.2 hm] at hxm
 
@@ -951,7 +951,7 @@ theorem th14 {S : MSUALG_1.ManySortedSign.{u}} (hSne : S.carrier ≠ (∅ : Tars
         have hnot : ¬ (i ≤ᵉ (∅ : TarskiSet.{u})) := fun hle =>
           not_le_of_lt (nat_isExtReal zero_isNatural) (nat_isExtReal one_isNatural) zero_lt_one
             (le_trans_nat one_isNatural hinat zero_isNatural h1i hle)
-        unfold blendArgs MSAFREE.mkFunc; rw [hspec.2.2 i hix, if_neg hnot]
+        unfold blendArgs MSAFREE.mkFunc; rw [hspec.2.2 i hix, ite_eq_right hnot]
       rw [hEq]; exact eqRefl (hC.2 _ hres) (hDenMem x hx)
     · intro m hm hih hle
       have hprev := hih (le_trans_nat hm (add_one_isNatural hm) (FINSEQ_1.len_isNatural hArOf.1) (lt_add_one hm).1 hle)
@@ -975,16 +975,16 @@ theorem th14 {S : MSUALG_1.ManySortedSign.{u}} (hSne : S.carrier ≠ (∅ : Tars
           change FUNCT_1.apply (blendArgs x y m) i = FUNCT_1.apply (blendArgs x y (m +ᶜ FUNCT_3.one)) i
           unfold blendArgs MSAFREE.mkFunc; rw [hspecM.2.2 i hix, hspecM1.2.2 i hix]
           by_cases him : i ≤ᵉ m
-          · rw [if_pos him, if_pos (le_trans_nat hinat hm (add_one_isNatural hm) him (lt_add_one hm).1)]
+          · rw [ite_eq_left him, ite_eq_left (le_trans_nat hinat hm (add_one_isNatural hm) him (lt_add_one hm).1)]
           · have hgt : m <ᵉ i := lt_of_not_le (nat_isExtReal hinat) (nat_isExtReal hm) him
             have hge1 : m +ᶜ FUNCT_3.one ≤ᵉ i := add_one_le_of_lt hm hinat hgt
             have hgt1 : m +ᶜ FUNCT_3.one <ᵉ i := ⟨hge1, hne.symm⟩
-            rw [if_neg him, if_neg (not_le_of_lt (nat_isExtReal (add_one_isNatural hm)) (nat_isExtReal hinat) hgt1)]
+            rw [ite_eq_right him, ite_eq_right (not_le_of_lt (nat_isExtReal (add_one_isNatural hm)) (nat_isExtReal hinat) hgt1)]
         · change TARSKI.pair (FUNCT_1.apply (blendArgs x y m) (m +ᶜ FUNCT_3.one))
             (FUNCT_1.apply (blendArgs x y (m +ᶜ FUNCT_3.one)) (m +ᶜ FUNCT_3.one)) ∈ _
           unfold blendArgs MSAFREE.mkFunc; rw [hspecM.2.2 _ hkx, hspecM1.2.2 _ hkx]
-          rw [if_neg (not_le_of_lt (nat_isExtReal hm) (nat_isExtReal (add_one_isNatural hm)) (lt_add_one hm)),
-              if_pos (XXREAL_0.le_refl (nat_isExtReal (add_one_isNatural hm)))]
+          rw [ite_eq_right (not_le_of_lt (nat_isExtReal hm) (nat_isExtReal (add_one_isNatural hm)) (lt_add_one hm)),
+              ite_eq_left (XXREAL_0.le_refl (nat_isExtReal (add_one_isNatural hm)))]
           exact hrel _ hkx
       exact eqTrans (hC.2 _ hres) hprev hstep
   have hfinal := hind (FINSEQ_1.len (MSUALG_1.theArityOf S o)) (FINSEQ_1.len_isNatural hArOf.1)
@@ -997,7 +997,7 @@ theorem th14 {S : MSUALG_1.ManySortedSign.{u}} (hSne : S.carrier ≠ (∅ : Tars
     have hiAr : i ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := h6x.2.1 ▸ hix
     have hinat : ORDINAL1.isNatural i := (ORDINAL1.def12 i).mpr (FINSEQ_1.dom_subset_NAT hArOf.1 i hiAr)
     have hle := ((FINSEQ_1.th1 hinat).mp ((FINSEQ_1.def3 hArOf.1).symm ▸ hiAr)).2
-    unfold blendArgs MSAFREE.mkFunc; rw [hspec.2.2 i hix, if_pos hle]
+    unfold blendArgs MSAFREE.mkFunc; rw [hspec.2.2 i hix, ite_eq_left hle]
   rwa [hyEq] at hfinal
 
 /-- MSUALG_5:15 (Th15): C1 "\/" C2 is an MSCongruence of A. -/

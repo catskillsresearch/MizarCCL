@@ -548,7 +548,7 @@ theorem def5 {S : MSUALG_1.ManySortedSign.{u}}
     (hVne : MSAFREE.isNonEmptyMS V) (ht : isTerm S V t) :
     theSortOf S V t ∈ S.carrier ∧ t ∈ MSAFREE.FreeSortAt S V (theSortOf S V t) := by
   have hex := th11 hSne hSvoid hVms hVne ht
-  simp only [theSortOf, dif_pos hex]
+  simp only [theSortOf, dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem theSortOf_eq {S : MSUALG_1.ManySortedSign.{u}}
@@ -1328,7 +1328,7 @@ theorem th36 {S : MSUALG_1.ManySortedSign.{u}}
         ((FINSEQ_1.def3 hq_fs).trans (hq_spec.2.1.trans (FINSEQ_1.def3 hp.1.1).symm))
     have hq_val : ∀ i (hi : i ∈ RELAT_1.dom p),
         FUNCT_1.apply q i = Classical.choose (hex i hi) := fun i hi => by
-      rw [hq_spec.2.2 i hi, dif_pos hi]
+      rw [hq_spec.2.2 i hi, dite_eq_left hi]
     have hq_dt : TREES_3.isDTreeYielding q := by
       refine (TREES_3.th24 hq_fs.1).mpr fun i hi => ?_
       have hip : i ∈ RELAT_1.dom p := hq_spec.2.1 ▸ hi
@@ -1506,7 +1506,7 @@ theorem def10 {S : MSUALG_1.ManySortedSign.{u}}
   have hex := th36 (f := f) hSvoid hAne hV ht
   have hspec := Classical.choose_spec hex
   have heq : evalTerm A V t f = FUNCT_1.apply (Classical.choose hex) ∅ := by
-    unfold evalTerm; exact dif_pos hex
+    unfold evalTerm; exact dite_eq_left hex
   refine ⟨heq ▸ th38 hSne hSvoid hAne hV hf ht hspec.1 hspec.2.1 hspec.2.2,
     Classical.choose hex, hspec.1, hspec.2.1, hspec.2.2, heq⟩
 
@@ -1523,7 +1523,7 @@ theorem th39 {S : MSUALG_1.ManySortedSign.{u}}
     ⟨vt, hvt_dt, hvt_fin, hvt_ev⟩
   have hspec := Classical.choose_spec hex
   have heq : evalTerm A V t f = FUNCT_1.apply (Classical.choose hex) ∅ := by
-    unfold evalTerm; exact dif_pos hex
+    unfold evalTerm; exact dite_eq_left hex
   rw [heq, th37 hSvoid hAne hV ht hspec.1 hspec.2.1 hvt_dt hvt_fin hspec.2.2 hvt_ev]
 
 /-- `MSATERM:40` (`Th40`) — if `vt is_an_evaluation_of t, f`, then for every node `p` of `t`,

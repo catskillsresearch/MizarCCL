@@ -278,14 +278,14 @@ theorem th2 {S : MSUALG_1.ManySortedSign.{u}} {A : MSUALG_1.MSAlgebra S} {R o x 
     refine ⟨a, haSpec.1, rfl, haSpec.2.1.trans hcompAdom.symm, fun n hnc => ?_⟩
     have hna : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := hcompAdom ▸ hnc
     rw [FUNCT_1.th12 hArOf.1.1.2 A.sorts_ms.1.2 hnc, haSpec.2.2 n hna]
-    dsimp only [aF]; rw [dif_pos hna]
+    dsimp only [aF]; rw [dite_eq_left hna]
     exact (Classical.choose_spec (hpick n hna)).1
   have hxEq : x = RHash S R o a := by
     apply FUNCT_1.th2 hxfn (mkFunc_spec _ _).1 (hxdom.trans (hcompDom.trans (mkFunc_spec _ _).2.1.symm))
     intro n hn
     have hna : n ∈ RELAT_1.dom (MSUALG_1.theArityOf S o) := hcompDom ▸ (hxdom ▸ hn)
     rw [mkFunc_apply hna, haSpec.2.2 n hna]
-    dsimp only [aF]; rw [dif_pos hna]
+    dsimp only [aF]; rw [dite_eq_left hna]
     exact (Classical.choose_spec (hpick n hna)).2
   exact ⟨a, haMem, hxEq⟩
 
@@ -311,7 +311,7 @@ theorem QuotCharactAt_apply {S : MSUALG_1.ManySortedSign.{u}}
     rw [MSAFREE.th1 S.arity_fn ho rfl]; exact RHash_mem hR.1 ho ha
   have hex : ∃ a', a' ∈ MSUALG_1.Args o A ∧ RHash S R o a = RHash S R o a' := ⟨a, ha, rfl⟩
   unfold QuotCharactAt
-  rw [mkFunc_apply hxMem, dif_pos hex]
+  rw [mkFunc_apply hxMem, dite_eq_left hex]
   obtain ⟨ha', hEq⟩ := Classical.choose_spec hex
   have hArOf : FINSEQ_1.isFinSequenceOf S.carrier (MSUALG_1.theArityOf S o) :=
     (FINSEQ_1.def11 _ _).mp (MSUALG_1.theArityOf_mem ho)
@@ -364,7 +364,7 @@ theorem QuotCharactAt_isFunctionOf {S : MSUALG_1.ManySortedSign.{u}}
   rw [ClassMS_apply hrs]
   refine mkFunc_isFunctionOf fun x hx => ?_
   have hex := th2 hR.1 ho hx
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have ha' := (Classical.choose_spec hex).1
   have hDen : FUNCT_1.apply (MSUALG_1.Den o A) (Classical.choose hex) ∈
       FUNCT_1.apply A.Sorts (MSUALG_1.theResultSortOf S o) := by
@@ -615,7 +615,7 @@ theorem MSHomQuotAt_apply {S : MSUALG_1.ManySortedSign.{u}} {U1 : MSUALG_1.MSAlg
     exact (EQREL_1.def3 hEqRel).mpr ⟨x, hx, by unfold ClassAt; rw [MSCng_apply hs]⟩
   have hex : ∃ y, y ∈ FUNCT_1.apply U1.Sorts s ∧ ClassAt (MSCng U1 F) s x = ClassAt (MSCng U1 F) s y := ⟨x, hx, rfl⟩
   unfold MSHomQuotAt
-  rw [mkFunc_apply hcMem, dif_pos hex]
+  rw [mkFunc_apply hcMem, dite_eq_left hex]
   obtain ⟨hy, hCeq⟩ := Classical.choose_spec hex
   have hpair : TARSKI.pair (Classical.choose hex) x ∈ MSCngAt U1 F s := by
     have h1 : ClassAt (MSCng U1 F) s x = EQREL_1.Class (MSCngAt U1 F s) x :=
@@ -635,7 +635,7 @@ theorem MSHomQuotAt_isFunctionOf {S : MSUALG_1.ManySortedSign.{u}}
   obtain ⟨x, hx, rfl⟩ := (EQREL_1.def3 (MSCngAt_isEquivalenceRelation U1 F s)).mp hc
   have hex : ∃ y, y ∈ FUNCT_1.apply U1.Sorts s ∧ EQREL_1.Class (MSCngAt U1 F s) x = ClassAt (MSCng U1 F) s y :=
     ⟨x, hx, by unfold ClassAt; rw [MSCng_apply hs]⟩
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact FUNCT_2.th5 (hF.2 s hs) (sorts_nonempty_at hU2ne hs) (Classical.choose_spec hex).1
 
 /-- MSUALG_4:def 20: `MSHomQuot(F)` is the S.carrier-indexed family `s ↦ MSHomQuot(F, s)`. -/

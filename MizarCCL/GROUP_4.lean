@@ -185,12 +185,12 @@ private theorem cabs_isNatural {i : TarskiSet.{u}} (hi : INT_1.isInteger i) :
     ORDINAL1.isNatural (COMPLEX1.cabs i) := by
   rcases INT_1.th2 hi with ⟨k, hk, h | h⟩
   · have hkn := (ORDINAL1.def12 k).mpr hk
-    rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), if_pos (NAT_1.th2 hkn)]
+    rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), ite_eq_left (NAT_1.th2 hkn)]
     exact hkn
   · have hkn := (ORDINAL1.def12 k).mpr hk
     have hkr := XREAL_0.natural_isReal hkn
     have hcab : COMPLEX1.cabs (XCMPLX_0.neg k) = COMPLEX1.cabs k := COMPLEX1.th52 (XREAL_0.real_isComplex hkr)
-    rw [h, hcab, ABSVALUE.def1 hkr, if_pos (NAT_1.th2 hkn)]
+    rw [h, hcab, ABSVALUE.def1 hkr, ite_eq_left (NAT_1.th2 hkn)]
     exact hkn
 
 private theorem multF_isHavingAUnity {G : ALGSTR_0.MultMagma.{u}} (hG : GROUP_1.isGroup G) :
@@ -784,7 +784,7 @@ theorem powSeq_spec {G : ALGSTR_0.MultMagma.{u}} {F I : TarskiSet.{u}}
       FUNCT_1.apply (powSeq G F I) k = GROUP_1.pow G (FUNCT_1.apply F k) (FUNCT_1.apply I k) := by
   classical
   unfold powSeq
-  rw [dif_pos hF]
+  rw [dite_eq_left hF]
   have hsp := Classical.choose_spec (FINSEQ_1.sch_SeqLambda (FINSEQ_1.len_isNatural hF)
     (fun k => GROUP_1.pow G (FUNCT_1.apply F k) (FUNCT_1.apply I k)))
   exact ⟨hsp.1, hsp.2.1, fun k hk => hsp.2.2 k (by rw [dom_eq_seg hsp.1, hsp.2.1, ← dom_eq_seg hF]; exact hk)⟩

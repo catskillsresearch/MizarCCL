@@ -1117,17 +1117,17 @@ theorem DownMap_spec {L : RelStr.{u}} (hS : WAYBEL_0.isSemilattice L)
     have hDxId : WAYBEL_0.isIdeal L (WAYBEL_0.downarrowPt L x) :=
       ⟨WAYBEL_0.downarrow_sub L _, hd.1, WAYBEL_0.downarrow_isLower hP.2.1 _, hd.2⟩
     by_cases hle : x ≤[L] YELLOW_0.sup I L
-    · rw [if_pos hle]
+    · rw [ite_eq_left hle]
       have hInt : WAYBEL_0.isIdeal L (WAYBEL_0.downarrowPt L x ∩ I) :=
         YELLOW_2.th40 hS.1 hP hDxId hI
       exact (AXIOMS.sep_iff _ _ _).mpr ⟨(ZFMISC_1.def1 L.carrier _).mpr hInt.1, hInt⟩
-    · rw [if_neg hle]
+    · rw [ite_eq_right hle]
       exact (AXIOMS.sep_iff _ _ _).mpr ⟨(ZFMISC_1.def1 L.carrier _).mpr hDxId.1, hDxId⟩
   open Classical in
   refine ⟨WAYBEL_2.mkFunc_isFunctionOf hmem, fun x hx => ?_⟩
   unfold DownMap
   rw [WAYBEL_2.mkFunc_apply hmem hx]
-  exact ⟨fun h => if_pos h, fun h => if_neg h⟩
+  exact ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
 
 /-- WAYBEL_4:35: DownMap I ∈ (MonSet L).carrier for a Semilattice L and Ideal I. -/
 theorem th35 {L : RelStr.{u}} (hS : WAYBEL_0.isSemilattice L)

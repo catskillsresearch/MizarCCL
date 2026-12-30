@@ -359,7 +359,7 @@ theorem def1 {a b : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) :
     divides a (lcm a b) ∧ divides b (lcm a b) ∧
     ∀ m : TarskiSet.{u}, isInteger m → divides a m → divides b m → divides (lcm a b) m := by
   unfold lcm
-  rw [dif_pos ⟨ha, hb⟩]
+  rw [dite_eq_left ⟨ha, hb⟩]
   exact (Classical.choose_spec (lcm_exists ha hb)).2
 
 theorem lcm_uniq {a b n : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) (hn : isNatural n)
@@ -518,7 +518,7 @@ theorem def2 {a b : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) :
     divides (gcd a b) a ∧ divides (gcd a b) b ∧
     ∀ m : TarskiSet.{u}, isInteger m → divides m a → divides m b → divides m (gcd a b) := by
   unfold gcd
-  rw [dif_pos ⟨ha, hb⟩]
+  rw [dite_eq_left ⟨ha, hb⟩]
   have h := Classical.choose_spec (gcd_bezout_exists ha hb)
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
 
@@ -526,7 +526,7 @@ theorem def2 {a b : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) :
 theorem gcd_bezout {a b : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) :
     ∃ x y : TarskiSet.{u}, isInteger x ∧ isInteger y ∧ gcd a b = (x *ᶜ a) +ᶜ (y *ᶜ b) := by
   unfold gcd
-  rw [dif_pos ⟨ha, hb⟩]
+  rw [dite_eq_left ⟨ha, hb⟩]
   exact (Classical.choose_spec (gcd_bezout_exists ha hb)).2.2.2.2
 
 theorem gcd_uniq {a b d : TarskiSet.{u}} (ha : isInteger a) (hb : isInteger b) (hd : isNatural d)

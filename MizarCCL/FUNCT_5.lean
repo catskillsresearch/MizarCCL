@@ -1282,10 +1282,10 @@ theorem th65 {X x y : TarskiSet.{u}} (hxy : x ≠ y) :
         rw [hvg a (hdg ▸ had)]
         by_cases haA : a ∈ A
         · have := Classical.propDecidable (a ∈ A)
-          simp only [chi, if_pos haA]
+          simp only [chi, ite_eq_left haA]
           exact (upair_iff x y x).mpr (Or.inl rfl)
         · have := Classical.propDecidable (a ∈ A)
-          simp only [chi, if_neg haA]
+          simp only [chi, ite_eq_right haA]
           exact (upair_iff x y y).mpr (Or.inr rfl)
       refine ⟨g, hdF.symm ▸ hgm, ?_⟩
       rw [hvF g hgm]
@@ -1296,13 +1296,13 @@ theorem th65 {X x y : TarskiSet.{u}} (hxy : x ≠ y) :
         refine ⟨hdg.symm ▸ hAX a haA, ?_⟩
         rw [hvg a (hAX a haA)]
         have := Classical.propDecidable (a ∈ A)
-        simp only [chi, if_pos haA]
+        simp only [chi, ite_eq_left haA]
       · rintro ⟨had, hga⟩
         rw [hvg a (hdg ▸ had)] at hga
         by_cases haA : a ∈ A
         · exact haA
         · have := Classical.propDecidable (a ∈ A)
-          simp only [chi, if_neg haA] at hga
+          simp only [chi, ite_eq_right haA] at hga
           exact (hxy hga.symm).elim
   have heq : TARSKI.are_equipotent (FUNCT_2.Funcs X (TARSKI.upair x y)) (ZFMISC_1.bool X) :=
     (WELLORD2.are_equipotent_fun _ _).mpr ⟨F, hF, hF1, hdF, hrF⟩
@@ -1349,19 +1349,19 @@ theorem th66 {X x y : TarskiSet.{u}} (hxy : x ≠ y) :
         rw [hvg t (hdg ▸ htd)]
         by_cases htx : t = x
         · have := Classical.propDecidable (t = x)
-          simp only [G, if_pos htx]; exact haX
+          simp only [G, ite_eq_left htx]; exact haX
         · have := Classical.propDecidable (t = x)
-          simp only [G, if_neg htx]; exact hbX
+          simp only [G, ite_eq_right htx]; exact hbX
       refine ⟨g, hdF.symm ▸ hgm, ?_⟩
       rw [hvF g hgm]
       have hgx : FUNCT_1.apply g x = a := by
         rw [hvg x ((upair_iff x y x).mpr (Or.inl rfl))]
         have := Classical.propDecidable (x = x)
-        simp only [G, if_pos rfl]
+        simp only [G, ite_eq_left rfl]
       have hgy : FUNCT_1.apply g y = b := by
         rw [hvg y ((upair_iff x y y).mpr (Or.inr rfl))]
         have := Classical.propDecidable (y = x)
-        simp only [G, if_neg (Ne.symm hxy)]
+        simp only [G, ite_eq_right (Ne.symm hxy)]
       rw [hgx, hgy]
   have heq : TARSKI.are_equipotent (FUNCT_2.Funcs (TARSKI.upair x y) X) (ZFMISC_1.product X X) :=
     (WELLORD2.are_equipotent_fun _ _).mpr ⟨F, hF, hF1, hdF, hrF⟩

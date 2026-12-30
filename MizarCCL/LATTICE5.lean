@@ -721,12 +721,12 @@ theorem th12 {X x y R1 R2 n m : TarskiSet.{u}}
     rw [hhdom] at hk
     rw [hhapp k hk]
     by_cases hkn : k ≤ᵉ n
-    · rw [if_pos hkn]
+    · rw [ite_eq_left hkn]
       have hk1 := ((FINSEQ_1.def1 m k).mp hk).2.1
       have hknat : ORDINAL1.isNatural k := (ORDINAL1.def12 k).mpr ((FINSEQ_1.def1 m k).mp hk).1
       have hkdomf : k ∈ RELAT_1.dom f := hdomf ▸ (FINSEQ_1.th1 hknat).mpr ⟨hk1, hkn⟩
       exact hfX.2 _ ((FUNCT_1.def3 hfX.1.1.2).mpr ⟨k, hkdomf, rfl⟩)
-    · rw [if_neg hkn]; exact hyX
+    · rw [ite_eq_right hkn]; exact hyX
   have hhne : h ≠ (∅ : TarskiSet.{u}) := by
     intro h0
     have h1seg : FUNCT_3.one ∈ RELAT_1.dom h :=
@@ -737,15 +737,15 @@ theorem th12 {X x y R1 R2 n m : TarskiSet.{u}}
   refine ⟨h, hhX, hhne, hlenh, ?_, ?_, ?_⟩
   · have h1seg : FUNCT_3.one ∈ FINSEQ_1.Seg m :=
       (FINSEQ_1.th1 one_isNatural).mpr ⟨le_refl_nat one_isNatural, h1lem⟩
-    rw [hhapp _ h1seg, if_pos h1len]; exact hjf.1
+    rw [hhapp _ h1seg, ite_eq_left h1len]; exact hjf.1
   · rw [hlenh]
     have hmseg : m ∈ FINSEQ_1.Seg m := (FINSEQ_1.th1 hm).mpr ⟨h1lem, le_refl_nat hm⟩
     rw [hhapp _ hmseg]
     by_cases hmn : m ≤ᵉ n
-    · rw [if_pos hmn]
+    · rw [ite_eq_left hmn]
       have hmeqn : m = n := le_antisymm_nat hm hn hmn hnm
       rw [hmeqn, ← hlenf]; exact hjf.2.1
-    · rw [if_neg hmn]
+    · rw [ite_eq_right hmn]
   · intro i hi h1i hilt
     rw [hlenh] at hilt
     have hiseg : i ∈ FINSEQ_1.Seg m := (FINSEQ_1.th1 hi).mpr ⟨h1i, hilt.1⟩
@@ -757,7 +757,7 @@ theorem th12 {X x y R1 R2 n m : TarskiSet.{u}}
     by_cases hlt : i <ᵉ n
     · have hle1 : i ≤ᵉ n := hlt.1
       have hle2 : i +ᶜ FUNCT_3.one ≤ᵉ n := add_one_le_of_lt hi hn hlt
-      rw [if_pos hle1, if_pos hle2]
+      rw [ite_eq_left hle1, ite_eq_left hle2]
       exact hjf.2.2 i hi h1i (hlenf.symm ▸ hlt)
     · have hnle : n ≤ᵉ i := by
         rcases XXREAL_0.le_connected (nat_isExtReal hn) (nat_isExtReal hi) with h | h
@@ -770,12 +770,12 @@ theorem th12 {X x y R1 R2 n m : TarskiSet.{u}}
         have h1lt : i <ᵉ i +ᶜ FUNCT_3.one := lt_add_one hi
         have hnlt : n <ᵉ i +ᶜ FUNCT_3.one := le_lt_trans_nat hn hi hi1n hnle h1lt
         exact hnlt.2 (le_antisymm_nat hn hi1n hnlt.1 hle)
-      rw [if_neg hnlt1]
+      rw [ite_eq_right hnlt1]
       by_cases hin : i ≤ᵉ n
       · have hieqn : i = n := le_antisymm_nat hi hn hin hnle
-        rw [if_pos hin, hieqn, ← hlenf, hjf.2.1]
+        rw [ite_eq_left hin, hieqn, ← hlenf, hjf.2.1]
         exact ⟨fun _ => hR1 y hyX, fun _ => hR2 y hyX⟩
-      · rw [if_neg hin]
+      · rw [ite_eq_right hin]
         exact ⟨fun _ => hR1 y hyX, fun _ => hR2 y hyX⟩
 
 /-- Helper predicate for `type_of`: every `[x, y] ∈ e1 ⊔ e2` for `e1, e2 ∈ Y` is joined by
@@ -866,7 +866,7 @@ theorem def4 {X : TarskiSet.{u}} {Y : ORDERS_2.RelStr.{u}}
       ¬ isJointBound X Y (type_of X Y +ᶜ FUNCT_3.one) := by
   have hex := type_of_exists hY he ho
   unfold type_of
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- `LATTICE5:13` — If `Y` has some `e ≠ id X` and `isJointBound X Y (n + 2)`, then
@@ -1336,37 +1336,37 @@ theorem def10 {A : TarskiSet.{u}} {L : ORDERS_2.RelStr.{u}} {d q : TarskiSet.{u}
     rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     unfold newBiVal
     by_cases h1 : u ∈ A ∧ v ∈ A
-    · rw [if_pos h1]; exact biApp_mem hd hLne h1.1 h1.2
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact biApp_mem hd hLne h1.1 h1.2
+    · rw [ite_eq_right h1]
       by_cases c1 : u = TARSKI.singleton A ∧ v = TARSKI.singleton A
-      · rw [if_pos c1]; exact hbot
-      rw [if_neg c1]; by_cases c2 : u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton (TARSKI.singleton A)
-      · rw [if_pos c2]; exact hbot
-      rw [if_neg c2]; by_cases c3 : u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))
-      · rw [if_pos c3]; exact hbot
-      rw [if_neg c3]; by_cases c4 : (u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))) ∨ (u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton (TARSKI.singleton A))
-      · rw [if_pos c4]; exact hq3
-      rw [if_neg c4]; by_cases c5 : (u = TARSKI.singleton A ∧ v = TARSKI.singleton (TARSKI.singleton A)) ∨ (u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton A)
-      · rw [if_pos c5]; exact hq4
-      rw [if_neg c5]; by_cases c6 : (u = TARSKI.singleton A ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))) ∨ (u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton A)
-      · rw [if_pos c6]; exact (LATTICE3.posetJoin_spec hLS hq3 hq4).1
-      rw [if_neg c6]; by_cases c7 : u ∈ A ∧ v = TARSKI.singleton A
-      · rw [if_pos c7]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c7.1 hq1) hq3).1
-      rw [if_neg c7]; by_cases c8 : u = TARSKI.singleton A ∧ v ∈ A
-      · rw [if_pos c8]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c8.2 hq1) hq3).1
-      rw [if_neg c8]; by_cases c9 : u ∈ A ∧ v = TARSKI.singleton (TARSKI.singleton A)
-      · rw [if_pos c9]; exact (LATTICE3.posetJoin_spec hLS (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c9.1 hq1) hq3).1 hq4).1
-      rw [if_neg c9]; by_cases c10 : u = TARSKI.singleton (TARSKI.singleton A) ∧ v ∈ A
-      · rw [if_pos c10]; exact (LATTICE3.posetJoin_spec hLS (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c10.2 hq1) hq3).1 hq4).1
-      rw [if_neg c10]; by_cases c11 : u ∈ A ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))
-      · rw [if_pos c11]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c11.1 hq2) hq4).1
-      rw [if_neg c11]; by_cases c12 : u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v ∈ A
-      · rw [if_pos c12]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c12.2 hq2) hq4).1
-      rw [if_neg c12]; exact hbot
+      · rw [ite_eq_left c1]; exact hbot
+      rw [ite_eq_right c1]; by_cases c2 : u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton (TARSKI.singleton A)
+      · rw [ite_eq_left c2]; exact hbot
+      rw [ite_eq_right c2]; by_cases c3 : u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))
+      · rw [ite_eq_left c3]; exact hbot
+      rw [ite_eq_right c3]; by_cases c4 : (u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))) ∨ (u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton (TARSKI.singleton A))
+      · rw [ite_eq_left c4]; exact hq3
+      rw [ite_eq_right c4]; by_cases c5 : (u = TARSKI.singleton A ∧ v = TARSKI.singleton (TARSKI.singleton A)) ∨ (u = TARSKI.singleton (TARSKI.singleton A) ∧ v = TARSKI.singleton A)
+      · rw [ite_eq_left c5]; exact hq4
+      rw [ite_eq_right c5]; by_cases c6 : (u = TARSKI.singleton A ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))) ∨ (u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v = TARSKI.singleton A)
+      · rw [ite_eq_left c6]; exact (LATTICE3.posetJoin_spec hLS hq3 hq4).1
+      rw [ite_eq_right c6]; by_cases c7 : u ∈ A ∧ v = TARSKI.singleton A
+      · rw [ite_eq_left c7]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c7.1 hq1) hq3).1
+      rw [ite_eq_right c7]; by_cases c8 : u = TARSKI.singleton A ∧ v ∈ A
+      · rw [ite_eq_left c8]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c8.2 hq1) hq3).1
+      rw [ite_eq_right c8]; by_cases c9 : u ∈ A ∧ v = TARSKI.singleton (TARSKI.singleton A)
+      · rw [ite_eq_left c9]; exact (LATTICE3.posetJoin_spec hLS (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c9.1 hq1) hq3).1 hq4).1
+      rw [ite_eq_right c9]; by_cases c10 : u = TARSKI.singleton (TARSKI.singleton A) ∧ v ∈ A
+      · rw [ite_eq_left c10]; exact (LATTICE3.posetJoin_spec hLS (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c10.2 hq1) hq3).1 hq4).1
+      rw [ite_eq_right c10]; by_cases c11 : u ∈ A ∧ v = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A))
+      · rw [ite_eq_left c11]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c11.1 hq2) hq4).1
+      rw [ite_eq_right c11]; by_cases c12 : u = TARSKI.singleton (TARSKI.singleton (TARSKI.singleton A)) ∧ v ∈ A
+      · rw [ite_eq_left c12]; exact (LATTICE3.posetJoin_spec hLS (biApp_mem hd hLne c12.2 hq2) hq4).1
+      rw [ite_eq_right c12]; exact hbot
   refine ⟨hbi, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro u v hu hv
     rw [new_bi_fun_app ((mem_new_set_iff A u).mpr (Or.inl hu)) ((mem_new_set_iff A v).mpr (Or.inl hv))]
-    unfold newBiVal; rw [if_pos ⟨hu, hv⟩]
+    unfold newBiVal; rw [ite_eq_left ⟨hu, hv⟩]
   · rw [new_bi_fun_app hs1m hs1m]; unfold newBiVal
     simp [hns1]
   · rw [new_bi_fun_app hs2m hs2m]; unfold newBiVal
@@ -1851,7 +1851,7 @@ theorem def12_iff (A : TarskiSet.{u}) (O : TarskiSet.{u}) (hO : ORDINAL1.isOrdin
     x = ConsecutiveSet A O ↔ ORDINAL2.RecWitness O x A (fun _ X => new_set X) limitUnion := by
   have ⟨hex, huniq⟩ := ORDINAL2.sch_TSDef (B0 := A) hO (fun _ X => new_set X) limitUnion
   unfold ConsecutiveSet
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact ⟨fun h => h ▸ Classical.choose_spec hex, fun hw => huniq x _ hw (Classical.choose_spec hex)⟩
 
 /-- `LATTICE5:21` — `ConsecutiveSet(A, ∅) = A`. -/
@@ -2006,7 +2006,7 @@ theorem def16_iff (A : TarskiSet.{u}) (L : ORDERS_2.RelStr.{u}) (d q : TarskiSet
   have ⟨hex, huniq⟩ := ORDINAL2.sch_TSDef (B0 := d) hO
     (fun C X => new_bi_fun (ConsecutiveSet A C) L (BiFun X) (Quadr q C)) limitUnion
   unfold ConsecutiveDelta
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact ⟨fun h => h ▸ Classical.choose_spec hex, fun hw => huniq x _ hw (Classical.choose_spec hex)⟩
 
 /-- `LATTICE5:26` — `ConsecutiveDelta(q, ∅) = d`. -/
@@ -2527,8 +2527,8 @@ theorem def21 {L : ORDERS_2.RelStr.{u}}
     obtain ⟨x, y, hx, hy, rfl⟩ := (ZFMISC_1.def2 L.carrier L.carrier p).mp hp
     rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
     by_cases hxy : x = y
-    · rw [if_pos hxy]; exact hbot
-    · rw [if_neg hxy]; exact join_mem hLS hx hy
+    · rw [ite_eq_left hxy]; exact hbot
+    · rw [ite_eq_right hxy]; exact join_mem hLS hx hy
   have happ : ∀ x y, x ∈ L.carrier → y ∈ L.carrier →
       (x ≠ y → biApp (BasicDF L) x y = LATTICE3.posetJoin L x y) ∧
       (x = y → biApp (BasicDF L) x y = YELLOW_0.Bottom L) := by
@@ -2541,7 +2541,7 @@ theorem def21 {L : ORDERS_2.RelStr.{u}}
     change (x ≠ y → FUNCT_1.apply (BasicDF L) (TARSKI.pair x y) = LATTICE3.posetJoin L x y) ∧
            (x = y → FUNCT_1.apply (BasicDF L) (TARSKI.pair x y) = YELLOW_0.Bottom L)
     unfold BasicDF; rw [hsp, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-    exact ⟨fun hne => if_neg hne, fun heq => if_pos heq⟩
+    exact ⟨fun hne => ite_eq_right hne, fun heq => ite_eq_left heq⟩
   refine ⟨⟨hbi, ?_, ?_, ?_⟩, happ⟩
   · intro x y hx hy
     by_cases hxy : x = y
@@ -3185,5 +3185,5 @@ theorem th44 {L : ORDERS_2.RelStr.{u}}
       exact ⟨F, hFX, hFne, FINSEQ_1.len_eq_of_dom hFX.1 hm hdomF,
         h1id.symm ▸ h2id.symm ▸ th11 hxFS hm hmne hrefl hrefl rfl⟩
     unfold type_of
-    rw [dif_neg hno]
+    rw [dite_eq_right hno]
     exact NAT_1.th2 three_isNatural

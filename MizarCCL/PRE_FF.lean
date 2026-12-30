@@ -621,8 +621,8 @@ theorem fuscStep_mem (n x : TarskiSet.{u}) (_hn : ORDINAL1.isNatural n)
   let w := if v ∈ NUMBERS.NAT then v else ∅
   have hw : w ∈ NUMBERS.NAT := by
     by_cases h : v ∈ NUMBERS.NAT
-    · simp only [w, if_pos h]; exact h
-    · simp only [w, if_neg h]; exact NUMBERS.zero_mem_NAT
+    · simp only [w, ite_eq_left h]; exact h
+    · simp only [w, ite_eq_right h]; exact NUMBERS.zero_mem_NAT
   refine (FINSEQ_1.def11 NUMBERS.NAT _).mpr ⟨FINSEQ_1.concat_isFinSequence hxfs.1 (FINSEQ_1.singletonSeq_isFinSequence w), ?_⟩
   rw [FINSEQ_1.th31 hxfs.1 (FINSEQ_1.singletonSeq_isFinSequence w),
       ((FINSEQ_1.th39 (FINSEQ_1.singletonSeq_isFinSequence w)).mp rfl).2]
@@ -685,7 +685,7 @@ private theorem fuscSeq_step_clean {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural 
           (INT_1.th25 hkR).mpr hkI]
     have hmod : INT_1.intMod (n +ᶜ XCMPLX_1.two) XCMPLX_1.two = ∅ := by
       unfold INT_1.intMod
-      rw [if_pos (Ne.symm zero_lt_two.2), hdiv, heq,
+      rw [ite_eq_left (Ne.symm zero_lt_two.2), hdiv, heq,
           XCMPLX_0.mul_comm (rc hkR) (rc two_isReal), XCMPLX_1.th14 (rc (XREAL_0.mul_isReal two_isReal hkR))]
     have hk1 : FUNCT_3.one ≤ᵉ k := by
       have h2le : XCMPLX_1.two ≤ᵉ XCMPLX_1.two *ᶜ k := by
@@ -727,7 +727,7 @@ private theorem fuscSeq_step_clean {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural 
                           XCMPLX_0.add_comm (rc one_isReal) (rc hkR)] at h
     have hmod : INT_1.intMod (n +ᶜ XCMPLX_1.two) XCMPLX_1.two = FUNCT_3.one := by
       unfold INT_1.intMod
-      rw [if_pos (Ne.symm zero_lt_two.2), hdiv, heq, XCMPLX_0.mul_comm (rc hkR) (rc two_isReal),
+      rw [ite_eq_left (Ne.symm zero_lt_two.2), hdiv, heq, XCMPLX_0.mul_comm (rc hkR) (rc two_isReal),
           XCMPLX_0.add_comm (rc (XREAL_0.mul_isReal two_isReal hkR)) (rc one_isReal),
           ← XCMPLX_1.th26 (rc one_isReal) (rc (XREAL_0.mul_isReal two_isReal hkR))]
     have hk1 : FUNCT_3.one ≤ᵉ k := by
@@ -801,8 +801,8 @@ theorem Fusc_mem_NAT {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) : Fusc n �
   classical
   unfold Fusc
   by_cases h0 : n = ∅
-  · rw [if_pos h0]; exact NUMBERS.zero_mem_NAT
-  · rw [if_neg h0]
+  · rw [ite_eq_left h0]; exact NUMBERS.zero_mem_NAT
+  · rw [ite_eq_right h0]
     rcases NAT_1.th6 hn with rfl | ⟨l, hl, rfl⟩
     · exact (h0 rfl).elim
     · rw [← XCMPLX_1.th26 (rc (nat_isReal hl)) (rc one_isReal)]
@@ -813,7 +813,7 @@ theorem Fusc_mem_NAT {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) : Fusc n �
         (le_refl_r (XREAL_0.add_isReal (nat_isReal hl) one_isReal))
 
 theorem def2_zero : Fusc (∅ : TarskiSet.{u}) = ∅ := by
-  classical unfold Fusc; rw [if_pos rfl]
+  classical unfold Fusc; rw [ite_eq_left rfl]
 
 theorem def2_pos {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ ∅) :
     ∃ l fusc, l ∈ NUMBERS.NAT ∧
@@ -833,7 +833,7 @@ theorem def2_pos {n : TarskiSet.{u}} (hn : ORDINAL1.isNatural n) (hn0 : n ≠ �
   rcases NAT_1.th6 hn with rfl | ⟨l, hl, rfl⟩
   · exact (hn0 rfl).elim
   · refine ⟨l, fuscSeq, nat_mem_NAT hl, fuscSeq_spec.1, rfl, ?_, fuscSeq_spec.2.1, fun m hm => fuscSeq_step_clean hm⟩
-    unfold Fusc; rw [if_neg hn0, ← XCMPLX_1.th26 (rc (nat_isReal hl)) (rc one_isReal)]
+    unfold Fusc; rw [ite_eq_right hn0, ← XCMPLX_1.th26 (rc (nat_isReal hl)) (rc one_isReal)]
 
 private theorem Fusc_eq_at {n m : TarskiSet.{u}}
     (hn : ORDINAL1.isNatural n) (hn0 : n ≠ ∅) (hm : ORDINAL1.isNatural m) (hnm : n ≤ᵉ m +ᶜ FUNCT_3.one) :
@@ -841,7 +841,7 @@ private theorem Fusc_eq_at {n m : TarskiSet.{u}}
   classical
   rcases NAT_1.th6 hn with rfl | ⟨l, hl, rfl⟩
   · exact (hn0 rfl).elim
-  · unfold Fusc; rw [if_neg hn0, ← XCMPLX_1.th26 (rc (nat_isReal hl)) (rc one_isReal)]
+  · unfold Fusc; rw [ite_eq_right hn0, ← XCMPLX_1.th26 (rc (nat_isReal hl)) (rc one_isReal)]
     have hlm : l ≤ᵉ m := (XREAL_1.th6 (nat_isReal hl) (nat_isReal hm) one_isReal).mpr hnm
     have hl1 : FUNCT_3.one ≤ᵉ l +ᶜ FUNCT_3.one := by
       have h := XREAL_1.th7 zero_isReal (nat_isReal hl) one_isReal one_isReal (NAT_1.nat_nonneg hl) (le_refl_r one_isReal)

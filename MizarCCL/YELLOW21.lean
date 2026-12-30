@@ -57,7 +57,7 @@ noncomputable def asOneSorted (a : TarskiSet.{u}) : STRUCT_0.OneSorted.{u} :=
 private theorem asOneSorted_encode (P : RelStr.{u}) :
     asOneSorted (ORDERS_3.encodeRelStr P) = P.toOneSorted := by
   unfold asOneSorted
-  rw [if_pos (encoded_encode P), ORDERS_3.carrierOf_encode]
+  rw [ite_eq_left (encoded_encode P), ORDERS_3.carrierOf_encode]
 
 private theorem asOneSorted_decoded {a : TarskiSet.{u}} (h : isEncodedRel a) :
     asOneSorted a = (ORDERS_3.decodeRelStr a).toOneSorted := by
@@ -1334,7 +1334,7 @@ private theorem sub_carrierOf {A B : AltCatStr.{u}} (hA : ALTCAT_3.isCategory A)
     (hB : ALTCAT_2.isSubcategory A B) {b : TarskiSet.{u}} (hb : b ∈ B.carrier) :
     YELLOW18.carrierOf B b = YELLOW18.carrierOf A b := by
   unfold YELLOW18.carrierOf
-  rw [if_pos hb, if_pos (hB.1.1 b hb), ALTCAT_2.th34 hA.2.2 hB hb]
+  rw [ite_eq_left hb, ite_eq_left (hB.1.1 b hb), ALTCAT_2.th34 hA.2.2 hB hb]
 
 /-- Cluster registration: subcategories inherit set identities. -/
 theorem reg_subcategory_setIdInheriting {A B : AltCatStr.{u}}

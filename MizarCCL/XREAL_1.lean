@@ -2883,12 +2883,12 @@ theorem th231 {a b c : TarskiSet.{u}}
 theorem th232 {a : TarskiSet.{u}} (ha : XREAL_0.isReal a) :
     (a -' a) = ∅ := by
   have h0 : (∅ : TarskiSet.{u}) ≤ᵉ (a -ᶜ a) := by rw [XCMPLX_1.th14 (rC ha)]; exact le_refl zero_isReal
-  rw [XREAL_0.def2 a a, if_pos h0, XCMPLX_1.th14 (rC ha)]
+  rw [XREAL_0.def2 a a, ite_eq_left h0, XCMPLX_1.th14 (rC ha)]
 
 /-- `XREAL_1:233` — `b ≤ a → a -' b = a - b`. -/
 theorem th233 {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.isReal b)
     (hba : b ≤ᵉ a) : (a -' b) = (a -ᶜ b) :=
-  by rw [XREAL_0.def2 a b, if_pos (lm22 hb ha hba)]
+  by rw [XREAL_0.def2 a b, ite_eq_left (lm22 hb ha hba)]
 
 /-- `XREAL_1:234` — `c ≤ a ∧ c ≤ b ∧ a -' c = b -' c → a = b`. -/
 theorem th234 {a b c : TarskiSet.{u}}

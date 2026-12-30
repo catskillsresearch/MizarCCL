@@ -1194,13 +1194,13 @@ theorem th23 {T : PRE_TOPC.TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T)
     obtain ⟨n, y, rfl⟩ := hSfn.1 p hp
     have hn : n ∈ NUMBERS.NAT := hSdom ▸ (RELAT_1.dom_iff S n).mpr ⟨y, hp⟩
     have hy : y = FUNCT_1.apply S n := ((FUNCT_1.th1 hSfn.2).mp hp).2
-    rw [hy, hSapp n hn, dif_pos hn]
+    rw [hy, hSapp n hn, dite_eq_left hn]
     exact ZFMISC_1.th87.mpr ⟨hn, hA _ ((XBOOLE_0.def4 _ _ _).mp (Classical.choose_spec (hex_pt n hn))).1⟩
   have hSrng : RELAT_1.rng S ⊆ A := by
     intro y hy
     obtain ⟨n, hn_dom, rfl⟩ := (FUNCT_1.def3 hSfn.2).mp hy
     have hn : n ∈ NUMBERS.NAT := hSdom ▸ hn_dom
-    rw [hSapp n hn, dif_pos hn]
+    rw [hSapp n hn, dite_eq_left hn]
     exact ((XBOOLE_0.def4 _ _ _).mp (Classical.choose_spec (hex_pt n hn))).1
   refine ⟨S, hSseq, hSrng, (def5 hx).mpr ?_⟩
   intro U hUT hUop hxU
@@ -1208,7 +1208,7 @@ theorem th23 {T : PRE_TOPC.TopStruct.{u}} (hT : PRE_TOPC.isTopSpace T)
   obtain ⟨n, hn_dom, hfnV⟩ := (FUNCT_1.def3 hf.1.1.2).mp (hfrng.symm ▸ hVB)
   have hn : n ∈ NUMBERS.NAT := hfdom ▸ hn_dom
   refine ⟨n, hn, fun m hm hnm => ?_⟩
-  rw [hSapp m hm, dif_pos hm]
+  rw [hSapp m hm, dite_eq_left hm]
   have hGm : Classical.choose (hex_pt m hm) ∈ G m :=
     ((XBOOLE_0.def4 _ _ _).mp (Classical.choose_spec (hex_pt m hm))).2
   have hfn_mem : Classical.choose (hex_pt m hm) ∈ FUNCT_1.apply f n :=
@@ -1598,11 +1598,11 @@ theorem th32 : ¬ isFirstCountable REAL_Q.{u} := by
     obtain ⟨n, y, rfl⟩ := hSfn.1 p hp
     have hn : n ∈ NUMBERS.NAT := hSdom ▸ (RELAT_1.dom_iff S n).mpr ⟨y, hp⟩
     have hy : y = FUNCT_1.apply S n := ((FUNCT_1.th1 hSfn.2).mp hp).2
-    rw [hy, hSapp n hn, dif_pos hn]
+    rw [hy, hSapp n hn, dite_eq_left hn]
     exact ZFMISC_1.th87.mpr ⟨hn, (Classical.choose_spec (hex_y n hn)).1⟩
   have hScl : PRE_TOPC.isClosed TOPMETR.R1 (RELAT_1.rng S) := by
     refine th9 hSseq fun n hn => ?_
-    rw [hSapp n hn, dif_pos hn]
+    rw [hSapp n hn, dite_eq_left hn]
     exact (Classical.choose_spec (hex_y n hn)).2.2.2
   -- W = ((REAL  rng S)  NAT) ∪ {REAL} is an open neighborhood of REAL in REAL?
   let O := TOPMETR.R1.{u}.carrier \ RELAT_1.rng S
@@ -1610,7 +1610,7 @@ theorem th32 : ¬ isFirstCountable REAL_Q.{u} := by
   have hNO : NUMBERS.NAT ⊆ O := fun n hn => (XBOOLE_0.def5 _ _ n).mpr ⟨NUMBERS.NAT_sub_REAL n hn, fun hnrng => by
     obtain ⟨k, hk_dom, hSk⟩ := (FUNCT_1.def3 hSfn.2).mp hnrng
     have hk : k ∈ NUMBERS.NAT := hSdom ▸ hk_dom
-    rw [hSapp k hk, dif_pos hk] at hSk
+    rw [hSapp k hk, dite_eq_left hk] at hSk
     exact (Classical.choose_spec (hex_y k hk)).2.2.1 (hSk ▸ hn)⟩
   let W := (O \ NUMBERS.NAT) ∪ TARSKI.singleton NUMBERS.REAL
   have hWsub : W ⊆ REAL_Q.{u}.carrier := fun x hx => by
@@ -1623,7 +1623,7 @@ theorem th32 : ¬ isFirstCountable REAL_Q.{u} := by
   obtain ⟨n, hn_dom, hfnV⟩ := (FUNCT_1.def3 hf.1.1.2).mp (hfrng.symm ▸ hVB)
   have hn : n ∈ NUMBERS.NAT := hfdom ▸ hn_dom
   have hSn_in_V : FUNCT_1.apply S n ∈ V := by
-    rw [hfnV, hSapp n hn, dif_pos hn]
+    rw [hfnV, hSapp n hn, dite_eq_left hn]
     exact (Classical.choose_spec (hex_y n hn)).2.1
   have hSn_in_W : FUNCT_1.apply S n ∈ W := hVW _ hSn_in_V
   rcases (XBOOLE_0.def3 _ _ _).mp hSn_in_W with h1 | h2
@@ -1631,7 +1631,7 @@ theorem th32 : ¬ isFirstCountable REAL_Q.{u} := by
     exact ((XBOOLE_0.def5 _ _ _).mp hSnO).2 ((FUNCT_1.def3 hSfn.2).mpr ⟨n, hSdom.symm ▸ hn, rfl⟩)
   · have hSnR : FUNCT_1.apply S n = NUMBERS.REAL := (TARSKI.def1 _ _).mp h2
     have hSn_real : FUNCT_1.apply S n ∈ NUMBERS.REAL := by
-      rw [hSapp n hn, dif_pos hn]; exact (Classical.choose_spec (hex_y n hn)).1
+      rw [hSapp n hn, dite_eq_left hn]; exact (Classical.choose_spec (hex_y n hn)).1
     exact REAL_not_mem_REAL (hSnR ▸ hSn_real)
 
 /-- Mizar `FRECHET:33` — `REAL?` is a Fréchet space. -/

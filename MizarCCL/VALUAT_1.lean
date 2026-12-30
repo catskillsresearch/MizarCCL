@@ -218,8 +218,8 @@ theorem listInRel_mem {Al A ll r : TarskiSet.{u}} :
   have hv' : v ∈ ValuationsIn Al A := hspec.2.1 ▸ hv
   rw [hspec.2.2 v hv']
   by_cases h : valList v ll ∈ r
-  · rw [if_pos h]; exact MARGREL1.TRUE_mem_BOOLEAN
-  · rw [if_neg h]; exact MARGREL1.FALSE_mem_BOOLEAN
+  · rw [ite_eq_left h]; exact MARGREL1.TRUE_mem_BOOLEAN
+  · rw [ite_eq_right h]; exact MARGREL1.FALSE_mem_BOOLEAN
 
 theorem def4 {Al A ll r v : TarskiSet.{u}} (hv : v ∈ ValuationsIn Al A) :
     (valList v ll ∈ r ↔ FUNCT_1.apply (listInRel Al A ll r) v = XBOOLEAN.TRUE) ∧
@@ -228,9 +228,9 @@ theorem def4 {Al A ll r v : TarskiSet.{u}} (hv : v ∈ ValuationsIn Al A) :
     (fun v => @ite _ (valList v ll ∈ r) (Classical.propDecidable _) XBOOLEAN.TRUE XBOOLEAN.FALSE))
   rw [show listInRel Al A ll r = Classical.choose _ from rfl, hspec.2.2 v hv]
   by_cases h : valList v ll ∈ r
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ⟨⟨fun _ => rfl, fun _ => h⟩, ⟨fun hn => False.elim (hn h), fun heq => False.elim (XBOOLEAN.TRUE_ne_FALSE heq)⟩⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact ⟨⟨fun hm => False.elim (h hm), fun heq => False.elim (XBOOLEAN.FALSE_ne_TRUE heq)⟩, ⟨fun _ => rfl, fun _ => h⟩⟩
 
 -- ============================================================
@@ -335,7 +335,7 @@ theorem Valid_mem {Al A J p : TarskiSet.{u}} (hAl : QC_LANG1.isQCAlphabet Al)
     (hp : p ∈ CQC_LANG.CQCWFF Al) :
     Valid Al A J p ∈ FUNCT_2.Funcs (ValuationsIn Al A) MARGREL1.BOOLEAN := by
   classical
-  unfold Valid; rw [dif_pos hAl]
+  unfold Valid; rw [dite_eq_left hAl]
   exact FUNCT_2.th5 (Classical.choose_spec (validFunc_exists (A := A) (J := J) hAl)).1
     (FUNCT_2.Funcs_nonempty_of_ne_cod _ _ MARGREL1.BOOLEAN_nonempty) hp
 
@@ -344,7 +344,7 @@ theorem def6 {Al A J p : TarskiSet.{u}} (hAl : QC_LANG1.isQCAlphabet Al) :
   classical
   refine ⟨Classical.choose (validFunc_exists (A := A) (J := J) hAl),
     Classical.choose_spec (validFunc_exists (A := A) (J := J) hAl), ?_⟩
-  unfold Valid; rw [dif_pos hAl]
+  unfold Valid; rw [dite_eq_left hAl]
 
 /-- `VALUAT_1:4` (`Th4`) — `Valid(VERUM(Al), J) = Valuations_in(Al, A) --> TRUE`. -/
 theorem th4 {Al A J : TarskiSet.{u}} (hAl : QC_LANG1.isQCAlphabet Al) :

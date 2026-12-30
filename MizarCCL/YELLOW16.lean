@@ -1001,7 +1001,7 @@ theorem relAt_isPoset {I J i : TarskiSet.{u}}
   obtain ⟨S, hS, hP⟩ := hpy _ hmem
   have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R := ⟨S, hS⟩
   have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   have heq : WAYBEL_3.relAt J i = S := ORDERS_3.encodeRelStr_inj (hsp.symm.trans hS)
   rw [heq]; exact hP
 
@@ -1015,7 +1015,7 @@ theorem relAt_nonempty {I J i : TarskiSet.{u}}
   obtain ⟨S, hS, _⟩ := hpy _ hmem
   have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R := ⟨S, hS⟩
   have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   exact hne _ hmem (WAYBEL_3.relAt J i) hsp
 
 /-- Cluster registration: `product J` is transitive and antisymmetric (hence a Poset)
@@ -1042,7 +1042,7 @@ private theorem product_apply_mem {I J f i : TarskiSet.{u}}
   obtain ⟨R, hR⟩ := hry _ hJi_mem
   have hex : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
   have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   have hcar : S.carrier = (WAYBEL_3.relAt J i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
   rwa [hSeq, hcar] at hfi
 
@@ -1070,7 +1070,7 @@ theorem lm1 {I J X : TarskiSet.{u}}
     obtain ⟨R, hR⟩ := hry _ hJi_mem
     have hex : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
     have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     have hcar : S.carrier = (WAYBEL_3.relAt J i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
     rw [hSeq, hcar, PBOOLE.msLambda_apply _ hiI]
     exact (YELLOW_0.def9 (hsup i hiI)).1
@@ -1120,7 +1120,7 @@ theorem lm2 {I J X : TarskiSet.{u}}
     obtain ⟨R, hR⟩ := hry _ hJi_mem
     have hex : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
     have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     have hcar : S.carrier = (WAYBEL_3.relAt J i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
     rw [hSeq, hcar, PBOOLE.msLambda_apply _ hiI]
     exact (YELLOW_0.def10 (hinf i hiI)).1
@@ -1213,20 +1213,20 @@ theorem th31 {I J X : TarskiSet.{u}}
         obtain ⟨R, hR⟩ := hry _ hJj_mem
         have hex' : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J j = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
         have hsp : FUNCT_1.apply J j = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J j) := by
-          unfold WAYBEL_3.relAt; rw [dif_pos hex']; exact Classical.choose_spec hex'
+          unfold WAYBEL_3.relAt; rw [dite_eq_left hex']; exact Classical.choose_spec hex'
         have hcar : S.carrier = (WAYBEL_3.relAt J j).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
         rw [hSeq, hcar, PBOOLE.msLambda_apply _ hjI]
         by_cases hji : j = i
-        · subst hji; rw [if_pos rfl]; exact hb
-        · rw [if_neg hji]; exact product_apply_mem hms hry hs.1 hjI
+        · subst hji; rw [ite_eq_left rfl]; exact hb
+        · rw [ite_eq_right hji]; exact product_apply_mem hms hry hs.1 hjI
       have hgub : LATTICE3.isSetLEThan (YELLOW_1.product I J) X g := by
         refine (th29 hms hpy hgP hXsub).mpr fun j hj => ?_
         rw [PBOOLE.msLambda_apply _ hj]
         by_cases hji : j = i
-        · subst hji; rw [if_pos rfl]; exact hble
-        · rw [if_neg hji]; exact (th29 hms hpy hs.1 hXsub).mp hs.2.1 j hj
+        · subst hji; rw [ite_eq_left rfl]; exact hble
+        · rw [ite_eq_right hji]; exact (th29 hms hpy hs.1 hXsub).mp hs.2.1 j hj
       have hsg := (WAYBEL_3.th28 hms hry hs.1 hgP).mp (hs.2.2.1 g hgP hgub) i hi
-      rwa [PBOOLE.msLambda_apply _ hi, if_pos rfl] at hsg
+      rwa [PBOOLE.msLambda_apply _ hi, ite_eq_left rfl] at hsg
     exact ⟨_, hsi, hub_i, hmin_i, fun c hc h1 h2 => hP_i.2.2 c _ hc hsi (h2 _ hsi hub_i) (hmin_i c hc h1)⟩
   · intro h; exact (lm1 hms hpy hne hXsub h).2.1
 
@@ -1262,20 +1262,20 @@ theorem th32 {I J X : TarskiSet.{u}}
         obtain ⟨R, hR⟩ := hry _ hJj_mem
         have hex' : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J j = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
         have hsp : FUNCT_1.apply J j = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J j) := by
-          unfold WAYBEL_3.relAt; rw [dif_pos hex']; exact Classical.choose_spec hex'
+          unfold WAYBEL_3.relAt; rw [dite_eq_left hex']; exact Classical.choose_spec hex'
         have hcar : S.carrier = (WAYBEL_3.relAt J j).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
         rw [hSeq, hcar, PBOOLE.msLambda_apply _ hjI]
         by_cases hji : j = i
-        · subst hji; rw [if_pos rfl]; exact hb
-        · rw [if_neg hji]; exact product_apply_mem hms hry hs.1 hjI
+        · subst hji; rw [ite_eq_left rfl]; exact hb
+        · rw [ite_eq_right hji]; exact product_apply_mem hms hry hs.1 hjI
       have hglb : LATTICE3.isLEThan (YELLOW_1.product I J) g X := by
         refine (th30 hms hpy hgP hXsub).mpr fun j hj => ?_
         rw [PBOOLE.msLambda_apply _ hj]
         by_cases hji : j = i
-        · subst hji; rw [if_pos rfl]; exact hble
-        · rw [if_neg hji]; exact (th30 hms hpy hs.1 hXsub).mp hs.2.1 j hj
+        · subst hji; rw [ite_eq_left rfl]; exact hble
+        · rw [ite_eq_right hji]; exact (th30 hms hpy hs.1 hXsub).mp hs.2.1 j hj
       have hgs := (WAYBEL_3.th28 hms hry hgP hs.1).mp (hs.2.2.1 g hgP hglb) i hi
-      rwa [PBOOLE.msLambda_apply _ hi, if_pos rfl] at hgs
+      rwa [PBOOLE.msLambda_apply _ hi, ite_eq_left rfl] at hgs
     exact ⟨_, hsi, hlb_i, hmax_i, fun c hc h1 h2 => hP_i.2.2 c _ hc hsi (hmax_i c hc h1) (h2 _ hsi hlb_i)⟩
   · intro h; exact (lm2 hms hpy hne hXsub h).2.1
 
@@ -1339,7 +1339,7 @@ theorem th36 {I J K : TarskiSet.{u}}
     obtain ⟨R, hR⟩ := hryJ _ hJi_mem
     have hex : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply J i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
     have hsp : FUNCT_1.apply J i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt J i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     have hcarS : S.carrier = (WAYBEL_3.relAt J i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
     rw [hSeq, hcarS]
     exact (hsub i hiI).1 _ hfiK
@@ -1376,7 +1376,7 @@ private theorem relAt_mapsTo {X : TarskiSet.{u}} {L : ORDERS_2.RelStr.{u}} {i : 
   have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply (FUNCOP_1.mapsTo X (ORDERS_3.encodeRelStr L)) i = ORDERS_3.encodeRelStr R := ⟨L, hJi⟩
   have hsp : FUNCT_1.apply (FUNCOP_1.mapsTo X (ORDERS_3.encodeRelStr L)) i =
       ORDERS_3.encodeRelStr (WAYBEL_3.relAt (FUNCOP_1.mapsTo X (ORDERS_3.encodeRelStr L)) i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   exact ORDERS_3.encodeRelStr_inj (hsp.symm.trans hJi)
 
 /-- `YELLOW16:38` — if `S` is a `SubRelStr` of `L`, then `S |^ X` is a `SubRelStr` of `L |^ X`. -/
@@ -1505,7 +1505,7 @@ theorem sch_ProductSupsInheriting {I J K : TarskiSet.{u}}
   obtain ⟨R, hR⟩ := hryK _ hKi_mem
   have hexR : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply K i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
   have hsp : FUNCT_1.apply K i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt K i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hexR]; exact Classical.choose_spec hexR
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hexR]; exact Classical.choose_spec hexR
   have hcarS : S.carrier = (WAYBEL_3.relAt K i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
   rw [hSeq, hcarS, ← hfeq, th33 hmsJ hpyJ hneJ hXsubJ hexJ hiI]
   have hpi_sub : CARD_3.pi X i ⊆ (WAYBEL_3.relAt K i).carrier := fun y hy => by
@@ -1571,7 +1571,7 @@ theorem sch_ProductInfsInheriting {I J K : TarskiSet.{u}}
   obtain ⟨R, hR⟩ := hryK _ hKi_mem
   have hexR : ∃ R' : ORDERS_2.RelStr.{u}, FUNCT_1.apply K i = ORDERS_3.encodeRelStr R' := ⟨R, hR⟩
   have hsp : FUNCT_1.apply K i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt K i) := by
-    unfold WAYBEL_3.relAt; rw [dif_pos hexR]; exact Classical.choose_spec hexR
+    unfold WAYBEL_3.relAt; rw [dite_eq_left hexR]; exact Classical.choose_spec hexR
   have hcarS : S.carrier = (WAYBEL_3.relAt K i).carrier := (XTUPLE_0.th1 (hSj.symm.trans hsp)).1
   rw [hSeq, hcarS, ← hfeq, th34 hmsJ hpyJ hneJ hXsubJ hexJ hiI]
   have hpi_sub : CARD_3.pi X i ⊆ (WAYBEL_3.relAt K i).carrier := fun y hy => by

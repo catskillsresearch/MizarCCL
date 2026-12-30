@@ -1537,7 +1537,7 @@ theorem GoB_exists {v1 v2 : TarskiSet.{u}}
         FUNCT_1.apply (FUNCT_1.apply M n) m = EUCLID.point2 (FUNCT_1.apply v1 n) (FUNCT_1.apply v2 m) := by
     intro n hn
     rw [hM_app n (hM_dom.symm ▸ hn)]
-    simp only [rowFn, dif_pos hn]
+    simp only [rowFn, dite_eq_left hn]
     exact Classical.choose_spec (hrow_ex n hn)
   have hM_of : FINSEQ_1.isFinSequenceOf (FINSEQ_1.finSeqs TOPREAL1.TOP_REAL_2.{u}.carrier) M := by
     refine ⟨hM_fs, fun y hy => ?_⟩
@@ -1581,7 +1581,7 @@ theorem GoB_spec {v1 v2 : TarskiSet.{u}}
     MATRIX_1.width (GoB v1 v2) = FINSEQ_1.len v2 ∧
     ∀ n m, TARSKI.pair n m ∈ MATRIX_1.Indices (GoB v1 v2) →
       MATRIX_1.entry (GoB v1 v2) n m = EUCLID.point2 (FUNCT_1.apply v1 n) (FUNCT_1.apply v2 m) := by
-  unfold GoB; rw [dif_pos ⟨hv1, hv2, hne1⟩]
+  unfold GoB; rw [dite_eq_left ⟨hv1, hv2, hne1⟩]
   exact Classical.choose_spec (GoB_exists hv1 hv2 hne1)
 
 /-- Cluster registration (`GOBOARD2` after `Def1`): for nonempty `v1, v2`, `GoB(v1, v2)` is non-empty-yielding, `X_equal-in-line`, and `Y_equal-in-column`. -/

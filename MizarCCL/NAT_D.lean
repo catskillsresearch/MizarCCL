@@ -784,9 +784,9 @@ theorem subPlus_isNatural {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNatur
     isNatural (i -' j) := by
   unfold XREAL_0.subPlus
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ (i -ᶜ j)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact isNatural_of_int_nonneg (INT_1.sub_isInteger (nat_isInteger hi) (nat_isInteger hj)) h
-  · rw [if_neg h]; exact zero_isNatural
+  · rw [ite_eq_right h]; exact zero_isNatural
 
 theorem subPlus_mem_NAT {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNatural j) :
     (i -' j) ∈ NUMBERS.NAT := (ORDINAL1.def12 _).mp (subPlus_isNatural hi hj)
@@ -795,11 +795,11 @@ private theorem subPlus_eq_zero_of_le {i j : TarskiSet.{u}} (hi : isReal i) (hj 
     (h : i ≤ᵉ j) : (i -' j) = ∅ := by
   unfold XREAL_0.subPlus
   by_cases h0 : (∅ : TarskiSet.{u}) ≤ᵉ (i -ᶜ j)
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     have hle := XREAL_1.th47 hi hj h
     exact XXREAL_0.th1 (XREAL_0.real_isExtReal (XREAL_0.sub_isReal hi hj))
                        (XREAL_0.real_isExtReal zero_isReal) hle h0
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
 
 /-- `NAT_D:34` — `(i + j) -' j = i`. -/
 theorem th34 {i j : TarskiSet.{u}} (hi : isNatural i) (hj : isNatural j) :
@@ -848,9 +848,9 @@ theorem th39 {i i1 : TarskiSet.{u}} (hi : isNatural i) (hi1 : isNatural i1)
       unfold XREAL_0.subPlus at hne0
       by_cases hc : (∅ : TarskiSet.{u}) ≤ᵉ (i -ᶜ i1)
       · exact hc
-      · rw [if_neg hc] at hne0; exact False.elim (hne0 rfl)
+      · rw [ite_eq_right hc] at hne0; exact False.elim (hne0 rfl)
     · exact le_trans zero_isReal one_isReal (XREAL_0.sub_isReal (nat_isReal hi) (nat_isReal hi1)) XREAL_0.lm8 h1
-  unfold XREAL_0.subPlus; rw [if_pos hge0]
+  unfold XREAL_0.subPlus; rw [ite_eq_left hge0]
 
 /-- `NAT_D:40` — `n -' 0 = n`. -/
 theorem th40 {n : TarskiSet.{u}} (hn : isNatural n) : (n -' ∅) = n := by

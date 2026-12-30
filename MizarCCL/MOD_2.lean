@@ -686,110 +686,110 @@ private theorem neg3_mem {a : TarskiSet.{u}} : neg3 a ∈ (set012 : TarskiSet.{u
   classical
   unfold neg3
   by_cases h0 : a = (∅ : TarskiSet.{u})
-  · rw [if_pos h0]; exact mem_set012.mpr (Or.inl rfl)
-  · rw [if_neg h0]
+  · rw [ite_eq_left h0]; exact mem_set012.mpr (Or.inl rfl)
+  · rw [ite_eq_right h0]
     by_cases h1 : a = CARD_1.num1
-    · rw [if_pos h1]; exact mem_set012.mpr (Or.inr (Or.inr rfl))
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1]; exact mem_set012.mpr (Or.inr (Or.inr rfl))
+    · rw [ite_eq_right h1]
       by_cases h2 : a = CARD_1.num2
-      · rw [if_pos h2]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
-      · rw [if_neg h2]; exact mem_set012.mpr (Or.inl rfl)
+      · rw [ite_eq_left h2]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
+      · rw [ite_eq_right h2]; exact mem_set012.mpr (Or.inl rfl)
 
 private theorem add3Op_mem {a b : TarskiSet.{u}} (ha : a ∈ (set012 : TarskiSet.{u}))
     (hb : b ∈ (set012 : TarskiSet.{u})) : add3Op a b ∈ (set012 : TarskiSet.{u}) := by
   classical
   unfold add3Op
-  by_cases h1 : a = (∅ : TarskiSet.{u}); · rw [if_pos h1]; exact hb
-  rw [if_neg h1]
-  by_cases h2 : b = (∅ : TarskiSet.{u}); · rw [if_pos h2]; exact ha
-  rw [if_neg h2]
-  by_cases h3 : a = CARD_1.num1 ∧ b = CARD_1.num1; · rw [if_pos h3]; exact mem_set012.mpr (Or.inr (Or.inr rfl))
-  rw [if_neg h3]
-  by_cases h4 : a = CARD_1.num1 ∧ b = CARD_1.num2; · rw [if_pos h4]; exact mem_set012.mpr (Or.inl rfl)
-  rw [if_neg h4]
-  by_cases h5 : a = CARD_1.num2 ∧ b = CARD_1.num1; · rw [if_pos h5]; exact mem_set012.mpr (Or.inl rfl)
-  rw [if_neg h5]
-  by_cases h6 : a = CARD_1.num2 ∧ b = CARD_1.num2; · rw [if_pos h6]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
-  rw [if_neg h6]; exact mem_set012.mpr (Or.inl rfl)
+  by_cases h1 : a = (∅ : TarskiSet.{u}); · rw [ite_eq_left h1]; exact hb
+  rw [ite_eq_right h1]
+  by_cases h2 : b = (∅ : TarskiSet.{u}); · rw [ite_eq_left h2]; exact ha
+  rw [ite_eq_right h2]
+  by_cases h3 : a = CARD_1.num1 ∧ b = CARD_1.num1; · rw [ite_eq_left h3]; exact mem_set012.mpr (Or.inr (Or.inr rfl))
+  rw [ite_eq_right h3]
+  by_cases h4 : a = CARD_1.num1 ∧ b = CARD_1.num2; · rw [ite_eq_left h4]; exact mem_set012.mpr (Or.inl rfl)
+  rw [ite_eq_right h4]
+  by_cases h5 : a = CARD_1.num2 ∧ b = CARD_1.num1; · rw [ite_eq_left h5]; exact mem_set012.mpr (Or.inl rfl)
+  rw [ite_eq_right h5]
+  by_cases h6 : a = CARD_1.num2 ∧ b = CARD_1.num2; · rw [ite_eq_left h6]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
+  rw [ite_eq_right h6]; exact mem_set012.mpr (Or.inl rfl)
 
 private theorem mul3Op_mem {a b : TarskiSet.{u}} (ha : a ∈ (set012 : TarskiSet.{u}))
     (hb : b ∈ (set012 : TarskiSet.{u})) : mul3Op a b ∈ (set012 : TarskiSet.{u}) := by
   classical
   unfold mul3Op
-  by_cases h1 : b = (∅ : TarskiSet.{u}); · rw [if_pos h1]; exact mem_set012.mpr (Or.inl rfl)
-  rw [if_neg h1]
-  by_cases h2 : a = (∅ : TarskiSet.{u}); · rw [if_pos h2]; exact mem_set012.mpr (Or.inl rfl)
-  rw [if_neg h2]
-  by_cases h3 : b = CARD_1.num1; · rw [if_pos h3]; exact ha
-  rw [if_neg h3]
-  by_cases h4 : a = CARD_1.num1; · rw [if_pos h4]; exact hb
-  rw [if_neg h4]
-  by_cases h5 : a = CARD_1.num2 ∧ b = CARD_1.num2; · rw [if_pos h5]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
-  rw [if_neg h5]; exact mem_set012.mpr (Or.inl rfl)
+  by_cases h1 : b = (∅ : TarskiSet.{u}); · rw [ite_eq_left h1]; exact mem_set012.mpr (Or.inl rfl)
+  rw [ite_eq_right h1]
+  by_cases h2 : a = (∅ : TarskiSet.{u}); · rw [ite_eq_left h2]; exact mem_set012.mpr (Or.inl rfl)
+  rw [ite_eq_right h2]
+  by_cases h3 : b = CARD_1.num1; · rw [ite_eq_left h3]; exact ha
+  rw [ite_eq_right h3]
+  by_cases h4 : a = CARD_1.num1; · rw [ite_eq_left h4]; exact hb
+  rw [ite_eq_right h4]
+  by_cases h5 : a = CARD_1.num2 ∧ b = CARD_1.num2; · rw [ite_eq_left h5]; exact mem_set012.mpr (Or.inr (Or.inl rfl))
+  rw [ite_eq_right h5]; exact mem_set012.mpr (Or.inl rfl)
 
 private theorem neg3_0 : neg3 (∅ : TarskiSet.{u}) = (∅ : TarskiSet.{u}) := by
-  classical unfold neg3; rw [if_pos rfl]
+  classical unfold neg3; rw [ite_eq_left rfl]
 private theorem neg3_1 : neg3 (CARD_1.num1 : TarskiSet.{u}) = CARD_1.num2 := by
-  classical unfold neg3; rw [if_neg zero_ne_one.symm, if_pos rfl]
+  classical unfold neg3; rw [ite_eq_right zero_ne_one.symm, ite_eq_left rfl]
 private theorem neg3_2 : neg3 (CARD_1.num2 : TarskiSet.{u}) = CARD_1.num1 := by
-  classical unfold neg3; rw [if_neg zero_ne_two.symm, if_neg one_ne_two.symm, if_pos rfl]
+  classical unfold neg3; rw [ite_eq_right zero_ne_two.symm, ite_eq_right one_ne_two.symm, ite_eq_left rfl]
 
 private theorem add3_0l (b : TarskiSet.{u}) : add3Op (∅ : TarskiSet.{u}) b = b := by
-  classical unfold add3Op; rw [if_pos rfl]
+  classical unfold add3Op; rw [ite_eq_left rfl]
 private theorem add3_0r (a : TarskiSet.{u}) : add3Op a (∅ : TarskiSet.{u}) = a := by
   classical
   unfold add3Op
   by_cases ha : a = (∅ : TarskiSet.{u})
-  · rw [if_pos ha, ha]
-  · rw [if_neg ha, if_pos rfl]
+  · rw [ite_eq_left ha, ha]
+  · rw [ite_eq_right ha, ite_eq_left rfl]
 private theorem add3_11 : add3Op (CARD_1.num1 : TarskiSet.{u}) CARD_1.num1 = CARD_1.num2 := by
-  classical unfold add3Op; rw [if_neg zero_ne_one.symm, if_neg zero_ne_one.symm, if_pos ⟨rfl, rfl⟩]
+  classical unfold add3Op; rw [ite_eq_right zero_ne_one.symm, ite_eq_right zero_ne_one.symm, ite_eq_left ⟨rfl, rfl⟩]
 private theorem add3_12 : add3Op (CARD_1.num1 : TarskiSet.{u}) CARD_1.num2 = (∅ : TarskiSet.{u}) := by
   classical
   unfold add3Op
-  rw [if_neg zero_ne_one.symm, if_neg zero_ne_two.symm,
-      if_neg (fun h => one_ne_two h.2.symm), if_pos ⟨rfl, rfl⟩]
+  rw [ite_eq_right zero_ne_one.symm, ite_eq_right zero_ne_two.symm,
+      ite_eq_right (fun h => one_ne_two h.2.symm), ite_eq_left ⟨rfl, rfl⟩]
 private theorem add3_21 : add3Op (CARD_1.num2 : TarskiSet.{u}) CARD_1.num1 = (∅ : TarskiSet.{u}) := by
   classical
   unfold add3Op
-  rw [if_neg zero_ne_two.symm, if_neg zero_ne_one.symm,
-      if_neg (fun h => one_ne_two h.1.symm), if_neg (fun h => one_ne_two h.1.symm), if_pos ⟨rfl, rfl⟩]
+  rw [ite_eq_right zero_ne_two.symm, ite_eq_right zero_ne_one.symm,
+      ite_eq_right (fun h => one_ne_two h.1.symm), ite_eq_right (fun h => one_ne_two h.1.symm), ite_eq_left ⟨rfl, rfl⟩]
 private theorem add3_22 : add3Op (CARD_1.num2 : TarskiSet.{u}) CARD_1.num2 = CARD_1.num1 := by
   classical
   unfold add3Op
-  rw [if_neg zero_ne_two.symm, if_neg zero_ne_two.symm,
-      if_neg (fun h => one_ne_two h.1.symm), if_neg (fun h => one_ne_two h.1.symm),
-      if_neg (fun h => one_ne_two h.2.symm), if_pos ⟨rfl, rfl⟩]
+  rw [ite_eq_right zero_ne_two.symm, ite_eq_right zero_ne_two.symm,
+      ite_eq_right (fun h => one_ne_two h.1.symm), ite_eq_right (fun h => one_ne_two h.1.symm),
+      ite_eq_right (fun h => one_ne_two h.2.symm), ite_eq_left ⟨rfl, rfl⟩]
 
 private theorem mul3_0r (a : TarskiSet.{u}) : mul3Op a (∅ : TarskiSet.{u}) = (∅ : TarskiSet.{u}) := by
-  classical unfold mul3Op; rw [if_pos rfl]
+  classical unfold mul3Op; rw [ite_eq_left rfl]
 private theorem mul3_0l (b : TarskiSet.{u}) : mul3Op (∅ : TarskiSet.{u}) b = (∅ : TarskiSet.{u}) := by
   classical
   unfold mul3Op
   by_cases hb : b = (∅ : TarskiSet.{u})
-  · rw [if_pos hb]
-  · rw [if_neg hb, if_pos rfl]
+  · rw [ite_eq_left hb]
+  · rw [ite_eq_right hb, ite_eq_left rfl]
 private theorem mul3_1r (a : TarskiSet.{u}) : mul3Op a CARD_1.num1 = a := by
   classical
   unfold mul3Op
-  rw [if_neg zero_ne_one.symm]
+  rw [ite_eq_right zero_ne_one.symm]
   by_cases ha : a = (∅ : TarskiSet.{u})
-  · rw [if_pos ha, ha]
-  · rw [if_neg ha, if_pos rfl]
+  · rw [ite_eq_left ha, ha]
+  · rw [ite_eq_right ha, ite_eq_left rfl]
 private theorem mul3_1l (b : TarskiSet.{u}) : mul3Op CARD_1.num1 b = b := by
   classical
   unfold mul3Op
   by_cases hb0 : b = (∅ : TarskiSet.{u})
-  · rw [if_pos hb0, hb0]
-  · rw [if_neg hb0, if_neg zero_ne_one.symm]
+  · rw [ite_eq_left hb0, hb0]
+  · rw [ite_eq_right hb0, ite_eq_right zero_ne_one.symm]
     by_cases hb1 : b = CARD_1.num1
-    · rw [if_pos hb1, hb1]
-    · rw [if_neg hb1, if_pos rfl]
+    · rw [ite_eq_left hb1, hb1]
+    · rw [ite_eq_right hb1, ite_eq_left rfl]
 private theorem mul3_22 : mul3Op (CARD_1.num2 : TarskiSet.{u}) CARD_1.num2 = CARD_1.num1 := by
   classical
   unfold mul3Op
-  rw [if_neg zero_ne_two.symm, if_neg zero_ne_two.symm,
-      if_neg one_ne_two.symm, if_neg one_ne_two.symm, if_pos ⟨rfl, rfl⟩]
+  rw [ite_eq_right zero_ne_two.symm, ite_eq_right zero_ne_two.symm,
+      ite_eq_right one_ne_two.symm, ite_eq_right one_ne_two.symm, ite_eq_left ⟨rfl, rfl⟩]
 
 theorem add3_ex : ∃ f : TarskiSet.{u},
     BINOP_1.isBinOp f (set012 : TarskiSet.{u}) ∧

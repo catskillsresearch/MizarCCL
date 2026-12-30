@@ -392,7 +392,7 @@ theorem pathAdd_left {P Q t : TarskiSet.{u}}
       (Classical.propDecidable _)
       (FUNCT_1.apply P (((FUNCT_3.one : TarskiSet.{u}) +ᶜ FUNCT_3.one) *ᶜ t))
       (FUNCT_1.apply Q (((FUNCT_3.one : TarskiSet.{u}) +ᶜ FUNCT_3.one) *ᶜ t -ᶜ FUNCT_3.one))))
-  rw [pathAdd, TREAL_1.mkGraph, hspec.2.2 t ht, if_pos hle]
+  rw [pathAdd, TREAL_1.mkGraph, hspec.2.2 t ht, ite_eq_left hle]
 
 /-- Spec of Def5 for 1/2 ≤ t when P.1 = Q.0. -/
 theorem pathAdd_right {P Q t : TarskiSet.{u}}
@@ -408,13 +408,13 @@ theorem pathAdd_right {P Q t : TarskiSet.{u}}
       (FUNCT_1.apply Q (((FUNCT_3.one : TarskiSet.{u}) +ᶜ FUNCT_3.one) *ᶜ t -ᶜ FUNCT_3.one))))
   rw [pathAdd, TREAL_1.mkGraph, hspec.2.2 t ht]
   by_cases hle : t ≤ᵉ ((FUNCT_3.one : TarskiSet.{u}) /ᶜ ((FUNCT_3.one : TarskiSet.{u}) +ᶜ FUNCT_3.one))
-  · rw [if_pos hle]
+  · rw [ite_eq_left hle]
     have htR : XREAL_0.isReal t := BORSUK_1.unitInterval_subset_REAL t ht
     have hteq : t = (FUNCT_3.one : TarskiSet.{u}) /ᶜ ((FUNCT_3.one : TarskiSet.{u}) +ᶜ FUNCT_3.one) :=
       XXREAL_0.th1 (realE htR) (realE half_isReal) hle hge
     rw [hteq, two_mul_half, XCMPLX_1.th14 (realC RFUNCT_3.one_isReal)]
     exact hmatch
-  · rw [if_neg hle]
+  · rw [ite_eq_right hle]
 
 /-- Mizar BORSUK_2:def 6: reversed path -P on I[01], sending t ↦ P.(1 - t). -/
 noncomputable def pathRev (P : TarskiSet.{u}) : TarskiSet.{u} :=

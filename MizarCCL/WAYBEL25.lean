@@ -943,7 +943,7 @@ theorem th14 {M : TarskiSet.{u}} {T : PRE_TOPC.TopStruct.{u}}
     have hJi : FUNCT_1.apply Jr i = ORDERS_3.encodeRelStr (Omega T).toRelStr := FUNCOP_1.th7 hi
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply Jr i = ORDERS_3.encodeRelStr R := ⟨_, hJi⟩
     have hsp : FUNCT_1.apply Jr i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt Jr i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     exact ORDERS_3.encodeRelStr_inj (hsp.symm.trans hJi)
   have hrel : (Omega (WAYBEL18.productTop M Jt)).InternalRel = (YELLOW_1.product M Jr).InternalRel := by
     apply TARSKI.th1; intro p
@@ -1254,7 +1254,7 @@ theorem th20 {T : PRE_TOPC.TopStruct.{u}}
     have hJi := FUNCOP_1.th7 (A := M) (z := ORDERS_3.encodeRelStr B) hi
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i = ORDERS_3.encodeRelStr R := ⟨B, hJi⟩
     have hsp : FUNCT_1.apply (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     exact ORDERS_3.encodeRelStr_inj (hsp.symm.trans hJi)
   have ⟨hPmB_lat, hPmB_C⟩ := WAYBEL_3.th31 hmsB hryB hneB hrfB (fun i hi => by rw [hrelAtB i hi]; exact hB_cl)
   have hPmB_ne : PmB.carrier ≠ (∅ : TarskiSet.{u}) := WAYBEL_3.reg_product_nonempty hmsB hryB hneB
@@ -1523,7 +1523,7 @@ theorem th26 {X Y : PRE_TOPC.TopStruct.{u}}
     refine (FUNCT_2.def2 X.carrier Y.carrier f).mpr ⟨f, hfms.1, rfl, hfms.2, fun z hz => ?_⟩
     obtain ⟨x, hx, rfl⟩ := (FUNCT_1.def3 hfms.1.2).mp hz
     have hxX : x ∈ X.carrier := hfms.2 ▸ hx
-    rw [PBOOLE.msLambda_apply _ hxX]; dsimp only [s_of]; rw [dif_pos hxX]
+    rw [PBOOLE.msLambda_apply _ hxX]; dsimp only [s_of]; rw [dite_eq_left hxX]
     exact (YELLOW_0.def9 (hsupx x hxX)).1
   have hNdom : RELAT_1.dom N.mapping = N.carrier := FUNCT_2.functionOf_dom_eq N.mapping_fn hCne
   have hle_f : LATTICE3.isSetLEThan P (RELAT_1.rng N.mapping) f := by
@@ -1531,7 +1531,7 @@ theorem th26 {X Y : PRE_TOPC.TopStruct.{u}}
     obtain ⟨j, hj, rfl⟩ := (FUNCT_1.def3 N.mapping_fn.1.1.2).mp hgrng
     have hjN : j ∈ N.carrier := hNdom ▸ hj
     refine (YELLOW_1.powerRelStr_le_iff hgP hfP).mpr fun x hx => ?_
-    rw [PBOOLE.msLambda_apply _ hx]; dsimp only [s_of]; rw [dif_pos hx]
+    rw [PBOOLE.msLambda_apply _ hx]; dsimp only [s_of]; rw [dite_eq_left hx]
     let hcx := commuteNet hXne hCne (contMaps_sub_power X Y) N hNne x hx
     have hmem : FUNCT_1.apply (FUNCT_1.apply N.mapping j) x ∈ RELAT_1.rng hcx.mapping := by
       have hdomc : RELAT_1.dom hcx.mapping = N.carrier :=
@@ -1542,7 +1542,7 @@ theorem th26 {X Y : PRE_TOPC.TopStruct.{u}}
   have hmin : ∀ b, b ∈ P.carrier → LATTICE3.isSetLEThan P (RELAT_1.rng N.mapping) b → ORDERS_2.le P f b := by
     intro b hbP hble
     refine (YELLOW_1.powerRelStr_le_iff hfP hbP).mpr fun x hx => ?_
-    rw [PBOOLE.msLambda_apply _ hx]; dsimp only [s_of]; rw [dif_pos hx]
+    rw [PBOOLE.msLambda_apply _ hx]; dsimp only [s_of]; rw [dite_eq_left hx]
     have hbxY : FUNCT_1.apply b x ∈ Y.carrier := by
       have hbF : b ∈ FUNCT_2.Funcs X.carrier Y.carrier := by change _ ∈ FUNCT_2.Funcs X.carrier (Omega Y).toRelStr.carrier; rw [YELLOW_1.th28]; exact hbP
       obtain ⟨g, hg, hgeq, hgdom, hgrng⟩ := (FUNCT_2.def2 X.carrier Y.carrier b).mp hbF
@@ -2025,7 +2025,7 @@ theorem th37 {T : PRE_TOPC.TopStruct.{u}} {S : WAYBEL_9.TopRelStr.{u}}
     have hJi := FUNCOP_1.th7 (A := M) (z := ORDERS_3.encodeRelStr B) hi
     have hex : ∃ R : ORDERS_2.RelStr.{u}, FUNCT_1.apply (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i = ORDERS_3.encodeRelStr R := ⟨B, hJi⟩
     have hsp : FUNCT_1.apply (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i = ORDERS_3.encodeRelStr (WAYBEL_3.relAt (FUNCOP_1.mapsTo M (ORDERS_3.encodeRelStr B)) i) := by
-      unfold WAYBEL_3.relAt; rw [dif_pos hex]; exact Classical.choose_spec hex
+      unfold WAYBEL_3.relAt; rw [dite_eq_left hex]; exact Classical.choose_spec hex
     exact ORDERS_3.encodeRelStr_inj (hsp.symm.trans hJi)
   have ⟨hPmB_lat, hPmB_C⟩ := WAYBEL_3.th31 hmsB hryB hneB hrfB
     (fun i hi => by rw [hrelAtB i hi]; exact ⟨BoolePoset_isLATTICE _, YELLOW_1.BoolePoset_complete _⟩)
@@ -2185,14 +2185,14 @@ theorem th41 {X Y : PRE_TOPC.TopStruct.{u}}
     refine (FUNCT_2.def2 X.carrier Y.carrier g).mpr ⟨g, hgms.1, rfl, hgms.2, fun z hz => ?_⟩
     obtain ⟨a, ha, rfl⟩ := (FUNCT_1.def3 hgms.1.2).mp hz
     have haX : a ∈ X.carrier := hgms.2 ▸ ha
-    rw [PBOOLE.msLambda_apply _ haX]; dsimp only [s_of]; rw [dif_pos haX]
+    rw [PBOOLE.msLambda_apply _ haX]; dsimp only [s_of]; rw [dite_eq_left haX]
     exact (YELLOW_0.def9 (hsupx a haX)).1
   have hle_g : LATTICE3.isSetLEThan P (RELAT_1.rng N.mapping) g := by
     intro k hkP hkrng
     obtain ⟨j, hj, rfl⟩ := (FUNCT_1.def3 N.mapping_fn.1.1.2).mp hkrng
     have hjN : j ∈ N.carrier := hNdom ▸ hj
     refine (YELLOW_1.powerRelStr_le_iff hkP hgP).mpr fun a ha => ?_
-    rw [PBOOLE.msLambda_apply _ ha]; dsimp only [s_of]; rw [dif_pos ha]
+    rw [PBOOLE.msLambda_apply _ ha]; dsimp only [s_of]; rw [dite_eq_left ha]
     let hca := commuteNet hXne hCne (contMaps_sub_power X Y) N hNne a ha
     have hdomca : RELAT_1.dom hca.mapping = N.carrier := FUNCT_2.functionOf_dom_eq hca.mapping_fn hYne
     have hmem : FUNCT_1.apply (FUNCT_1.apply N.mapping j) a ∈ RELAT_1.rng hca.mapping :=
@@ -2202,7 +2202,7 @@ theorem th41 {X Y : PRE_TOPC.TopStruct.{u}}
   have hle2 : ORDERS_2.le (Omega Y).toRelStr (FUNCT_1.apply f x)
       (YELLOW_0.sup (RELAT_1.rng hcx.mapping) (Omega Y).toRelStr) := by
     have hpt := (YELLOW_1.powerRelStr_le_iff hfP hgP).mp hfg x hx
-    rw [PBOOLE.msLambda_apply _ hx] at hpt; dsimp only [s_of] at hpt; rw [dif_pos hx] at hpt
+    rw [PBOOLE.msLambda_apply _ hx] at hpt; dsimp only [s_of] at hpt; rw [dite_eq_left hx] at hpt
     exact hpt
   exact hYanti _ _ hfxY hsupcx.1 hle2 hle1
 

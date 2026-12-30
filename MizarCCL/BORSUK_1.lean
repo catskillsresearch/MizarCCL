@@ -790,7 +790,7 @@ theorem th23 {X Y : PRE_TOPC.TopStruct.{u}} {F H : TarskiSet.{u}}
     intro D hDG
     rcases (FUNCT_1.def3 hgfn.2).mp hDG with ⟨C, hCF, rfl⟩
     rw [hgdom] at hCF
-    rw [hgapp C hCF]; simp only [pick, dif_pos hCF]
+    rw [hgapp C hCF]; simp only [pick, dite_eq_left hCF]
     exact (Classical.choose_spec (hex C hCF)).1
   refine ⟨G, fun D hD => hH D (hGH D hD), hGH, ?_, ?_⟩
   · have himg : G = RELAT_1.image g F := by
@@ -810,7 +810,7 @@ theorem th23 {X Y : PRE_TOPC.TopStruct.{u}} {F H : TarskiSet.{u}}
       have hPrD : FUNCT_1.apply (Pr1 X Y) D = C := (Classical.choose_spec (hex C hCF)).2
       have hDG : D ∈ G := by
         refine (FUNCT_1.def3 hgfn.2).mpr ⟨C, hgdom.symm ▸ hCF, ?_⟩
-        rw [hgapp C hCF]; simp only [pick, dif_pos hCF]; rfl
+        rw [hgapp C hCF]; simp only [pick, dite_eq_left hCF]; rfl
       have hDsub : D ⊆ ZFMISC_1.product X.carrier Y.carrier := (ZFMISC_1.def1 _ D).mp (hH D hDH)
       have hdom : D ∈ RELAT_1.dom (Pr1 X Y) := by
         unfold Pr1; rw [FUNCT_3.imageFunc_dom, FUNCT_3.pr1_dom]; exact (ZFMISC_1.def1 _ D).mpr hDsub
@@ -819,7 +819,7 @@ theorem th23 {X Y : PRE_TOPC.TopStruct.{u}} {F H : TarskiSet.{u}}
       rcases th16 (fun D hD => hH D (hGH D hD)) hCimg with ⟨D, hDsub, hDG, rfl⟩
       rcases (FUNCT_1.def3 hgfn.2).mp hDG with ⟨C0, hC0d, hDeq⟩
       rw [hgdom] at hC0d
-      rw [hgapp C0 hC0d] at hDeq; simp only [pick, dif_pos hC0d] at hDeq
+      rw [hgapp C0 hC0d] at hDeq; simp only [pick, dite_eq_left hC0d] at hDeq
       have hPrD : FUNCT_1.apply (Pr1 X Y) D = C0 := hDeq ▸ (Classical.choose_spec (hex C0 hC0d)).2
       rw [← Pr1_apply hDsub, hPrD]; exact hC0d
 
@@ -1445,7 +1445,7 @@ theorem TrivExt_isDecomposition {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{
     let G := RELAT_1.rng g
     have hGF : G ⊆ F := fun V hVG => by
       rcases (FUNCT_1.def3 hgfn.2).mp hVG with ⟨U, hUd, rfl⟩
-      rw [hgdom] at hUd; rw [hgapp U hUd]; simp only [pick, dif_pos hUd]
+      rw [hgdom] at hUd; rw [hgapp U hUd]; simp only [pick, dite_eq_left hUd]
       exact (Classical.choose_spec (hex U hUd)).1
     refine ⟨G, fun V hVG => hFfam V (hGF V hVG), hGF, ?_, ?_⟩
     · intro x hxA
@@ -1453,7 +1453,7 @@ theorem TrivExt_isDecomposition {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{
       let V := Classical.choose (hex U hUG0)
       have hUeq : U = V ∩ X.carrier := (Classical.choose_spec (hex U hUG0)).2
       have hxV : x ∈ V := ((XBOOLE_0.def4 V X.carrier x).mp (hUeq ▸ hxU)).1
-      have hVG : V ∈ G := (FUNCT_1.def3 hgfn.2).mpr ⟨U, hgdom.symm ▸ hUG0, by rw [hgapp U hUG0]; simp only [pick, dif_pos hUG0]; rfl⟩
+      have hVG : V ∈ G := (FUNCT_1.def3 hgfn.2).mpr ⟨U, hgdom.symm ▸ hUG0, by rw [hgapp U hUG0]; simp only [pick, dite_eq_left hUG0]; rfl⟩
       exact (TARSKI.def4 G x).mpr ⟨V, hxV, hVG⟩
     · have himg : G = RELAT_1.image g G0 := by
         apply TARSKI.extensionality; intro V
@@ -1678,8 +1678,8 @@ theorem th41 {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{u}}
       rcases (FUNCT_1.def3 hGfn.2).mp hy with ⟨B, hBd, rfl⟩
       rw [hGdom] at hBd; rw [hGapp B hBd]
       by_cases hBD : B ∈ D
-      · simp only [phi, dif_pos hBD]; exact hBD
-      · simp only [phi, dif_neg hBD, dif_pos hBd]
+      · simp only [phi, dite_eq_left hBD]; exact hBD
+      · simp only [phi, dite_eq_right hBD, dite_eq_left hBd]
         have hpB : Classical.choose (XBOOLE_0.th7 (hE.2.2 B hBd).1) ∈ B :=
           Classical.choose_spec (XBOOLE_0.th7 (hE.2.2 B hBd).1)
         have hpXX : Classical.choose (XBOOLE_0.th7 (hE.2.2 B hBd).1) ∈ XX.carrier :=
@@ -1688,18 +1688,18 @@ theorem th41 {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{u}}
     refine ⟨G, FUNCT_2.functionOf_of hGfn hGdom hGrng, ?_, ?_⟩
     · intro B hBD
       have hBE : B ∈ TrivExt XX X D := (XBOOLE_0.def3 _ _ B).mpr (Or.inl hBD)
-      rw [hGapp B hBE]; simp only [phi, dif_pos hBD]
+      rw [hGapp B hBE]; simp only [phi, dite_eq_left hBD]
     · intro p hpXX
       by_cases hpX : p ∈ X.carrier
       · rw [th33 hXclosed.1 hD.1.1 hpX, hFret p hpX]
         have hPD : FUNCT_1.apply (Proj X D) p ∈ D := fn_apply_mem (Proj_isFunctionOf hD.1.1 hD.1.2.1) hD.1.2.1 hpX
         rw [hGapp _ ((XBOOLE_0.def3 _ _ _).mpr (Or.inl hPD))]
-        simp only [phi, dif_pos hPD]
+        simp only [phi, dite_eq_left hPD]
       · rw [th34 hXclosed.1 hD.1.1 hpXX hpX]
         have hsE : TARSKI.singleton p ∈ TrivExt XX X D := th32 hpXX hpX
         have hsNotD : TARSKI.singleton p ∉ D := fun hSD =>
           hpX ((ZFMISC_1.def1 _ _).mp (hD.1.1.1 _ hSD) p ((TARSKI.def1 p p).mpr rfl))
-        rw [hGapp _ hsE]; simp only [phi, dif_neg hsNotD, dif_pos hsE]
+        rw [hGapp _ hsE]; simp only [phi, dite_eq_right hsNotD, dite_eq_left hsE]
         have hch : Classical.choose (XBOOLE_0.th7 (hE.2.2 (TARSKI.singleton p) hsE).1) = p :=
           (TARSKI.def1 p _).mp (Classical.choose_spec (XBOOLE_0.th7 (hE.2.2 (TARSKI.singleton p) hsE).1))
         rw [hch]
@@ -1768,9 +1768,9 @@ theorem th42 {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{u}}
       rw [hKapp _ hqd]
       dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
       by_cases hBD : B ∈ D
-      · rw [dif_pos hBD]; exact hBE
+      · rw [dite_eq_left hBD]; exact hBE
       · have hBE' : B ∈ TrivExt XX X D := hBE
-        rw [dif_neg hBD, dif_pos hBE']
+        rw [dite_eq_right hBD, dite_eq_left hBE']
         have hpB := Classical.choose_spec (XBOOLE_0.th7 (hE.2.2 B hBE).1)
         have hpXX : Classical.choose (XBOOLE_0.th7 (hE.2.2 B hBE).1) ∈ XX.carrier :=
           (ZFMISC_1.def1 _ B).mp (hE.1 B hBE) _ hpB
@@ -1780,7 +1780,7 @@ theorem th42 {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{u}}
     · intro B t hBD htI
       have hBE : B ∈ TrivExt XX X D := (XBOOLE_0.def3 _ _ B).mpr (Or.inl hBD)
       rw [hKapp _ ((ZFMISC_1.th87).mpr ⟨hBE, htI⟩)]
-      dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_pos hBD]
+      dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_left hBD]
     · intro p t hpXX htI
       by_cases hpX : p ∈ X.carrier
       · rw [(hHprop p hpXX).2.2 hpX t htI]
@@ -1788,13 +1788,13 @@ theorem th42 {XX X : PRE_TOPC.TopStruct.{u}} {D : TarskiSet.{u}}
         have hPE : FUNCT_1.apply (Proj XX (TrivExt XX X D)) p ∈ TrivExt XX X D :=
           (XBOOLE_0.def3 _ _ _).mpr (Or.inl hPD)
         rw [hKapp _ ((ZFMISC_1.th87).mpr ⟨hPE, htI⟩)]
-        dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_pos hPD]
+        dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_left hPD]
       · rw [th34 hXclosed.1 hD.1.1 hpXX hpX]
         have hsE : TARSKI.singleton p ∈ TrivExt XX X D := th32 hpXX hpX
         have hsNotD : TARSKI.singleton p ∉ D := fun hSD =>
           hpX ((ZFMISC_1.def1 _ _).mp (hD.1.1.1 _ hSD) p ((TARSKI.def1 p p).mpr rfl))
         rw [hKapp _ ((ZFMISC_1.th87).mpr ⟨hsE, htI⟩)]
-        dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dif_neg hsNotD, dif_pos hsE]
+        dsimp only [phi]; rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair, dite_eq_right hsNotD, dite_eq_left hsE]
         have hch : Classical.choose (XBOOLE_0.th7 (hE.2.2 (TARSKI.singleton p) hsE).1) = p :=
           (TARSKI.def1 p _).mp (Classical.choose_spec (XBOOLE_0.th7 (hE.2.2 (TARSKI.singleton p) hsE).1))
         rw [hch]

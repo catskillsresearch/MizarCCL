@@ -410,7 +410,7 @@ theorem th6 {S : MSUALG_1.ManySortedSign.{u}} {X : TarskiSet.{u}}
         FUNCT_1.apply b k ∈ coprodAt (FUNCT_1.apply ar k) X := fun k hk => by
       have happ := mkFunc_apply (I := RELAT_1.dom ar) (F := bF) hk
       change FUNCT_1.apply b k = bF k at happ
-      rw [happ]; dsimp only [bF]; rw [dif_pos hk]
+      rw [happ]; dsimp only [bF]; rw [dite_eq_left hk]
       exact coprodAt_mem.mpr ⟨_, Classical.choose_spec (hpick k hk), rfl⟩
     have hbInU : ∀ k, (hk : k ∈ RELAT_1.dom ar) → FUNCT_1.apply b k ∈ CARD_3.Union (coprod S.carrier X) := fun k hk => by
       have hs : FUNCT_1.apply ar k ∈ S.carrier := hArOf.2 _ ((FUNCT_1.def3 hArOf.1.1.2).mpr ⟨k, hk, rfl⟩)
@@ -1110,13 +1110,13 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
     intro nt _ vals _ _ _
     dsimp only [NTermVal]
     by_cases h : operOfSym nt ∈ S.carrier' ∧ vals ∈ MSUALG_1.Args (operOfSym nt) U1
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       have hval : piOp (operOfSym nt) U1 vals ∈ MSUALG_1.Result (operOfSym nt) U1 :=
         FUNCT_2.th5 (MSUALG_1.Den_isFunctionOf h.1) (MSUALG_1.Result_nonEmpty hSne hU1ne h.1) h.2
       rw [MSUALG_1.Result_eq hSne h.1] at hval
       exact (TARSKI.def4 _ _).mpr ⟨FUNCT_1.apply U1.Sorts (MSUALG_1.theResultSortOf S (operOfSym nt)), hval,
         (FUNCT_1.def3 U1.sorts_ms.1.2).mpr ⟨_, U1.sorts_ms.2.symm ▸ MSUALG_1.theResultSortOf_mem hSne h.1, rfl⟩⟩
-    · rw [dif_neg h]; exact hd0
+    · rw [dite_eq_right h]; exact hd0
   obtain ⟨h0, hh0Fn, hh0Term, hh0NTerm⟩ := DTCONSTR.sch_DTConstrIndDef (DTConMSA_nonempty hvoid X) hDne
     (piTerm F) hTermInD NTermVal hNTermInD
   have hh0fun := FUNCT_2.functionOf_isFunction hh0Fn
@@ -1192,7 +1192,7 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
       rw [hh0NTerm (Sym S o) ts hntC hts hder]
       dsimp only [NTermVal]
       have hop : operOfSym (Sym S o) = o := (MCART_1.th7 o S.carrier).1
-      rw [hop, dif_pos ⟨ho, hvalsArgsU1⟩]
+      rw [hop, dite_eq_left ⟨ho, hvalsArgsU1⟩]
       have hVal := FUNCT_2.th5 (MSUALG_1.Den_isFunctionOf ho) (MSUALG_1.Result_nonEmpty hSne hU1ne ho) hvalsArgsU1
       rwa [MSUALG_1.Result_eq hSne ho, hResEq] at hVal
   -- Define h : U0.Sorts → U1.Sorts by h.s = h0 | FreeSort(X, s)
@@ -1275,7 +1275,7 @@ theorem th16 {S : MSUALG_1.ManySortedSign.{u}}
         hh0NTerm (Sym S o) x (Sym_mem_carrier ho) hxOf hder, hSharpEq]
     dsimp only [NTermVal]
     have hop : operOfSym (Sym S o) = o := (MCART_1.th7 o S.carrier).1
-    rw [hop, dif_pos ⟨ho, hSharpArgs⟩]
+    rw [hop, dite_eq_left ⟨ho, hSharpArgs⟩]
     rfl
   -- Check h || FreeGen(X) = F
   have hhRestr : msRestrict S.carrier h (FreeGen S X) = F := by

@@ -1090,7 +1090,7 @@ theorem decomp_spec {V W1 W2 : RLVECT_1.RLSStruct.{u}}
     XTUPLE_0.fst (decomp hV h1 h2 hds v) ∈ W1.carrier ∧
     XTUPLE_0.snd (decomp hV h1 h2 hds v) ∈ W2.carrier := by
   classical
-  unfold decomp; rw [dif_pos hv]
+  unfold decomp; rw [dite_eq_left hv]
   exact Classical.choose_spec (decomp_ex hV h1 h2 hds hv)
 
 theorem decomp_unique {V W1 W2 : RLVECT_1.RLSStruct.{u}}
@@ -1194,7 +1194,7 @@ theorem SubJoin_ex {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace
     intro p hp
     rcases (ZFMISC_1.def2 _ _ _).mp hp with ⟨A1, A2, hA1, hA2, rfl⟩
     rw [XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-    dsimp only [F]; rw [dif_pos ⟨hA1, hA2⟩]
+    dsimp only [F]; rw [dite_eq_left ⟨hA1, hA2⟩]
     exact Subspaces_mem.mpr ⟨_, subAdd_isSubspace hV _ _, rfl⟩
   have hSne : Subspaces V ≠ (∅ : TarskiSet.{u}) := fun h => by have h0 : Subspaces V = (∅ : TarskiSet.{u}) := h; exact (XBOOLE_0.empty_iff _).mp (h0 ▸ th33 hV)
   have hPne : ZFMISC_1.product (Subspaces V) (Subspaces V) ≠ (∅ : TarskiSet.{u}) := by
@@ -1210,7 +1210,7 @@ theorem SubJoin_ex {V : RLVECT_1.RLSStruct.{u}} (hV : RLVECT_1.isRealLinearSpace
     (ZFMISC_1.def2 _ _ _).mpr ⟨W1.carrier, W2.carrier, hA1, hA2, rfl⟩
   change FUNCT_1.apply f (TARSKI.pair W1.carrier W2.carrier) = _
   rw [hval _ hp, XTUPLE_0.fst_pair, XTUPLE_0.snd_pair]
-  dsimp only [F]; rw [dif_pos ⟨hA1, hA2⟩]
+  dsimp only [F]; rw [dite_eq_left ⟨hA1, hA2⟩]
   have hW1eq : Classical.choose (Subspaces_mem.mp hA1) = W1 :=
     RLSUB_1.th30 (Classical.choose_spec (Subspaces_mem.mp hA1)).1 h1
       (Classical.choose_spec (Subspaces_mem.mp hA1)).2

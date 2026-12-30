@@ -595,8 +595,8 @@ theorem th7 {p q : TarskiSet.{u}} (hp : XREAL_0.isReal p) (hq : XREAL_0.isReal q
   have hle1 : eps ≤ᵉ d1 := XXREAL_0.th17 (re hd1R) (re hd2R)
   have hle2 : eps ≤ᵉ d2 := by
     unfold eps XXREAL_0.min; by_cases h : d1 ≤ᵉ d2
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl (re hd2R)
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl (re hd2R)
   have h1 := (cabs_lt_iff (XREAL_0.sub_isReal hxR hlimR) hd1R).mp (lt_of_lt_of_le_r (COMPLEX1.cabs_isReal (FUNCT_1.apply s1 N -ᶜ SEQ_2.lim s1)) hepsR hd1R hlt_eps hle1)
   have h2 := (cabs_lt_iff (XREAL_0.sub_isReal hxR hlimR) hd2R).mp (lt_of_lt_of_le_r (COMPLEX1.cabs_isReal (FUNCT_1.apply s1 N -ᶜ SEQ_2.lim s1)) hepsR hd2R hlt_eps hle2)
   have hp_lt : p <ᵉ FUNCT_1.apply s1 N := by
@@ -652,8 +652,8 @@ theorem th9 {X s1 : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hs1 : SEQ_1.isReal
   have hkj : k ≤ᵉ j := XXREAL_0.th25 (re (nat_isReal hk)) (re (nat_isReal hn1))
   have hn1j : n1 ≤ᵉ j := by
     unfold j XXREAL_0.max; by_cases h : n1 ≤ᵉ k
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl (re (nat_isReal hn1))
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl (re (nat_isReal hn1))
   have hn_lt_n1 : n <ᵉ n1 := (NAT_1.th13 hn hn).mpr (XXREAL_0.le_refl (re (nat_isReal hn)))
   have hNj_in : FUNCT_1.apply Nseq j ∈ NUMBERS.NAT := by
     exact FUNCT_2.th5 hNseq NAT_nonempty hj_in
@@ -687,11 +687,11 @@ theorem th10 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hcomp : isCompact X)
       letI := Classical.propDecidable (n ∈ NUMBERS.NAT)
       if hn : n ∈ NUMBERS.NAT then Classical.choose (hstep n hn) else ∅
     obtain ⟨s1, hs1, happ⟩ := mkRealSeq (F := F) fun n hn => by
-      unfold F; rw [dif_pos hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
+      unfold F; rw [dite_eq_left hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
     have hrng : RELAT_1.rng s1 ⊆ X := fun y hy => by
       obtain ⟨n, hnd, rfl⟩ := (FUNCT_1.def3 hs1.1.1.2).mp hy
       have hnN : n ∈ NUMBERS.NAT := (seq_dom hs1) ▸ hnd
-      rw [happ n hnN]; unfold F; rw [dif_pos hnN]; exact (Classical.choose_spec (hstep n hnN)).1
+      rw [happ n hnN]; unfold F; rw [dite_eq_left hnN]; exact (Classical.choose_spec (hstep n hnN)).1
     obtain ⟨s2, hs2, hsub, hconv, _⟩ := hcomp s1 hs1 hrng
     obtain ⟨M, hM, hM0, hbd⟩ := (SEQ_2.th3 hs2).mp (SEQ_2.th13 hs2 hconv)
     obtain ⟨_, Nseq, hNseq, hNinc, heq⟩ := hsub
@@ -704,7 +704,7 @@ theorem th10 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hcomp : isCompact X)
     have hs2k : FUNCT_1.apply s2 k = FUNCT_1.apply s1 (FUNCT_1.apply Nseq k) := by
       rw [heq]; exact FUNCT_1.th13 hNseq.1.1.2 hs1.1.1.2 hdom
     have hgt : FUNCT_1.apply Nseq k <ᵉ FUNCT_1.apply s1 (FUNCT_1.apply Nseq k) := by
-      rw [happ _ hNk_in]; unfold F; rw [dif_pos hNk_in]; exact (Classical.choose_spec (hstep _ hNk_in)).2
+      rw [happ _ hNk_in]; unfold F; rw [dite_eq_left hNk_in]; exact (Classical.choose_spec (hstep _ hNk_in)).2
     have hMlt : M <ᵉ FUNCT_1.apply s2 k := by
       rw [hs2k]
       exact lt_trans_r hM (nat_isReal hNk) (realSeq_apply_isReal hs1 hNk_in)
@@ -727,11 +727,11 @@ theorem th10 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hcomp : isCompact X)
       letI := Classical.propDecidable (n ∈ NUMBERS.NAT)
       if hn : n ∈ NUMBERS.NAT then Classical.choose (hstep n hn) else ∅
     obtain ⟨s1, hs1, happ⟩ := mkRealSeq (F := F) fun n hn => by
-      unfold F; rw [dif_pos hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
+      unfold F; rw [dite_eq_left hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
     have hrng : RELAT_1.rng s1 ⊆ X := fun y hy => by
       obtain ⟨n, hnd, rfl⟩ := (FUNCT_1.def3 hs1.1.1.2).mp hy
       have hnN : n ∈ NUMBERS.NAT := (seq_dom hs1) ▸ hnd
-      rw [happ n hnN]; unfold F; rw [dif_pos hnN]; exact (Classical.choose_spec (hstep n hnN)).1
+      rw [happ n hnN]; unfold F; rw [dite_eq_left hnN]; exact (Classical.choose_spec (hstep n hnN)).1
     obtain ⟨s2, hs2, hsub, hconv, _⟩ := hcomp s1 hs1 hrng
     obtain ⟨M, hM, _, hbd⟩ := (SEQ_2.th3 hs2).mp (SEQ_2.th13 hs2 hconv)
     obtain ⟨_, Nseq, hNseq, hNinc, heq⟩ := hsub
@@ -744,7 +744,7 @@ theorem th10 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hcomp : isCompact X)
     have hs2k : FUNCT_1.apply s2 k = FUNCT_1.apply s1 (FUNCT_1.apply Nseq k) := by
       rw [heq]; exact FUNCT_1.th13 hNseq.1.1.2 hs1.1.1.2 hdom
     have hlt : FUNCT_1.apply s1 (FUNCT_1.apply Nseq k) <ᵉ -ᶜ FUNCT_1.apply Nseq k := by
-      rw [happ _ hNk_in]; unfold F; rw [dif_pos hNk_in]; exact (Classical.choose_spec (hstep _ hNk_in)).2
+      rw [happ _ hNk_in]; unfold F; rw [dite_eq_left hNk_in]; exact (Classical.choose_spec (hstep _ hNk_in)).2
     have hMlt : M <ᵉ -ᶜ FUNCT_1.apply s2 k := by
       rw [hs2k]
       have hNk_gt : M <ᵉ FUNCT_1.apply Nseq k :=
@@ -792,11 +792,11 @@ theorem th12 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hne : X ≠ ∅)
     letI := Classical.propDecidable (n ∈ NUMBERS.NAT)
     if hn : n ∈ NUMBERS.NAT then Classical.choose (hstep n hn) else ∅
   obtain ⟨s1, hs1, happ⟩ := mkRealSeq (F := F) fun n hn => by
-    unfold F; rw [dif_pos hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
+    unfold F; rw [dite_eq_left hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
   have hrng : RELAT_1.rng s1 ⊆ X := fun y hy => by
     obtain ⟨n, hnd, rfl⟩ := (FUNCT_1.def3 hs1.1.1.2).mp hy
     have hnN : n ∈ NUMBERS.NAT := (seq_dom hs1) ▸ hnd
-    rw [happ n hnN]; unfold F; rw [dif_pos hnN]; exact (Classical.choose_spec (hstep n hnN)).1
+    rw [happ n hnN]; unfold F; rw [dite_eq_left hnN]; exact (Classical.choose_spec (hstep n hnN)).1
   have hconv_u : ∀ p, XREAL_0.isReal p → (∅ : TarskiSet.{u}) <ᵉ p →
       ∃ N, ORDINAL1.isNatural N ∧ ∀ m, ORDINAL1.isNatural m → N ≤ᵉ m →
         COMPLEX1.cabs (FUNCT_1.apply s1 m -ᶜ SEQ_4.upperBound X) <ᵉ p := by
@@ -817,7 +817,7 @@ theorem th12 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hne : X ≠ ∅)
       rwa [← one_div_eq_inv hm1R, ← one_div_eq_inv (XREAL_0.div_isReal one_isReal hp), XCMPLX_1.th56 (rc hp)] at h
     have hxmR := realSeq_apply_isReal hs1 hm_in
     have hxm_lt : SEQ_4.upperBound X -ᶜ (FUNCT_3.one /ᶜ (m +ᶜ FUNCT_3.one)) <ᵉ FUNCT_1.apply s1 m := by
-      rw [happ m hm_in]; unfold F; rw [dif_pos hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
+      rw [happ m hm_in]; unfold F; rw [dite_eq_left hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
     have hxm_le : FUNCT_1.apply s1 m ≤ᵉ SEQ_4.upperBound X :=
       XXREAL_2.th4 (fun z hz => re (hX z hz)) (hrng _ (realSeq_apply_mem_rng hs1 hm_in))
     have hsub_le0 : FUNCT_1.apply s1 m -ᶜ SEQ_4.upperBound X ≤ᵉ ∅ := XREAL_1.th47 hxmR huR hxm_le
@@ -856,11 +856,11 @@ theorem th13 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hne : X ≠ ∅)
     letI := Classical.propDecidable (n ∈ NUMBERS.NAT)
     if hn : n ∈ NUMBERS.NAT then Classical.choose (hstep n hn) else ∅
   obtain ⟨s1, hs1, happ⟩ := mkRealSeq (F := F) fun n hn => by
-    unfold F; rw [dif_pos hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
+    unfold F; rw [dite_eq_left hn]; exact hX _ (Classical.choose_spec (hstep n hn)).1
   have hrng : RELAT_1.rng s1 ⊆ X := fun y hy => by
     obtain ⟨n, hnd, rfl⟩ := (FUNCT_1.def3 hs1.1.1.2).mp hy
     have hnN : n ∈ NUMBERS.NAT := (seq_dom hs1) ▸ hnd
-    rw [happ n hnN]; unfold F; rw [dif_pos hnN]; exact (Classical.choose_spec (hstep n hnN)).1
+    rw [happ n hnN]; unfold F; rw [dite_eq_left hnN]; exact (Classical.choose_spec (hstep n hnN)).1
   have hconv_l : ∀ p, XREAL_0.isReal p → (∅ : TarskiSet.{u}) <ᵉ p →
       ∃ N, ORDINAL1.isNatural N ∧ ∀ m, ORDINAL1.isNatural m → N ≤ᵉ m →
         COMPLEX1.cabs (FUNCT_1.apply s1 m -ᶜ SEQ_4.lowerBound X) <ᵉ p := by
@@ -878,7 +878,7 @@ theorem th13 {X : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hne : X ≠ ∅)
       rwa [← one_div_eq_inv hm1R, ← one_div_eq_inv (XREAL_0.div_isReal one_isReal hp), XCMPLX_1.th56 (rc hp)] at h
     have hxmR := realSeq_apply_isReal hs1 hm_in
     have hxm_lt : FUNCT_1.apply s1 m <ᵉ SEQ_4.lowerBound X +ᶜ (FUNCT_3.one /ᶜ (m +ᶜ FUNCT_3.one)) := by
-      rw [happ m hm_in]; unfold F; rw [dif_pos hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
+      rw [happ m hm_in]; unfold F; rw [dite_eq_left hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
     have hxm_ge : SEQ_4.lowerBound X ≤ᵉ FUNCT_1.apply s1 m :=
       XXREAL_2.th3 (fun z hz => re (hX z hz)) (hrng _ (realSeq_apply_mem_rng hs1 hm_in))
     have hsub_ge0 : (∅ : TarskiSet.{u}) ≤ᵉ FUNCT_1.apply s1 m -ᶜ SEQ_4.lowerBound X := XREAL_1.th48 hlR hxmR hxm_ge
@@ -966,8 +966,8 @@ theorem th17 {r N1 N2 : TarskiSet.{u}} (hr : XREAL_0.isReal r)
   have hle1 : g ≤ᵉ g1 := XXREAL_0.th17 (re hg1) (re hg2)
   have hle2 : g ≤ᵉ g2 := by
     unfold g XXREAL_0.min; by_cases h : g1 ≤ᵉ g2
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl (re hg2)
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl (re hg2)
   refine ⟨XXREAL_1.openInt (r -ᶜ g) (r +ᶜ g),
     ⟨openInt_subset_REAL (re (XREAL_0.sub_isReal hr hgR)) (re (XREAL_0.add_isReal hr hgR)), g, hgR, hg0, rfl⟩,
     fun z hz => ?_, fun z hz => ?_⟩
@@ -1006,11 +1006,11 @@ theorem th18 {X r : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hopen : isOpen X) 
     letI := Classical.propDecidable (n ∈ NUMBERS.NAT)
     if hn : n ∈ NUMBERS.NAT then Classical.choose (hstep n hn) else ∅
   obtain ⟨s1, hs1, happ⟩ := mkRealSeq (F := F) fun n hn => by
-    unfold F; rw [dif_pos hn]; exact ((XBOOLE_0.def5 _ _ _).mp (Classical.choose_spec (hstep n hn)).1).1
+    unfold F; rw [dite_eq_left hn]; exact ((XBOOLE_0.def5 _ _ _).mp (Classical.choose_spec (hstep n hn)).1).1
   have hrng : RELAT_1.rng s1 ⊆ SUBSET_1.compl NUMBERS.REAL X := fun y hy => by
     obtain ⟨n, hnd, rfl⟩ := (FUNCT_1.def3 hs1.1.1.2).mp hy
     have hnN : n ∈ NUMBERS.NAT := (seq_dom hs1) ▸ hnd
-    rw [happ n hnN]; unfold F; rw [dif_pos hnN]; exact (Classical.choose_spec (hstep n hnN)).1
+    rw [happ n hnN]; unfold F; rw [dite_eq_left hnN]; exact (Classical.choose_spec (hstep n hnN)).1
   have hconv_r : ∀ p, XREAL_0.isReal p → (∅ : TarskiSet.{u}) <ᵉ p →
       ∃ N, ORDINAL1.isNatural N ∧ ∀ m, ORDINAL1.isNatural m → N ≤ᵉ m →
         COMPLEX1.cabs (FUNCT_1.apply s1 m -ᶜ r) <ᵉ p := by
@@ -1027,7 +1027,7 @@ theorem th18 {X r : TarskiSet.{u}} (hX : X ⊆ NUMBERS.REAL) (hopen : isOpen X) 
       have h := XREAL_1.th88 (XREAL_0.div_isReal one_isReal hp) hm1R (XREAL_1.th139 one_isReal hp zero_lt_one hp0) hgt1
       rwa [← one_div_eq_inv hm1R, ← one_div_eq_inv (XREAL_0.div_isReal one_isReal hp), XCMPLX_1.th56 (rc hp)] at h
     have hclose : COMPLEX1.cabs (FUNCT_1.apply s1 m -ᶜ r) <ᵉ FUNCT_3.one /ᶜ (m +ᶜ FUNCT_3.one) := by
-      rw [happ m hm_in]; unfold F; rw [dif_pos hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
+      rw [happ m hm_in]; unfold F; rw [dite_eq_left hm_in]; exact (Classical.choose_spec (hstep m hm_in)).2
     exact lt_trans_r (COMPLEX1.cabs_isReal (FUNCT_1.apply s1 m -ᶜ r))
       (XREAL_0.div_isReal one_isReal hm1R) hp hclose hinv_lt
   have hconv : COMSEQ_2.isConvergent s1 := (SEQ_2.def6 hs1).mpr ⟨r, hrR, hconv_r⟩

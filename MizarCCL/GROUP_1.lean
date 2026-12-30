@@ -315,7 +315,7 @@ theorem oneG_spec {G : ALGSTR_0.MultMagma.{u}} (hu : isUnital G)
     {h : TarskiSet.{u}} (hh : STRUCT_0.isElement h G.toOneSorted) :
     ALGSTR_0.mul G h (oneG G) = h ∧ ALGSTR_0.mul G (oneG G) h = h := by
   classical
-  unfold oneG; rw [dif_pos hu]
+  unfold oneG; rw [dite_eq_left hu]
   exact (Classical.choose_spec hu).2 h hh
 
 /-- Mizar `GROUP_1:4`: uniqueness of `1_G`. -/
@@ -357,7 +357,7 @@ theorem invG_spec {G : ALGSTR_0.MultMagma.{u}} (hG : isGroup G)
     ALGSTR_0.mul G h (invG G h) = oneG G ∧ ALGSTR_0.mul G (invG G h) h = oneG G := by
   classical
   have hP := inv_exists hG hh
-  unfold invG; rw [dif_pos hP]
+  unfold invG; rw [dite_eq_left hP]
   exact (Classical.choose_spec hP).2
 
 /-- Mizar `GROUP_1:5`: uniqueness of `h"`. -/
@@ -639,21 +639,21 @@ private theorem powerElem_zero {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠
     {h : TarskiSet.{u}} (hh : h ∈ G.carrier) :
     powerElem G h (∅ : TarskiSet.{u}) = oneG G := by
   classical
-  unfold powerElem; rw [dif_pos ⟨hne, hh⟩]
+  unfold powerElem; rw [dite_eq_left ⟨hne, hh⟩]
   exact (Classical.choose_spec (power_elem_ex hne hh)).2.1
 
 private theorem powerElem_succ {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.{u}))
     {h n : TarskiSet.{u}} (hh : h ∈ G.carrier) (hn : ORDINAL1.isNatural n) :
     powerElem G h (n +ᶜ FUNCT_3.one) = ALGSTR_0.mul G (powerElem G h n) h := by
   classical
-  unfold powerElem; rw [dif_pos ⟨hne, hh⟩, dif_pos ⟨hne, hh⟩]
+  unfold powerElem; rw [dite_eq_left ⟨hne, hh⟩, dite_eq_left ⟨hne, hh⟩]
   exact (Classical.choose_spec (power_elem_ex hne hh)).2.2 n hn
 
 private theorem powerElem_mem {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.{u}))
     {h n : TarskiSet.{u}} (hh : h ∈ G.carrier) (hn : ORDINAL1.isNatural n) :
     powerElem G h n ∈ G.carrier := by
   classical
-  unfold powerElem; rw [dif_pos ⟨hne, hh⟩]
+  unfold powerElem; rw [dite_eq_left ⟨hne, hh⟩]
   exact FUNCT_2.th5 (Classical.choose_spec (power_elem_ex hne hh)).1 hne ((ORDINAL1.def12 n).mp hn)
 
 theorem power_ex (G : ALGSTR_0.MultMagma.{u}) :
@@ -717,7 +717,7 @@ theorem pow_nat {G : ALGSTR_0.MultMagma.{u}} {h n : TarskiSet.{u}} (hn : ORDINAL
     pow G h n = BINOP_1.apply2 (power G) h n := by
   classical
   have hge : (∅ : TarskiSet.{u}) ≤ᵉ n := NAT_1.th2 hn
-  unfold pow; rw [if_pos hge, ABSVALUE.def1 (XREAL_0.natural_isReal hn), if_pos hge]
+  unfold pow; rw [ite_eq_left hge, ABSVALUE.def1 (XREAL_0.natural_isReal hn), ite_eq_left hge]
 
 theorem pow_isElement {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.{u}))
     {h i : TarskiSet.{u}} (hh : h ∈ G.carrier) (hi : INT_1.isInteger i) :
@@ -726,7 +726,7 @@ theorem pow_isElement {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : T
   have hcabs_nat : ORDINAL1.isNatural (COMPLEX1.cabs i) := by
     rcases INT_1.th2 hi with ⟨k, hk, h | h⟩
     · have hkn := (ORDINAL1.def12 k).mpr hk
-      rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), if_pos (NAT_1.th2 hkn)]
+      rw [h, ABSVALUE.def1 (XREAL_0.natural_isReal hkn), ite_eq_left (NAT_1.th2 hkn)]
       exact hkn
     · have hkn := (ORDINAL1.def12 k).mpr hk
       have hkr := XREAL_0.natural_isReal hkn
@@ -789,18 +789,18 @@ theorem th29 {G : ALGSTR_0.MultMagma.{u}} (hG : isGroup G)
   classical
   have hr := int_isReal hi
   by_cases hi0 : i = (∅ : TarskiSet.{u})
-  · rw [hi0, ABSVALUE.def1 zero_isReal, if_pos (NAT_1.th2 nat_zero), th24 hG.1 hh, th8 hG]
+  · rw [hi0, ABSVALUE.def1 zero_isReal, ite_eq_left (NAT_1.th2 nat_zero), th24 hG.1 hh, th8 hG]
   · have hnotge : ¬ ((∅ : TarskiSet.{u}) ≤ᵉ i) :=
       fun hge => hi0 (XXREAL_0.th1 (XREAL_0.real_isExtReal hr) (XREAL_0.real_isExtReal zero_isReal) hle hge)
     have hcabs_nat : ORDINAL1.isNatural (COMPLEX1.cabs i) := by
-      rw [ABSVALUE.def1 hr, if_neg hnotge]
+      rw [ABSVALUE.def1 hr, ite_eq_right hnotge]
       have hgeNeg : (∅ : TarskiSet.{u}) ≤ᵉ (-ᶜ i) := by
         have h1 := (XREAL_1.th6 hr zero_isReal (XREAL_0.neg_isReal hr)).mp hle
         rw [XCMPLX_0.def6 (real_isComplex hr), zero_add_c (real_isComplex (XREAL_0.neg_isReal hr))] at h1
         exact h1
       exact (ORDINAL1.def12 _).mpr (INT_1.th3 (INT_1.neg_isInteger hi) hgeNeg)
     have hlhs : pow G h i = invG G (BINOP_1.apply2 (power G) h (COMPLEX1.cabs i)) := by
-      unfold pow; exact if_neg hnotge
+      unfold pow; exact ite_eq_right hnotge
     rw [hlhs, pow_nat hcabs_nat]
 
 private theorem pow_neg_nat {G : ALGSTR_0.MultMagma.{u}} (hG : isGroup G)
@@ -1129,7 +1129,7 @@ theorem ord_spec_not0 {G : ALGSTR_0.MultMagma.{u}} {h : TarskiSet.{u}} (hnot0 : 
     ∀ m : TarskiSet.{u}, ORDINAL1.isNatural m → pow G h m = oneG G → m ≠ (∅ : TarskiSet.{u}) →
       ord G h ≤ᵉ m := by
   classical
-  unfold ord; rw [dif_neg hnot0]
+  unfold ord; rw [dite_eq_right hnot0]
   have hs := Classical.choose_spec (ord_min_exists G h hnot0)
   exact ⟨hs.2.1.1, hs.2.1.2, fun m hm hp hne => hs.2.2 m hm ⟨hne, hp⟩⟩
 
@@ -1139,7 +1139,7 @@ theorem th40 {G : ALGSTR_0.MultMagma.{u}} (hne : G.carrier ≠ (∅ : TarskiSet.
     pow G h (ord G h) = oneG G := by
   classical
   by_cases h0 : isOfOrder0 G h
-  · unfold ord; rw [dif_pos h0, th24 hne hh]
+  · unfold ord; rw [dite_eq_left h0, th24 hne hh]
   · exact (ord_spec_not0 h0).2.1
 
 /-- Mizar `GROUP_1:41`: `ord 1_G = 1`. -/
@@ -1174,7 +1174,7 @@ theorem th43 {G : ALGSTR_0.MultMagma.{u}} (hG : isGroup G)
     INT_1.divides (ord G h) n := by
   by_cases h0 : isOfOrder0 G h
   · have hn0 : n = (∅ : TarskiSet.{u}) := h0 n hn hpow
-    have hord0 : ord G h = (∅ : TarskiSet.{u}) := by classical unfold ord; rw [dif_pos h0]
+    have hord0 : ord G h = (∅ : TarskiSet.{u}) := by classical unfold ord; rw [dite_eq_left h0]
     rw [hord0, hn0]
     exact (NAT_D.def3 nat_zero nat_zero).mpr ⟨∅, nat_zero, (mul_zero_r zero_isReal).symm⟩
   · have hs := ord_spec_not0 h0

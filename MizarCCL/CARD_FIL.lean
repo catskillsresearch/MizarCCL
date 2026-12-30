@@ -902,7 +902,7 @@ theorem predecessor_spec {M : TarskiSet.{u}} (_hM : CARD_1.isCardinal M)
     CARD_1.isCardinal (predecessor M) ∧ M = CARD_1.nextcard (predecessor M) := by
   have hex : ∃ N, CARD_1.isCardinal N ∧ M = CARD_1.nextcard N :=
     Classical.byContradiction fun h => hnl h
-  simpa [predecessor, dif_pos hex] using Classical.choose_spec hex
+  simpa [predecessor, dite_eq_left hex] using Classical.choose_spec hex
 
 theorem predecessor_isAleph {M : TarskiSet.{u}} (hM : CARD_5.isAleph M)
     (hnl : ¬ CARD_1.isLimitCardinal M) : CARD_5.isAleph (predecessor M) := by
@@ -973,7 +973,7 @@ theorem th34 {M : TarskiSet.{u}} (hM : CARD_5.isAleph M) (hnl : ¬ CARD_1.isLimi
   have hspec : ∀ α (hα : α ∈ M \ N),
       FUNCT_1.isFunction (h α) ∧ FUNCT_1.isOneToOne (h α) ∧
       RELAT_1.dom (h α) = N ∧ RELAT_1.rng (h α) = α := by
-    intro α hα; simp only [h, dif_pos hα]; exact Classical.choose_spec (hbij α hα)
+    intro α hα; simp only [h, dite_eq_left hα]; exact Classical.choose_spec (hbij α hα)
   let cell : TarskiSet.{u} → TarskiSet.{u} → TarskiSet.{u} := fun n k =>
     sep (M \ N) (fun α => FUNCT_1.apply (h α) n = k)
   obtain ⟨T, hTf, hTdom, hTapp⟩ :=
@@ -1153,26 +1153,26 @@ theorem th35 {M I : TarskiSet.{u}} (hM : CARD_5.isAleph M) (hnl : ¬ CARD_1.isLi
       rw [hFapp k1 hk1, hFapp k2 hk2] at heq
       have ⟨hpeq, hgeq⟩ := (TARSKI.pair_inj).mp heq
       have hn1 : pickN k1 ∈ N := by
-        simp only [pickN, dif_pos hk1]; exact (Classical.choose_spec (hex_n k1 hk1)).1
+        simp only [pickN, dite_eq_left hk1]; exact (Classical.choose_spec (hex_n k1 hk1)).1
       have hkf1 : k1 ∈ fiber (pickN k1) :=
-        (sep_iff M _ k1).mpr ⟨hk1, by simp only [pickN, dif_pos hk1]; exact (Classical.choose_spec (hex_n k1 hk1)).2⟩
+        (sep_iff M _ k1).mpr ⟨hk1, by simp only [pickN, dite_eq_left hk1]; exact (Classical.choose_spec (hex_n k1 hk1)).2⟩
       have hkf2 : k2 ∈ fiber (pickN k1) :=
-        (sep_iff M _ k2).mpr ⟨hk2, by rw [hpeq]; simp only [pickN, dif_pos hk2]; exact (Classical.choose_spec (hex_n k2 hk2)).2⟩
+        (sep_iff M _ k2).mpr ⟨hk2, by rw [hpeq]; simp only [pickN, dite_eq_left hk2]; exact (Classical.choose_spec (hex_n k2 hk2)).2⟩
       have hgspec : FUNCT_1.isFunction (g (pickN k1)) ∧ FUNCT_1.isOneToOne (g (pickN k1)) ∧
           RELAT_1.dom (g (pickN k1)) = fiber (pickN k1) ∧ RELAT_1.rng (g (pickN k1)) ⊆ N := by
-        simp only [g, dif_pos hn1]; exact Classical.choose_spec (hinj (pickN k1) hn1)
+        simp only [g, dite_eq_left hn1]; exact Classical.choose_spec (hinj (pickN k1) hn1)
       rw [← hpeq] at hgeq
       exact hgspec.2.1 k1 k2 (hgspec.2.2.1.symm ▸ hkf1) (hgspec.2.2.1.symm ▸ hkf2) hgeq
     have hFrng : RELAT_1.rng F ⊆ ZFMISC_1.product N N := by
       intro y hy
       obtain ⟨k, hk, rfl⟩ := (FUNCT_1.def3 hFf.2).mp hy
       rw [hFdom] at hk; rw [hFapp k hk]
-      have hn : pickN k ∈ N := by simp only [pickN, dif_pos hk]; exact (Classical.choose_spec (hex_n k hk)).1
+      have hn : pickN k ∈ N := by simp only [pickN, dite_eq_left hk]; exact (Classical.choose_spec (hex_n k hk)).1
       have hkf : k ∈ fiber (pickN k) :=
-        (sep_iff M _ k).mpr ⟨hk, by simp only [pickN, dif_pos hk]; exact (Classical.choose_spec (hex_n k hk)).2⟩
+        (sep_iff M _ k).mpr ⟨hk, by simp only [pickN, dite_eq_left hk]; exact (Classical.choose_spec (hex_n k hk)).2⟩
       have hgspec : FUNCT_1.isFunction (g (pickN k)) ∧ FUNCT_1.isOneToOne (g (pickN k)) ∧
           RELAT_1.dom (g (pickN k)) = fiber (pickN k) ∧ RELAT_1.rng (g (pickN k)) ⊆ N := by
-        simp only [g, dif_pos hn]; exact Classical.choose_spec (hinj (pickN k) hn)
+        simp only [g, dite_eq_left hn]; exact Classical.choose_spec (hinj (pickN k) hn)
       have hval_in_N : FUNCT_1.apply (g (pickN k)) k ∈ N :=
         hgspec.2.2.2 _ ((FUNCT_1.def3 hgspec.1.2).mpr ⟨k, hgspec.2.2.1.symm ▸ hkf, rfl⟩)
       exact (ZFMISC_1.lm17).mpr ⟨hn, hval_in_N⟩
@@ -1332,8 +1332,8 @@ theorem th40 {M : TarskiSet.{u}} (hM : CARD_5.isAleph M) (hmeas : isMeasurable M
   have hpick_in : ∀ x, x ∈ N → img (pick x) ∈ Uf := by
     intro x hx
     by_cases h0 : img (A0 x) ∈ Uf
-    · simp only [pick, if_pos h0]; exact h0
-    · simp only [pick, if_neg h0, hA1_eq x hx, himg_sdiff (A0 x) (fun f hf => ((sep_iff Y _ f).mp hf).1)]
+    · simp only [pick, ite_eq_left h0]; exact h0
+    · simp only [pick, ite_eq_right h0, hA1_eq x hx, himg_sdiff (A0 x) (fun f hf => ((sep_iff Y _ f).mp hf).1)]
       exact (hultra (img (A0 x)) (himg_sub _ (fun f hf => ((sep_iff Y _ f).mp hf).1))).resolve_left h0
   by_cases hN0 : N = ∅
   · subst hN0
@@ -1371,14 +1371,14 @@ theorem th40 {M : TarskiSet.{u}} (hM : CARD_5.isAleph M) (hmeas : isMeasurable M
         obtain ⟨_, g2, hg2, heq2⟩ := (sep_iff M _ _).mp hm2x
         have hpick_sub : pick x ⊆ Y := by
           by_cases h0 : img (A0 x) ∈ Uf
-          · simp only [pick, if_pos h0]; exact fun f hf => ((sep_iff Y _ f).mp hf).1
-          · simp only [pick, if_neg h0]; exact fun f hf => ((sep_iff Y _ f).mp hf).1
+          · simp only [pick, ite_eq_left h0]; exact fun f hf => ((sep_iff Y _ f).mp hf).1
+          · simp only [pick, ite_eq_right h0]; exact fun f hf => ((sep_iff Y _ f).mp hf).1
         have hf1p : f1 ∈ pick x := hbo f1 g1 hf1d (hbdom.symm ▸ hpick_sub g1 hg1) heq1 ▸ hg1
         have hf2p : f2 ∈ pick x := hbo f2 g2 hf2d (hbdom.symm ▸ hpick_sub g2 hg2) heq2 ▸ hg2
         by_cases h0 : img (A0 x) ∈ Uf
-        · simp only [pick, if_pos h0] at hf1p hf2p
+        · simp only [pick, ite_eq_left h0] at hf1p hf2p
           exact ((sep_iff Y _ f1).mp hf1p).2.trans ((sep_iff Y _ f2).mp hf2p).2.symm
-        · simp only [pick, if_neg h0] at hf1p hf2p
+        · simp only [pick, ite_eq_right h0] at hf1p hf2p
           exact ((sep_iff Y _ f1).mp hf1p).2.trans ((sep_iff Y _ f2).mp hf2p).2.symm
       rw [hf_eq]
     have hmeet_ne : SETFAM_1.meet S1 ≠ ∅ := fun h0 => hUf.2.2.1 (h0 ▸ hmeet_in)

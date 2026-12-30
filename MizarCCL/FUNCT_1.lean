@@ -109,7 +109,7 @@ noncomputable def apply (f x : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem apply_eq_choose {f x : TarskiSet.{u}} (hx : x ∈ dom f) :
     apply f x = Classical.choose ((dom_iff f x).mp hx) := by
   have := Classical.propDecidable (x ∈ dom f)
-  exact dif_pos hx
+  exact dite_eq_left hx
 
 theorem apply_spec {f x : TarskiSet.{u}} (hx : x ∈ dom f) :
     TARSKI.pair x (apply f x) ∈ f :=
@@ -122,7 +122,7 @@ theorem apply_of_mem {f x y : TarskiSet.{u}} (hf : isFunctionLike f)
 theorem apply_of_not_mem {f x : TarskiSet.{u}} (hx : x ∉ dom f) :
     apply f x = (∅ : TarskiSet.{u}) := by
   have := Classical.propDecidable (x ∈ dom f)
-  exact dif_neg hx
+  exact dite_eq_right hx
 
 theorem def2 {f x : TarskiSet.{u}} :
     (x ∈ dom f → TARSKI.pair x (apply f x) ∈ f) ∧
@@ -1637,7 +1637,7 @@ theorem the_value_of_spec {f : TarskiSet.{u}}
   have := Classical.propDecidable (dom f = (∅ : TarskiSet.{u}))
   refine ⟨Classical.choose (exists_mem_of_ne hne),
     Classical.choose_spec (exists_mem_of_ne hne), ?_⟩
-  exact dif_pos hne
+  exact dite_eq_left hne
 
 /-- `FUNCT_1:102` -/
 theorem th102 {f X x : TarskiSet.{u}} (hf : isFunctionLike f)
@@ -1771,7 +1771,7 @@ theorem th111 {M : TarskiSet.{u}}
   refine ⟨f, hf, hdom, fun X hX => ?_⟩
   have hne := h X hX
   have := Classical.propDecidable (X = (∅ : TarskiSet.{u}))
-  exact (hv X hX) ▸ (dif_pos hne) ▸ Classical.choose_spec (exists_mem_of_ne hne)
+  exact (hv X hX) ▸ (dite_eq_left hne) ▸ Classical.choose_spec (exists_mem_of_ne hne)
 
 
 /-! ## `FUNCT_1:sch NonUniqBoundFuncEx` -/

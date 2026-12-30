@@ -915,7 +915,7 @@ theorem sum_seq_exists {V : ALGSTR_0.AddLoopStr.{u}}
   dsimp only [recF]
   have hmem : FUNCT_1.apply F (j +ᶜ FUNCT_3.one) ∈ V.carrier :=
     apply_mem_carrier hF (lt_len_succ_mem_dom hF.1 hj hlt)
-  rw [if_pos hmem]
+  rw [ite_eq_left hmem]
 
 private theorem sum_seq_agree {V : ALGSTR_0.AddLoopStr.{u}} {F f1 f2 : TarskiSet.{u}}
     (hF : FINSEQ_1.isFinSequence F)
@@ -977,7 +977,7 @@ theorem def12_exists {V : ALGSTR_0.AddLoopStr.{u}} (hne : V.carrier ≠ (∅ : T
   have h : V.carrier ≠ (∅ : TarskiSet.{u}) ∧ FINSEQ_1.isFinSequenceOf V.carrier F := ⟨hne, hF⟩
   have hspec := Classical.choose_spec (sum_seq_exists h.1 h.2)
   refine ⟨Classical.choose (sum_seq_exists h.1 h.2), hspec.1, ?_, hspec.2.1, hspec.2.2⟩
-  unfold Sum; rw [dif_pos h]
+  unfold Sum; rw [dite_eq_left h]
 
 theorem def12_eq {V : ALGSTR_0.AddLoopStr.{u}} (hne : V.carrier ≠ (∅ : TarskiSet.{u}))
     {F f : TarskiSet.{u}} (hF : FINSEQ_1.isFinSequenceOf V.carrier F)

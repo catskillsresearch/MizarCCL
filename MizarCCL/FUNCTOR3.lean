@@ -275,7 +275,7 @@ theorem th4 {A B : ALTCAT_1.AltCatStr.{u}}
         RELAT_1.th53 hOM.1.1.1 (FUNCT_2.functionOf_rng_sub hOM)
       have hMM_msf : PBOOLE.isManySortedFunctionOf (ZFMISC_1.product A.carrier A.carrier)
           A.Arrows (RELAT_1.comp OM B.Arrows) MM := by
-        have h := hMM.2; rw [if_pos (prod_ne hBne hBne)] at h; exact h
+        have h := hMM.2; rw [ite_eq_left (prod_ne hBne hBne)] at h; exact h
       have hMM_eq : PBOOLE.msComp (RELAT_1.comp OM (MSUALG_3.msId (ZFMISC_1.product B.carrier B.carrier) B.Arrows)) MM = MM :=
         lm1 (prod_ne hBne hBne) hOM A.arrows_mss B.arrows_mss hMM_msf
       unfold FUNCTOR0.compFunctor FUNCTOR0.idFunctor
@@ -300,7 +300,7 @@ theorem th5 {A B : ALTCAT_1.AltCatStr.{u}}
         RELAT_1.th51 hOM.1.1.1 (hdomOM ▸ fun _ h => h)
       have hMM_msf : PBOOLE.isManySortedFunctionOf (ZFMISC_1.product A.carrier A.carrier)
           A.Arrows (RELAT_1.comp OM B.Arrows) MM := by
-        have h := hMM.2; rw [if_pos (prod_ne hBne hBne)] at h; exact h
+        have h := hMM.2; rw [ite_eq_left (prod_ne hBne hBne)] at h; exact h
       have hcomp_MM : RELAT_1.comp (RELAT_1.id (ZFMISC_1.product A.carrier A.carrier)) MM = MM :=
         RELAT_1.th51 hMM.1.1.1 (hMM.1.2 ▸ fun _ h => h)
       have hMM_eq : PBOOLE.msComp (RELAT_1.comp (RELAT_1.id (ZFMISC_1.product A.carrier A.carrier)) MM)
@@ -343,7 +343,7 @@ theorem th6 {A B C : ALTCAT_1.AltCatStr.{u}}
   have hFfn : FUNCT_2.isFunctionOf (FUNCTOR0.MorphMap F o1 o2)
       (ALTCAT_1.homSet A.toAltGraph o1 o2)
       (ALTCAT_1.homSet B.toAltGraph (FUNCTOR0.objMap F.toBimapStr o1) (FUNCTOR0.objMap F.toBimapStr o2)) := by
-    have hFmsf := F.morphMap_untrans.2; rw [if_pos (prod_ne hBne hBne)] at hFmsf
+    have hFmsf := F.morphMap_untrans.2; rw [ite_eq_left (prod_ne hBne hBne)] at hFmsf
     have h1 := hFmsf.2 _ hp
     have hdomF : RELAT_1.dom F.ObjectMap = ZFMISC_1.product A.carrier A.carrier :=
       FUNCT_2.functionOf_dom_eq F.objectMap_bif (prod_ne hBne hBne)
@@ -352,7 +352,7 @@ theorem th6 {A B C : ALTCAT_1.AltCatStr.{u}}
     exact h1
   have hGfn_fl : FUNCT_1.isFunctionLike
       (FUNCTOR0.MorphMap G (FUNCTOR0.objMap F.toBimapStr o1) (FUNCTOR0.objMap F.toBimapStr o2)) :=
-    (by have hGmsf := G.morphMap_untrans.2; rw [if_pos (prod_ne hCne hCne)] at hGmsf; exact (hGmsf.2 _ (ZFMISC_1.th87.mpr ⟨FUNCTOR0.objMap_mem hBne F.toBimapStr ho1, FUNCTOR0.objMap_mem hBne F.toBimapStr ho2⟩)).1.1.2)
+    (by have hGmsf := G.morphMap_untrans.2; rw [ite_eq_left (prod_ne hCne hCne)] at hGmsf; exact (hGmsf.2 _ (ZFMISC_1.th87.mpr ⟨FUNCTOR0.objMap_mem hBne F.toBimapStr ho1, FUNCTOR0.objMap_mem hBne F.toBimapStr ho2⟩)).1.1.2)
   have hBne_hom := hom_cov_ne hAne hBne F.toBimapStr hFfeas hFcov ho1 ho2 (ALTCAT_1.mem_nonempty hm)
   have hmdom : m ∈ RELAT_1.dom (FUNCTOR0.MorphMap F o1 o2) :=
     (FUNCT_2.functionOf_dom_eq hFfn hBne_hom).symm ▸ hm
@@ -380,7 +380,7 @@ theorem th7 {A B C : ALTCAT_1.AltCatStr.{u}}
   have hMfn : FUNCT_2.isFunctionOf (FUNCTOR0.MorphMap M o1 o2)
       (ALTCAT_1.homSet A.toAltGraph o1 o2)
       (ALTCAT_1.homSet B.toAltGraph (FUNCTOR0.objMap M.toBimapStr o2) (FUNCTOR0.objMap M.toBimapStr o1)) := by
-    have hMmsf := M.morphMap_untrans.2; rw [if_pos (prod_ne hBne hBne)] at hMmsf
+    have hMmsf := M.morphMap_untrans.2; rw [ite_eq_left (prod_ne hBne hBne)] at hMmsf
     have h1 := hMmsf.2 _ hp
     have hdomM : RELAT_1.dom M.ObjectMap = ZFMISC_1.product A.carrier A.carrier :=
       FUNCT_2.functionOf_dom_eq M.objectMap_bif (prod_ne hBne hBne)
@@ -389,7 +389,7 @@ theorem th7 {A B C : ALTCAT_1.AltCatStr.{u}}
     exact h1
   have hNfn_fl : FUNCT_1.isFunctionLike
       (FUNCTOR0.MorphMap N (FUNCTOR0.objMap M.toBimapStr o2) (FUNCTOR0.objMap M.toBimapStr o1)) :=
-    (by have hNmsf := N.morphMap_untrans.2; rw [if_pos (prod_ne hCne hCne)] at hNmsf; exact (hNmsf.2 _ (ZFMISC_1.th87.mpr ⟨FUNCTOR0.objMap_mem hBne M.toBimapStr ho2, FUNCTOR0.objMap_mem hBne M.toBimapStr ho1⟩)).1.1.2)
+    (by have hNmsf := N.morphMap_untrans.2; rw [ite_eq_left (prod_ne hCne hCne)] at hNmsf; exact (hNmsf.2 _ (ZFMISC_1.th87.mpr ⟨FUNCTOR0.objMap_mem hBne M.toBimapStr ho2, FUNCTOR0.objMap_mem hBne M.toBimapStr ho1⟩)).1.1.2)
   have hBne_hom := hom_contra_ne hAne hBne M.toBimapStr hMfeas hMcon ho1 ho2 (ALTCAT_1.mem_nonempty hm)
   have hmdom : m ∈ RELAT_1.dom (FUNCTOR0.MorphMap M o1 o2) :=
     (FUNCT_2.functionOf_dom_eq hMfn hBne_hom).symm ▸ hm

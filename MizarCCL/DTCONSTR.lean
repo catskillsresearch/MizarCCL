@@ -825,14 +825,14 @@ theorem NATtoPN_exists :
       (A := TREES_4.rootTree (∅ : TarskiSet.{u}))
       (RecFun := fun _ y => if y ∈ TS PeanoNat then PNsucc y else TREES_4.rootTree (∅ : TarskiSet.{u}))
       h0mem
-      (fun _ y _ hy => by rw [if_pos hy]; exact PNsucc_mem_TS hy) with ⟨f, hf, hf0, hfstep⟩
+      (fun _ y _ hy => by rw [ite_eq_left hy]; exact PNsucc_mem_TS hy) with ⟨f, hf, hf0, hfstep⟩
   refine ⟨f, hf, hf0, fun n hn => ?_⟩
   have hfn : FUNCT_1.apply f n ∈ TS PeanoNat := by
     have hdom : n ∈ RELAT_1.dom f := (hf.2.1 hTSne).symm ▸ (ORDINAL1.def12 _).mp hn
     have hrng : FUNCT_1.apply f n ∈ RELAT_1.rng f := (FUNCT_1.def3 hf.1.1.2).mpr ⟨n, hdom, rfl⟩
     rcases (RELAT_1.rng_iff f _).mp hrng with ⟨a, ha⟩
     exact ((ZFMISC_1.th87).mp (hf.1.2 _ ha)).2
-  rw [hfstep n hn, if_pos hfn]
+  rw [hfstep n hn, ite_eq_left hfn]
 
 /-- Mizar `DTCONSTR:def 10`: `NAT-to-PN : Function of NAT, TS(PeanoNat)`. -/
 noncomputable def NATtoPN : TarskiSet.{u} :=

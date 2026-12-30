@@ -350,8 +350,8 @@ theorem maxPos_isReal {r : TarskiSet.{u}} (hr : XREAL_0.isReal r) :
     XREAL_0.isReal (maxPos r) := by
   unfold maxPos XXREAL_0.max
   by_cases h : (∅ : TarskiSet.{u}) ≤ᵉ r
-  · rw [if_pos h]; exact hr
-  · rw [if_neg h]; exact zero_isReal
+  · rw [ite_eq_left h]; exact hr
+  · rw [ite_eq_right h]; exact zero_isReal
 
 theorem maxNeg_isReal {r : TarskiSet.{u}} (hr : XREAL_0.isReal r) :
     XREAL_0.isReal (maxNeg r) :=
@@ -359,14 +359,14 @@ theorem maxNeg_isReal {r : TarskiSet.{u}} (hr : XREAL_0.isReal r) :
 
 theorem maxPos_of_nonneg {r : TarskiSet.{u}} (_hr : XREAL_0.isReal r)
     (h : (∅ : TarskiSet.{u}) ≤ᵉ r) : maxPos r = r := by
-  unfold maxPos XXREAL_0.max; rw [if_pos h]
+  unfold maxPos XXREAL_0.max; rw [ite_eq_left h]
 
 theorem maxPos_of_nonpos {r : TarskiSet.{u}} (hr : XREAL_0.isReal r)
     (h : r ≤ᵉ (∅ : TarskiSet.{u})) : maxPos r = ∅ := by
   unfold maxPos XXREAL_0.max
   by_cases h0 : (∅ : TarskiSet.{u}) ≤ᵉ r
-  · rw [if_pos h0]; exact XXREAL_0.th1 (XREAL_0.real_isExtReal hr) zero_isExtReal h h0
-  · rw [if_neg h0]
+  · rw [ite_eq_left h0]; exact XXREAL_0.th1 (XREAL_0.real_isExtReal hr) zero_isExtReal h h0
+  · rw [ite_eq_right h0]
 
 theorem maxNeg_of_nonneg {r : TarskiSet.{u}} (hr : XREAL_0.isReal r)
     (h : (∅ : TarskiSet.{u}) ≤ᵉ r) : maxNeg r = ∅ :=
@@ -982,8 +982,8 @@ theorem smulFinSeq_spec {D f R : TarskiSet.{u}}
   have hmNat : ORDINAL1.isNatural (XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f)) := by
     unfold XXREAL_0.min
     by_cases h : FINSEQ_1.len R ≤ᵉ FINSEQ_1.len f
-    · rw [if_pos h]; exact FINSEQ_1.len_isNatural hR.1
-    · rw [if_neg h]; exact FINSEQ_1.len_isNatural hf.1
+    · rw [ite_eq_left h]; exact FINSEQ_1.len_isNatural hR.1
+    · rw [ite_eq_right h]; exact FINSEQ_1.len_isNatural hf.1
   have hfun := VALUED_1.mkFun_isFunction (FINSEQ_1.Seg (XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f)))
     (fun n => VALUED_1.smul (FUNCT_1.apply R n) (FUNCT_1.apply f n))
   have hdom : RELAT_1.dom (smulFinSeq R f) = FINSEQ_1.Seg (XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f)) :=
@@ -994,8 +994,8 @@ theorem smulFinSeq_spec {D f R : TarskiSet.{u}}
   have hleR : XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f) ≤ᵉ FINSEQ_1.len R := by
     unfold XXREAL_0.min
     by_cases h : FINSEQ_1.len R ≤ᵉ FINSEQ_1.len f
-    · rw [if_pos h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hR.1))))
-    · rw [if_neg h]
+    · rw [ite_eq_left h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hR.1))))
+    · rw [ite_eq_right h]
       rcases XXREAL_0.le_connected
         (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hR.1))))
         (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hf.1)))) with h1 | h2
@@ -1004,8 +1004,8 @@ theorem smulFinSeq_spec {D f R : TarskiSet.{u}}
   have hlef : XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f) ≤ᵉ FINSEQ_1.len f := by
     unfold XXREAL_0.min
     by_cases h : FINSEQ_1.len R ≤ᵉ FINSEQ_1.len f
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hf.1))))
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hf.1))))
   have hrng : RELAT_1.rng (smulFinSeq R f) ⊆ PARTFUN1.PFuncs D NUMBERS.REAL := by
     intro y hy
     obtain ⟨n, hn, rfl⟩ := (FUNCT_1.def3 hfun.2).mp hy
@@ -1214,8 +1214,8 @@ theorem th31 {D d f R : TarskiSet.{u}}
   have hlef : XXREAL_0.min (FINSEQ_1.len R) (FINSEQ_1.len f) ≤ᵉ FINSEQ_1.len f := by
     unfold XXREAL_0.min
     by_cases h : FINSEQ_1.len R ≤ᵉ FINSEQ_1.len f
-    · rw [if_pos h]; exact h
-    · rw [if_neg h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hf.1))))
+    · rw [ite_eq_left h]; exact h
+    · rw [ite_eq_right h]; exact XXREAL_0.le_refl (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (FINSEQ_1.len_isNatural hf.1))))
   exact hcom n (by rw [(FINSEQ_1.def3 hf.1).symm]; exact (FINSEQ_1.th5 hmNat (FINSEQ_1.len_isNatural hf.1)).mp hlef n hnSeg)
 
 /-- RFUNCT_3:32: d is_common_for_dom (R (#) CHI(f, D)). -/
@@ -2585,12 +2585,12 @@ private theorem equipotent_finite {X Y : TarskiSet.{u}}
   · intro hy
     obtain ⟨k, hk, rfl⟩ := (FUNCT_1.def3 (VALUED_1.mkFun_isFunction _ _).2).mp hy
     rw [VALUED_1.mkFun_dom] at hk
-    rw [VALUED_1.mkFun_apply hk, dif_pos hk]
+    rw [VALUED_1.mkFun_apply hk, dite_eq_left hk]
     exact (Classical.choose_spec (hW2 k hk)).1
   · intro hy
     obtain ⟨k, hk, hWk⟩ := hW1 y hy
     refine (FUNCT_1.def3 (VALUED_1.mkFun_isFunction _ _).2).mpr ⟨k, by rw [VALUED_1.mkFun_dom]; exact hk, ?_⟩
-    rw [VALUED_1.mkFun_apply hk, dif_pos hk]
+    rw [VALUED_1.mkFun_apply hk, dite_eq_left hk]
     have hsp := Classical.choose_spec (hW2 k hk)
     exact ((hW3 _ _ _ _ hsp.2 hWk).mpr rfl).symm
 
@@ -2636,7 +2636,7 @@ theorem def13_spec {D F X : TarskiSet.{u}}
     CLASSES1.areFiberwiseEquipotent (RELAT_1.restrict F X) (FinS F X) := by
   have hex := finS_exists hF hfin
   unfold FinS
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem def13_unique {D F X R : TarskiSet.{u}}
@@ -2731,7 +2731,7 @@ private theorem fiberwise_concat_singleton {F G r : TarskiSet.{u}}
         (XREAL_0.real_isExtReal (NUMBERS.NAT_sub_REAL _ ((ORDINAL1.def12 _).mpr (NAT_1.add_isNatural hlf one_isNatural))))
         hlt.1 hle)
     by_cases hyr : y = r
-    · rw [if_pos hyr]; apply eq_of_mem; intro k
+    · rw [ite_eq_left hyr]; apply eq_of_mem; intro k
       rw [preimage_singleton_iff hcat_fs.1, XBOOLE_0.def3, preimage_singleton_iff hF.1, TARSKI.def1]
       constructor
       · rintro ⟨hkdom, hkapp⟩
@@ -2749,7 +2749,7 @@ private theorem fiberwise_concat_singleton {F G r : TarskiSet.{u}}
         · exact ⟨FINSEQ_1.th26 hF (FINSEQ_1.singletonSeq_isFinSequence r) k hkF,
                  by rw [(FINSEQ_1.def7 hF (FINSEQ_1.singletonSeq_isFinSequence r)).2.1 k hkF]; exact hkapp⟩
         · exact ⟨hlast_dom, by rw [FINSEQ_1.th42 hF r, hyr]⟩
-    · rw [if_neg hyr]; apply eq_of_mem; intro k
+    · rw [ite_eq_right hyr]; apply eq_of_mem; intro k
       rw [preimage_singleton_iff hcat_fs.1, preimage_singleton_iff hF.1]
       constructor
       · rintro ⟨hkdom, hkapp⟩
@@ -2781,7 +2781,7 @@ private theorem fiberwise_concat_singleton {F G r : TarskiSet.{u}}
   unfold RELAT_1.Coim at heqy
   rw [hcoim_Gsub] at heqy
   by_cases hyr : y = r
-  · rw [hcoim_cat, if_pos hyr]
+  · rw [hcoim_cat, ite_eq_left hyr]
     have hd_mem : d ∈ RELAT_1.invimage G (TARSKI.singleton y) :=
       (preimage_singleton_iff hG).mpr ⟨hd, hGd.trans hyr.symm⟩
     have hG_union : (RELAT_1.invimage G (TARSKI.singleton y) \ TARSKI.singleton d) ∪ TARSKI.singleton d =
@@ -2813,7 +2813,7 @@ private theorem fiberwise_concat_singleton {F G r : TarskiSet.{u}}
     have hGsub_fin : FINSET_1.isFinite (RELAT_1.invimage G (TARSKI.singleton y) \ TARSKI.singleton d) :=
       FINSET_1.subset_isFinite XBOOLE_1.th36 hGy_fin
     rw [CARD_2.th41 hFsub_fin hlast_not, ← heqy, ← CARD_2.th41 hGsub_fin hd_not, hG_union]
-  · rw [hcoim_cat, if_neg hyr]
+  · rw [hcoim_cat, ite_eq_right hyr]
     have hd_not : d ∉ RELAT_1.invimage G (TARSKI.singleton y) := by
       intro hm; exact hyr ((preimage_singleton_iff hG).mp hm |>.2.symm.trans hGd)
     have hsame : RELAT_1.invimage G (TARSKI.singleton y) \ TARSKI.singleton d =

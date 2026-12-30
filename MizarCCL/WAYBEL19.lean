@@ -367,7 +367,7 @@ private theorem FinMeetCl_lowerSubbasis_eq (R : ORDERS_2.RelStr.{u}) :
       intro x hx
       obtain ⟨W, hWd, rfl⟩ := (FUNCT_1.def3 hgfn.2).mp hx
       have hWG : W ∈ G := hgdom ▸ hWd
-      rw [hgapp W hWG, dif_pos hWG]
+      rw [hgapp W hWG, dite_eq_left hWG]
       exact (Classical.choose_spec (hex W hWG)).1
     have hF'fin : FINSET_1.isFinite F' := by
       have : F' = RELAT_1.image g G := by
@@ -400,7 +400,7 @@ private theorem FinMeetCl_lowerSubbasis_eq (R : ORDERS_2.RelStr.{u}) :
         obtain ⟨x, _, hxz, hxF'⟩ := (WAYBEL_0.def16 hzR).mp hzup
         obtain ⟨W, hWd, rfl⟩ := (FUNCT_1.def3 hgfn.2).mp hxF'
         have hWG : W ∈ G := hgdom ▸ hWd
-        rw [hgapp W hWG, dif_pos hWG] at hxz
+        rw [hgapp W hWG, dite_eq_left hWG] at hxz
         have hWeq := (Classical.choose_spec (hex W hWG)).2
         have hzW := hall W hWG
         rw [hWeq] at hzW
@@ -412,7 +412,7 @@ private theorem FinMeetCl_lowerSubbasis_eq (R : ORDERS_2.RelStr.{u}) :
         have hxz := (WAYBEL_0.th18 hspec.1 hzR).mp hzup
         have hxF' : Classical.choose (hex W hWG) ∈ F' := by
           rw [FUNCT_1.def3 hgfn.2]
-          exact ⟨W, hgdom.symm ▸ hWG, by rw [hgapp W hWG, dif_pos hWG]⟩
+          exact ⟨W, hgdom.symm ▸ hWG, by rw [hgapp W hWG, dite_eq_left hWG]⟩
         exact (WAYBEL_0.def16 hzR).mpr ⟨_, hspec.1, hxz, hxF'⟩
   · rintro ⟨F, hFsub, hFfin, rfl⟩
     obtain ⟨g, hgfn, hgdom, hgapp⟩ := FUNCT_1.sch_Lambda F

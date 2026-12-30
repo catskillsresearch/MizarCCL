@@ -319,13 +319,13 @@ noncomputable def nRoot (n a : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem def1_nonneg {n a : TarskiSet.{u}} (ha0 : (∅ : TarskiSet.{u}) ≤ᵉ a) (hn1 : FUNCT_3.one ≤ᵉ n) :
     nRoot n a = PREPOWER.nRoot n a := by
-  unfold nRoot; rw [if_pos ⟨ha0, hn1⟩]
+  unfold nRoot; rw [ite_eq_left ⟨ha0, hn1⟩]
 
 theorem def1_neg_odd {n a : TarskiSet.{u}} (ha : XREAL_0.isReal a)
     (ha0 : a <ᵉ ∅) (hodd : ABIAN.isOdd n) :
     nRoot n a = -ᶜ (PREPOWER.nRoot n (-ᶜ a)) := by
   unfold nRoot
-  rw [if_neg (fun h => not_lt_of_le_r zero_isReal ha h.1 ha0), if_pos ⟨ha0, hodd⟩]
+  rw [ite_eq_right (fun h => not_lt_of_le_r zero_isReal ha h.1 ha0), ite_eq_left ⟨ha0, hodd⟩]
 
 /-- Redefinition: `n-root a` is real. -/
 theorem nRoot_isReal (n a : TarskiSet.{u}) : XREAL_0.isReal (nRoot n a) := by
@@ -643,27 +643,27 @@ noncomputable def toPower (a b : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem def2_pos {a b : TarskiSet.{u}} (ha0 : (∅ : TarskiSet.{u}) <ᵉ a) :
     toPower a b = PREPOWER.powR a b := by
-  unfold toPower; rw [if_pos ha0]
+  unfold toPower; rw [ite_eq_left ha0]
 
 theorem def2_zero_pos {b : TarskiSet.{u}} (hb0 : (∅ : TarskiSet.{u}) <ᵉ b) :
     toPower ∅ b = ∅ := by
   unfold toPower
-  rw [if_neg (fun h => h.2 rfl), if_pos ⟨rfl, hb0⟩]
+  rw [ite_eq_right (fun h => h.2 rfl), ite_eq_left ⟨rfl, hb0⟩]
 
 theorem def2_int {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : INT_1.isInteger b) :
     toPower a b = PREPOWER.powZ a b := by
   unfold toPower
   by_cases ha0 : (∅ : TarskiSet.{u}) <ᵉ a
-  · rw [if_pos ha0, PREPOWER.th74 ha (int_isRat hb) ha0, PREPOWER.th99 ha hb ha0]
-  · rw [if_neg ha0]
+  · rw [ite_eq_left ha0, PREPOWER.th74 ha (int_isRat hb) ha0, PREPOWER.th99 ha hb ha0]
+  · rw [ite_eq_right ha0]
     by_cases h0p : a = ∅ ∧ (∅ : TarskiSet.{u}) <ᵉ b
-    · rw [if_pos h0p, h0p.1]
+    · rw [ite_eq_left h0p, h0p.1]
       have hbnat : ORDINAL1.isNatural b := (ORDINAL1.def12 b).mpr (INT_1.th3 hb h0p.2.1)
       have hb1 : FUNCT_3.one ≤ᵉ b := by
         have h := INT_1.th7 zero_isInt hb h0p.2
         rwa [zero_add_r one_isReal] at h
       rw [PREPOWER.th36 hbnat, NEWTON.th11 hbnat hb1]
-    · rw [if_neg h0p, if_pos hb]
+    · rw [ite_eq_right h0p, ite_eq_left hb]
 
 /-- Redefinition: `a to_power b` is real for real `a, b`. -/
 theorem toPower_isReal {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) :
@@ -881,8 +881,8 @@ theorem th47 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger
     exact ABIAN.two_mul_isEven (nat_isInt (PREPOWER.abs_int_isNatural hj))
   unfold PREPOWER.powZ
   by_cases h0 : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h0, if_pos h0, th1 ha (PREPOWER.abs_int_isNatural hk) habs_ev]
-  · rw [if_neg h0, if_neg h0, th1 ha (PREPOWER.abs_int_isNatural hk) habs_ev]
+  · rw [ite_eq_left h0, ite_eq_left h0, th1 ha (PREPOWER.abs_int_isNatural hk) habs_ev]
+  · rw [ite_eq_right h0, ite_eq_right h0, th1 ha (PREPOWER.abs_int_isNatural hk) habs_ev]
 
 /-- `POWER:48` — for odd integer `k`, `(-a) to_power k = -(a to_power k)`. -/
 theorem th48 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger k)
@@ -901,8 +901,8 @@ theorem th48 {a k : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hk : INT_1.isInteger
     exact hodd hk_ev
   unfold PREPOWER.powZ
   by_cases h0 : (∅ : TarskiSet.{u}) ≤ᵉ k
-  · rw [if_pos h0, if_pos h0, th2 ha (PREPOWER.abs_int_isNatural hk) habs_odd]
-  · rw [if_neg h0, if_neg h0, th2 ha (PREPOWER.abs_int_isNatural hk) habs_odd,
+  · rw [ite_eq_left h0, ite_eq_left h0, th2 ha (PREPOWER.abs_int_isNatural hk) habs_odd]
+  · rw [ite_eq_right h0, ite_eq_right h0, th2 ha (PREPOWER.abs_int_isNatural hk) habs_odd,
         ← XCMPLX_1.th215 (rc (XREAL_0.neg_isReal (pow_isReal ha (PREPOWER.abs_int_isNatural hk)))),
         one_div_neg (pow_isReal ha (PREPOWER.abs_int_isNatural hk)),
         XCMPLX_1.th215 (rc (pow_isReal ha (PREPOWER.abs_int_isNatural hk)))]
@@ -1099,7 +1099,7 @@ theorem def3_spec {a b : TarskiSet.{u}} (ha : XREAL_0.isReal a) (hb : XREAL_0.is
     (ha0 : (∅ : TarskiSet.{u}) <ᵉ a) (ha1 : a ≠ FUNCT_3.one) (hb0 : (∅ : TarskiSet.{u}) <ᵉ b) :
     toPower a (log a b) = b := by
   unfold log
-  rw [dif_pos (log_exists ha hb ha0 ha1 hb0)]
+  rw [dite_eq_left (log_exists ha hb ha0 ha1 hb0)]
   exact (Classical.choose_spec (log_exists ha hb ha0 ha1 hb0)).2
 
 /-- Uniqueness `POWER:def 3`: for `a > 0, a ≠ 1, b > 0` and real `x`, `a to_power x = b → log(a, b) = x`. -/

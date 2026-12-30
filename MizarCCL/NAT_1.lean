@@ -1064,7 +1064,7 @@ theorem def1 {A : TarskiSet.{u}} (hA : A ⊆ ORDINAL1.omega) (hne : A ≠ ∅) :
     ORDINAL1.isNatural (minStar A) ∧ minStar A ∈ A ∧
       ∀ k : TarskiSet.{u}, ORDINAL1.isNatural k → k ∈ A → minStar A ≤ᵉ k := by
   unfold minStar
-  rw [dif_pos ⟨hA, hne⟩]
+  rw [dite_eq_left ⟨hA, hne⟩]
   exact Classical.choose_spec (minStar_exists hA hne)
 
 /-- `NAT_1:def 1` uniqueness of `min* A`. -/

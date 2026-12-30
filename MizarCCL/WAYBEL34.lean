@@ -125,7 +125,7 @@ theorem def1 {S T : RelStr.{u}} (hS : isCL S) (hT : WAYBEL_0.isLATTICE T)
   have h : ∃ d, FUNCT_2.isFunctionOf d T.carrier S.carrier ∧
       WAYBEL_1.isGalois S T (TARSKI.pair g d) := ⟨d, hd, hgal⟩
   unfold LowerAdj
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 theorem def2 {S T : RelStr.{u}} (hS : WAYBEL_0.isLATTICE S) (hT : isCL T)
@@ -138,7 +138,7 @@ theorem def2 {S T : RelStr.{u}} (hS : WAYBEL_0.isLATTICE S) (hT : isCL T)
   have h : ∃ g, FUNCT_2.isFunctionOf g S.carrier T.carrier ∧
       WAYBEL_1.isGalois S T (TARSKI.pair g d) := ⟨g, hg, hgal⟩
   unfold UpperAdj
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 theorem lowerAdj_unique {S T : RelStr.{u}} (hS : WAYBEL_0.isLATTICE S)

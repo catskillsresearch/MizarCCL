@@ -1340,7 +1340,7 @@ theorem th73 {a b : TarskiSet.{u}} (ha : isReal a) (hb : isReal b) :
   have hac := real_isComplex ha; have hbc := real_isComplex hb
   have h2c := real_isComplex two_isReal
   rcases XXREAL_0.le_connected (XREAL_0.real_isExtReal ha) (XREAL_0.real_isExtReal hb) with hab | hba
-  · rw [XXREAL_0.def9, if_pos hab]
+  · rw [XXREAL_0.def9, ite_eq_left hab]
     have hsub : (a -ᶜ b) ≤ᵉ (∅ : TarskiSet.{u}) := XREAL_1.th47 ha hb hab
     rw [th70 (XREAL_0.sub_isReal ha hb) hsub,
         sub_neg (XCMPLX_0.add_isComplex hac hbc) (XCMPLX_0.sub_isComplex hac hbc),
@@ -1351,10 +1351,10 @@ theorem th73 {a b : TarskiSet.{u}} (ha : isReal a) (hb : isReal b) :
     by_cases hab : a ≤ᵉ b
     · have heq : a = b := XXREAL_0.th1 (XREAL_0.real_isExtReal ha) (XREAL_0.real_isExtReal hb) hab hba
       subst heq
-      rw [if_pos hab, sub_self hac, th44, sub_zero (XCMPLX_0.add_isComplex hac hac),
+      rw [ite_eq_left hab, sub_self hac, th44, sub_zero (XCMPLX_0.add_isComplex hac hac),
           ← two_mul_eq hac, XCMPLX_0.mul_comm h2c hac]
       exact XCMPLX_1.th89 hac h2c two_ne_zero
-    · rw [if_neg hab, th43 (XREAL_0.sub_isReal ha hb) hsub,
+    · rw [ite_eq_right hab, th43 (XREAL_0.sub_isReal ha hb) hsub,
           add_sub_sub_eq_two_mul hac hbc, XCMPLX_0.mul_comm h2c hbc]
       exact XCMPLX_1.th89 hbc h2c two_ne_zero
 
@@ -1369,14 +1369,14 @@ theorem th74 {a b : TarskiSet.{u}} (ha : isReal a) (hb : isReal b) :
     by_cases hba : b ≤ᵉ a
     · have heq : a = b := XXREAL_0.th1 (XREAL_0.real_isExtReal ha) (XREAL_0.real_isExtReal hb) hab hba
       subst heq
-      rw [if_pos hba, sub_self hac, th44, add_zero (XCMPLX_0.add_isComplex hac hac),
+      rw [ite_eq_left hba, sub_self hac, th44, add_zero (XCMPLX_0.add_isComplex hac hac),
           ← two_mul_eq hac, XCMPLX_0.mul_comm h2c hac]
       exact XCMPLX_1.th89 hac h2c two_ne_zero
-    · rw [if_neg hba, th70 (XREAL_0.sub_isReal ha hb) hsub]
+    · rw [ite_eq_right hba, th70 (XREAL_0.sub_isReal ha hb) hsub]
       change b = ((a +ᶜ b) -ᶜ (a -ᶜ b)) /ᶜ XCMPLX_1.two
       rw [add_sub_sub_eq_two_mul hac hbc, XCMPLX_0.mul_comm h2c hbc]
       exact XCMPLX_1.th89 hbc h2c two_ne_zero
-  · rw [XXREAL_0.def10, if_pos hba]
+  · rw [XXREAL_0.def10, ite_eq_left hba]
     have hsub : (∅ : TarskiSet.{u}) ≤ᵉ (a -ᶜ b) := XREAL_1.th48 hb ha hba
     rw [th43 (XREAL_0.sub_isReal ha hb) hsub,
         add_add_sub_eq_two_mul hac hbc, XCMPLX_0.mul_comm h2c hac]

@@ -2087,8 +2087,8 @@ theorem th81 {T1 T2 : TarskiSet.{u}}
       by
       rw [XXREAL_0.def10]
       by_cases h21 : TREES_1.height T2 ≤ᵉ TREES_1.height T1
-      · rw [if_pos h21]; exact le_antisymm_n hh1N hh2N h12 h21
-      · rw [if_neg h21]
+      · rw [ite_eq_left h21]; exact le_antisymm_n hh1N hh2N h12 h21
+      · rw [ite_eq_right h21]
     rw [hmax_eq]
     refine th79 (FINSEQ_1.pairSeq_isFinSequence T1 T2) (th32.mpr ⟨⟨h1f, h1⟩, ⟨h2f, h2⟩⟩)
       (by rw [hrng]; exact (TARSKI.def2 T1 T2 T2).mpr (Or.inr rfl)) fun t' ht' => ?_
@@ -2097,7 +2097,7 @@ theorem th81 {T1 T2 : TarskiSet.{u}}
     · exact h12
     · exact le_refl_n hh2N
   · have hmax_eq : XXREAL_0.max (TREES_1.height T1) (TREES_1.height T2) = TREES_1.height T1 :=
-      by rw [XXREAL_0.def10, if_pos h21]
+      by rw [XXREAL_0.def10, ite_eq_left h21]
     rw [hmax_eq]
     refine th79 (FINSEQ_1.pairSeq_isFinSequence T1 T2) (th32.mpr ⟨⟨h1f, h1⟩, ⟨h2f, h2⟩⟩)
       (by rw [hrng]; exact (TARSKI.def2 T1 T2 T1).mpr (Or.inl rfl)) fun t' ht' => ?_

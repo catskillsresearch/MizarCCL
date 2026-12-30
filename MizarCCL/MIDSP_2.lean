@@ -165,7 +165,7 @@ theorem atlasPoint_spec {w S : TarskiSet.{u}} {G : ALGSTR_0.AddLoopStr.{u}} {a x
     atlasPoint w S G a x ∈ S ∧ BINOP_1.apply2 w a (atlasPoint w S G a x) = x := by
   classical
   unfold atlasPoint
-  rw [dif_pos ⟨hat, ha, hx⟩]
+  rw [dite_eq_left ⟨hat, ha, hx⟩]
   exact Classical.choose_spec (hat.2.1 a x ha hx)
 
 theorem atlasPoint_unique {w S : TarskiSet.{u}} {G : ALGSTR_0.AddLoopStr.{u}} {a b x : TarskiSet.{u}}
@@ -382,7 +382,7 @@ theorem Half_spec {G : ALGSTR_0.AddLoopStr.{u}} (hM : isMidpointOperator G)
     STRUCT_0.isElement (Half G x) G.toOneSorted ∧ Double G.toAddMagma (Half G x) = x := by
   classical
   unfold Half
-  rw [dif_pos ⟨hM, hx⟩]
+  rw [dite_eq_left ⟨hM, hx⟩]
   exact Classical.choose_spec (hM.1 x hx)
 
 /-- Mizar MIDSP_2:18: properties of Half (Half 0 = 0, additive, injective, Half (Double x) = x). -/

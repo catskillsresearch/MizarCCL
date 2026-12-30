@@ -556,13 +556,13 @@ private theorem frege_frege_sub {J D K F g : TarskiSet.{u}}
       rw [WAYBEL_5.doms_apply_dom (WAYBEL_5.doubleIndexed_dom hF).1 (WAYBEL_5.doubleIndexed_fy hF)
             ((WAYBEL_5.doubleIndexed_dom hF).2 ▸ hjJ),
           FUNCT_2.functionOf_dom_eq (WAYBEL_5.th6 hF hjJ) hD,
-          hfspec.2.2 j hjJ, dif_pos hjJ]
+          hfspec.2.2 j hjJ, dite_eq_left hjJ]
       exact (Classical.choose_spec (hmiss j hjJ)).1
   have hgfJ : FUNCT_1.apply g f ∈ J := by
     have := WAYBEL_5.lm6 hD hFrF_di hgf hgdom hfdom
     rwa [FUNCOP_1.th7 hfdom] at this
   have hmem := (WAYBEL_5.lm5 hFrF_di hgf hgdom hfdom).2
-  rw [(WAYBEL_5.lm5 hF hfspec.1 hfdom hgfJ).1, hfspec.2.2 _ hgfJ, dif_pos hgfJ] at hmem
+  rw [(WAYBEL_5.lm5 hF hfspec.1 hfdom hgfJ).1, hfspec.2.2 _ hgfJ, dite_eq_left hgfJ] at hmem
   exact (Classical.choose_spec (hmiss _ hgfJ)).2 hmem
 
 /-- YELLOW_7:48: dual characterization of complete distributivity. -/
@@ -604,7 +604,7 @@ theorem th48 {L : RelStr.{u}} (hLne : ¬ STRUCT_0.isEmpty L.toOneSorted)
         rw [WAYBEL_5.doms_apply_dom (WAYBEL_5.doubleIndexed_dom hF).1 (WAYBEL_5.doubleIndexed_fy hF)
               ((WAYBEL_5.doubleIndexed_dom hF).2 ▸ hjJ),
             FUNCT_2.functionOf_dom_eq (WAYBEL_5.th6 hF hjJ) hLne',
-            hf0.2.2 j hjJ, dif_pos hjJ]
+            hf0.2.2 j hjJ, dite_eq_left hjJ]
         exact Classical.choose_spec (XBOOLE_0.th7 (hKne j hjJ))
     exact not_mem_empty f0 (he ▸ hf0dom)
   constructor

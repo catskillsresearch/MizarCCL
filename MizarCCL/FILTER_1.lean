@@ -278,7 +278,7 @@ theorem quotientUnOp_spec {D R u : TarskiSet.{u}}
   have hex := quotientUnOp_exists hD hR hu
   classical
   unfold quotientUnOp
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- Mizar `FILTER_1:def 4`: `b /\/ R`, quotient binary operation on `Class R`. -/
@@ -344,7 +344,7 @@ theorem quotientBinOp_spec {D R b : TarskiSet.{u}}
   have hex := quotientBinOp_exists hD hR hb
   classical
   unfold quotientBinOp
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- Mizar `FILTER_1:3`: `(F /\/ RD).(Class(RD, a), Class(RD, b)) = Class(RD, F.(a, b))`. -/

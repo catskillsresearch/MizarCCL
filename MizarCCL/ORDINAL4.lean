@@ -184,12 +184,12 @@ theorem concat_exists {fi psi : TarskiSet.{u}}
   refine ⟨f, hfts, hfdom, ?_, ?_⟩
   · intro A _ hA
     have hAD : A ∈ D := (ORDINAL3.th24 hfi.2 hpsi.2).1 A hA
-    rw [hfval A hAD]; exact if_pos hA
+    rw [hfval A hAD]; exact ite_eq_left hA
   · intro A hA hAp
     have hadd_in : RELAT_1.dom fi +ᵒ A ∈ D := ORDINAL2.th32 hA hpsi.2 hfi.2 hAp
     have hnot : RELAT_1.dom fi +ᵒ A ∉ RELAT_1.dom fi := fun h =>
       ORDINAL1.th5 h (ORDINAL3.th24 hfi.2 hA).1
-    rw [hfval _ hadd_in]; dsimp only [F]; rw [if_neg hnot, ORDINAL3.th52 hfi.2 hA]
+    rw [hfval _ hadd_in]; dsimp only [F]; rw [ite_eq_right hnot, ORDINAL3.th52 hfi.2 hA]
 
 /-- `ORDINAL4:def 1` — Transfinite sequence concatenation `fi ^ psi`. -/
 noncomputable def concat (fi psi : TarskiSet.{u}) : TarskiSet.{u} :=
@@ -206,7 +206,7 @@ theorem def1 {fi psi : TarskiSet.{u}}
       (∀ A, ORDINAL1.isOrdinal A → A ∈ RELAT_1.dom psi →
         FUNCT_1.apply (concat fi psi) (RELAT_1.dom fi +ᵒ A) = FUNCT_1.apply psi A) := by
   unfold concat
-  rw [dif_pos ⟨hfi, hpsi⟩]
+  rw [dite_eq_left ⟨hfi, hpsi⟩]
   exact Classical.choose_spec (concat_exists hfi hpsi)
 
 theorem def1_uniq {fi psi f1 f2 : TarskiSet.{u}}

@@ -233,7 +233,7 @@ private theorem funcs_equipotent {X1 X2 Y1 Y2 : TarskiSet.{u}}
     have hx2 : FUNCT_1.apply fx x1 ∈ X2 := hfx_rng ▸ (FUNCT_1.def3 hfx_fun.2).mpr ⟨x1, hfx_dom.symm ▸ hx1, rfl⟩
     have happ := congrArg (fun k => FUNCT_1.apply k (FUNCT_1.apply fx x1)) heq
     dsimp only [Φ] at happ
-    rw [VALUED_1.mkFun_apply hx2, VALUED_1.mkFun_apply hx2, dif_pos hx2, dif_pos hx2] at happ
+    rw [VALUED_1.mkFun_apply hx2, VALUED_1.mkFun_apply hx2, dite_eq_left hx2, dite_eq_left hx2] at happ
     have hsp := Classical.choose_spec (hinvX (FUNCT_1.apply fx x1) hx2)
     have hxeq : Classical.choose (hinvX (FUNCT_1.apply fx x1) hx2) = x1 :=
       (FUNCT_1.def4 fx).mp hfx_inj _ _ (hfx_dom.symm ▸ hsp.1) (hfx_dom.symm ▸ hx1) hsp.2
@@ -252,7 +252,7 @@ private theorem funcs_equipotent {X1 X2 Y1 Y2 : TarskiSet.{u}}
       refine (FUNCT_2.def2 X2 Y2 (Φ g')).mpr ⟨Φ g', VALUED_1.mkFun_isFunction _ _, rfl, VALUED_1.mkFun_dom _ _, fun y hy => ?_⟩
       obtain ⟨x2, hx2, hy2⟩ := (FUNCT_1.def3 (VALUED_1.mkFun_isFunction _ _).2).mp hy
       rw [VALUED_1.mkFun_dom] at hx2
-      rw [hy2, VALUED_1.mkFun_apply hx2, dif_pos hx2]
+      rw [hy2, VALUED_1.mkFun_apply hx2, dite_eq_left hx2]
       have hsp := Classical.choose_spec (hinvX x2 hx2)
       have hy1 : FUNCT_1.apply g' (Classical.choose (hinvX x2 hx2)) ∈ Y1 :=
         hg'_rng _ ((FUNCT_1.def3 hg'_fun.2).mpr ⟨_, hg'_dom.symm ▸ hsp.1, rfl⟩)
@@ -269,7 +269,7 @@ private theorem funcs_equipotent {X1 X2 Y1 Y2 : TarskiSet.{u}}
         refine (FUNCT_2.def2 X1 Y1 g).mpr ⟨g, VALUED_1.mkFun_isFunction _ _, rfl, VALUED_1.mkFun_dom _ _, fun y hy => ?_⟩
         obtain ⟨x1, hx1, hy1⟩ := (FUNCT_1.def3 (VALUED_1.mkFun_isFunction _ _).2).mp hy
         rw [VALUED_1.mkFun_dom] at hx1
-        rw [hy1, VALUED_1.mkFun_apply hx1, dif_pos hx1]
+        rw [hy1, VALUED_1.mkFun_apply hx1, dite_eq_left hx1]
         exact (Classical.choose_spec (hinvY (FUNCT_1.apply h' (FUNCT_1.apply fx x1))
           (hh'_rng _ ((FUNCT_1.def3 hh'_fun.2).mpr ⟨FUNCT_1.apply fx x1, hh'_dom.symm ▸ (hfx_rng ▸ (FUNCT_1.def3 hfx_fun.2).mpr ⟨x1, hfx_dom.symm ▸ hx1, rfl⟩), rfl⟩)))).1
       refine (FUNCT_1.def3 hFfun.2).mpr ⟨g, hFdom.symm ▸ hg_in, ?_⟩
@@ -277,10 +277,10 @@ private theorem funcs_equipotent {X1 X2 Y1 Y2 : TarskiSet.{u}}
       refine FUNCT_1.th2 hh'_fun (VALUED_1.mkFun_isFunction _ _) (hh'_dom.trans (VALUED_1.mkFun_dom _ _).symm) fun x2 hx2 => ?_
       rw [hh'_dom] at hx2
       dsimp only [Φ]
-      rw [VALUED_1.mkFun_apply hx2, dif_pos hx2]
+      rw [VALUED_1.mkFun_apply hx2, dite_eq_left hx2]
       have hspX := Classical.choose_spec (hinvX x2 hx2)
       dsimp only [g]
-      rw [VALUED_1.mkFun_apply hspX.1, dif_pos hspX.1]
+      rw [VALUED_1.mkFun_apply hspX.1, dite_eq_left hspX.1]
       have hspY := Classical.choose_spec (hinvY (FUNCT_1.apply h' (FUNCT_1.apply fx (Classical.choose (hinvX x2 hx2))))
         (hh'_rng _ ((FUNCT_1.def3 hh'_fun.2).mpr ⟨FUNCT_1.apply fx (Classical.choose (hinvX x2 hx2)),
           hh'_dom.symm ▸ (hfx_rng ▸ (FUNCT_1.def3 hfx_fun.2).mpr ⟨_, hfx_dom.symm ▸ hspX.1, rfl⟩), rfl⟩)))
@@ -661,14 +661,14 @@ theorem th13 {X M : TarskiSet.{u}} (hM : CARD_1.isCardinal M) (hXne : X ≠ ∅)
           refine (RELAT_1.def13 _ _ _).mpr ⟨u, ?_, hu⟩
           have huM : u ∈ M := hCYM u hu
           have happ : FUNCT_1.apply f u = y := by
-            rw [VALUED_1.mkFun_apply huM, if_pos hu, ← hgu]
+            rw [VALUED_1.mkFun_apply huM, ite_eq_left hu, ← hgu]
           exact happ ▸ (FUNCT_1.def2 (f := f) (x := u)).1 ((VALUED_1.mkFun_dom _ _).symm ▸ huM)
         · intro hy
           obtain ⟨u, hpu, huY⟩ := (RELAT_1.def13 _ _ _).mp hy
           have huM : u ∈ M := hCYM u huY
           have hyf : y = FUNCT_1.apply f u :=
             (VALUED_1.mkFun_isFunction _ _).2 u y (FUNCT_1.apply f u) hpu ((FUNCT_1.def2 (f := f) (x := u)).1 ((VALUED_1.mkFun_dom _ _).symm ▸ huM))
-          rw [hyf, VALUED_1.mkFun_apply huM, if_pos huY]
+          rw [hyf, VALUED_1.mkFun_apply huM, ite_eq_left huY]
           exact hgrng ▸ (FUNCT_1.def3 hgfun.2).mpr ⟨u, hgdom.symm ▸ huY, rfl⟩
   have h1 := CARD_1.th11 hSsub
   have h2 : CARD_1.card (RELAT_1.rng F) ⊆ CARD_1.card (RELAT_1.dom F) :=
@@ -699,12 +699,12 @@ noncomputable def cf (M : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem cf_isCardinal {M : TarskiSet.{u}} (hM : CARD_1.isCardinal M) :
     CARD_1.isCardinal (cf M) := by
-  unfold cf; rw [dif_pos hM]
+  unfold cf; rw [dite_eq_left hM]
   exact (Classical.choose_spec (th9 (CARD_1.cardinal_isOrdinal hM))).1
 
 theorem cf_subset {M : TarskiSet.{u}} (hM : CARD_1.isCardinal M) :
     cf M ⊆ M := by
-  unfold cf; rw [dif_pos hM]
+  unfold cf; rw [dite_eq_left hM]
   intro z hz
   have h1 := (Classical.choose_spec (th9 (CARD_1.cardinal_isOrdinal hM))).2.1 z hz
   rwa [CARD_1.card_of_cardinal hM] at h1
@@ -712,7 +712,7 @@ theorem cf_subset {M : TarskiSet.{u}} (hM : CARD_1.isCardinal M) :
 theorem def1 {M : TarskiSet.{u}} (hM : CARD_1.isCardinal M) :
     ORDINAL2.isCofinalWith M (cf M) ∧
     ∀ N, CARD_1.isCardinal N → ORDINAL2.isCofinalWith M N → cf M ⊆ N := by
-  unfold cf; rw [dif_pos hM]
+  unfold cf; rw [dite_eq_left hM]
   have h := Classical.choose_spec (th9 (CARD_1.cardinal_isOrdinal hM))
   exact ⟨h.2.2.1, fun N hN hMN => h.2.2.2 N (CARD_1.cardinal_isOrdinal hN) hMN⟩
 
@@ -725,7 +725,7 @@ theorem cf_unique {M K : TarskiSet.{u}} (hM : CARD_1.isCardinal M) (hK : CARD_1.
 theorem cf_min_ordinal {M B : TarskiSet.{u}} (hM : CARD_1.isCardinal M)
     (hB : ORDINAL1.isOrdinal B) (hcof : ORDINAL2.isCofinalWith M B) :
     cf M ⊆ B := by
-  unfold cf; rw [dif_pos hM]
+  unfold cf; rw [dite_eq_left hM]
   exact (Classical.choose_spec (th9 (CARD_1.cardinal_isOrdinal hM))).2.2.2 B hB hcof
 
 /-- CARD_5:def 2 — N-powerfunc_of M: cardinal function mapping each cardinal K ∈ M to exp(K, N). -/
@@ -1520,7 +1520,7 @@ theorem th35 {a b : TarskiSet.{u}} (ha : isAleph a) (hb : isAleph b)
     have happ := congrArg (fun k => FUNCT_1.apply (XTUPLE_0.fst (FUNCT_1.apply k y)) z) heq
     dsimp only [mkH] at happ
     rw [VALUED_1.mkFun_apply hy, VALUED_1.mkFun_apply hy, XTUPLE_0.fst_pair, XTUPLE_0.fst_pair,
-        VALUED_1.mkFun_apply hz, VALUED_1.mkFun_apply hz, if_pos h1in', if_pos h2in'] at happ
+        VALUED_1.mkFun_apply hz, VALUED_1.mkFun_apply hz, ite_eq_left h1in', ite_eq_left h2in'] at happ
     exact happ
   have hle1 : CARD_2.cardExp a b ⊆ CARD_2.cardExp (CARD_3.Sum (powerfuncOf b a)) (cf a) := by
     have h1 : CARD_1.card (FUNCT_2.Funcs b a) = CARD_1.card (RELAT_1.rng F) :=

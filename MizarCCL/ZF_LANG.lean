@@ -971,7 +971,7 @@ noncomputable def theArgumentOf (H : TarskiSet.{u}) : TarskiSet.{u} :=
 
 theorem def30 {H : TarskiSet.{u}} (h : isNegative H) :
     isZFFormula (theArgumentOf H) ∧ negForm (theArgumentOf H) = H := by
-  unfold theArgumentOf; rw [dif_pos h]
+  unfold theArgumentOf; rw [dite_eq_left h]
   have hs := Classical.choose_spec h
   exact ⟨hs.1, hs.2.symm⟩
 
@@ -1002,7 +1002,7 @@ theorem disjunctive_not_conjunctive {H : TarskiSet.{u}} (hD : isDisjunctive H) :
 theorem theLeftRight_conj {H : TarskiSet.{u}} (h : isConjunctive H) :
     isZFFormula (theLeftArgumentOf H) ∧ isZFFormula (theRightArgumentOf H) ∧
       conjForm (theLeftArgumentOf H) (theRightArgumentOf H) = H := by
-  unfold theLeftArgumentOf theRightArgumentOf; rw [dif_pos h, dif_pos h]
+  unfold theLeftArgumentOf theRightArgumentOf; rw [dite_eq_left h, dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact ⟨hs.1, hs.2.1, hs.2.2.symm⟩
 
@@ -1010,7 +1010,7 @@ theorem theLeftRight_disj {H : TarskiSet.{u}} (h : isDisjunctive H) :
     isZFFormula (theLeftArgumentOf H) ∧ isZFFormula (theRightArgumentOf H) ∧
       orForm (theLeftArgumentOf H) (theRightArgumentOf H) = H := by
   have hnc := disjunctive_not_conjunctive h
-  unfold theLeftArgumentOf theRightArgumentOf; rw [dif_neg hnc, dif_pos h, dif_neg hnc, dif_pos h]
+  unfold theLeftArgumentOf theRightArgumentOf; rw [dite_eq_right hnc, dite_eq_left h, dite_eq_right hnc, dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact ⟨hs.1, hs.2.1, hs.2.2.symm⟩
 
@@ -1070,14 +1070,14 @@ theorem existential_not_universal {H : TarskiSet.{u}} (hE : isExistential H) : �
 
 theorem boundScope_univ {H : TarskiSet.{u}} (h : isUniversal H) :
     isVariable (boundIn H) ∧ isZFFormula (theScopeOf H) ∧ allForm (boundIn H) (theScopeOf H) = H := by
-  unfold boundIn theScopeOf; rw [dif_pos h, dif_pos h]
+  unfold boundIn theScopeOf; rw [dite_eq_left h, dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact ⟨hs.1, hs.2.1, hs.2.2.symm⟩
 
 theorem boundScope_ex {H : TarskiSet.{u}} (h : isExistential H) :
     isVariable (boundIn H) ∧ isZFFormula (theScopeOf H) ∧ exForm (boundIn H) (theScopeOf H) = H := by
   have hnu := existential_not_universal h
-  unfold boundIn theScopeOf; rw [dif_neg hnu, dif_pos h, dif_neg hnu, dif_pos h]
+  unfold boundIn theScopeOf; rw [dite_eq_right hnu, dite_eq_left h, dite_eq_right hnu, dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact ⟨hs.1, hs.2.1, hs.2.2.symm⟩
 
@@ -1126,7 +1126,7 @@ noncomputable def theConsequentOf (H : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem antCons_cond {H : TarskiSet.{u}} (h : isConditional H) :
     isZFFormula (theAntecedentOf H) ∧ isZFFormula (theConsequentOf H) ∧
       H = impForm (theAntecedentOf H) (theConsequentOf H) := by
-  unfold theAntecedentOf theConsequentOf; rw [dif_pos h, dif_pos h]
+  unfold theAntecedentOf theConsequentOf; rw [dite_eq_left h, dite_eq_left h]
   exact Classical.choose_spec (Classical.choose_spec h)
 
 /-- `ZF_LANG:46` (unlabeled). -/
@@ -1157,7 +1157,7 @@ noncomputable def theRightSideOf (H : TarskiSet.{u}) : TarskiSet.{u} :=
 theorem sides_bicond {H : TarskiSet.{u}} (h : isBiconditional H) :
     isZFFormula (theLeftSideOf H) ∧ isZFFormula (theRightSideOf H) ∧
       H = iffForm (theLeftSideOf H) (theRightSideOf H) := by
-  unfold theLeftSideOf theRightSideOf; rw [dif_pos h, dif_pos h]
+  unfold theLeftSideOf theRightSideOf; rw [dite_eq_left h, dite_eq_left h]
   exact Classical.choose_spec (Classical.choose_spec h)
 
 /-- `ZF_LANG:48` (unlabeled). -/

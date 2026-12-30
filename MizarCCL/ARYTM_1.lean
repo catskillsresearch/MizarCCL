@@ -46,7 +46,7 @@ private theorem zero_mem : (∅ : TarskiSet.{u}) ∈ ARYTM_2.REALplus.{u} := ARY
 private theorem one_mem : (ARYTM_3.one.{u} : TarskiSet.{u}) ∈ ARYTM_2.REALplus.{u} := ARYTM_2.th20.{u}.2
 
 private theorem add_zero_right (x : TarskiSet.{u}) : x +ᴿ ∅ = x := by
-  rw [ARYTM_2.def8, if_pos rfl]
+  rw [ARYTM_2.def8, ite_eq_left rfl]
 
 private theorem add_zero_left (x : TarskiSet.{u}) : (∅ : TarskiSet.{u}) +ᴿ x = x := by
   rw [ARYTM_2.add_comm, add_zero_right]
@@ -151,8 +151,8 @@ local infixl:65 " -' " => subPlus
 theorem subPlus_mem_REALplus (x y : TarskiSet.{u}) : (x -' y) ∈ ARYTM_2.REALplus := by
   unfold subPlus
   by_cases h : x ∈ ARYTM_2.REALplus ∧ y ∈ ARYTM_2.REALplus ∧ y ≤ᴿ x
-  · rw [dif_pos h]; exact (Classical.choose_spec (ARYTM_2.th9 h.2.1 h.1 h.2.2)).1
-  · rw [dif_neg h]; exact zero_mem
+  · rw [dite_eq_left h]; exact (Classical.choose_spec (ARYTM_2.th9 h.2.1 h.1 h.2.2)).1
+  · rw [dite_eq_right h]; exact zero_mem
 
 theorem def1 {x y : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) :
     (y ≤ᴿ x → (x -' y) +ᴿ y = x) ∧ (¬ (y ≤ᴿ x) → x -' y = ∅) := by
@@ -160,12 +160,12 @@ theorem def1 {x y : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARY
   · intro hyx
     have h : x ∈ ARYTM_2.REALplus ∧ y ∈ ARYTM_2.REALplus ∧ y ≤ᴿ x := ⟨hx, hy, hyx⟩
     unfold subPlus
-    rw [dif_pos h, ARYTM_2.add_comm]
+    rw [dite_eq_left h, ARYTM_2.add_comm]
     exact (Classical.choose_spec (ARYTM_2.th9 hy hx hyx)).2
   · intro hnot
     have h : ¬ (x ∈ ARYTM_2.REALplus ∧ y ∈ ARYTM_2.REALplus ∧ y ≤ᴿ x) := fun hc => hnot hc.2.2
     unfold subPlus
-    rw [dif_neg h]
+    rw [dite_eq_right h]
 
 theorem subPlus_uniq {x y z : TarskiSet.{u}}
     (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus) (hz : z ∈ ARYTM_2.REALplus)
@@ -392,7 +392,7 @@ theorem def2 (x y : TarskiSet.{u}) :
 
 /-- `ARYTM_1:18`. -/
 theorem th18 {x : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) : x -ᴿ x = ∅ := by
-  unfold sub; rw [if_pos (le_refl hx), lm3 hx]
+  unfold sub; rw [ite_eq_left (le_refl hx), lm3 hx]
 
 /-- `ARYTM_1:19`. -/
 theorem th19 {x y : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARYTM_2.REALplus)
@@ -400,7 +400,7 @@ theorem th19 {x y : TarskiSet.{u}} (hx : x ∈ ARYTM_2.REALplus) (hy : y ∈ ARY
   subst hx0
   unfold sub
   have hnot : ¬ (y ≤ᴿ ∅) := fun h => hy0 (th5 hy zero_mem h rfl)
-  rw [if_neg hnot, lm4 zero_mem hy rfl]
+  rw [ite_eq_right hnot, lm4 zero_mem hy rfl]
 
 /-- `ARYTM_1:20`. -/
 theorem th20 {x y z : TarskiSet.{u}}
@@ -408,7 +408,7 @@ theorem th20 {x y z : TarskiSet.{u}}
     (h : z ≤ᴿ y) : x +ᴿ (y -' z) = (x +ᴿ y) -ᴿ z := by
   have hzx : z ≤ᴿ x +ᴿ y :=
     th3 hz hy (ARYTM_2.add_mem_REALplus hx hy) h (ARYTM_2.th19 (ARYTM_2.add_mem_REALplus hx hy) hx hy rfl)
-  unfold sub; rw [if_pos hzx]
+  unfold sub; rw [ite_eq_left hzx]
   exact th13 hx hy hz h
 
 /-- `ARYTM_1:21`. -/
@@ -422,10 +422,10 @@ theorem th21 {x y z : TarskiSet.{u}}
   unfold sub
   by_cases hzx : z ≤ᴿ x +ᴿ y
   · have hzyx : z -' y ≤ᴿ x := (lm7 hx hy hz).mpr hzx
-    rw [if_pos hzyx, if_pos hzx]
+    rw [ite_eq_left hzyx, ite_eq_left hzx]
     exact lm11 hx hy hz hyz
   · have hnot : ¬ (z -' y ≤ᴿ x) := fun h' => hzx ((lm7 hx hy hz).mp h')
-    rw [if_neg hnot, if_neg hzx, lm9 hx hy hz]
+    rw [ite_eq_right hnot, ite_eq_right hzx, lm9 hx hy hz]
 
 /-- `ARYTM_1:22`. -/
 theorem th22 {x y z : TarskiSet.{u}}
@@ -436,7 +436,7 @@ theorem th22 {x y z : TarskiSet.{u}}
     · exact (h2 h').elim
     · exact h'
   have hyzx : y -' z ≤ᴿ x := th3 (subPlus_mem_REALplus y z) hy hx (th11 hy hz) h1
-  unfold sub; rw [if_pos hyzx]
+  unfold sub; rw [ite_eq_left hyzx]
   exact lm12 hx hz hy h1 hzy
 
 /-- `ARYTM_1:23`. -/
@@ -455,9 +455,9 @@ theorem th23 {x y z : TarskiSet.{u}}
   have hiff : y -' z ≤ᴿ x ↔ y -' x ≤ᴿ z := by
     rw [lm7 hx hz hy, lm7 hz hx hy, ARYTM_2.add_comm x z]
   by_cases hc : y -' z ≤ᴿ x
-  · rw [if_pos hc, if_pos (hiff.mp hc)]
+  · rw [ite_eq_left hc, ite_eq_left (hiff.mp hc)]
     exact lm13 hx hz hy hxy hzy
-  · rw [if_neg hc, if_neg (fun h' => hc (hiff.mpr h')), lm10 hx hy hz]
+  · rw [ite_eq_right hc, ite_eq_right (fun h' => hc (hiff.mpr h')), lm10 hx hy hz]
 
 /-- `ARYTM_1:24`. -/
 theorem th24 {x y z : TarskiSet.{u}}
@@ -467,8 +467,8 @@ theorem th24 {x y z : TarskiSet.{u}}
   have hiff : y +ᴿ z ≤ᴿ x ↔ z ≤ᴿ x -' y := by
     rw [ARYTM_2.add_comm y z, lm8 hx hy hz h]
   by_cases hc : y +ᴿ z ≤ᴿ x
-  · rw [if_pos hc, if_pos (hiff.mp hc), ARYTM_2.add_comm y z, lm9 hz hy hx]
-  · rw [if_neg hc, if_neg (fun h' => hc (hiff.mpr h'))]
+  · rw [ite_eq_left hc, ite_eq_left (hiff.mp hc), ARYTM_2.add_comm y z, lm9 hz hy hx]
+  · rw [ite_eq_right hc, ite_eq_right (fun h' => hc (hiff.mpr h'))]
     -- Show (y + z) -' x = z -' (x -' y)
     congr 1
     rw [lm11 hz hy hx h, ARYTM_2.add_comm z y]
@@ -486,7 +486,7 @@ theorem th26 {x y z : TarskiSet.{u}}
   have hxz : x *ᴿ z ≤ᴿ x *ᴿ y := by
     rw [ARYTM_2.mul_comm x z, ARYTM_2.mul_comm x y]
     exact th8 hz hy hx h
-  unfold sub; rw [if_pos hxz]
+  unfold sub; rw [ite_eq_left hxz]
   exact lm14 hx hy hz
 
 /-- `ARYTM_1:27` (`Th27`). -/
@@ -495,7 +495,7 @@ theorem th27 {x y z : TarskiSet.{u}}
     (h1 : ¬ (z ≤ᴿ y)) (hx0 : x ≠ ∅) :
     TARSKI.pair ∅ (x *ᴿ (z -' y)) = (x *ᴿ y) -ᴿ (x *ᴿ z) := by
   have hnot : ¬ (x *ᴿ z ≤ᴿ x *ᴿ y) := fun h => h1 (lm2 hx hz hy h hx0)
-  unfold sub; rw [if_neg hnot, lm14 hx hz hy]
+  unfold sub; rw [ite_eq_right hnot, lm14 hx hz hy]
 
 /-- `ARYTM_1:28`. -/
 theorem th28 {x y z : TarskiSet.{u}}

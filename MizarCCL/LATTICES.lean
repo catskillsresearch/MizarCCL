@@ -232,7 +232,7 @@ theorem Bottom_spec {G : MeetSemiLattStr.{u}} (h : isLowerBounded G) :
     ∀ a, a ∈ G.carrier → meet G (Bottom G) a = Bottom G ∧ meet G a (Bottom G) = Bottom G := by
   classical
   unfold Bottom
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 theorem Bottom_unique {G : MeetSemiLattStr.{u}} (h : isLowerBounded G)
@@ -254,7 +254,7 @@ theorem Top_spec {G : JoinSemiLattStr.{u}} (h : isUpperBounded G) :
     ∀ a, a ∈ G.carrier → join G (Top G) a = Top G ∧ join G a (Top G) = Top G := by
   classical
   unfold Top
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 theorem Top_unique {G : JoinSemiLattStr.{u}} (h : isUpperBounded G)
@@ -728,7 +728,7 @@ theorem compl_spec {L : LattStr.{u}} (hC : isComplemented L)
   classical
   have hex := hC x hx
   unfold compl
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem compl_unique {L : LattStr.{u}} (hL : isLattice L) (hD : isDistributive L)
