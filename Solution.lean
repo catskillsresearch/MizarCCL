@@ -1,5 +1,8 @@
 module
 
+meta import Lean.Elab.Command
+meta import Lean.ReducibilityAttrs
+
 public import MizarCCL.WAYBEL_4
 public import MizarCCL.WAYBEL14
 public import MizarCCL.WAYBEL15
@@ -17,3 +20,9 @@ with complete, `sorry`-free proofs.
 -/
 
 @[expose] public section
+
+-- Align only the elaborator annotation of the two matcher auxiliaries with Challenge.
+-- Their kernel definitions remain unchanged and are checked by Comparator.
+run_cmd do
+  for n in ["TARSKI.unionPre.match_3", "ZFMISC_1.boolPre.match_3"] do
+    Lean.setReducibilityStatus n.toName .reducible

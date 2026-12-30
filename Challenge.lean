@@ -147,17 +147,17 @@ def meets (X Y : TarskiSet.{u}) : Prop := ¬ misses X Y
 end XBOOLE_0
 namespace XTUPLE_0
 open TarskiSet TARSKI
-/-- `XTUPLE_0:def 1`: predicate that `x` is a Kuratowski ordered pair. -/
+/-- `XTUPLE_0`: predicate that `x` is a Kuratowski ordered pair. -/
 def isPair (x : TarskiSet.{u}) : Prop := ∃ x1 x2, x = pair x1 x2
-/-- `XTUPLE_0:def 2`: first coordinate `x` of an ordered pair `⟨x, y⟩` (or `∅` otherwise). -/
+/-- `XTUPLE_0:def 1`: first coordinate `y₁` of an ordered pair `[y₁, y₂]`, or the fixed set `XBOOLE_0.theSet` if `x` is not an ordered pair. -/
 noncomputable def fst (x : TarskiSet.{u}) : TarskiSet.{u} :=
   have := Classical.propDecidable (isPair x)
   if h : isPair x then Classical.choose h else XBOOLE_0.theSet
-/-- `XTUPLE_0:def 12`: first projection `{x | ∃ y, ⟨x, y⟩ ∈ X}` of a set of pairs. -/
+/-- `XTUPLE_0:def 4`: first projection `{x | ∃ y, ⟨x, y⟩ ∈ X}` of a set of pairs. -/
 noncomputable def proj1 (X : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose <|
     XBOOLE_0.sch_separation (union (union X)) (fun x => ∃ y, pair x y ∈ X)
-/-- `XTUPLE_0:def 13`: second projection `{y | ∃ x, ⟨x, y⟩ ∈ X}` of a set of pairs. -/
+/-- `XTUPLE_0:def 5`: second projection `{y | ∃ x, ⟨x, y⟩ ∈ X}` of a set of pairs. -/
 noncomputable def proj2 (X : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose <|
     XBOOLE_0.sch_separation (union (union X)) (fun x => ∃ y, pair y x ∈ X)
@@ -198,16 +198,16 @@ namespace RELAT_1
 open TarskiSet TARSKI
 /-- `RELAT_1:def 1`: predicate that every element of `IT` is an ordered pair. -/
 def isRelation (IT : TarskiSet.{u}) : Prop := ∀ x, x ∈ IT → ∃ y z, x = TARSKI.pair y z
-/-- `RELAT_1:sch 1`: existence of the relation `{⟨x, y⟩ ∈ A × B | P x y}`. -/
+/-- `RELAT_1:sch RelExistence`: existence of the relation `{⟨x, y⟩ ∈ A × B | P x y}`. -/
 theorem sch_RelExistence (A B : TarskiSet.{u})
     (P : TarskiSet.{u} → TarskiSet.{u} → Prop) :
     ∃ R, isRelation R ∧
       ∀ x y, TARSKI.pair x y ∈ R ↔ x ∈ A ∧ y ∈ B ∧ P x y := sorry
-/-- `RELAT_1:def 4`: domain `{x | ∃ y, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
+/-- `RELAT_1` (synonym for `XTUPLE_0:def 4`): domain `{x | ∃ y, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
 noncomputable def dom (R : TarskiSet.{u}) : TarskiSet.{u} := XTUPLE_0.proj1 R
-/-- `RELAT_1:def 5`: range `{y | ∃ x, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
+/-- `RELAT_1` (synonym for `XTUPLE_0:def 5`): range `{y | ∃ x, ⟨x, y⟩ ∈ R}` of a relation `R`. -/
 noncomputable def rng (R : TarskiSet.{u}) : TarskiSet.{u} := XTUPLE_0.proj2 R
-/-- `RELAT_1:def 4` characteristic property: `x ∈ dom R ↔ ∃ y, ⟨x, y⟩ ∈ R`. -/
+/-- `RELAT_1` domain characteristic property: `x ∈ dom R ↔ ∃ y, ⟨x, y⟩ ∈ R`. -/
 theorem dom_iff (R x : TarskiSet.{u}) :
     x ∈ dom R ↔ ∃ y, TARSKI.pair x y ∈ R := sorry
 /-- `RELAT_1:def 11`: domain restriction `R |_ X = {⟨x, y⟩ ∈ R | x ∈ X}`. -/
@@ -251,7 +251,7 @@ noncomputable def meet (X : TarskiSet.{u}) : TarskiSet.{u} :=
     (XBOOLE_0.sch_separation (union X) (fun x => ∀ Y, Y ∈ X → x ∈ Y))
 /-- `SETFAM_1`: predicate that `F` is a family of subsets of `D` (`F ⊆ 𝒫(D)`). -/
 def isSubsetFamily (F D : TarskiSet.{u}) : Prop := F ⊆ ZFMISC_1.bool D
-/-- `SETFAM_1:def 9`: intersection `⋂ B` inside ambient set `M` (equals `M` when `B = ∅`). -/
+/-- `SETFAM_1:def 9`: intersection `⋂ B` of a non-empty family `B`, and `M` when `B = ∅`. -/
 noncomputable def Intersect (M B : TarskiSet.{u}) : TarskiSet.{u} :=
   Classical.choose <|
     show ∃ Z, (B ≠ (∅ : TarskiSet.{u}) → Z = meet B) ∧
@@ -272,7 +272,7 @@ def isFunction (IT : TarskiSet.{u}) : Prop := isRelation IT ∧ isFunctionLike I
 noncomputable def apply (f x : TarskiSet.{u}) : TarskiSet.{u} :=
   have := Classical.propDecidable (x ∈ dom f)
   if h : x ∈ dom f then Classical.choose ((dom_iff f x).mp h) else ∅
-/-- `FUNCT_1:sch 1`: existence of the graph `{⟨x, F x⟩ | x ∈ A}` of a meta-level map `F`. -/
+/-- `FUNCT_1:sch Lambda`: existence of the graph `{⟨x, F x⟩ | x ∈ A}` of a meta-level map `F`. -/
 theorem sch_Lambda (A : TarskiSet.{u}) (F : TarskiSet.{u} → TarskiSet.{u}) :
     ∃ f, isFunction f ∧ dom f = A ∧ ∀ x, x ∈ A → apply f x = F x := sorry
 end FUNCT_1
@@ -292,7 +292,7 @@ theorem sch_OrdinalMin (P : TarskiSet.{u} → Prop)
     ∃ A, isOrdinal A ∧ P A ∧ ∀ B, isOrdinal B → P B → A ⊆ B := sorry
 /-- `ORDINAL1:def 6` -/
 def isLimitOrdinal (A : TarskiSet.{u}) : Prop := A = TARSKI.union A
-/-- `ORDINAL1`: existence of the set `ω` of finite von Neumann ordinals. -/
+/-- `ORDINAL1`: existence of a limit ordinal containing the empty set. -/
 theorem omega_hex :
     ∃ A, isOrdinal A ∧
       ((∅ : TarskiSet.{u}) ∈ A ∧ isLimitOrdinal A) := sorry
@@ -696,7 +696,7 @@ def preservesSupOf (S T : RelStr.{u}) (f X : TarskiSet.{u}) : Prop :=
   YELLOW_0.exSupOf X S →
     YELLOW_0.exSupOf (RELAT_1.image f X) T ∧
       YELLOW_0.sup (RELAT_1.image f X) T = FUNCT_1.apply f (YELLOW_0.sup X S)
-/-- `WAYBEL_0:def 37`: predicate that `f : L₁ → L₂` preserves suprema of all non-empty directed subsets. -/
+/-- `WAYBEL_0`: predicate that `f : L₁ → L₂` preserves suprema of all non-empty directed subsets. -/
 def isDirectedSupsPreserving (L1 L2 : RelStr.{u}) (f : TarskiSet.{u}) : Prop :=
   ∀ X, X ⊆ L1.carrier → X ≠ (∅ : TarskiSet.{u}) → isDirected L1 X → preservesSupOf L1 L2 f X
 /-- Mizar `WAYBEL_0:def 39`: `L is up-complete`. -/
@@ -748,7 +748,7 @@ namespace WAYBEL_4
 open ORDERS_2 LATTICE3 YELLOW_0 WAYBEL_0 YELLOW_1 WAYBEL_3
 local notation:50 x:51 " ≤[" L "] " y:51 => ORDERS_2.le L x y
 local notation:50 x:51 " ≪[" L "] " y:51 => WAYBEL_3.isWayBelow L x y
-/-- `WAYBEL_4:52` (Compendium I-1 Theorem 1.18): interpolation property of the way-below relation `≪` in a complete continuous lattice. -/
+/-- `WAYBEL_4:52`: interpolation property of the way-below relation `≪` in a complete continuous lattice. -/
 theorem th52 {L : RelStr.{u}} (hL : WAYBEL_0.isLATTICE L) (hC : LATTICE3.isCompletePoset L)
     (hcont : WAYBEL_3.isContinuous L) {x y : TarskiSet.{u}} (hx : x ∈ L.carrier) (hy : y ∈ L.carrier)
     (hxy : x ≪[L] y) :
@@ -911,7 +911,7 @@ theorem th32 {L : WAYBEL_9.TopRelStr.{u}}
 end WAYBEL14
 namespace WAYBEL15
 open ORDERS_2
-/-- `WAYBEL15:29` (Compendium I-4 Theorem 4.18 (2) ↔ (4)): a Boolean lattice is arithmetic iff it is continuous. -/
+/-- `WAYBEL15:29` (Compendium Theorem 4.18 (2) ↔ (4)): a Boolean lattice is arithmetic iff it is continuous. -/
 theorem th29 {L : RelStr.{u}} (hLne : ¬ STRUCT_0.isEmpty L.toOneSorted)
     (hB : WAYBEL_1.isBoolean L) :
     WAYBEL_8.isArithmetic L ↔ WAYBEL_3.isContinuous L := sorry
@@ -926,7 +926,7 @@ noncomputable def Omega (T : PRE_TOPC.TopStruct.{u}) : WAYBEL_9.TopRelStr.{u} wh
   InternalRel := AXIOMS.sep (ZFMISC_1.product T.carrier T.carrier)
     (fun p => ∃ x y, p = TARSKI.pair x y ∧ x ∈ PRE_TOPC.Cl T (TARSKI.singleton y))
   internalRel_rel := fun _ hp => ((AXIOMS.sep_iff _ _ _).mp hp).1
-/-- `WAYBEL25:38` (Compendium II-3): every injective `T_0` topological space is compact, locally compact, and sober. -/
+/-- `WAYBEL25:38`: every injective `T_0` topological space is compact, locally compact, and sober. -/
 theorem th38 {T : PRE_TOPC.TopStruct.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hT0 : T_0TOPSP.isT0TopSpace T) (hTinj : WAYBEL18.isInjective T) :
@@ -938,7 +938,7 @@ noncomputable def UPS (S T : ORDERS_2.RelStr.{u}) : ORDERS_2.RelStr.{u} :=
   YELLOW_0.subrelstr (YELLOW_1.powerRelStr S.carrier T)
     (AXIOMS.sep (YELLOW_1.powerRelStr S.carrier T).carrier
       (fun f => WAYBEL_0.isDirectedSupsPreserving S T f))
-/-- `WAYBEL27:43` (Compendium II-2): directed-suprema-preserving maps between continuous complete lattices form a continuous lattice. -/
+/-- `WAYBEL27:43` (Compendium Theorem 2.8, p. 116): directed-suprema-preserving maps between continuous complete lattices form a continuous lattice. -/
 theorem th43 {S T : ORDERS_2.RelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf S.carrier))
     (hSL : WAYBEL_0.isLATTICE S) (hSC : LATTICE3.isCompletePoset S)
@@ -948,13 +948,13 @@ theorem th43 {S T : ORDERS_2.RelStr.{u}}
     WAYBEL_3.isContinuous (UPS S T) := sorry
 end WAYBEL27
 namespace WAYBEL29
-/-- `WAYBEL29` cluster registration (Compendium II-3 Theorem 3.8(ii⇒i), p. 124): every complete continuous Scott topological lattice is injective and `T_0`. -/
+/-- `WAYBEL29` cluster registration (Compendium Theorem 3.8(i, part a), p. 124; see `WAYBEL25:12`): every complete continuous Scott topological lattice is injective and `T_0`. -/
 theorem reg_Scott_injective_T0 {T : WAYBEL_9.TopRelStr.{u}}
     (hne : T.carrier ≠ (∅ : TarskiSet.{u}))
     (hLat : WAYBEL_0.isLATTICE T.toRelStr) (hC : LATTICE3.isCompletePoset T.toRelStr)
     (hcont : WAYBEL_3.isContinuous T.toRelStr) (hSc : WAYBEL11.isScott T) :
     WAYBEL18.isInjective T.toTopStruct ∧ PRE_TOPC.isT0 T.toTopStruct := sorry
-/-- `WAYBEL29` cluster registration (stronger form of `WAYBEL25:37`, Compendium II-3 Theorem 3.8(i⇒ii), p. 124): the specialization order `Omega S` of an injective `T_0` space carries the Scott topology. -/
+/-- `WAYBEL29` cluster registration (stronger form of `WAYBEL25:37`, Compendium Theorem 3.8(ii, part b), p. 124): the specialization order `Omega S` of an injective `T_0` space carries the Scott topology. -/
 theorem reg_Omega_injective_Scott {S : PRE_TOPC.TopStruct.{u}}
     (hS : T_0TOPSP.isT0TopSpace S) (hi : WAYBEL18.isInjective S) :
     WAYBEL11.isScott (WAYBEL25.Omega S) := sorry

@@ -6,7 +6,10 @@ defaultTargets = ["MizarCCL", "Challenge", "Solution"]
 # 1–1 translation of the used-module closure of YELLOW* / WAYBEL*.
 # One Lean module per Mizar article, imported from MizarCCL.lean.
 # No Mathlib: Mizar set theory is untyped Tarski–Grothendieck.
-# Challenge / Solution are the Palomar surface for TARSKI.
+# Challenge / Solution are the Palomar surface for a curated sample of eight
+# continuous-lattice theorems (Palomar's standalone Challenge limits prevent
+# stating the full capstones there). MizarCCL.Capstone.Domains covers all
+# 27,050 user-declared public theorems in the library build.
 
 [leanOptions]
 pp.unicode.fun = true

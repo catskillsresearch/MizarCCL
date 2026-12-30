@@ -425,6 +425,22 @@ Total & 176 & 368 \\
 \end{longtable}}
 """)
 
+w("\\section{Palomar Challenge}")
+_chal_bytes = (ROOT / "Challenge.lean").read_bytes()
+_chal_lines = len(_chal_bytes.decode("utf-8").splitlines())
+w("The Palomar submission presents a curated sample of eight theorems on continuous lattices in " + tt("Challenge.lean") + ". Palomar requires this file to be standalone, with no imports of project modules, and limits it to fewer than 1,000 lines and fewer than 100 KiB. The full capstone statements and their definitions exceed those limits. The Challenge uses only Lean core and contains " + str(_chal_lines) + " lines (" + f"{len(_chal_bytes)/1024:.1f}" + " KiB). All of its definitions are concrete, and its statements retain the explicit hypotheses of the library, including Tarski-class hypotheses. Table~\\ref{tab:palomar} lists the eight theorems and the number of public theorems reached by each proof.\n")
+w("{\\small\n\\begin{longtable}{>{\\raggedright\\arraybackslash}p{0.335\\linewidth}>{\\raggedright\\arraybackslash}p{0.21\\linewidth}>{\\raggedright\\arraybackslash}p{0.27\\linewidth}r}\n\\toprule\nDeclaration & Mizar source & Compendium & Coverage \\\\\n\\midrule\n\\endhead")
+w(tt("WAYBEL29.reg_Omega_injective_Scott") + " & " + tex("WAYBEL29 and WAYBEL25:37") + " & " + tex("Theorem 3.8(ii, part b), p.") + "~" + tex("124") + " & " + n(701) + " \\\\")
+w(tt("WAYBEL29.reg_Scott_injective_T0") + " & " + tex("WAYBEL29 and WAYBEL25:12") + " & " + tex("Theorem 3.8(i, part a), p.") + "~" + tex("124") + " & " + n(217) + " \\\\")
+w(tt("WAYBEL25.th38") + " & " + tex("WAYBEL25:38") + " & " + tex("--") + " & " + n(1083) + " \\\\")
+w(tt("WAYBEL14.th32") + " & " + tex("WAYBEL14:32") + " & " + tex("Corollary II-1.13, p.") + "~" + tex("106") + " & " + n(746) + " \\\\")
+w(tt("WAYBEL19.Lawson_isHausdorff") + " & " + tex("WAYBEL19 reg.") + " & " + tex("Theorem 1.10, p.") + "~" + tex("146") + " & " + n(592) + " \\\\")
+w(tt("WAYBEL27.th43") + " & " + tex("WAYBEL27:43") + " & " + tex("Theorem 2.8, p.") + "~" + tex("116") + " & " + n(1155) + " \\\\")
+w(tt("WAYBEL_4.th52") + " & " + tex("WAYBEL_4:52") + " & " + tex("--") + " & " + n(160) + " \\\\")
+w(tt("WAYBEL15.th29") + " & " + tex("WAYBEL15:29") + " & " + tex("Theorem 4.18 (2) and (4)") + " & " + n(812) + " \\\\")
+w("\\bottomrule\n\\caption{Curated theorems in the Palomar Challenge.}\n\\label{tab:palomar}\n\\end{longtable}}\n")
+w("Together, the eight theorems reach 1,547 of 27,050 user-declared public theorems (5.72\\%) in the theorem-level proof dependency graph. The 15 domain capstones cover all 27,050 theorems in the library build; continuous integration builds these capstones and checks that they use only " + tt("propext") + ", " + tt("Classical.choice") + " and " + tt("Quot.sound") + ". The Comparator configuration also lists 20 supporting theorems used by the inlined definitions. Comparator ignores proof bodies only for theorems listed in " + tt("theorem_names") + "; listing these supporting theorems therefore allows the Challenge to omit their proofs, while Comparator still checks that " + tt("Solution.lean") + " proves the same statements.\n")
+
 w(r"\section{Conclusion}")
 w(f"""The MizarCCL library provides a Lean~4 translation of the 368 Mizar articles in the dependency closure of the Compendium of Continuous Lattices, together with {tt('HIDDEN')}. Its foundations and support layer and its Compendium core are linked article by article to the original Mizar sources, and its capstone pyramid collects the translated results into 15 domain theorems. The mathematical results are those of the original Mizar articles and the Compendium; this work is a formalization of that existing body of mathematics.
 """)

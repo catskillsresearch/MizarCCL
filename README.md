@@ -25,22 +25,46 @@ That Palomar extract is abandoned: a faithful translation needs the
 - Lean package: `MizarCCL` (`MizarCCL.lean` imports every translated
   article; first: `MizarCCL/TARSKI.lean`)
 
-Palomar: **submission deferred** until all 368 queue articles are
-translated. Until then, `Challenge.lean` / `Solution.lean` /
-`comparator.json` are an experimental local Comparator/editorial-audit
-surface and may change freely to test translated results. The current
-experiment compares the TARSKI scaffold plus `SETWISEO:59`, the
-finite-union homomorphism theorem. The TARSKI portion compares
-`TARSKI.ulift_eq_iff` and `TARSKI.ulift_mem_iff`, making its
-cross-universe lift an auditable equality and membership embedding
-rather than an unspecified map. The scaffold remains foundational
-and is not claimed to meet Palomar's research-interest threshold.
-At submission, Comparator will compare **one capstone theorem per
-seed** (58 YELLOW*/WAYBEL* files in `palomar_seeds` in
-`mizarccl_translation_order.yaml`) — not full seed exports and not
-per-prefix kits along the way. Packaging rules and workflow:
-`docs/PALOMAR_EDITORIAL_AUDIT.md`. During translation use
-`bash scripts/palomar_preflight.sh --mechanical-only` only.
+## Palomar Challenge
+
+The Palomar Challenge in `Challenge.lean`, with proofs supplied by
+`Solution.lean` and compared through `comparator.json`, is a curated
+sample of eight theorems on continuous lattices. Palomar requires the
+Challenge to be standalone (it cannot import project modules), shorter
+than 1,000 lines, and smaller than 100 KiB; the full capstone statements
+and their definitions exceed those limits. `Challenge.lean` uses only
+Lean core, inlines every definition, and has no definition holes.
+
+| Declaration | Result | Compendium reference | Proof coverage |
+| --- | --- | --- | ---: |
+| `WAYBEL29.reg_Omega_injective_Scott` | The specialization order of an injective T0 space carries the Scott topology | Theorem 3.8(ii, part b), p. 124 | 701 |
+| `WAYBEL29.reg_Scott_injective_T0` | A complete continuous lattice with the Scott topology is injective and T0 | Theorem 3.8(i, part a), p. 124 | 217 |
+| `WAYBEL25.th38` | Every injective T0 space is compact, locally compact, and sober | — | 1,083 |
+| `WAYBEL14.th32` | A continuous complete Scott lattice is compact, locally compact, sober, and Baire | Corollary II-1.13, p. 106 | 746 |
+| `WAYBEL19.Lawson_isHausdorff` | The Lawson topology on a continuous complete lattice is Hausdorff | Theorem 1.10, p. 146 | 592 |
+| `WAYBEL27.th43` | Directed-suprema-preserving maps between continuous complete lattices form a continuous lattice | Theorem 2.8, p. 116 | 1,155 |
+| `WAYBEL_4.th52` | Interpolation for the way-below relation | — | 160 |
+| `WAYBEL15.th29` | A Boolean lattice is arithmetic iff it is continuous | Theorem 4.18 (2) ↔ (4) | 812 |
+
+Together, these eight theorems reach **1,547 of 27,050** user-declared
+public theorems (5.72%) in the theorem-level proof dependency graph.
+The **15 domain capstones** in `MizarCCL/Capstone/Domains.lean` cover
+**all 27,050 theorems** in the library build. CI builds those capstones
+and audits their axioms:
+
+```bash
+lake build MizarCCL.Capstone.Domains
+python3 scripts/audit_capstones.py
+```
+
+`comparator.json` also lists 20 supporting theorems used by the inlined
+definitions. Comparator compares only the statements of listed theorems;
+for unlisted theorems it also compares their proofs and follows those
+proofs' dependencies. Listing the supporting theorems lets Challenge omit
+their proofs while still checking their statements against the library
+proofs in Solution.
+
+Packaging rules and workflow: `docs/PALOMAR_EDITORIAL_AUDIT.md`.
 
 ## Setup
 
@@ -83,8 +107,7 @@ bash scripts/palomar_preflight.sh
 
 Substantive editorial passes use **`gpt-5.6-sol`**; classification/metadata use
 **`composer-2.5`**. Policy sync auto-updates `vendor/palomar-policy/` from upstream.
-The interim TARSKI scaffold is expected to fail editorial notability until
-capstone theorems are selected.
+The curated Challenge presents the eight continuous-lattice theorems listed above.
 
 ## License
 

@@ -2,22 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "MizarCCL: the Mizar YELLOW/WAYBEL dependency closure in Lean"
+  name: 'MizarCCL: the Mizar YELLOW/WAYBEL dependency closure in Lean'
   description: >-
-    Ongoing 1–1 Lean 4 translation of the 368-article Mizar dependency
-    closure of the YELLOW*/WAYBEL* continuous-lattice family. The
-    current Comparator scaffold covers the foundational TARSKI article:
-    extensionality, set constructors, regularity, Fraenkel, equipotence,
-    and an explicitly weakened universe-polymorphic TG fragment whose
-    lift is characterized by compared equality and membership laws.
-    Registry submission is deferred until the full closure is complete,
-    when one capstone theorem per seed will be selected. Account:
-    view.pdf.
+    1–1 Lean 4 translation of the 368-article Mizar dependency closure of the YELLOW*/WAYBEL*
+    continuous-lattice family. The Palomar Challenge presents eight central theorems on continuous
+    lattices, the Scott and Lawson topologies, and injective T0 spaces. The Palomar Challenge
+    is a curated sample because Palomar requires Challenge.lean to be standalone (no imports
+    of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The full capstone
+    statements and their definitions exceed those limits. The eight headline theorems together
+    reach 1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level proof
+    dependency graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
+    together cover all 27,050 theorems.
   authors:
-    - "Lars Warren Ericson"
-  license: "Apache-2.0"
+  - Lars Warren Ericson
+  license: Apache-2.0
   responsible_maintainers:
-    - "Lars Warren Ericson"
+  - Lars Warren Ericson
 
 repository:
   role: substantive-development
@@ -28,114 +28,243 @@ classification:
 
 status:
   scope: >-
-    Substantive development of the full YELLOW*/WAYBEL* used-module
-    closure (368 articles). Every Mizar-labelled item in each translated
-    article is proved in `MizarCCL/`; Palomar registry validation is
-    deferred until that queue is complete. The current Challenge.lean,
-    Solution.lean, and comparator.json cover TARSKI only as an interim
-    development scaffold. At submission, Comparator will compare one
-    capstone theorem per seed (58 palomar_seeds entries), to be chosen
-    after the queue is green. The TARSKI scaffold headline results are
-    th1 (extensionality), th2 (regularity), sch1 (Fraenkel),
-    ulift_eq_iff / ulift_mem_iff (an auditable membership embedding),
-    and th3 (the explicitly weakened, universe-polymorphic
-    Tarski–Grothendieck fragment). This foundational scaffold is not
-    presented as meeting Palomar's research-interest threshold; that
-    role is reserved for the eventual 58 capstones. `main_results`
-    below is a curated six-result subset of the 14 mechanically
-    compared scaffold theorems. Nothing in the compared statements is
-    imported from a prior Palomar entry.
+    Substantive development of the full YELLOW*/WAYBEL* used-module closure (368 articles).
+    Every Mizar-labelled item in each translated article is proved in MizarCCL/. The Palomar
+    Challenge is a curated sample because Palomar requires Challenge.lean to be standalone
+    (no imports of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The
+    full capstone statements and their definitions exceed those limits. Challenge.lean imports
+    only Lean core and has 961 lines (55.7 KiB). The eight headline theorems together reach
+    1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level proof dependency
+    graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
+    together cover all 27,050 theorems. comparator.json lists 28 theorems: the eight headline
+    theorems and 20 supporting theorems. The supporting theorems are used to define sets by
+    choice, or to prove that definitions are well defined, either directly or through Lean's
+    generated auxiliary proofs. Comparator ignores the proof of a theorem only when that theorem
+    is listed in theorem_names; otherwise it compares the proof itself and follows its dependencies.
+    Listing these 20 theorems keeps Challenge.lean within Palomar's size limits. Their statements
+    are still checked against Solution.lean, where each one is proved by the library, and
+    all 28 use only the permitted axioms. All definitions in Challenge.lean are concrete,
+    and comparator.json has no definition holes. Hypotheses, including the Tarski-class hypothesis
+    CLASSES1.hasTarskiClass, are kept explicit as in the library. Nothing in the compared
+    statements is imported from a prior Palomar entry.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
   main_results:
-    - declaration: "TARSKI.th1"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "TARSKI.th2"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "TARSKI.sch1"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "TARSKI.ulift_eq_iff"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "TARSKI.ulift_mem_iff"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "TARSKI.th3"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
+  - declaration: WAYBEL29.reg_Omega_injective_Scott
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL29.reg_Scott_injective_T0
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL25.th38
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL14.th32
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL19.Lawson_isHausdorff
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL27.th43
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL_4.th52
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WAYBEL15.th29
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
 
 fidelity:
   divergences: >-
-    Mizar’s single sort set is formalized as the defined type
-    TarskiSet.{u} (Aczel pre-sets quotiented by extensional
-    equivalence), not as a synonym for Type and not as an axiom.
-    Membership is defined. TARSKI:3 is universe-polymorphic: the
-    collection of all TarskiSet.{u} is an element of TarskiSet.{u+1},
-    contains every lifted u-set, and is closed under subsets. The
-    compared laws `ulift_eq_iff` and `ulift_mem_iff` establish that the
-    recursive lift reflects equality and preserves and reflects
-    membership; it cannot be a constant or otherwise unspecified map.
-    Mizar clauses (iii) (a power-set witness) and (iv) (inaccessibility
-    of a single sort) are not theorems of Type u and are not claimed.
+    Mizar’s single sort set is formalized as the defined type TarskiSet.{u} (Aczel pre-sets
+    quotiented by extensional equivalence), not as a synonym for Type and not as an axiom.
+    Membership is defined. The eight headline theorems retain the statements and explicit
+    hypotheses of the library translation. In particular, where the library requires a Tarski
+    class, the statement carries CLASSES1.hasTarskiClass as an explicit hypothesis. Challenge.lean
+    inlines the definitions needed to state these theorems. Two equivalent explicit matcher
+    definitions, TARSKI.unionPre.match_3 and ZFMISC_1.boolPre.match_3, reproduce the module-local
+    matchers generated by Lean in the library. The foundational Mizar TARSKI:3 is adapted
+    to Lean universes: its power-set witness clause (iii) and inaccessibility clause (iv)
+    are not claimed.
 
 sources:
-  - title: "Tarski Grothendieck Set Theory"
-    authors: ["Andrzej Trybulec"]
-    type: "article"
-    location: >-
-      Mizar article TARSKI, received 1 January 1989. Source file
-      vendor/mml/tarski.miz, copied from
-      https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/tarski.miz
-    relationship: adapts
-    note: >-
-      The article being translated. Lean proves TARSKI:1–2, def 1–6,
-      and sch 1 over a defined TarskiSet model. TARSKI:3 is adapted
-      to Lean universes (clauses (i)–(ii) and every u-set in M);
-      Mizar (iii)–(iv) are not claimed. Licensed GPL-3.0-or-later OR
-      CC-BY-SA-3.0 by the Association of Mizar Users. This package
-      is a Lean 4 translation, not a Mizar checker run.
-
-  - title: "Über unerreichbare Kardinalzahlen"
-    authors: ["Alfred Tarski"]
-    type: "article"
-    location: "Fundamenta Mathematicae 30 (1938), 68–69"
-    relationship: background
-    note: >-
-      Axiom of inaccessible sets. Mizar TARSKI:3 is the English form
-      from Tarski 1939; this 1938 note is the German statement
-      (A1–A4) cited in tarski.miz.
-
-  - title: "On Well-ordered Subsets of any Set"
-    authors: ["Alfred Tarski"]
-    type: "article"
-    location: "Fundamenta Mathematicae 32 (1939), 176–183"
-    relationship: background
-    note: >-
-      Source of Mizar clauses (i)–(iv) of TARSKI:3. Background only;
-      this package formalizes Trybulec’s Mizar article over a defined
-      Lean model, not a line-by-line reading of the 1939 paper.
+- title: The Characterization of Continuity of Topologies
+  authors:
+  - Grzegorz Bancerek
+  - Adam Naumowicz
+  type: article
+  location: >-
+    Mizar article WAYBEL29. Source file vendor/mml/waybel29.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel29.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL29 cluster registration (Omega S -> Scott); stronger
+    form of WAYBEL25:37; Compendium Theorem 3.8(ii, part b), p. 124 | WAYBEL29 cluster registration
+    (Scott -> injective T0); see WAYBEL25:12; Compendium Theorem 3.8(i, part a), p. 124. Licensed
+    GPL-3.0-or-later OR CC-BY-SA-3.0 by the Association of Mizar Users.
+- title: Injective Spaces, Part II
+  authors:
+  - Artur Korniłowicz
+  - Jarosław Gryko
+  type: article
+  location: >-
+    Mizar article WAYBEL25. Source file vendor/mml/waybel25.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel25.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL25:38. Licensed GPL-3.0-or-later OR CC-BY-SA-3.0 by
+    the Association of Mizar Users.
+- title: The Scott Topology, Part II
+  authors:
+  - Czesław Byliński
+  - Piotr Rudnicki
+  type: article
+  location: >-
+    Mizar article WAYBEL14. Source file vendor/mml/waybel14.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel14.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL14:32; Compendium Corollary II-1.13, p. 106. Licensed
+    GPL-3.0-or-later OR CC-BY-SA-3.0 by the Association of Mizar Users.
+- title: The Lawson Topology
+  authors:
+  - Grzegorz Bancerek
+  type: article
+  location: >-
+    Mizar article WAYBEL19. Source file vendor/mml/waybel19.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel19.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL19 cluster registration (Lawson -> Hausdorff); Compendium
+    Theorem 1.10, p. 146. Licensed GPL-3.0-or-later OR CC-BY-SA-3.0 by the Association of
+    Mizar Users.
+- title: Function Spaces in the Category of Directed Suprema Preserving Maps
+  authors:
+  - Grzegorz Bancerek
+  - Adam Naumowicz
+  type: article
+  location: >-
+    Mizar article WAYBEL27. Source file vendor/mml/waybel27.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel27.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL27:43; Compendium Theorem 2.8, p. 116. Licensed GPL-3.0-or-later
+    OR CC-BY-SA-3.0 by the Association of Mizar Users.
+- title: Auxiliary and Approximating Relations
+  authors:
+  - Adam Grabowski
+  type: article
+  location: >-
+    Mizar article WAYBEL_4. Source file vendor/mml/waybel_4.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel_4.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL_4:52. Licensed GPL-3.0-or-later OR CC-BY-SA-3.0 by
+    the Association of Mizar Users.
+- title: More on the Algebraic and Arithmetic Lattices
+  authors:
+  - Robert Milewski
+  type: article
+  location: >-
+    Mizar article WAYBEL15. Source file vendor/mml/waybel15.miz, copied from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/waybel15.miz
+  relationship: adapts
+  note: >-
+    Source of compared result(s): WAYBEL15:29; Compendium Theorem 4.18 (2) iff (4). Licensed
+    GPL-3.0-or-later OR CC-BY-SA-3.0 by the Association of Mizar Users.
+- title: A Compendium of Continuous Lattices
+  authors:
+  - Gerhard Gierz
+  - Karl Heinrich Hofmann
+  - Klaus Keimel
+  - Jimmie D. Lawson
+  - Michael W. Mislove
+  - Dana S. Scott
+  type: book
+  location: Springer, 1980
+  relationship: background
+  note: >-
+    Mathematical context for the Compendium references recorded beside the Mizar articles
+    and reproduced in Challenge.lean.
+- title: Tarski Grothendieck Set Theory
+  authors:
+  - Andrzej Trybulec
+  type: article
+  location: >-
+    Mizar article TARSKI, received 1 January 1989. Source file vendor/mml/tarski.miz, copied
+    from https://github.com/MizarSystem/MML/blob/047822c4d814630b28eec8ca6b455e9eb912d5ff/mml/tarski.miz
+  relationship: adapts
+  note: >-
+    Foundational Mizar article translated in the library. Lean proves TARSKI:1–2, def 1–6,
+    and sch 1 over a defined TarskiSet model. TARSKI:3 is adapted to Lean universes (clauses
+    (i)–(ii) and every u-set in M); Mizar (iii)–(iv) are not claimed. Licensed GPL-3.0-or-later
+    OR CC-BY-SA-3.0 by the Association of Mizar Users. This package is a Lean 4 translation,
+    not a Mizar checker run.
+- title: Über unerreichbare Kardinalzahlen
+  authors:
+  - Alfred Tarski
+  type: article
+  location: Fundamenta Mathematicae 30 (1938), 68–69
+  relationship: background
+  note: >-
+    Axiom of inaccessible sets. Mizar TARSKI:3 is the English form from Tarski 1939; this
+    1938 note is the German statement (A1–A4) cited in tarski.miz.
+- title: On Well-ordered Subsets of any Set
+  authors:
+  - Alfred Tarski
+  type: article
+  location: Fundamenta Mathematicae 32 (1939), 176–183
+  relationship: background
+  note: >-
+    Source of Mizar clauses (i)–(iv) of TARSKI:3. Background only; this package formalizes
+    Trybulec’s Mizar article over a defined Lean model, not a line-by-line reading of the
+    1939 paper.
 
 related_formalizations:
   - id: "https://github.com/MizarSystem/MML/tree/047822c4d814630b28eec8ca6b455e9eb912d5ff"
@@ -176,93 +305,96 @@ review:
     produced. No external or independent review has been performed.
 
 known_gaps:
-  - >-
-    The 368-article translation is incomplete, so the 58 seed capstones
-    have not yet been selected and this scaffold is not a registry
-    submission candidate.
-  - >-
-    The Lean form of TARSKI:3 omits Mizar's single-sort power-set
-    witness and inaccessibility clauses (iii)–(iv); only the explicitly
-    characterized universe-polymorphic fragment is claimed.
+- >-
+  The Palomar Challenge compares a curated sample rather than every library theorem. The Palomar
+  Challenge is a curated sample because Palomar requires Challenge.lean to be standalone (no
+  imports of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The full
+  capstone statements and their definitions exceed those limits. The eight headline theorems
+  together reach 1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level
+  proof dependency graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
+  together cover all 27,050 theorems.
+- >-
+  The Lean form of TARSKI:3 omits Mizar's single-sort power-set witness and inaccessibility
+  clauses (iii)–(iv); only the explicitly characterized universe-polymorphic fragment is claimed.
 
 limitations:
-  - >-
-    TARSKI:3 is formalized over Lean universes. Clauses (i)–(ii) and
-    “every u-set is an element of M” are theorems, with the lift
-    constrained by compared equality and membership laws. A power-set
-    witness (iii) and the equipotence form of (iv) need Type u to be
-    inaccessible, which Lean does not assume.
-  - >-
-    The current TARSKI family is a foundational development scaffold,
-    not the eventual research-interest claim. Registry submission is
-    deferred until the 368-article closure is complete and one
-    substantive capstone has been selected from each of the 58 seeds.
-  - >-
-    Compared declarations may depend on propext, Quot.sound, and
-    Classical.choice. Regularity and Fraenkel use choice. There is
-    no sorry outside Challenge.lean, no project-defined axiom, and
-    no native_decide.
-  - >-
-    Challenge.lean follows Palomar’s import rule: no project imports,
-    Init-only surface with inlined carriers; compared statements use
-    sorry. Solution.lean imports MizarCCL/TARSKI.lean for proofs.
+- >-
+  TARSKI:3 is formalized over Lean universes. Clauses (i)–(ii) and “every u-set is an element
+  of M” are theorems, with the lift constrained by compared equality and membership laws.
+  A power-set witness (iii) and the equipotence form of (iv) need Type u to be inaccessible,
+  which Lean does not assume.
+- >-
+  The compared Challenge is a curated sample of eight headline theorems. The Palomar Challenge
+  is a curated sample because Palomar requires Challenge.lean to be standalone (no imports
+  of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The full capstone
+  statements and their definitions exceed those limits. The eight headline theorems together
+  reach 1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level proof
+  dependency graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
+  together cover all 27,050 theorems.
+- >-
+  Compared declarations may depend on propext, Quot.sound, and Classical.choice. There is
+  no sorry outside Challenge.lean, no project-defined axiom, and no native_decide.
+- >-
+  Challenge.lean follows Palomar’s import rule: no project imports, Init-only surface with
+  inlined definitions; compared theorem statements use sorry. Solution.lean publicly imports
+  the MizarCCL articles containing the eight headline theorems and their supporting theorems.
+  comparator.json lists 28 theorems: the eight headline theorems and 20 supporting theorems.
+  The supporting theorems are used to define sets by choice, or to prove that definitions
+  are well defined, either directly or through Lean's generated auxiliary proofs. Comparator
+  ignores the proof of a theorem only when that theorem is listed in theorem_names; otherwise
+  it compares the proof itself and follows its dependencies. Listing these 20 theorems keeps
+  Challenge.lean within Palomar's size limits. Their statements are still checked against
+  Solution.lean, where each one is proved by the library, and all 28 use only the permitted
+  axioms.
 
 alignment:
-  namespace: "TARSKI"
   statements:
-    - source: "Mizar TARSKI:1 — extensionality"
-      lean: "th1"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 1 — singleton"
-      lean: "def1"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 2 — unordered pair"
-      lean: "def2"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 2 commutativity"
-      lean: "upair_comm"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 3 — inclusion"
-      lean: "def3"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 3 reflexivity"
-      lean: "subset_refl"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 4 — union"
-      lean: "def4"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:2 — regularity"
-      lean: "th2"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:sch 1 — Fraenkel"
-      lean: "sch1"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 5 — Kuratowski pair"
-      lean: "def5"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:def 6 — equipotence"
-      lean: "def6"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Lean universe lift — equality embedding"
-      lean: "ulift_eq_iff"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Lean universe lift — membership preservation and reflection"
-      lean: "ulift_mem_iff"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
-    - source: "Mizar TARSKI:3 — Tarski–Grothendieck (i)–(ii), universe-polymorphic"
-      lean: "th3"
-      module: "Challenge (statement), Solution / MizarCCL.TARSKI (proof)"
-      status: proved
+  - source: >-
+      Mizar WAYBEL29 cluster registration (Omega S -> Scott); stronger form of WAYBEL25:37;
+      Compendium Theorem 3.8(ii, part b), p. 124 — The specialization order of an injective
+      T0 space carries the Scott topology.
+    lean: WAYBEL29.reg_Omega_injective_Scott
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL29 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL29 cluster registration (Scott -> injective T0); see WAYBEL25:12; Compendium
+      Theorem 3.8(i, part a), p. 124 — Every complete continuous lattice with its Scott topology
+      is injective and T0.
+    lean: WAYBEL29.reg_Scott_injective_T0
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL29 (proof)
+    status: proved
+  - source: Mizar WAYBEL25:38 — Every injective T0 space is compact, locally compact, and
+      sober.
+    lean: WAYBEL25.th38
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL25 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL14:32; Compendium Corollary II-1.13, p. 106 — Every continuous complete
+      lattice with its Scott topology is compact, locally compact, sober, and Baire.
+    lean: WAYBEL14.th32
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL14 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL19 cluster registration (Lawson -> Hausdorff); Compendium Theorem 1.10,
+      p. 146 — The Lawson topology on a continuous complete lattice is Hausdorff.
+    lean: WAYBEL19.Lawson_isHausdorff
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL19 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL27:43; Compendium Theorem 2.8, p. 116 — Directed-suprema-preserving maps
+      between continuous complete lattices form a continuous lattice.
+    lean: WAYBEL27.th43
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL27 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL_4:52 — Interpolation for the way-below relation in a complete continuous
+      lattice.
+    lean: WAYBEL_4.th52
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL_4 (proof)
+    status: proved
+  - source: >-
+      Mizar WAYBEL15:29; Compendium Theorem 4.18 (2) iff (4) — A Boolean lattice is arithmetic
+      if and only if it is continuous.
+    lean: WAYBEL15.th29
+    module: Challenge (statement), Solution / MizarCCL.WAYBEL15 (proof)
+    status: proved

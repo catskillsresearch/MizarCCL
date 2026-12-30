@@ -1166,6 +1166,32 @@ Total & 176 & 368 \\
 \end{longtable}
 \setcounter{table}{\value{savedtable}}}
 
+\section{Palomar Challenge}
+The Palomar submission presents a curated sample of eight theorems on continuous lattices in \texttt{Challenge.lean}. Palomar requires this file to be standalone, with no imports of project modules, and limits it to fewer than 1,000 lines and fewer than 100 KiB. The full capstone statements and their definitions exceed those limits. The Challenge uses only Lean core and contains 961 lines (55.7 KiB). All of its definitions are concrete, and its statements retain the explicit hypotheses of the library, including Tarski-class hypotheses. Table~\ref{tab:palomar} lists the eight theorems and the number of public theorems reached by each proof.
+
+{\small
+\setcounter{savedtable}{\value{table}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}r}
+\toprule
+Declaration & Mizar source & Compendium & Coverage \\
+\midrule
+\endhead
+\texttt{WAYBEL29.reg\_Omega\_injective\_Scott} & WAYBEL29 and WAYBEL25:37 & Theorem 3.8(ii, part b), p.~124 & 701 \\
+\texttt{WAYBEL29.reg\_Scott\_injective\_T0} & WAYBEL29 and WAYBEL25:12 & Theorem 3.8(i, part a), p.~124 & 217 \\
+\texttt{WAYBEL25.th38} & WAYBEL25:38 & -- & 1,083 \\
+\texttt{WAYBEL14.th32} & WAYBEL14:32 & Corollary II-1.13, p.~106 & 746 \\
+\texttt{WAYBEL19.Lawson\_isHausdorff} & WAYBEL19 reg. & Theorem 1.10, p.~146 & 592 \\
+\texttt{WAYBEL27.th43} & WAYBEL27:43 & Theorem 2.8, p.~116 & 1,155 \\
+\texttt{WAYBEL\_4.th52} & WAYBEL\_4:52 & -- & 160 \\
+\texttt{WAYBEL15.th29} & WAYBEL15:29 & Theorem 4.18 (2) and (4) & 812 \\
+\bottomrule
+\caption{Curated theorems in the Palomar Challenge.}
+\label{tab:palomar}
+\end{longtable}
+\setcounter{table}{\value{savedtable}}}
+
+Together, the eight theorems reach 1,547 of 27,050 user-declared public theorems (5.72\%) in the theorem-level proof dependency graph. The 15 domain capstones cover all 27,050 theorems in the library build; continuous integration builds these capstones and checks that they use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The Comparator configuration also lists 20 supporting theorems used by the inlined definitions. Comparator ignores proof bodies only for theorems listed in \texttt{theorem\_names}; listing these supporting theorems therefore allows the Challenge to omit their proofs, while Comparator still checks that \texttt{Solution.lean} proves the same statements.
+
 \section{Conclusion}
 The MizarCCL library provides a Lean~4 translation of the 368 Mizar articles in the dependency closure of the Compendium of Continuous Lattices, together with \texttt{HIDDEN}. Its foundations and support layer and its Compendium core are linked article by article to the original Mizar sources, and its capstone pyramid collects the translated results into 15 domain theorems. The mathematical results are those of the original Mizar articles and the Compendium; this work is a formalization of that existing body of mathematics.
 
