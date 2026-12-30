@@ -28,7 +28,7 @@ MODEL_CARDS: tuple[ModelCard, ...] = (
             "the MizarCCL YELLOW/WAYBEL dependency closure, interim TARSKI "
             "Comparator packaging, and this "
             "narrative (`arxiv.md`). Generated Lean was provisional until it "
-            "compiled under Lean v4.33.0."
+            "compiled under Lean v4.37.1."
         ),
         reference=(
             "Anysphere, Inc. *Cursor: AI-native code editor and agent environment*. "

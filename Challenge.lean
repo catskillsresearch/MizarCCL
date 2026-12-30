@@ -372,14 +372,14 @@ namespace XBOOLE_0
 noncomputable def emptySet : TarskiSet.{u} :=
   sorry
 
-noncomputable instance : EmptyCollection TarskiSet.{u} where
-  emptyCollection := emptySet
+noncomputable instance instEmptyCollectionTarskiSet : EmptyCollection TarskiSet.{u} :=
+  sorry
 
 def unionSet (X Y : TarskiSet.{u}) : TarskiSet.{u} :=
   sorry
 
-noncomputable instance : Union TarskiSet.{u} where
-  union := unionSet
+noncomputable instance instUnionTarskiSet : Union TarskiSet.{u} :=
+  sorry
 
 end XBOOLE_0
 

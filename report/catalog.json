@@ -5,7 +5,7 @@
     "mizar_version": "7.13.01",
     "mml_version": "4.181.1147"
   },
-  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
   "summary": {
     "mizar_articles": 368,
     "support_articles": 310,

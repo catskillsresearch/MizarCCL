@@ -21,7 +21,6 @@
   "definition_names": [
     "TARSKI.singleton",
     "TARSKI.upair",
-    "TARSKI.subset",
     "TARSKI.union",
     "TARSKI.pair",
     "TARSKI.are_equipotent",

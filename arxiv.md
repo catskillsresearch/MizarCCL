@@ -130,7 +130,7 @@ from each of the 58 YELLOW*/WAYBEL* seeds.
 
 ## 5. Build
 
-Toolchain: Lean **v4.33.0**. No Mathlib.
+Toolchain: Lean **v4.37.1**. No Mathlib.
 
 ```
 lake build

@@ -45,7 +45,7 @@ per-prefix kits along the way. Packaging rules and workflow:
 ## Setup
 
 Same layout as sibling Palomar repos (`scott1982`, etc.): `lean-toolchain` pins
-**v4.33.0** (shared elan cache under `~/.elan/toolchains/`), and `lakefile.toml`
+**v4.37.1** (shared elan cache under `~/.elan/toolchains/`), and `lakefile.toml`
 defines the Lake package. Open this repository root in Cursor/VS Code — the
 folder that contains `Challenge.lean` and `lean-toolchain`, not the inner
 `MizarCCL/` library directory.

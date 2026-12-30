@@ -165,7 +165,7 @@ automation:
         co-author.
   notes: >-
     Generated Lean was provisional until it compiled under the pinned
-    toolchain (leanprover/lean4:v4.33.0). No Mathlib.
+    toolchain (leanprover/lean4:v4.37.1). No Mathlib.
 
 review:
   status: self-assessed
