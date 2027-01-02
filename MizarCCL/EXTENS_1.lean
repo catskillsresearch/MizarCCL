@@ -24,7 +24,7 @@ public import MizarCCL.MSAFREE2
 /-!
 # EXTENS_1 — Extensions of Mappings on Generator Set
 
-Faithful Lean 4 translation of Mizar MML article `EXTENS_1` by Artur Korniłowicz (1995):
+Lean 4 translation of Mizar MML article `EXTENS_1` by Artur Korniłowicz (1995):
 - Preliminary lemma `Lm1` (`G ** F` is a ManySortedSet of `I`).
 - Facts about many-sorted functions and restriction `||` (`Th1`–`Th6`).
 - `doms` and `rngs` of many-sorted functions (`Th7`–`Th11`).

@@ -6,7 +6,7 @@ public import MizarCCL.RELAT_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/relset_1.miz`.
 Authors: Edmund Woronowicz (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Edmund Woronowicz (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Relations Defined on Sets
 
-1–1 Lean rendering of Mizar article `RELSET_1`
+Lean rendering of Mizar article `RELSET_1`
 (`vendor/mml/relset_1.miz`). Import is `RELAT_1` only.
 `Relation of X,Y` is a subset of `[:X,Y:]`.
 -/

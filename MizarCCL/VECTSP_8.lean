@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -33,7 +33,7 @@ public import MizarCCL.MOD_2
 /-!
 # VECTSP_8 — On the Lattice of Subspaces of a Vector Space
 
-1–1 translation of Mizar `VECTSP_8` (`vendor/mml/vectsp_8.miz`).
+Lean 4 translation of Mizar `VECTSP_8` (`vendor/mml/vectsp_8.miz`).
 Covers `lattice VS`, `SubVS-Family`, `carr(x)`, `carr VS`, `meet G`, completeness of
 `lattice VS` (`Th1`–`Th9`), `Lin S ⊆ S` for nonempty linearly closed `S` (`Th10`),
 `FuncLatt f`, `Semilattice-Homomorphism`, `sup-Semilattice-Homomorphism`, and lattice

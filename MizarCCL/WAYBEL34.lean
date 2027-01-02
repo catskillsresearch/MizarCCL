@@ -13,7 +13,7 @@ public import MizarCCL.WAYBEL10
 /-!
 # WAYBEL34 — Duality Based on Galois Connection. Part I
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL34
+Full Lean 4 translation of Mizar MML article WAYBEL34
 ("Duality Based on Galois Connection. Part I").
 -/
 

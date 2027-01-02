@@ -7,7 +7,7 @@ public import MizarCCL.COHSP_1
 /-!
 # LATTICE7 — Representation Theorem For Finite Distributive Lattices
 
-Full 1-to-1 Lean 4 translation of Mizar MML article LATTICE7
+Full Lean 4 translation of Mizar MML article LATTICE7
 ("Representation Theorem For Finite Distributive Lattices").
 -/
 

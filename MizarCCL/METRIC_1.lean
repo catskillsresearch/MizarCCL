@@ -29,7 +29,7 @@ public import MizarCCL.STRUCT_0
 /-!
 # METRIC_1 — Metric Spaces
 
-Faithful translation of Mizar MML `METRIC_1` (Stanisława Kanas, Adam Lecko, Mariusz Startek,
+Translation of Mizar MML `METRIC_1` (Stanisława Kanas, Adam Lecko, Mariusz Startek,
 May 3, 1990). Defines `MetrStruct`, `dist`, `Empty2ToZero`, metric axioms
 (`Reflexive`, `discerning`, `symmetric`, `triangle`, `Discerning`, `ultra`),
 `MetrSpace`, `DiscreteSpace`, `RealSpace`, `Ball`, `cl_Ball`, `Sphere`,

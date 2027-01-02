@@ -34,7 +34,7 @@ public import MizarCCL.WAYBEL17
 /-!
 # WAYBEL24: Scott-Continuous Functions, Part II
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `WAYBEL24`
+Full Lean 4 translation of Mizar MML article `WAYBEL24`
 ("Scott-Continuous Functions, Part II" by Bartłomiej Skorulski).
 -/
 

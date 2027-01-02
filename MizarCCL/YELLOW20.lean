@@ -31,7 +31,7 @@ public import MizarCCL.YELLOW18
 /-!
 # YELLOW20: Miscellaneous Facts about Functors
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `YELLOW20`
+Full Lean 4 translation of Mizar MML article `YELLOW20`
 ("Miscellaneous Facts about Functors" by Grzegorz Bancerek).
 -/
 

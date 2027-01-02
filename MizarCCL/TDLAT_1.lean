@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -27,7 +27,7 @@ public import MizarCCL.NAT_LAT
 /-!
 # TDLAT_1 — The Lattice of Domains of a Topological Space
 
-1–1 translation of Mizar's `TDLAT_1` (`vendor/mml/tdlat_1.miz`,
+Lean 4 translation of Mizar's `TDLAT_1` (`vendor/mml/tdlat_1.miz`,
 *The Lattice of Domains of a Topological Space*, by Zbigniew Karno and Toshihiko Watanabe, 1992).
 
 Covers:

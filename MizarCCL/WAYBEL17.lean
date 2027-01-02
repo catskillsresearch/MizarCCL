@@ -45,7 +45,7 @@ public import MizarCCL.WAYBEL11
 /-!
 # WAYBEL17: Scott-Continuous Functions
 
-Faithful Lean 4 translation of Mizar's `WAYBEL17` (`vendor/mml/waybel17.miz`,
+Lean 4 translation of Mizar's `WAYBEL17` (`vendor/mml/waybel17.miz`,
 by Adam Grabowski, 1998).
 -/
 

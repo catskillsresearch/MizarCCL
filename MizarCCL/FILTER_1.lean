@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -16,7 +16,7 @@ public import MizarCCL.WELLORD1
 /-!
 # FILTER_1 — Quotient Lattices and Filters
 
-1–1 translation of Mizar's `FILTER_1` (`vendor/mml/filter_1.miz`,
+Lean 4 translation of Mizar's `FILTER_1` (`vendor/mml/filter_1.miz`,
 *Quotient Lattices and Filters*, by Grzegorz Bancerek).
 
 Covers:

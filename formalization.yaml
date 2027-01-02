@@ -4,18 +4,21 @@ version: "v0.4"
 project:
   name: 'MizarCCL: the Mizar YELLOW/WAYBEL dependency closure in Lean'
   description: >-
-    1–1 Lean 4 translation of the 368-article Mizar dependency closure of the YELLOW*/WAYBEL*
-    continuous-lattice family. The Palomar Challenge presents eight central theorems on continuous
-    lattices, the Scott and Lawson topologies, and injective T0 spaces. The Palomar Challenge
-    is a curated sample because Palomar requires Challenge.lean to be standalone (no imports
-    of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The full capstone
-    statements and their definitions exceed those limits. The eight headline theorems together
-    reach 1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level proof
-    dependency graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
-    together cover all 27,050 theorems.
+    A Lean 4 translation of the 368 Mizar articles in the dependency closure of the YELLOW and
+    WAYBEL articles on continuous lattices. Every article in the closure is translated, and every
+    Mizar-labelled item of each article is proved. This coverage is distinct from fidelity to the
+    Mizar statements. The Lean adaptation of the foundational universe axiom TARSKI:3 is stated
+    across Lean universes and omits the power-set witness and inaccessibility clauses of the Mizar
+    axiom; the derived universe theorem ZFMISC_1:112 is adapted in the same way. Later theorems
+    whose Mizar proofs used those clauses, such as Zermelo's well-ordering theorem, keep their
+    Mizar statements and are proved by alternative arguments. The Palomar Challenge compares eight
+    central theorems on continuous lattices, the Scott and Lawson topologies, and injective T0
+    spaces, a curated sample chosen to fit Palomar's limits on the Challenge file. Together these
+    eight theorems depend on 1,547 of the 27,050 public theorems of the library, and 15 domain
+    capstones checked in the library build together cover all 27,050.
   authors:
   - Lars Warren Ericson
-  license: Apache-2.0
+  license: GPL-3.0
   responsible_maintainers:
   - Lars Warren Ericson
 
@@ -29,7 +32,12 @@ classification:
 status:
   scope: >-
     Substantive development of the full YELLOW*/WAYBEL* used-module closure (368 articles).
-    Every Mizar-labelled item in each translated article is proved in MizarCCL/. The Palomar
+    Every Mizar-labelled item in each translated article is proved in MizarCCL/. This is a
+    statement about coverage, not about fidelity: the Lean adaptation of TARSKI:3, stated across
+    Lean universes, omits the power-set witness clause (iii) and the inaccessibility clause (iv)
+    of the Mizar axiom, and ZFMISC_1:112 is adapted in the same way; later theorems whose Mizar
+    proofs used those clauses keep their Mizar statements and are proved by alternative arguments
+    (see fidelity.divergences). The Palomar
     Challenge is a curated sample because Palomar requires Challenge.lean to be standalone
     (no imports of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The
     full capstone statements and their definitions exceed those limits. Challenge.lean imports
@@ -139,6 +147,10 @@ fidelity:
     and PreSet.fam, with the same meaning as their definitions by cases. The foundational Mizar TARSKI:3 is adapted
     to Lean universes: its power-set witness clause (iii) and inaccessibility clause (iv)
     are not claimed.
+    ZFMISC_1:112, which derives a universe from TARSKI:3, is adapted in the same way and states
+    only containment and subset-closure. Later theorems whose Mizar proofs used the omitted
+    clauses, such as Zermelo's well-ordering theorem (WELLORD2:17 and WELLSET1:6), keep their
+    Mizar statements and are proved by alternative arguments, noted in their docstrings.
 
 sources:
 - title: The Characterization of Continuity of Topologies
@@ -275,6 +287,15 @@ related_formalizations:
       used queue under vendor/mml at pin
       047822c4d814630b28eec8ca6b455e9eb912d5ff. No Lean was taken from
       MML. See vendor/README.md.
+  - id: "https://github.com/catskillsresearch/MizarCCL/tree/e2d1200abc71cc3e9d3e22d2a2ce1423cc09571d"
+    relationship: other
+    note: >-
+      Earlier idiomatic Mathlib formalization of YELLOW_17 (Skorulski, The
+      Tichonov Theorem), the initial commit of this repository when it was
+      named yellow17. It paraphrased that one article in Mathlib's language
+      and is abandoned. This development instead translates the article
+      together with its full environ dependency graph, over the defined
+      Tarski-Grothendieck sets. No Palomar registry entry exists for it.
 
 automation:
   methods:
@@ -316,13 +337,21 @@ known_gaps:
 - >-
   The Lean form of TARSKI:3 omits Mizar's single-sort power-set witness and inaccessibility
   clauses (iii)–(iv); only the explicitly characterized universe-polymorphic fragment is claimed.
+  ZFMISC_1:112 is adapted in the same way.
 
 limitations:
 - >-
   TARSKI:3 is formalized over Lean universes. Clauses (i)–(ii) and “every u-set is an element
-  of M” are theorems, with the lift constrained by compared equality and membership laws.
-  A power-set witness (iii) and the equipotence form of (iv) need Type u to be inaccessible,
-  which Lean does not assume.
+  of M” are theorems. The adapted TARSKI:3 statement and the laws characterizing the universe
+  lift (that it reflects equality and preserves and reflects membership) are library-level
+  results: comparator.json does not select them. The foundational declarations that
+  comparator.json does check are the 20 supporting theorems PreSet.equiv_refl, PreSet.equiv_symm,
+  PreSet.equiv_trans, TarskiSet.sound, TARSKI.singletonPre_equiv, TARSKI.upairPre_equiv,
+  TARSKI.unionPre_equiv, XBOOLE_0.sch_separation, XBOOLE_0.empty_exists, XBOOLE_0.def4,
+  ZFMISC_1.boolPre_equiv, RELAT_1.sch_RelExistence, RELAT_1.dom_iff, FUNCT_1.sch_Lambda,
+  ORDINAL1.sch_OrdinalMin, ORDINAL1.omega_hex, CARD_1.card_exists, AXIOMS.sep_iff,
+  CLASSES1.sep_exists, and CLASSES1.tcSeq_exists. A power-set witness (iii) and the equipotence
+  form of (iv) need Type u to be inaccessible, which Lean does not assume.
 - >-
   The compared Challenge is a curated sample of eight headline theorems. The Palomar Challenge
   is a curated sample because Palomar requires Challenge.lean to be standalone (no imports
@@ -363,26 +392,30 @@ alignment:
     lean: WAYBEL29.reg_Scott_injective_T0
     module: Challenge (statement), Solution / MizarCCL.WAYBEL29 (proof)
     status: proved
-  - source: Mizar WAYBEL25:38 — Every injective T0 space is compact, locally compact, and
-      sober.
+  - source: >-
+      Mizar WAYBEL25:38 — Every injective T0 space is compact, locally compact, and sober.
+      Hypothesis: some Tarski class contains the transitive closure of the carrier of the space.
     lean: WAYBEL25.th38
     module: Challenge (statement), Solution / MizarCCL.WAYBEL25 (proof)
     status: proved
   - source: >-
       Mizar WAYBEL14:32; Compendium Corollary II-1.13, p. 106 — Every continuous complete
       lattice with its Scott topology is compact, locally compact, sober, and Baire.
+      Hypothesis: some Tarski class contains the transitive closure of the carrier.
     lean: WAYBEL14.th32
     module: Challenge (statement), Solution / MizarCCL.WAYBEL14 (proof)
     status: proved
   - source: >-
       Mizar WAYBEL19 cluster registration (Lawson -> Hausdorff); Compendium Theorem 1.10,
       p. 146 — The Lawson topology on a continuous complete lattice is Hausdorff.
+      Hypothesis: some Tarski class contains the transitive closure of the carrier.
     lean: WAYBEL19.Lawson_isHausdorff
     module: Challenge (statement), Solution / MizarCCL.WAYBEL19 (proof)
     status: proved
   - source: >-
-      Mizar WAYBEL27:43; Compendium Theorem 2.8, p. 116 — Directed-suprema-preserving maps
-      between continuous complete lattices form a continuous lattice.
+      Mizar WAYBEL27:43; Compendium Theorem 2.8, p. 116 — The pointwise-ordered space of
+      directed-suprema-preserving maps between continuous complete lattices is continuous.
+      Hypothesis: some Tarski class contains the transitive closure of the source carrier.
     lean: WAYBEL27.th43
     module: Challenge (statement), Solution / MizarCCL.WAYBEL27 (proof)
     status: proved

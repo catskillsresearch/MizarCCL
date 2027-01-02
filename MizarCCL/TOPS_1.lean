@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -18,7 +18,7 @@ public import MizarCCL.PRE_TOPC
 /-!
 # TOPS_1 — Subsets of Topological Spaces
 
-1–1 translation of Mizar's `TOPS_1` (`vendor/mml/tops_1.miz`,
+Lean 4 translation of Mizar's `TOPS_1` (`vendor/mml/tops_1.miz`,
 *Subsets of Topological Spaces*, by Mirosława Kołowska-Gawiejnowicz).
 
 Covers:

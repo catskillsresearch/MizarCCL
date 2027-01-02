@@ -36,7 +36,7 @@ public import MizarCCL.XXREAL_2
 /-!
 # GRAPH_2 — Vertex Sequences Induced by Chains
 
-Faithful Lean 4 translation of Mizar MML article `GRAPH_2` by Yatsuka Nakamura and
+Lean 4 translation of Mizar MML article `GRAPH_2` by Yatsuka Nakamura and
 Piotr Rudnicki (1995):
 - Preliminaries on `Seg`, `Sgm`, and interval cardinalities (`Th1`–`Th5`, `Lm1`).
 - The cut operation `(m, n)-cut p` (`Def1`, `Lm2`, `Th6`–`Th12`).

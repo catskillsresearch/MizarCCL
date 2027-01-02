@@ -28,7 +28,7 @@ public import MizarCCL.NAT_1
 /-!
 # CARD_5 — On Powers of Cardinals
 
-Faithful Lean 4 translation of Mizar MML article CARD_5 (vendor/mml/card_5.miz),
+Lean 4 translation of Mizar MML article CARD_5 (vendor/mml/card_5.miz),
 formalizing all 39 theorems (th1–th39, 0 canceled), the isAleph mode,
 the cofinality functor cf (def1), the cardinal power function powerfuncOf (def2),
 and the isRegular attribute (def3).

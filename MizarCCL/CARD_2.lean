@@ -12,7 +12,7 @@ public import MizarCCL.ENUMSET1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/card_2.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -20,7 +20,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Cardinal Numbers. Part II
 
-1–1 Lean 4 translation of Mizar article `CARD_2` (`vendor/mml/card_2.miz`).
+Lean 4 translation of Mizar article `CARD_2` (`vendor/mml/card_2.miz`).
 Defines cardinal addition `M +` N` (`def1`), cardinal multiplication `M *` N`
 (`def2`), and cardinal exponentiation `exp(M, N)` (`def3`), proves the
 schemes `sch_FinRegularity` and `sch_MaxFinSetElem`, proves all cluster

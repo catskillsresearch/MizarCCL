@@ -7,7 +7,7 @@ public import MizarCCL.DOMAIN_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funct_3.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Basic Functions and Operations on Functions
 
-1–1 Lean rendering of Mizar article `FUNCT_3`
+Lean rendering of Mizar article `FUNCT_3`
 (`vendor/mml/funct_3.miz`). Import is `BINOP_1` and `DOMAIN_1`
 (last queue deps; both used). Mizar `g*f` is Lean `RELAT_1.comp f g`.
 Ordinal `1` is `TARSKI.singleton ∅`.

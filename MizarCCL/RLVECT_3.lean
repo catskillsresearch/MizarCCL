@@ -31,7 +31,7 @@ public import MizarCCL.RLVECT_2
 /-!
 # RLVECT_3 — Basis of Real Linear Space
 
-Faithful translation of Mizar MML `RLVECT_3` (Wojciech A. Trybulec).
+Translation of Mizar MML `RLVECT_3` (Wojciech A. Trybulec).
 Covers linearity of `SumLC` (`th1`–`th4`), linear independence (`Def1`, `th5`–`th13`),
 linear span `Lin(A)` (`Def2`, `th14`–`th23`), basis extension and extraction via Zorn's
 lemma (`th24`–`th25`), bases (`Def3`, `th26`–`th27`), and auxiliary theorems (`th28`–`th34`).

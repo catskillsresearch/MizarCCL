@@ -8,7 +8,7 @@ public import MizarCCL.FUNCT_6
 /-!
 # WAYBEL27 — Function Spaces in the Category of Directed Suprema Preserving Maps
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL27
+Full Lean 4 translation of Mizar MML article WAYBEL27
 ("Function Spaces in the Category of Directed Suprema Preserving Maps",
 by Grzegorz Bancerek and Adam Naumowicz, November 26, 1999).
 -/
@@ -2185,8 +2185,9 @@ private theorem post_projection {S T : ORDERS_2.RelStr.{u}} {p : TarskiSet.{u}}
       (ups_poset hTL.2.2).2.2 nU hF hd
 
 
-/-- WAYBEL27:43 — directed-suprema-preserving maps between continuous complete lattices
-form a continuous lattice. -/
+/-- WAYBEL27:43 — the pointwise-ordered space of directed-suprema-preserving maps between
+continuous complete lattices is continuous.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the source carrier `S.carrier`. -/
 theorem th43 {S T : ORDERS_2.RelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf S.carrier))
     (hSL : WAYBEL_0.isLATTICE S) (hSC : LATTICE3.isCompletePoset S)

@@ -21,7 +21,7 @@ public import MizarCCL.FUNCOP_1
 /-!
 # MSAFREE — Free Many Sorted Algebras
 
-1-to-1 Lean 4 formalization of Mizar `MSAFREE` (Piotr Rudnicki & Andrzej Trybulec, 1994).
+Lean 4 formalization of Mizar `MSAFREE` (Piotr Rudnicki & Andrzej Trybulec, 1994).
 - Section 1: Preliminaries (`th1`), restriction `F || C` (`Def1`), disjoint union `coprod(i, X)` / `coprod X`
   (`Def2`–`Def3`, `th2`), generator sets and freeness (`Def4`–`Def6`, `th3`).
 - Section 2: Grammar `DTConMSA(X)` (`th4`, `Def7`–`Def8`, `th5`–`th7`), symbols `Sym(o, X)` (`Def9`),

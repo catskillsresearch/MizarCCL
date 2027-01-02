@@ -6,7 +6,7 @@ public import MizarCCL.FUNCT_2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/multop_1.miz`.
 Authors: Michal Muzalewski, Wojciech Skaba (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -15,7 +15,7 @@ Authors: Michal Muzalewski, Wojciech Skaba (Mizar),
 /-!
 # Three-Argument Operations and Four-Argument Operations
 
-1–1 Lean rendering of Mizar article `MULTOP_1`
+Lean rendering of Mizar article `MULTOP_1`
 (`vendor/mml/multop_1.miz`). Import is `FUNCT_2` only
 (`DOMAIN_1` is in the Mizar environ but unused by proofs;
 `MCART_1` / `XTUPLE_0` arrive via `FUNCT_2`).

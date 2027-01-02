@@ -6,7 +6,7 @@ public import MizarCCL.FUNCOP_1
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `vendor/mml/setwiseo.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Semilattice Operations on Finite Subsets
 
-Faithful 1–1 Lean rendering of Mizar article `SETWISEO` (queue index 34).
+Lean rendering of Mizar article `SETWISEO` (queue index 34).
 Absolute theorem slots 3--5 are canceled in the source; the declarations
 below therefore preserve `th1`, `th2`, and `th6` through `th59`.
 -/

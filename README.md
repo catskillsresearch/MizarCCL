@@ -2,14 +2,24 @@
 
 # MizarCCL
 
-1–1 Lean 4 translation of the Mizar articles needed for the YELLOW* /
-WAYBEL* family (continuous lattices / Way-below / Tychonoff). The
-used-module slice of Mizar 7.13.01 / MML 4.181.1147 is vendored as
+Lean 4 translation of the Mizar articles needed for the YELLOW* /
+WAYBEL* family (continuous lattices / Way-below / Tychonoff). All 368
+articles of this dependency closure are translated, and every
+Mizar-labelled item of each article is proved. This coverage is
+distinct from fidelity to the Mizar statements: the Lean adaptation of
+the foundational universe axiom `TARSKI:3` is stated across Lean
+universes and omits the power-set witness and inaccessibility clauses
+of the Mizar axiom, and `ZFMISC_1:112` is adapted in the same way.
+Later theorems whose Mizar proofs used those clauses, such as Zermelo's
+well-ordering theorem, keep their Mizar statements and are proved by
+alternative arguments. See `PROVENANCE.md` and `formalization.yaml`.
+The used-module slice of Mizar 7.13.01 / MML 4.181.1147 is vendored as
 ordinary files (no git submodule).
 
 This is **not** the earlier idiomatic Mathlib paraphrase of `YELLOW_17`.
-That Palomar extract is abandoned: a faithful translation needs the
-`environ` graph, not a headline file in isolation.
+That Palomar extract is abandoned: translating the article as part of
+this development means translating it together with its `environ`
+dependency graph, not a headline file in isolation.
 
 ## Repository
 
@@ -39,10 +49,10 @@ Lean core, inlines every definition, and has no definition holes.
 | --- | --- | --- | ---: |
 | `WAYBEL29.reg_Omega_injective_Scott` | The specialization order of an injective T0 space carries the Scott topology | Theorem 3.8(ii, part b), p. 124 | 701 |
 | `WAYBEL29.reg_Scott_injective_T0` | A complete continuous lattice with the Scott topology is injective and T0 | Theorem 3.8(i, part a), p. 124 | 217 |
-| `WAYBEL25.th38` | Every injective T0 space is compact, locally compact, and sober | — | 1,083 |
-| `WAYBEL14.th32` | A continuous complete Scott lattice is compact, locally compact, sober, and Baire | Corollary II-1.13, p. 106 | 746 |
-| `WAYBEL19.Lawson_isHausdorff` | The Lawson topology on a continuous complete lattice is Hausdorff | Theorem 1.10, p. 146 | 592 |
-| `WAYBEL27.th43` | Directed-suprema-preserving maps between continuous complete lattices form a continuous lattice | Theorem 2.8, p. 116 | 1,155 |
+| `WAYBEL25.th38` | Every injective T0 space is compact, locally compact, and sober. Hypothesis: some Tarski class contains the transitive closure of the carrier of the space | — | 1,083 |
+| `WAYBEL14.th32` | A continuous complete Scott lattice is compact, locally compact, sober, and Baire. Hypothesis: some Tarski class contains the transitive closure of the carrier | Corollary II-1.13, p. 106 | 746 |
+| `WAYBEL19.Lawson_isHausdorff` | The Lawson topology on a continuous complete lattice is Hausdorff. Hypothesis: some Tarski class contains the transitive closure of the carrier | Theorem 1.10, p. 146 | 592 |
+| `WAYBEL27.th43` | The pointwise-ordered space of directed-suprema-preserving maps between continuous complete lattices is continuous. Hypothesis: some Tarski class contains the transitive closure of the source carrier | Theorem 2.8, p. 116 | 1,155 |
 | `WAYBEL_4.th52` | Interpolation for the way-below relation | — | 160 |
 | `WAYBEL15.th29` | A Boolean lattice is arithmetic iff it is continuous | Theorem 4.18 (2) ↔ (4) | 812 |
 
@@ -141,9 +151,14 @@ The curated Challenge presents the eight continuous-lattice theorems listed abov
 
 ## License
 
-The Lean package (`MizarCCL/`, Challenge, Solution) is **Apache-2.0**,
-same as `scott_models`. See `LICENSE`.
+This repository snapshot, including the Lean package (`MizarCCL/`,
+Challenge, Solution) and the vendored Mizar articles, is released under
+the **GNU General Public License, version 3** (`GPL-3.0`). See
+`LICENSE`.
 
-Vendored Mizar articles in `vendor/mml/` remain © Association of
-Mizar Users under **GPL-3.0-or-later** or **CC-BY-SA-3.0**
-(`doc/COPYING.*` and the notices in each `.miz` file).
+The vendored Mizar articles in `vendor/mml/` and the concatenated copy
+`waybel_yellow.miz` are © Association of Mizar Users, which offers them
+under **GPL-3.0-or-later** or **CC-BY-SA-3.0** (`doc/COPYING.*` and the
+notices in each `.miz` file). GPL version 3 is one of those licences.
+The PalomarPolicy snapshot in `vendor/palomar-policy/` is dedicated to
+the public domain under CC0 1.0.

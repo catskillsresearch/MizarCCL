@@ -10,7 +10,7 @@ public import MizarCCL.WAYBEL22
 /-!
 # YELLOW21 — Categorial Background for Duality Theory
 
-Full 1-to-1 Lean 4 translation of Mizar MML article YELLOW21
+Full Lean 4 translation of Mizar MML article YELLOW21
 ("Categorial Background for Duality Theory").
 -/
 

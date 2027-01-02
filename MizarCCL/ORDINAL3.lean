@@ -6,7 +6,7 @@ public import MizarCCL.ORDINAL2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/ordinal3.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Ordinal Arithmetics
 
-Faithful 1–1 Lean rendering of Mizar article `ORDINAL3`.
+Lean rendering of Mizar article `ORDINAL3`.
 All 75 absolute theorem slots, definitions 1–7, `Lm1`, the two
 commutativity redefinitions, and all four registration claims are represented.
 The article has no schemes and no canceled items.

@@ -34,7 +34,7 @@ public import MizarCCL.WAYBEL16
 /-!
 # WAYBEL20: Kernel Projections and Quotient Lattices
 
-Full 1-to-1 translation of Mizar article `WAYBEL20` by Piotr Rudnicki (1998),
+Full translation of Mizar article `WAYBEL20` by Piotr Rudnicki (1998),
 formalizing Sections I-2.7 through I-2.15 of the *Compendium of Continuous Lattices*:
 - Preliminaries on product maps, projections, infs/sups in products, corestrictions, and compositions (`Th1`–`Th28`),
 - Bounds and continuity of arbitrary products of continuous complete lattices (`Th29`–`Th33`, Theorem I-2.7(i)),

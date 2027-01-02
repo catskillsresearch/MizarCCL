@@ -7,7 +7,7 @@ public import MizarCCL.WELLORD2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/wellset1.miz`.
 Authors: Bogdan Nowak, Sławomir Białecki (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Bogdan Nowak, Sławomir Białecki (Mizar), Lars Warren Ericson (Lean 4)
 /-!
 # Zermelo's Theorem
 
-1–1 Lean rendering of Mizar article `WELLSET1`
+Lean rendering of Mizar article `WELLSET1`
 (`vendor/mml/wellset1.miz`). Import is `WELLORD1` and `WELLORD2`
 (the latter only for the Zermelo theorem proof variation).
 -/

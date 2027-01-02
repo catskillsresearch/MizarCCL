@@ -9,14 +9,14 @@ public import MizarCCL.TOPS_2
 Copyright (c) 1994-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # T_0TOPSP — T_0 Topological Spaces
 
-1-1 Lean 4 translation of Mizar `T_0TOPSP`
+Lean 4 translation of Mizar `T_0TOPSP`
 (Mariusz Zynel and Adam Guzowski, May 6, 1994).
 
 Translates all 8 definitions (`areHomeomorphic`, `isOpenMap`,

@@ -8,7 +8,7 @@ public import MizarCCL.YELLOW15
 /-!
 # WAYBEL31 — Weights of Continuous Lattices
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL31
+Full Lean 4 translation of Mizar MML article WAYBEL31
 ("Weights of Continuous Lattices").
 -/
 

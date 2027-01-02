@@ -31,14 +31,14 @@ public import MizarCCL.TOPGRP_1
 Copyright (c) 1999-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # BORSUK_3 — Properties of the Product of Compact Topological Spaces
 
-1–1 translation of MML `borsuk_3.miz` (Adam Grabowski, 1999).
+Lean 4 translation of MML `borsuk_3.miz` (Adam Grabowski, 1999).
 
 Covers:
 - `Th1`–`Th3`, `Lm1`–`Lm2`, and cluster/redefinition registrations: product carrier,

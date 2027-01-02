@@ -22,7 +22,7 @@ public import MizarCCL.VALUED_1
 /-!
 # VALUED_2 — Arithmetic Operations on Functions of Functions
 
-Faithful Lean 4 translation of Mizar Mathematical Library article VALUED_2
+Lean 4 translation of Mizar Mathematical Library article VALUED_2
 (vendor/mml/valued_2.miz, by Artur Kornilowicz).
 
 Contains:

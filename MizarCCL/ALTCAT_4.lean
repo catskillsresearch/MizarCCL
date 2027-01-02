@@ -19,14 +19,14 @@ public import MizarCCL.FUNCTOR2
 Copyright (c) 1997-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # ALTCAT_4 — Categories Without Uniqueness of cod and dom: Morphisms, Functors, and Subcategories
 
-1–1 translation of Mizar `ALTCAT_4` (Artur Kornilowicz, 1997).
+Lean 4 translation of Mizar `ALTCAT_4` (Artur Kornilowicz, 1997).
 
 Covers:
 - Preliminaries (`Th1`–`Th6`, 3 cluster registrations);

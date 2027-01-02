@@ -8,7 +8,7 @@ public import MizarCCL.WAYBEL_7
 /-!
 # YELLOW17 — The Tichonov Theorem
 
-Full 1-to-1 Lean 4 translation of Mizar MML article YELLOW17
+Full Lean 4 translation of Mizar MML article YELLOW17
 ("The Tichonov Theorem").
 -/
 

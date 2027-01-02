@@ -7,7 +7,7 @@ public import MizarCCL.SETFAM_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funct_1.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Functions and Their Basic Properties
 
-1–1 Lean rendering of Mizar article `FUNCT_1`
+Lean rendering of Mizar article `FUNCT_1`
 (`vendor/mml/funct_1.miz`). A function is a function-like relation.
 Import is `RELAT_1` and `SETFAM_1` (siblings under `SUBSET_1`).
 -/

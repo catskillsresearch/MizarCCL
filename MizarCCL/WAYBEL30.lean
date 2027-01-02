@@ -7,7 +7,7 @@ public import MizarCCL.YELLOW12
 /-!
 # WAYBEL30 — Meet Continuous Lattices Revisited
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL30
+Full Lean 4 translation of Mizar MML article WAYBEL30
 ("Meet Continuous Lattices Revisited").
 -/
 

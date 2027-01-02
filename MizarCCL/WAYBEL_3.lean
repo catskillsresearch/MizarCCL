@@ -34,14 +34,14 @@ public import MizarCCL.WAYBEL_2
 Copyright (c) 1996-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # WAYBEL_3 — The "Way-Below" Relation
 
-1-1 Lean 4 translation of `vendor/mml/waybel_3.miz`
+Lean 4 translation of `vendor/mml/waybel_3.miz`
 (Grzegorz Bancerek, *The "Way-Below" Relation*).
 -/
 

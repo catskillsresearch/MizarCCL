@@ -29,7 +29,7 @@ public import MizarCCL.WAYBEL_8
 /-!
 # WAYBEL16: Completely-Irreducible Elements
 
-Faithful Lean 4 translation of Mizar's `WAYBEL16` (`vendor/mml/waybel16.miz`,
+Lean 4 translation of Mizar's `WAYBEL16` (`vendor/mml/waybel16.miz`,
 by Robert Milewski, 1998).
 -/
 

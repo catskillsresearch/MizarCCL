@@ -2,7 +2,7 @@
 Copyright (c) 1992-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -14,7 +14,7 @@ public import MizarCCL.REALSET1
 /-!
 # NAT_LAT — The Lattice of Natural Numbers and The Sublattice of it
 
-1–1 translation of Mizar's `NAT_LAT` (`vendor/mml/nat_lat.miz`,
+Lean 4 translation of Mizar's `NAT_LAT` (`vendor/mml/nat_lat.miz`,
 *The Lattice of Natural Numbers and The Sublattice of it. The Set of Prime Numbers*,
 by Marek Chmur).
 

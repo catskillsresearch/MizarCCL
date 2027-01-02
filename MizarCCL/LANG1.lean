@@ -2,7 +2,7 @@
 Copyright (c) 1993-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/lang1.miz`.
 Authors: Patricia L. Carlson & Grzegorz Bancerek (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -40,7 +40,7 @@ public import MizarCCL.FINSEQ_3
 /-!
 # Context-Free Grammar — Part 1
 
-1–1 Lean 4 translation of Mizar article `LANG1`
+Lean 4 translation of Mizar article `LANG1`
 (`vendor/mml/lang1.miz`, Mizar 7.13.01 / MML 4.181.1147,
 index 229 in `mizarccl_translation_order.yaml`).
 

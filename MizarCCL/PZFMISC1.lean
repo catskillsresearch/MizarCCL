@@ -17,7 +17,7 @@ public import MizarCCL.MBOOLEAN
 /-!
 # PZFMISC1 — Some Basic Properties of Many Sorted Sets
 
-Faithful translation of Mizar MML article `PZFMISC1` (index 126, by Artur Korniłowicz,
+Translation of Mizar MML article `PZFMISC1` (index 126, by Artur Korniłowicz,
 `vendor/mml/pzfmisc1.miz`).
 
 Covers:

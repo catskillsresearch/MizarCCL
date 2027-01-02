@@ -32,7 +32,7 @@ public import MizarCCL.AXIOMS
 /-!
 # YELLOW15: Components and Basis of Topological Spaces
 
-1-to-1 Lean 4 translation of Mizar MML article `YELLOW15`
+Lean 4 translation of Mizar MML article `YELLOW15`
 (Robert Milewski, 1999, *Components and Basis of Topological Spaces*).
 
 Contains:

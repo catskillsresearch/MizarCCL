@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -36,7 +36,7 @@ public import MizarCCL.STRUCT_0
 /-!
 # GRAPH_1 — Graphs
 
-1–1 translation of Mizar's `GRAPH_1` (`vendor/mml/graph_1.miz`,
+Lean 4 translation of Mizar's `GRAPH_1` (`vendor/mml/graph_1.miz`,
 *Graphs*, by Krzysztof Hryniewiecki).
 
 Covers:

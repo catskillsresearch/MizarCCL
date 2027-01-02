@@ -14,7 +14,7 @@ public import MizarCCL.FINSET_1
 Copyright (c) 1991-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See doc/COPYING.* and the notices in vendor/mml/nattra_1.miz.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -22,7 +22,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Natural Transformations. Discrete Categories (NATTRA_1)
 
-1-1 Lean 4 rendering of Mizar article NATTRA_1 (vendor/mml/nattra_1.miz).
+Lean 4 rendering of Mizar article NATTRA_1 (vendor/mml/nattra_1.miz).
 All 18 active definitions (Def2..Def19; Def1 canceled), 2 registrations, and
 all 47 active theorems (th1, th2, th4..th48; th3 canceled) are formalized
 in pure TarskiSet without Mathlib.

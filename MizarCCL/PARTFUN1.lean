@@ -8,7 +8,7 @@ public import MizarCCL.RELSET_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/partfun1.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Partial Functions
 
-1–1 Lean rendering of Mizar article `PARTFUN1`
+Lean rendering of Mizar article `PARTFUN1`
 (`vendor/mml/partfun1.miz`). Import is `GRFUNC_1`, `RELAT_2`, and
 `RELSET_1`.
 -/

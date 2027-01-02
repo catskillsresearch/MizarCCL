@@ -31,7 +31,7 @@ public import MizarCCL.WAYBEL14
 /-!
 # WAYBEL15: More on the Algebraic and Arithmetic Lattices
 
-Faithful Lean 4 translation of Mizar's `WAYBEL15` (`vendor/mml/waybel15.miz`,
+Lean 4 translation of Mizar's `WAYBEL15` (`vendor/mml/waybel15.miz`,
 by Robert Milewski, 1997).
 -/
 

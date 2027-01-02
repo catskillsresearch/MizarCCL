@@ -6,7 +6,7 @@ public import MizarCCL.RELAT_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/relat_2.miz`.
 Authors: Edmund Woronowicz and Anna Zalewska (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -15,7 +15,7 @@ Authors: Edmund Woronowicz and Anna Zalewska (Mizar),
 /-!
 # Properties of Binary Relations
 
-1–1 Lean rendering of Mizar article `RELAT_2`
+Lean rendering of Mizar article `RELAT_2`
 (`vendor/mml/relat_2.miz`). Reflexive, symmetric, transitive, and
 related attributes of a relation, on a set and on the field.
 Import is `RELAT_1` only. Canceled: `th5`–`th11`, `th14`–`th21`,

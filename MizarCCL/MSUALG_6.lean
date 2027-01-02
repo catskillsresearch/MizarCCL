@@ -33,7 +33,7 @@ public import MizarCCL.MSUALG_5
 /-!
 # MSUALG_6: Translations, Endomorphisms, and Equational Theories of Many Sorted Algebras
 
-Faithful translation of Mizar MML article `MSUALG_6` (`vendor/mml/msualg_6.miz`,
+Translation of Mizar MML article `MSUALG_6` (`vendor/mml/msualg_6.miz`,
 Grzegorz Bancerek, 1996) into standalone Lean 4 `TarskiSet`.
 -/
 

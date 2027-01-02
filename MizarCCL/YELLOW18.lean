@@ -31,7 +31,7 @@ public import MizarCCL.FUNCTOR3
 /-!
 # YELLOW18: Concrete Categories
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `YELLOW18`
+Full Lean 4 translation of Mizar MML article `YELLOW18`
 ("Concrete Categories" by Grzegorz Bancerek).
 -/
 

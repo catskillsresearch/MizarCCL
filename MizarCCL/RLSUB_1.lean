@@ -2,7 +2,7 @@
 Copyright (c) 1989-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -26,7 +26,7 @@ public import MizarCCL.RLVECT_1
 /-!
 # RLSUB_1 — Subspaces and Cosets of Subspaces in Real Linear Space
 
-1–1 translation of Mizar's `RLSUB_1` (`vendor/mml/rlsub_1.miz`,
+Lean 4 translation of Mizar's `RLSUB_1` (`vendor/mml/rlsub_1.miz`,
 *Subspaces and Cosets of Subspaces in Real Linear Space*, by Wojciech A. Trybulec).
 
 Defines linearly closed subsets (`isLinearlyClosed`), subspaces (`isSubspace`),

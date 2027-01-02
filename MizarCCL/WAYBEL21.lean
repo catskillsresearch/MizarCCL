@@ -36,7 +36,7 @@ public import MizarCCL.WAYBEL20
 /-!
 # WAYBEL21 — Lawson Topology in Continuous Lattices
 
-Full 1-to-1 translation of Mizar article `WAYBEL21` (*Lawson Topology in Continuous Lattices*,
+Full translation of Mizar article `WAYBEL21` (*Lawson Topology in Continuous Lattices*,
 by Grzegorz Bancerek) into standalone Lean 4 (`TarskiSet`).
 -/
 

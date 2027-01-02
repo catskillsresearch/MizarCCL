@@ -37,14 +37,14 @@ public import MizarCCL.AXIOMS
 Copyright (c) 1995-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # PUA2MSS1 — Minimal Manysorted Signature for Partial Algebra
 
-Faithful 1–1 Lean 4 translation of Mizar MML article `PUA2MSS1`
+Lean 4 translation of Mizar MML article `PUA2MSS1`
 ("Minimal Manysorted Signature for Partial Algebra" by Grzegorz Bancerek).
 Note: Mizar `PUA2MSS1:3` is canceled in the source.
 -/

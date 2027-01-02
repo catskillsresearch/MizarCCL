@@ -6,7 +6,7 @@ public import MizarCCL.ENUMSET1
 Copyright (c) 2011-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/xtuple_0.miz`.
 Authors: Grzegorz Bancerek, Artur Korniłowicz, Andrzej Trybulec (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -15,7 +15,7 @@ Authors: Grzegorz Bancerek, Artur Korniłowicz, Andrzej Trybulec (Mizar),
 /-!
 # Kuratowski pairs, tuples, and projections
 
-1–1 Lean rendering of Mizar article `XTUPLE_0`
+Lean rendering of Mizar article `XTUPLE_0`
 (`vendor/mml/xtuple_0.miz`). Environ theorems: `ENUMSET1`, `TARSKI`,
 `XBOOLE_0`, `XBOOLE_1`; schemes: `XBOOLE_0`. Ordered pairs are
 `TARSKI.pair`. Lean list notation is not used for tuples.

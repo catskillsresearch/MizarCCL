@@ -16,7 +16,7 @@ public import MizarCCL.RELSET_1
 /-!
 # MSUALG_4 — Congruences and Quotient Many-Sorted Algebras
 
-1-to-1 Lean 4 formalization of Mizar `MSUALG_4` (Małgorzata Korolkiewicz, 1994).
+Lean 4 formalization of Mizar `MSUALG_4` (Małgorzata Korolkiewicz, 1994).
 - Section 1: Many-sorted relations, equivalences, congruences (`Def1`–`Def4`, `th1`).
 - Section 2: Equivalence classes `Class(R, x)`, `Class R`, `R # x`, `QuotRes`, `QuotArgs`,
   `QuotCharact`, and `QuotMSAlg(U1, R)` (`Def5`–`Def14`, `th2`).

@@ -7,7 +7,7 @@ public import MizarCCL.ENUMSET1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/grfunc_1.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Graphs of Functions
 
-1–1 Lean rendering of Mizar article `GRFUNC_1`
+Lean rendering of Mizar article `GRFUNC_1`
 (`vendor/mml/grfunc_1.miz`). A subset of a function is a function.
 Import is `FUNCT_1` and `ENUMSET1`. Canceled: `th18`, `th19`.
 -/

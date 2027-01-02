@@ -7,7 +7,7 @@ public import MizarCCL.RELAT_2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/wellord1.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # The Well Ordering Relations
 
-1–1 Lean rendering of Mizar article `WELLORD1`
+Lean rendering of Mizar article `WELLORD1`
 (`vendor/mml/wellord1.miz`). Import is `FUNCT_1` and `RELAT_2`.
 -/
 

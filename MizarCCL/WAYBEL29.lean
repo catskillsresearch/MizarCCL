@@ -6,7 +6,7 @@ public import MizarCCL.WAYBEL28
 /-!
 # WAYBEL29 — The Characterization of Continuity of Topologies
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL29
+Full Lean 4 translation of Mizar MML article WAYBEL29
 ("The Characterization of Continuity of Topologies",
 by Grzegorz Bancerek and Adam Naumowicz).
 -/

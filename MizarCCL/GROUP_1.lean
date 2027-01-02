@@ -2,7 +2,7 @@
 Copyright (c) 1989-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -43,7 +43,7 @@ public import MizarCCL.RLVECT_1
 /-!
 # GROUP_1 — Groups
 
-1–1 translation of Mizar's `GROUP_1` (`vendor/mml/group_1.miz`,
+Lean 4 translation of Mizar's `GROUP_1` (`vendor/mml/group_1.miz`,
 *Groups*, by Wojciech A. Trybulec).
 
 Defines `isUnital`, `isGroupLike`, `isAssociative`, `isGroup`,

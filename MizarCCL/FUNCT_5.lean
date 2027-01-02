@@ -9,7 +9,7 @@ public import MizarCCL.DOMAIN_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funct_5.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -17,7 +17,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Curried and Uncurried Functions
 
-Faithful 1–1 Lean rendering of Mizar article `FUNCT_5` (queue index 37,
+Lean rendering of Mizar article `FUNCT_5` (queue index 37,
 `vendor/mml/funct_5.miz`). Absolute theorem slots 2–7 are canceled in
 the source; the declarations below cover `th1` and `th8`–`th72` (all
 66 noncanceled slots), definitions `curry` (`def1`), `uncurry`

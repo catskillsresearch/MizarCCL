@@ -22,14 +22,14 @@ public import MizarCCL.WAYBEL11
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # YELLOW10 — Product of Relational Structures
 
-1-to-1 Lean 4 translation of Mizar MML article `YELLOW10`
+Lean 4 translation of Mizar MML article `YELLOW10`
 (*Product of Relational Structures*, by Artur Korniłowicz, 1998;
 article 339 in `mizarccl_translation_order.yaml`).
 -/

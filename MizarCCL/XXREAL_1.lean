@@ -8,7 +8,7 @@ public import MizarCCL.XREAL_1
 Copyright (c) 2005-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/xxreal_1.miz`.
 Authors: Library Committee (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Library Committee (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Intervals
 
-1–1 Lean 4 translation of Mizar article `XXREAL_1` (`vendor/mml/xxreal_1.miz`).
+Lean 4 translation of Mizar article `XXREAL_1` (`vendor/mml/xxreal_1.miz`).
 Proves the extended-real Dedekind completeness scheme `sch_Conti`, defines the
 four interval constructors `[.r,s.]`, `[.r,s.[`, `].r,s.]`, `].r,s.[`
 (`def1`–`def4`), proves their `ext-real-membered`, `real-membered`, `empty`,

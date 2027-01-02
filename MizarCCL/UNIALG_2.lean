@@ -2,7 +2,7 @@
 Copyright (c) 1993-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/unialg_2.miz`.
 Authors: Jaroslaw Kotowicz, Beata Madras, Malgorzata Korolkiewicz (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -37,7 +37,7 @@ public import MizarCCL.UNIALG_1
 /-!
 # Subalgebras of Universal Algebra
 
-1–1 Lean 4 translation of Mizar article `UNIALG_2`
+Lean 4 translation of Mizar article `UNIALG_2`
 (`vendor/mml/unialg_2.miz`, Mizar 7.13.01 / MML 4.181.1147,
 index 228 in `mizarccl_translation_order.yaml`).
 

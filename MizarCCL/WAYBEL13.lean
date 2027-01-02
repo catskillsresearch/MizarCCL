@@ -28,14 +28,14 @@ public import MizarCCL.WAYBEL10
 Copyright (c) 1997-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # WAYBEL13 — Algebraic and Arithmetic Lattices
 
-1–1 translation of Mizar `WAYBEL13` (Robert Milewski, 1997) into standalone Lean 4 over `TarskiSet`.
+Lean 4 translation of Mizar `WAYBEL13` (Robert Milewski, 1997) into standalone Lean 4 over `TarskiSet`.
 -/
 
 @[expose] public section

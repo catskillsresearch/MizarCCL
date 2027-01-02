@@ -8,7 +8,7 @@ public import MizarCCL.LATTICE7
 /-!
 # WAYBEL35 — Morphisms Into Chains, Part I
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL35
+Full Lean 4 translation of Mizar MML article WAYBEL35
 ("Morphisms Into Chains, Part I").
 -/
 

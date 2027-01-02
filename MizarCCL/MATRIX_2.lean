@@ -34,7 +34,7 @@ public import MizarCCL.MATRIX_1
 /-!
 # Mizar MATRIX_2 — Some Properties of Some Special Matrices
 
-Faithful translation of Mizar MML article MATRIX_2 (Katarzyna Jankowska, 1991).
+Translation of Mizar MML article MATRIX_2 (Katarzyna Jankowska, 1991).
 Covers all definitions (Def1–Def14), registrations, and all 26 theorems (Th1–Th26):
 - Constant n × m matrix constMat n m a ((n, m) --> a), 2×2 matrix mat2x2 a b c d
   ((a, b)][(c, d)), single-row matrix FINSEQ_1.singletonSeq p (<*p*>).

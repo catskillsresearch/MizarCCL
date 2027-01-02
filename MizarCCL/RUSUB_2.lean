@@ -19,14 +19,14 @@ public import MizarCCL.RUSUB_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # Mizar RUSUB_2 — Operations on Subspaces in Real Unitary Space
 
-1–1 translation of Mizar article `RUSUB_2` (`vendor/mml/rusub_2.miz`,
+Lean 4 translation of Mizar article `RUSUB_2` (`vendor/mml/rusub_2.miz`,
 "Operations on Subspaces in Real Unitary Space" by Wojciech A. Trybulec).
 Lifts the subspace sum, intersection, direct sum, linear complement,
 decomposition, and subspace lattice constructions from `RLSUB_2` to

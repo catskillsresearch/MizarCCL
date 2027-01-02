@@ -8,7 +8,7 @@ public import MizarCCL.WAYBEL31
 /-!
 # WAYBEL32 — On the Order-consistent Topology of Complete and Uncomplete Lattices
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL32
+Full Lean 4 translation of Mizar MML article WAYBEL32
 ("On the Order-consistent Topology of Complete and Uncomplete Lattices").
 -/
 
@@ -30,7 +30,8 @@ private theorem diff_sub (A B : TarskiSet.{u}) : A \ B ⊆ A :=
   fun _ h => ((XBOOLE_0.def5 _ _ _).mp h).1
 
 
-/-- Helper: `{(downarrow x)` | x ∈ R}` — the canonical subbasis of the upper topology on `R`. -/
+/-- Helper: `{(downarrow x)\` | x ∈ R}`, the canonical subbasis of the upper topology on `R`:
+the complement `R.carrier \ downarrow x` in the carrier of each principal lower set `downarrow x`. -/
 noncomputable def upperSubbasis (R : ORDERS_2.RelStr.{u}) : TarskiSet.{u} :=
   AXIOMS.sep (ZFMISC_1.bool R.carrier)
     (fun U => ∃ x, x ∈ R.carrier ∧ U = R.carrier \ WAYBEL_0.downarrowPt R x)

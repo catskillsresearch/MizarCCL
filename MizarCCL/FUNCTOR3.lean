@@ -19,7 +19,7 @@ public import MizarCCL.FUNCTOR2
 /-!
 # FUNCTOR3: The Composition of Functors and Transformations in Alternative Categories
 
-Faithful Lean 4 translation of Mizar's `FUNCTOR3` (`vendor/mml/functor3.miz`,
+Lean 4 translation of Mizar's `FUNCTOR3` (`vendor/mml/functor3.miz`,
 by Artur Korniłowicz, 1998).
 -/
 

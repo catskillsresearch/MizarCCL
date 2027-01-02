@@ -28,7 +28,7 @@ public import MizarCCL.GROUP_1
 /-!
 # GROUP_2 — Subgroups and Cosets of Subgroups
 
-Faithful translation of Mizar MML `GROUP_2` (Wojciech A. Trybulec).
+Translation of Mizar MML `GROUP_2` (Wojciech A. Trybulec).
 Covers subset inverses and products (`Def1`–`Def4`, `th1`–`th38`), subgroups
 (`Def5`, `th39`–`th62`), trivial/full subgroups and subgroup intersection
 (`Def7`–`Def11`, `th63`–`th93`), subset-subgroup and coset products

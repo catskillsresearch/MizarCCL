@@ -35,14 +35,14 @@ public import MizarCCL.INSTALG1
 Copyright (c) 1995-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # EQUATION — Equations in Many Sorted Algebras
 
-1–1 translation of Mizar `EQUATION` (Beata Perkowska, 1995) into standalone Lean 4 over `TarskiSet`.
+Lean 4 translation of Mizar `EQUATION` (Beata Perkowska, 1995) into standalone Lean 4 over `TarskiSet`.
 -/
 
 @[expose] public section

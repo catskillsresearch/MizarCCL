@@ -39,7 +39,7 @@ public import MizarCCL.TOPREAL3
 /-!
 # TOPREAL2 — The Topological Space E^2_T. Simple Closed Curves
 
-Faithful Lean 4 translation of Mizar MML article `TOPREAL2`
+Lean 4 translation of Mizar MML article `TOPREAL2`
 (Agata Darmochwal and Yatsuka Nakamura, 1991).
 
 Covers:

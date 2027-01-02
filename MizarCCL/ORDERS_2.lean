@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -25,7 +25,7 @@ public import MizarCCL.STRUCT_0
 /-!
 # ORDERS_2 — Kuratowski - Zorn Lemma
 
-1–1 translation of Mizar's `ORDERS_2` (`vendor/mml/orders_2.miz`,
+Lean 4 translation of Mizar's `ORDERS_2` (`vendor/mml/orders_2.miz`,
 *Kuratowski - Zorn Lemma*, by Wojciech A. Trybulec and Grzegorz Bancerek).
 
 Covers:

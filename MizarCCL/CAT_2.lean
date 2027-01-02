@@ -22,7 +22,7 @@ public import MizarCCL.CAT_1
 /-!
 # CAT_2 — Subcategories and Products of Categories
 
-Faithful translation of Mizar MML `CAT_2` (Czesław Byliński).
+Translation of Mizar MML `CAT_2` (Czesław Byliński).
 Covers constant functors (`B --> c`), functor domains `Funct(C, D)`,
 subcategories, inclusion functors `incl(E)`, full subcategories,
 product categories `[:C, D:]`, curried bifunctors `S ?- c` and `S -? c'`,

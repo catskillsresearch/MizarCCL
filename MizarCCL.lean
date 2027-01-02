@@ -375,13 +375,13 @@ public import MizarCCL.Capstone.Domains
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # MizarCCL
 
-Root import of the 1–1 Lean translation. Modules follow
+Root import of the Lean 4 translation. Modules follow
 `mizarccl_translation_order.yaml`, least-dependent first.
 -/

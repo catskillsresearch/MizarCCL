@@ -6,7 +6,7 @@ public import MizarCCL.FUNCT_2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/binop_1.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Binary Operations
 
-1–1 Lean rendering of Mizar article `BINOP_1`
+Lean rendering of Mizar article `BINOP_1`
 (`vendor/mml/binop_1.miz`). Import is `FUNCT_2` only. Canceled
 redefines of commutative / associative / idempotent (3) are omitted.
 -/

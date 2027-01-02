@@ -27,7 +27,7 @@ public import MizarCCL.CARD_2
 /-!
 # Supremum and Infimum of Subsets of Extended Real Numbers
 
-1–1 Lean rendering of Mizar article `XXREAL_2`
+Lean rendering of Mizar article `XXREAL_2`
 (`vendor/mml/xxreal_2.miz`, Mizar 7.13.01 / MML 4.181.1147,
 index 68 in `mizarccl_translation_order.yaml`).
 

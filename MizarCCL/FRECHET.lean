@@ -39,7 +39,7 @@ public import MizarCCL.SEQ_4
 /-!
 # FRECHET: First-countable, Sequential, and Fréchet Spaces
 
-Full 1-to-1 translation of Mizar article `FRECHET` by Bartłomiej Skorulski (1998).
+Full translation of Mizar article `FRECHET` by Bartłomiej Skorulski (1998).
 Formalizes:
 - Local bases of open balls `Balls(x)` in metric spaces and first-countability (`Def1`, `Def2`, `Th11`, `Th20`),
 - Function override / identity-constant map identities (`Th12`–`Th19`, auxiliary `Th35`),

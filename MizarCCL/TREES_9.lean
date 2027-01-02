@@ -35,7 +35,7 @@ public import MizarCCL.PRE_CIRC
 /-!
 # TREES_9 — Subtrees
 
-Faithful translation of Mizar MML article `TREES_9` (index 127, by Grzegorz Bancerek,
+Translation of Mizar MML article `TREES_9` (index 127, by Grzegorz Bancerek,
 `vendor/mml/trees_9.miz`).
 
 Covers:

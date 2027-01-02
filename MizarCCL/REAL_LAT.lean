@@ -21,7 +21,7 @@ public import MizarCCL.LATTICES
 /-!
 # REAL_LAT — The Lattice of Real Numbers and the Lattice of Real Functions
 
-Faithful translation of Mizar MML `REAL_LAT`. Defines `minreal`, `maxreal`,
+Translation of Mizar MML `REAL_LAT`. Defines `minreal`, `maxreal`,
 `Real_Lattice`, `maxfuncreal`, `minfuncreal`, and `RealFunc_Lattice`,
 proves that `Real_Lattice` and `RealFunc_Lattice A` are distributive lattices
 (`D_Lattice`), and proves all 28 theorems (`th1`–`th28`).

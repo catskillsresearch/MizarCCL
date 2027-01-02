@@ -35,7 +35,7 @@ public import MizarCCL.XTUPLE_0
 /-!
 # ABIAN — Abian's Fixed Point Theorem
 
-Faithful Lean 4 translation of MML article `ABIAN` (index 111) by Piotr Rudnicki
+Lean 4 translation of MML article `ABIAN` (index 111) by Piotr Rudnicki
 and Andrzej Trybulec (1997).
 
 - 12 theorems (`th1`–`th12`, 0 canceled)

@@ -6,7 +6,7 @@ public import MizarCCL.FUNCOP_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/partfun2.miz`.
 Authors: Jarosław Kotowicz (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Jarosław Kotowicz (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Partial Functions from a Domain to a Domain
 
-1–1 Lean rendering of Mizar article `PARTFUN2`
+Lean rendering of Mizar article `PARTFUN2`
 (`vendor/mml/partfun2.miz`). Import is `FUNCOP_1` (pulls `FUNCT_2` /
 `PARTFUN1` / `GRFUNC_1`). Mizar `s*f` is Lean `RELAT_1.comp f s`;
 Mizar `f/.c` is `PARTFUN1.apply_at`; Mizar `A --> z` is

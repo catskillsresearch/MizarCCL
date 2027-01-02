@@ -28,7 +28,7 @@ public import MizarCCL.FUNCT_3
 /-!
 # SCHEME1 — Schemes of Existence of some Types of Functions
 
-Faithful translation of `vendor/mml/scheme1.miz` (index 110) by Jarosław Kotowicz.
+Translation of `vendor/mml/scheme1.miz` (index 110) by Jarosław Kotowicz.
 
 - 4 theorems (`th1`–`th4`, 0 canceled)
 - 0 definitions, 0 redefinitions, 0 registrations

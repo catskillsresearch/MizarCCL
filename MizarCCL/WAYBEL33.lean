@@ -6,7 +6,7 @@ public import MizarCCL.YELLOW19
 /-!
 # WAYBEL33 — Compactness of Lim-inf Topology
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL33
+Full Lean 4 translation of Mizar MML article WAYBEL33
 ("Compactness of Lim-inf Topology").
 -/
 

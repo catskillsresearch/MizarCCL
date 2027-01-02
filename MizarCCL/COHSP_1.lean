@@ -32,14 +32,14 @@ public import MizarCCL.AXIOMS
 Copyright (c) 1995-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # COHSP_1 — Continuous, Stable, and Linear Maps of Coherence Spaces
 
-Faithful 1–1 Lean 4 translation of Mizar MML article `COHSP_1`
+Lean 4 translation of Mizar MML article `COHSP_1`
 ("Continuous, Stable, and Linear Maps of Coherence Spaces" by Grzegorz Bancerek).
 -/
 

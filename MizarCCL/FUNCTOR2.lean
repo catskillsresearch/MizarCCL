@@ -17,14 +17,14 @@ public import MizarCCL.FUNCTOR0
 Copyright (c) 1996-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # FUNCTOR2 — Categories of Functors
 
-1–1 translation of Mizar `FUNCTOR2` (Artur Kornilowicz, 1996).
+Lean 4 translation of Mizar `FUNCTOR2` (Artur Kornilowicz, 1996).
 
 Covers:
 - Cluster registrations for `Functor of A, B` (feasible, id-preserving, covariant/contravariant);

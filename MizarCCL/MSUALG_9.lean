@@ -45,7 +45,7 @@ public import MizarCCL.AXIOMS
 /-!
 # MizarCCL.MSUALG_9
 
-Faithful Lean 4 translation of Mizar article `MSUALG_9`
+Lean 4 translation of Mizar article `MSUALG_9`
 (*On the Trivial Many Sorted Algebras and Many Sorted Congruences*, Artur Korniłowicz, 1996).
 
 Covers:

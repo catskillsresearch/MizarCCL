@@ -10,7 +10,7 @@ public import MizarCCL.MCART_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/card_1.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -18,7 +18,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Cardinal Numbers
 
-Faithful 1–1 Lean rendering of Mizar article `CARD_1` (queue index 36,
+Lean rendering of Mizar article `CARD_1` (queue index 36,
 `vendor/mml/card_1.miz`). Covers all 70 absolute theorem slots
 (`th1`–`th70`), definitions `def1`–`def7` (`isCardinal`, `card`,
 `nextcard`, `isLimitCardinal`, `alef`, `Segm`, `isNElement`),

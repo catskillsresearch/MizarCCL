@@ -38,7 +38,7 @@ public import MizarCCL.EXTENS_1
 /-!
 # MizarCCL.INSTALG1
 
-Faithful Lean 4 translation of Mizar article `INSTALG1`
+Lean 4 translation of Mizar article `INSTALG1`
 (*Institutions. Part I: Reducts of Many Sorted Algebras*, Grzegorz Bancerek, 1996).
 
 Covers:

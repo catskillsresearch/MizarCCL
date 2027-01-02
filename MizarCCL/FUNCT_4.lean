@@ -7,7 +7,7 @@ public import MizarCCL.ORDINAL1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funct_4.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # The Modification of a Function by a Function
 
-1–1 Lean rendering of Mizar article `FUNCT_4`
+Lean rendering of Mizar article `FUNCT_4`
 (`vendor/mml/funct_4.miz`). Import is `FUNCOP_1` and `ORDINAL1`
 (last queue deps actually used). Mizar `g*f` is Lean `RELAT_1.comp f g`.
 Mizar `f +* g` is Lean `override f g`. Mizar domain-swap `~f` is Lean

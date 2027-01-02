@@ -44,7 +44,7 @@ public import MizarCCL.RCOMP_1
 /-!
 # WEIERSTR — The Theorem of Weierstrass
 
-Faithful Lean 4 translation of Mizar MML article `WEIERSTR` by Józef Białas and
+Lean 4 translation of Mizar MML article `WEIERSTR` by Józef Białas and
 Yatsuka Nakamura (1995):
 - Finite ball families covered by a single ball (`Th1`–`Th3`).
 - Continuous images of compact subsets (`Th4`–`Th10`).

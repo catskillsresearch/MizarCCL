@@ -31,7 +31,7 @@ public import MizarCCL.TREES_1
 /-!
 # TREES_2 — König's Lemma
 
-Faithful Lean 4 translation of Mizar Mathematical Library article TREES_2
+Lean 4 translation of Mizar Mathematical Library article TREES_2
 (vendor/mml/trees_2.miz, by Grzegorz Bancerek).
 -/
 

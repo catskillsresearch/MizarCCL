@@ -54,7 +54,7 @@ public import MizarCCL.EXTENS_1
 /-!
 # MSSCYC_1: The Correspondence Between Monotonic Many Sorted Signatures and Well-Founded Graphs. Part I
 
-Faithful translation of Mizar MML article `MSSCYC_1` (`vendor/mml/msscyc_1.miz`,
+Translation of Mizar MML article `MSSCYC_1` (`vendor/mml/msscyc_1.miz`,
 Czesław Byliński and Piotr Rudnicki, 1996) into standalone Lean 4 `TarskiSet`.
 -/
 

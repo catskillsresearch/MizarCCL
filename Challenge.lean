@@ -3,7 +3,7 @@ module
 /-
 Copyright (c) 1990-2012 Association of Mizar Users (Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0. See doc/COPYING.* and PROVENANCE.md.
+Released under GPL-3.0. See doc/COPYING.* and PROVENANCE.md.
 -/
 
 /-!
@@ -843,7 +843,8 @@ def isInjective (Z : TopStruct.{u}) : Prop :=
         RELAT_1.restrict g X.carrier = f
 end WAYBEL18
 namespace WAYBEL19
-/-- Helper: `{(uparrow x)` | x ∈ R}` — the canonical subbasis of the lower topology on `R`. -/
+/-- Helper: `{(uparrow x)\` | x ∈ R}`, the canonical subbasis of the lower topology on `R`:
+the complement `R.carrier \ uparrow x` in the carrier of each principal upper set `uparrow x`. -/
 noncomputable def lowerSubbasis (R : ORDERS_2.RelStr.{u}) : TarskiSet.{u} :=
   AXIOMS.sep (ZFMISC_1.bool R.carrier)
     (fun U => ∃ x, x ∈ R.carrier ∧ U = R.carrier \ WAYBEL_0.uparrowPt R x)
@@ -854,7 +855,8 @@ noncomputable def omega (R : ORDERS_2.RelStr.{u}) : TarskiSet.{u} :=
 def isLawson (T : WAYBEL_9.TopRelStr.{u}) : Prop :=
   CANTOR_1.isPrebasis T.toTopStruct (omega T.toRelStr ∪ WAYBEL11.sigma T.toRelStr)
 /-- Mizar `WAYBEL19` cluster registration (1.10. THEOREM, p. 146):
-`cluster Lawson -> Hausdorff for complete continuous TopLattice`. -/
+`cluster Lawson -> Hausdorff for complete continuous TopLattice`.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `T.carrier`. -/
 theorem Lawson_isHausdorff {T : WAYBEL_9.TopRelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hTne : T.carrier ≠ (∅ : TarskiSet.{u}))
@@ -888,7 +890,8 @@ open TarskiSet
 local notation:50 x:51 " ≤[" L "] " y:51 => ORDERS_2.le L x y
 local notation:50 x:51 " ≪[" L "] " y:51 => WAYBEL_3.isWayBelow L x y
 /-- Mizar `WAYBEL14:32` (Corollary II-1.13): A continuous complete Scott TopLattice is
-    compact, locally compact, sober, and Baire. -/
+    compact, locally compact, sober, and Baire.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `L.carrier`. -/
 theorem th32 {L : WAYBEL_9.TopRelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf L.carrier))
     (hLne : L.carrier ≠ (∅ : TarskiSet.{u})) (hTop : PRE_TOPC.isTopSpace L.toTopStruct)
@@ -916,7 +919,8 @@ noncomputable def Omega (T : PRE_TOPC.TopStruct.{u}) : WAYBEL_9.TopRelStr.{u} wh
   InternalRel := AXIOMS.sep (ZFMISC_1.product T.carrier T.carrier)
     (fun p => ∃ x y, p = TARSKI.pair x y ∧ x ∈ PRE_TOPC.Cl T (TARSKI.singleton y))
   internalRel_rel := fun _ hp => ((AXIOMS.sep_iff _ _ _).mp hp).1
-/-- `WAYBEL25:38`: every injective `T_0` topological space is compact, locally compact, and sober. -/
+/-- `WAYBEL25:38`: every injective `T_0` topological space is compact, locally compact, and sober.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `T.carrier`. -/
 theorem th38 {T : PRE_TOPC.TopStruct.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hT0 : T_0TOPSP.isT0TopSpace T) (hTinj : WAYBEL18.isInjective T) :
@@ -928,7 +932,8 @@ noncomputable def UPS (S T : ORDERS_2.RelStr.{u}) : ORDERS_2.RelStr.{u} :=
   YELLOW_0.subrelstr (YELLOW_1.powerRelStr S.carrier T)
     (AXIOMS.sep (YELLOW_1.powerRelStr S.carrier T).carrier
       (fun f => WAYBEL_0.isDirectedSupsPreserving S T f))
-/-- `WAYBEL27:43` (Compendium Theorem 2.8, p. 116): directed-suprema-preserving maps between continuous complete lattices form a continuous lattice. -/
+/-- `WAYBEL27:43` (Compendium Theorem 2.8, p. 116): the pointwise-ordered space of directed-suprema-preserving maps between continuous complete lattices is continuous.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the source carrier `S.carrier`. -/
 theorem th43 {S T : ORDERS_2.RelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf S.carrier))
     (hSL : WAYBEL_0.isLATTICE S) (hSC : LATTICE3.isCompletePoset S)

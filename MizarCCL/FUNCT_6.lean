@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Catskills Research Company. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under the GNU General Public License, version 3, as described in the file LICENSE.
 Authors: Lars Ericson
 -/
 

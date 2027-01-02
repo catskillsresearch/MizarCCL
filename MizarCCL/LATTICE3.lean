@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -30,7 +30,7 @@ public import MizarCCL.FILTER_1
 /-!
 # LATTICE3 — Complete Lattices
 
-1–1 translation of Mizar's `LATTICE3` (`vendor/mml/lattice3.miz`,
+Lean 4 translation of Mizar's `LATTICE3` (`vendor/mml/lattice3.miz`,
 *Complete Lattices*, by Grzegorz Bancerek, 1991).
 
 Covers:

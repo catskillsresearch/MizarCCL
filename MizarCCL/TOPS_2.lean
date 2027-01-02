@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -26,7 +26,7 @@ public import MizarCCL.CONNSP_1
 /-!
 # TOPS_2 — Families of Subsets, Subspaces and Mappings in Topological Spaces
 
-1–1 translation of Mizar's `TOPS_2` (`vendor/mml/tops_2.miz`,
+Lean 4 translation of Mizar's `TOPS_2` (`vendor/mml/tops_2.miz`,
 *Families of Subsets, Subspaces and Mappings in Topological Spaces*,
 by Agata Darmochwał).
 

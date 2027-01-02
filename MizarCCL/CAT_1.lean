@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -14,7 +14,7 @@ public import MizarCCL.WELLORD2
 /-!
 # CAT_1 — Introduction to Categories and Functors
 
-1–1 translation of Mizar's `CAT_1` (`vendor/mml/cat_1.miz`,
+Lean 4 translation of Mizar's `CAT_1` (`vendor/mml/cat_1.miz`,
 *Introduction to Categories and Functors*, by Czesław Byliński).
 
 Covers:

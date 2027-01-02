@@ -17,7 +17,7 @@ public import MizarCCL.VECTSP_1
 /-!
 # VECTSP_4 — Subspaces and Cosets of Subspaces in Vector Space
 
-Faithful translation of Mizar MML `VECTSP_4` (Wojciech A. Trybulec).
+Translation of Mizar MML `VECTSP_4` (Wojciech A. Trybulec).
 Covers linearly closed subsets (`Def1`, `th1`–`th7`), subspaces (`Def2`, `th8`–`th34`),
 trivial and full subspaces (`Def3`–`Def4`, `th35`–`th41`), and cosets of subspaces
 (`Def5`–`Def6`, `th42`–`th82`).

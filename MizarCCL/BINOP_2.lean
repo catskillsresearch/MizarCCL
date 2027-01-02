@@ -8,7 +8,7 @@ public import MizarCCL.NAT_1
 Copyright (c) 2004-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/binop_2.miz`.
 Authors: Library Committee (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Library Committee (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Binary Operations on Numbers
 
-1–1 Lean 4 translation of Mizar article `BINOP_2` (`vendor/mml/binop_2.miz`).
+Lean 4 translation of Mizar article `BINOP_2` (`vendor/mml/binop_2.miz`).
 Defines the standard unary and binary operations on `COMPLEX`, `REAL`, `RAT`,
 `INT`, and `NAT` (`comp*`, `inv*`, `add*`, `diff*`, `mult*`, `div*`),
 proves their 22 definition/uniqueness schemes, commutativity, associativity,

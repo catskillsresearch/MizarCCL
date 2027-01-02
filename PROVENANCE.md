@@ -20,9 +20,12 @@ The first translated article is `TARSKI`
 Andrzej Trybulec, *Tarski Grothendieck Set Theory*, received
 1 January 1989. Copyright Association of Mizar Users. Those
 `.miz` files stay under GPL-3.0-or-later or CC-BY-SA-3.0
-(`doc/COPYING.*`). The Lean package is Apache-2.0 (`LICENSE`).
+(`doc/COPYING.*`). The repository snapshot, including the Lean
+translation and the vendored Mizar articles, is released under the GNU
+General Public License, version 3 (`GPL-3.0`, `LICENSE`). GPL version 3
+is one of the licences offered by the Association of Mizar Users.
 
-This repository does not run the Mizar checker. The 1–1 Lean queue
+This repository does not run the Mizar checker. The Lean translation queue
 is `mizarccl_translation_order.yaml`. A full local MML clone may be
 placed at `vendor/MML` (gitignored) to regenerate the queue.
 
@@ -30,13 +33,30 @@ placed at `vendor/MML` (gitignored) to regenerate the queue.
 
 `MizarCCL/HIDDEN.lean` defines `TarskiSet` (Aczel quotient).
 `MizarCCL/TARSKI.lean` is the Lean translation of `tarski.miz`.
-`Challenge.lean` / `Solution.lean` are an interim Palomar/Comparator
-scaffold for that article. The compared laws `TARSKI.ulift_eq_iff`
-and `TARSKI.ulift_mem_iff` characterize the universe lift as an
-equality-reflecting, membership-preserving embedding. No Mathlib.
+No Mathlib is used.
 
-Registry submission is deferred until the entire 368-article
-YELLOW*/WAYBEL* closure is translated. The eventual submission will
-select one substantive capstone theorem from each of the 58 seed
-articles; the foundational TARSKI scaffold is not presented as the
-research-interest result family.
+All 368 articles of the YELLOW*/WAYBEL* closure are translated, and
+every Mizar-labelled item of each article is proved. Coverage is
+distinct from fidelity to the Mizar statements. The Lean adaptation of
+`TARSKI:3` is stated across Lean universes: it proves clauses (i)–(ii)
+and that every set of the lower universe appears in the universe object
+through the lift, and it omits the power-set witness clause (iii) and
+the inaccessibility clause (iv) of the Mizar axiom. `ZFMISC_1:112` is
+adapted in the same way. Later theorems whose Mizar proofs used the
+omitted clauses, such as Zermelo's well-ordering theorem
+(`WELLORD2:17`, `WELLSET1:6`), keep their Mizar statements and are
+proved by alternative arguments, noted in their docstrings.
+
+The adapted `TARSKI:3` statement and the laws `TARSKI.ulift_eq_iff` and
+`TARSKI.ulift_mem_iff`, which characterize the universe lift as an
+equality-reflecting, membership-preserving embedding, are library-level
+results. `Challenge.lean` / `Solution.lean` present a curated sample of
+eight continuous-lattice theorems. Besides those eight,
+`comparator.json` checks 20 foundational supporting theorems:
+`PreSet.equiv_refl`, `PreSet.equiv_symm`, `PreSet.equiv_trans`,
+`TarskiSet.sound`, `TARSKI.singletonPre_equiv`, `TARSKI.upairPre_equiv`,
+`TARSKI.unionPre_equiv`, `XBOOLE_0.sch_separation`,
+`XBOOLE_0.empty_exists`, `XBOOLE_0.def4`, `ZFMISC_1.boolPre_equiv`,
+`RELAT_1.sch_RelExistence`, `RELAT_1.dom_iff`, `FUNCT_1.sch_Lambda`,
+`ORDINAL1.sch_OrdinalMin`, `ORDINAL1.omega_hex`, `CARD_1.card_exists`,
+`AXIOMS.sep_iff`, `CLASSES1.sep_exists`, and `CLASSES1.tcSeq_exists`.

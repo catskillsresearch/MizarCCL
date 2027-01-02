@@ -19,7 +19,7 @@ public import MizarCCL.XXREAL_0
 /-!
 # CONVEX1 — Convex Sets and Convex Combinations
 
-1-to-1 Lean 4 formalization of Mizar `CONVEX1` (Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002).
+Lean 4 formalization of Mizar `CONVEX1` (Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002).
 - Section 1: Scalar multiplication of subsets `r * M` (`Def1`), convex sets (`Def2`),
   basic closure properties, half-spaces (`lm1`–`lm10`, `th1`–`th20`).
 - Section 2: Convex linear combinations (`Def3`, `lm11`–`lm15`, `th21`–`th29`).

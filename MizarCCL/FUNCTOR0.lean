@@ -24,14 +24,14 @@ public import MizarCCL.ALTCAT_2
 Copyright (c) 1996-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # FUNCTOR0: Functors for Alternative Categories
 
-Faithful 1-to-1 Lean 4 translation of Mizar MML article `FUNCTOR0`
+Lean 4 translation of Mizar MML article `FUNCTOR0`
 (`vendor/mml/functor0.miz`) by Andrzej Trybulec (1996).
 
 Covers:

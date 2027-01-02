@@ -10,14 +10,14 @@ public import MizarCCL.TOPS_2
 Copyright (c) 1992-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # CANTOR_1 — Bases and Prebases of Topological Spaces, and the Cantor Set
 
-1-1 Lean 4 translation of Mizar `CANTOR_1`
+Lean 4 translation of Mizar `CANTOR_1`
 (Grzegorz Bancerek, 1992).
 
 Translates all 7 definitions (`UniCl`, `isQuasiBasis`, `isBasis`,

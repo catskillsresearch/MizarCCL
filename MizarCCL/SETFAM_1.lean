@@ -6,7 +6,7 @@ public import MizarCCL.SUBSET_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/setfam_1.miz`.
 Authors: Beata Padlewska (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Beata Padlewska (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Families of Sets
 
-1–1 Lean rendering of Mizar article `SETFAM_1`
+Lean rendering of Mizar article `SETFAM_1`
 (`vendor/mml/setfam_1.miz`). `meet X` is Separation on `union X`.
 Pairwise `UNION` / `INTERSECTION` / `DIFFERENCE` are Separation on
 a `bool` of unions as in the article. Import is `SUBSET_1` only.

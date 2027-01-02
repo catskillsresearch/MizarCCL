@@ -20,7 +20,7 @@ public import MizarCCL.XXREAL_0
 /-!
 # RUSUB_5 — Parallelity of Affine Subsets, Orthogonal Complements, and the Topology of Real Unitary Spaces
 
-1-to-1 Lean 4 formalization of Mizar `RUSUB_5` (Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002).
+Lean 4 formalization of Mizar `RUSUB_5` (Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, 2002).
 - Section 1: Parallelism of affine subsets and Minkowski difference (`Def1`–`Def2`, `th1`–`th20`).
 - Section 2: Orthogonal complements of subspaces and subsets, Pythagoras, parallelogram law (`Def3`–`Def4`, `th21`–`th32`).
 - Section 3: Open-set family `FamilyOpenSet(V)`, `TopUnitSpace(V)`, balls, closed balls, spheres (`Def5`–`Def6`, `th33`–`th54`).

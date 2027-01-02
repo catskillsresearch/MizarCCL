@@ -24,7 +24,7 @@ public import MizarCCL.MSUALG_3
 /-!
 # CLOSURE1: On the Many Sorted Closure Operator and the Many Sorted Closure System
 
-Faithful translation of Mizar MML article `CLOSURE1` (`vendor/mml/closure1.miz`,
+Translation of Mizar MML article `CLOSURE1` (`vendor/mml/closure1.miz`,
 Artur Kornilowicz, 1996) into standalone Lean 4 `TarskiSet`.
 -/
 

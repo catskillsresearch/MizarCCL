@@ -34,7 +34,7 @@ public import MizarCCL.AXIOMS
 /-!
 # WAYBEL23: Bases of Continuous Lattices
 
-1-to-1 Lean 4 translation of Mizar MML article `WAYBEL23`
+Lean 4 translation of Mizar MML article `WAYBEL23`
 (Robert Milewski, 1998, *Bases of Continuous Lattices*).
 
 Contains:

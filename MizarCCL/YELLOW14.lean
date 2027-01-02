@@ -42,7 +42,7 @@ public import MizarCCL.WAYBEL24
 /-!
 # YELLOW14: Some Properties of Isomorphism between Relational Structures. On the Product of Topological Spaces
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `YELLOW14`
+Full Lean 4 translation of Mizar MML article `YELLOW14`
 by Jarosław Gryko and Artur Korniłowicz.
 -/
 

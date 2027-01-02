@@ -8,7 +8,7 @@ public import MizarCCL.WAYBEL11
 /-!
 # WAYBEL28 — Lim-inf Convergence
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL28
+Full Lean 4 translation of Mizar MML article WAYBEL28
 ("Lim-inf Convergence", by Bartłomiej Skorulski, January 6, 2000).
 -/
 

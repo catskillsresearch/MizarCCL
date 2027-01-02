@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -54,7 +54,7 @@ public import MizarCCL.VECTSP_8
 /-!
 # MSUALG_7 — More on the Lattice of Many-Sorted Equivalence Relations
 
-1–1 translation of Mizar `MSUALG_7` (`vendor/mml/msualg_7.miz`).
+Lean 4 translation of Mizar `MSUALG_7` (`vendor/mml/msualg_7.miz`).
 Covers:
 1. Boundedness and completeness of `EqRelLatt M` (`Th1`–`Th10`, `Def1`, 2 registrations).
 2. Sublattices inheriting infima (`meet-inheriting`, `Def2`) and suprema (`join-inheriting`, `Def3`)

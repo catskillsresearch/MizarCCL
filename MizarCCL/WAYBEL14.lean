@@ -1194,7 +1194,8 @@ theorem th31 {L : WAYBEL_9.TopRelStr.{u}}
     exact ((XBOOLE_0.def5 _ _ _).mp hqIn).2 hqO
 
 /-- Mizar `WAYBEL14:32` (Corollary II-1.13): A continuous complete Scott TopLattice is
-    compact, locally compact, sober, and Baire. -/
+    compact, locally compact, sober, and Baire.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `L.carrier`. -/
 theorem th32 {L : WAYBEL_9.TopRelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf L.carrier))
     (hLne : L.carrier ≠ (∅ : TarskiSet.{u})) (hTop : PRE_TOPC.isTopSpace L.toTopStruct)

@@ -7,7 +7,7 @@ public import MizarCCL.WELLORD1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funcop_1.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Binary Operations Applied to Functions
 
-1–1 Lean rendering of Mizar article `FUNCOP_1`
+Lean rendering of Mizar article `FUNCOP_1`
 (`vendor/mml/funcop_1.miz`). Import is `FUNCT_3` and `WELLORD1`
 (last queue deps actually used). Mizar `g*f` is Lean `RELAT_1.comp f g`.
 Mizar `f~` (pair-component swap on a function) is Lean `tilde f`

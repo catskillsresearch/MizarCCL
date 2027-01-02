@@ -2,7 +2,7 @@
 Copyright (c) 2001-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See doc/COPYING.* and the notices in vendor/mml/rsspace.miz.
 Authors: Noboru Endou, Yasumasa Suzuki, Yasunari Shidama (Mizar), Lars Warren Ericson (Lean 4).
 -/

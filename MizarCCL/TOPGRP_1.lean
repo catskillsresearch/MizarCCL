@@ -21,7 +21,7 @@ public import MizarCCL.BINOP_1
 /-!
 # TOPGRP_1 — The Definition and Basic Properties of Topological Groups
 
-1-to-1 Lean 4 formalization of Mizar `TOPGRP_1` (Artur Korniłowicz, 1998).
+Lean 4 formalization of Mizar `TOPGRP_1` (Artur Korniłowicz, 1998).
 - Preliminaries (`th1`–`th3`).
 - Groups: subset products, inverses, left/right translations (`Def1`–`Def2`, `lm1`, `th4`–`th19`; `Th8` canceled).
 - Topological spaces: homeomorphisms, neighborhoods, open maps, dense sets (`th20`–`th29`).

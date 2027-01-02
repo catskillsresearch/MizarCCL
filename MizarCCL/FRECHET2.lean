@@ -44,7 +44,7 @@ public import MizarCCL.FRECHET
 /-!
 # FRECHET2: The Sequential Closure Operator In Sequential and Fréchet Spaces
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `FRECHET2`
+Full Lean 4 translation of Mizar MML article `FRECHET2`
 ("The Sequential Closure Operator In Sequential and Frechet Spaces"
 by Bartłomiej Skorulski).
 -/

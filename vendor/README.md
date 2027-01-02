@@ -40,3 +40,14 @@ Editorial audit prompts are vendored under `vendor/palomar-policy/` with pin
 [PalomarRegistry/PalomarPolicy](https://github.com/PalomarRegistry/PalomarPolicy)).
 `scripts/palomar_policy_sync.py` refreshes from upstream before full preflight.
 See `docs/PALOMAR_EDITORIAL_AUDIT.md`.
+
+## Licence
+
+The vendored Mizar articles are © Association of Mizar Users, which offers
+them under GPL-3.0-or-later or CC-BY-SA-3.0 (see `doc/COPYING.*` and the
+notices in each `.miz` file). The repository snapshot, including these
+articles, is released under the GNU General Public License, version 3
+(`GPL-3.0`; root `LICENSE`), which is one of those licences.
+
+The PalomarPolicy snapshot under `vendor/palomar-policy/` is dedicated to the
+public domain under CC0 1.0 by its upstream project.

@@ -7,7 +7,7 @@ public import MizarCCL.ORDINAL1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/domain_1.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Domains and Their Cartesian Products
 
-1–1 Lean rendering of Mizar article `DOMAIN_1`
+Lean rendering of Mizar article `DOMAIN_1`
 (`vendor/mml/domain_1.miz`). Import is `MCART_1` and `ORDINAL1`
 (last queue deps; `ORDINAL1` for the `c=-linear` registration).
 -/

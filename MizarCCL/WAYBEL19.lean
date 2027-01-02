@@ -39,7 +39,7 @@ public import MizarCCL.WAYBEL11
 /-!
 # WAYBEL19: The Lawson Topology
 
-Full 1-to-1 translation of Mizar article `WAYBEL19` by Grzegorz Bancerek (1998),
+Full translation of Mizar article `WAYBEL19` by Grzegorz Bancerek (1998),
 formalizing Sections III-1.1 through III-1.10 of the *Compendium of Continuous Lattices*
 (Gierz, Hofmann, Keimel, Lawson, Mislove, Scott):
 - Lower topology `isLower`, `omega R`, local/global bases, continuity and filtered-inf preservation (`Def1`, `Def2`, `Th1`–`Th17`),
@@ -63,7 +63,8 @@ private theorem exists_mem_of_ne_empty {X : TarskiSet.{u}} (h : X ≠ (∅ : Tar
 private theorem relStr_carrier_eq {R1 R2 : ORDERS_2.RelStr.{u}} (h : R1 = R2) : R1.carrier = R2.carrier :=
   congrArg (fun R : ORDERS_2.RelStr.{u} => R.carrier) h
 
-/-- Helper: `{(uparrow x)` | x ∈ R}` — the canonical subbasis of the lower topology on `R`. -/
+/-- Helper: `{(uparrow x)\` | x ∈ R}`, the canonical subbasis of the lower topology on `R`:
+the complement `R.carrier \ uparrow x` in the carrier of each principal upper set `uparrow x`. -/
 noncomputable def lowerSubbasis (R : ORDERS_2.RelStr.{u}) : TarskiSet.{u} :=
   AXIOMS.sep (ZFMISC_1.bool R.carrier)
     (fun U => ∃ x, x ∈ R.carrier ∧ U = R.carrier \ WAYBEL_0.uparrowPt R x)
@@ -336,7 +337,8 @@ theorem th6 {T : WAYBEL_9.TopRelStr.{u}} (ht : ORDERS_2.isTransitive T.toRelStr)
   exact Classical.byContradiction fun hbnot =>
     ((XBOOLE_0.def5 _ _ a).mp (hloC b a hb ha ((XBOOLE_0.def5 _ _ b).mpr ⟨hb, hbnot⟩) hab)).2 haA
 
-/-- Helper: `{(uparrow F)` | F ⊆ T finite}` — the canonical basis of the lower topology. -/
+/-- Helper: `{(uparrow F)\` | F ⊆ T finite}`, the canonical basis of the lower topology:
+the complement `R.carrier \ uparrow F` in the carrier of the upper set of each finite `F`. -/
 noncomputable def lowerBasis (R : ORDERS_2.RelStr.{u}) : TarskiSet.{u} :=
   AXIOMS.sep (ZFMISC_1.bool R.carrier)
     (fun U => ∃ F, F ⊆ R.carrier ∧ FINSET_1.isFinite F ∧ U = R.carrier \ WAYBEL_0.uparrow R F)
@@ -463,7 +465,7 @@ private theorem FinMeetCl_lowerSubbasis_eq (R : ORDERS_2.RelStr.{u}) :
           rw [FUNCT_1.def3 hgfn.2]; exact ⟨x, hgdom.symm ▸ hxF, (hgapp x hxF).symm⟩
         exact ((XBOOLE_0.def5 _ _ z).mp (hall _ hWG)).2 ((WAYBEL_0.th18 (hFsub x hxF) hzR).mpr hxz)
 
-/-- Mizar `WAYBEL19:7` — `T` is lower iff `{(uparrow F)` | F finite}` is a Basis of `T`. -/
+/-- Mizar `WAYBEL19:7` — `T` is lower iff `{(uparrow F)\` | F finite}` is a Basis of `T`. -/
 theorem th7 {T : WAYBEL_9.TopRelStr.{u}} (hTop : PRE_TOPC.isTopSpace T.toTopStruct) :
     isLower T ↔ CANTOR_1.isBasis T.toTopStruct (lowerBasis T.toRelStr) := by
   have hFM := FinMeetCl_lowerSubbasis_eq T.toRelStr
@@ -2161,7 +2163,8 @@ theorem Lawson_isT1_isCompact {T : WAYBEL_9.TopRelStr.{u}}
     exact (WAYBEL_3.th37 hTtop).mp hcomp
 
 /-- Mizar `WAYBEL19` cluster registration (1.10. THEOREM, p. 146):
-`cluster Lawson -> Hausdorff for complete continuous TopLattice`. -/
+`cluster Lawson -> Hausdorff for complete continuous TopLattice`.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `T.carrier`. -/
 theorem Lawson_isHausdorff {T : WAYBEL_9.TopRelStr.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hTne : T.carrier ≠ (∅ : TarskiSet.{u}))

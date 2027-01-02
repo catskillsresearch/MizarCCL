@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/square_1.miz`.
 Authors: Andrzej Trybulec and Czesław Byliński (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -31,7 +31,7 @@ public import MizarCCL.REAL_1
 /-!
 # Some Properties of Real Numbers. Operations: min, max, square, and square root
 
-1–1 Lean rendering of Mizar article `SQUARE_1`
+Lean rendering of Mizar article `SQUARE_1`
 (`vendor/mml/square_1.miz`, Mizar 7.13.01 / MML 4.181.1147,
 index 55 in `mizarccl_translation_order.yaml`).
 

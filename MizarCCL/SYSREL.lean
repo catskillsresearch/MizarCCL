@@ -6,7 +6,7 @@ public import MizarCCL.RELAT_1
 Copyright (c) 1992-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/sysrel.miz`.
 Authors: Waldemar Korczyński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Waldemar Korczyński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Some Properties of Binary Relations
 
-1–1 Lean rendering of Mizar article `SYSREL`
+Lean rendering of Mizar article `SYSREL`
 (`vendor/mml/sysrel.miz`). Diagonal and closure relations on
 binary relations. Import is `RELAT_1` only. Nothing canceled.
 -/

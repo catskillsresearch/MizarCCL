@@ -2,7 +2,7 @@
 Copyright (c) 1995-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -31,7 +31,7 @@ public import MizarCCL.FUNCT_7
 /-!
 # STRUCT_0 — Preliminaries to Structures
 
-1–1 translation of Mizar's `STRUCT_0` (`vendor/mml/struct_0.miz`,
+Lean 4 translation of Mizar's `STRUCT_0` (`vendor/mml/struct_0.miz`,
 *Preliminaries to Structures*, by Library Committee).
 
 Introduces the root of Mizar's algebraic and topological structure hierarchy:

@@ -36,14 +36,14 @@ public import MizarCCL.MSUALG_7
 Copyright (c) 1996-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # MSUALG_8: More on the Lattice of Congruences in a Many Sorted Algebra
 
-Faithful 1-to-1 Lean 4 translation of Mizar MML article `MSUALG_8`
+Lean 4 translation of Mizar MML article `MSUALG_8`
 (`vendor/mml/msualg_8.miz`) by Robert Milewski (1996).
 
 Covers:

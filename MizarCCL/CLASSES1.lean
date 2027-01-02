@@ -11,7 +11,7 @@ public import MizarCCL.WELLORD2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/classes1.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -19,7 +19,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Tarski's Classes and Ranks
 
-1–1 Lean rendering of Mizar article `CLASSES1`
+Lean rendering of Mizar article `CLASSES1`
 (`vendor/mml/classes1.miz`, Mizar 7.13.01 / MML 4.181.1147).
 
 Covers:

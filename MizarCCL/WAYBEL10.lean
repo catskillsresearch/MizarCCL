@@ -31,14 +31,14 @@ public import MizarCCL.WAYBEL_3
 Copyright (c) 1997-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # WAYBEL10 — Closure Operators and Subalgebras
 
-1–1 translation of Mizar `WAYBEL10` (Grzegorz Bancerek, 1997) into standalone
+Lean 4 translation of Mizar `WAYBEL10` (Grzegorz Bancerek, 1997) into standalone
 Lean 4 over `TarskiSet`.
 -/
 

@@ -36,14 +36,14 @@ public import MizarCCL.RUSUB_2
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # Mizar RUSUB_3 — Basis of Real Unitary Space
 
-1–1 translation of Mizar article `RUSUB_3` (`vendor/mml/rusub_3.miz`,
+Lean 4 translation of Mizar article `RUSUB_3` (`vendor/mml/rusub_3.miz`,
 "Basis of Real Unitary Space" by Wojciech A. Trybulec).
 Covers `Lin(A)` (`Def1`), `Basis of V` (`Def2`), and all 45 theorems (`th1`–`th45`).
 -/

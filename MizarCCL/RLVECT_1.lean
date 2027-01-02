@@ -2,7 +2,7 @@
 Copyright (c) 1989-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -36,7 +36,7 @@ public import MizarCCL.ALGSTR_0
 /-!
 # RLVECT_1 — Vectors in Real Linear Space
 
-1–1 translation of Mizar's `RLVECT_1` (`vendor/mml/rlvect_1.miz`,
+Lean 4 translation of Mizar's `RLVECT_1` (`vendor/mml/rlvect_1.miz`,
 *Vectors in Real Linear Space*, by Wojciech A. Trybulec).
 
 Defines `RLSStruct`, real linear space axioms (`isAbelian`, `isAddAssociative`,

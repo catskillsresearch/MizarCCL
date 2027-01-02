@@ -5,7 +5,7 @@ public import MizarCCL.FINSET_1
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and `vendor/mml/finsub_1.miz`.
 Authors: Andrzej Trybulec, Agata Darmochwał (Mizar),
   Lars Warren Ericson (Lean 4).
@@ -14,7 +14,7 @@ Authors: Andrzej Trybulec, Agata Darmochwał (Mizar),
 /-!
 # Boolean Domains
 
-Faithful 1–1 rendering of Mizar article `FINSUB_1` (queue index 32).
+rendering of Mizar article `FINSUB_1` (queue index 32).
 The file contains all 18 absolute theorem slots, five numbered definitions,
 four operation redefinitions, the `Finite_Subset` mode, and all six claims
 in five registration blocks. The source has no schemes or canceled items.

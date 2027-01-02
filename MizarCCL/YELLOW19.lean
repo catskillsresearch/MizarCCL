@@ -7,7 +7,7 @@ public import MizarCCL.WAYBEL_7
 /-!
 # YELLOW19 — On the characterizations of compactness
 
-Full 1-to-1 Lean 4 translation of Mizar MML article YELLOW19
+Full Lean 4 translation of Mizar MML article YELLOW19
 ("On the characterizations of compactness").
 -/
 

@@ -2,7 +2,7 @@
 Copyright (c) 1989-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -25,7 +25,7 @@ public import MizarCCL.STRUCT_0
 /-!
 # PRE_TOPC — Topological Spaces and Continuous Functions
 
-1–1 translation of Mizar's `PRE_TOPC` (`vendor/mml/pre_topc.miz`,
+Lean 4 translation of Mizar's `PRE_TOPC` (`vendor/mml/pre_topc.miz`,
 *Topological Spaces and Continuous Functions*, by Beata Padlewska and Agata Darmochwal).
 
 Covers:

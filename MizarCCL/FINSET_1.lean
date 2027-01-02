@@ -6,7 +6,7 @@ public import MizarCCL.FUNCT_4
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and `vendor/mml/finset_1.miz`.
 Authors: Agata Darmochwał (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Agata Darmochwał (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Finite Sets
 
-Faithful 1–1 rendering of Mizar article `FINSET_1`: 15 absolute theorem
+rendering of Mizar article `FINSET_1`: 15 absolute theorem
 slots, six definition blocks (including two redefinitions), three lemmas,
 two schemes, and all 54 claims in 50 registration blocks.  The source has
 no canceled theorem slots.

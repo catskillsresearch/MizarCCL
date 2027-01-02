@@ -7,7 +7,7 @@ public import MizarCCL.XTUPLE_0
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/zfmisc_1.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Some basic properties of sets
 
-1–1 Lean rendering of Mizar article `ZFMISC_1`
+Lean rendering of Mizar article `ZFMISC_1`
 (`vendor/mml/zfmisc_1.miz`). Power set is the Aczel family of
 subsets (same universe). Cartesian product is Separation on
 `bool (bool (X ∪ Y))` as in the article. Mizar `ZFMISC_1:27` is

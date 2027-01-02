@@ -2,7 +2,7 @@
 Copyright (c) 1991-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -13,7 +13,7 @@ public import MizarCCL.FUNCT_4
 /-!
 # OPPCAT_1 — Opposite Categories and Contravariant Functors
 
-1–1 translation of Mizar's `OPPCAT_1` (`vendor/mml/oppcat_1.miz`,
+Lean 4 translation of Mizar's `OPPCAT_1` (`vendor/mml/oppcat_1.miz`,
 *Opposite Categories and Contravariant Functors*, by Czesław Byliński).
 
 Covers:

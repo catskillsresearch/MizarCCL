@@ -6,7 +6,7 @@ public import MizarCCL.ZFMISC_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/subset_1.miz`.
 Authors: Zinaida Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -14,7 +14,7 @@ Authors: Zinaida Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Properties of Subsets
 
-1–1 Lean rendering of Mizar article `SUBSET_1`
+Lean rendering of Mizar article `SUBSET_1`
 (`vendor/mml/subset_1.miz`). `Element of X` is membership when `X`
 is nonempty and the empty set when `X` is empty. `Subset of X` is
 `Element of bool X`, which is `Y ⊆ X` because `bool X` is never

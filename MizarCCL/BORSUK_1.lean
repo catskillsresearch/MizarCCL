@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -20,7 +20,7 @@ public import MizarCCL.RCOMP_1
 /-!
 # BORSUK_1 — Retracts and Decompositions
 
-1–1 translation of Mizar's `BORSUK_1` (`vendor/mml/borsuk_1.miz`,
+Lean 4 translation of Mizar's `BORSUK_1` (`vendor/mml/borsuk_1.miz`,
 *Retracts and Decompositions*, by Andrzej Trybulec).
 
 Covers:

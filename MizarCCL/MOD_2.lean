@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -36,7 +36,7 @@ public import MizarCCL.GRCAT_1
 /-!
 # MOD_2 — Morphisms of Left Modules and the Field `Z_3`
 
-1–1 translation of Mizar `MOD_2` (`vendor/mml/mod_2.miz`).
+Lean 4 translation of Mizar `MOD_2` (`vendor/mml/mod_2.miz`).
 Covers `TrivialLMod(R)`, homogeneous maps, `LModMorphismStr`, `dom`/`cod`/`fun`,
 `ZERO(G, H)`, `LModMorphism`, `Morphism of G, H`, `ID G`, morphism composition
 `G * F` and `G *' F` (`Th1`–`Th18`), universe closure (`Th19`–`Th21`, `Th28`–`Th29`),

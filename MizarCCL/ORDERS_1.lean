@@ -8,7 +8,7 @@ public import MizarCCL.ORDINAL1
 /-
 Copyright (c) 1990-2012 Association of Mizar Users.
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and `vendor/mml/orders_1.miz`.
 Authors: Wojciech A. Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Wojciech A. Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Partially Ordered Sets
 
-Faithful 1–1 rendering of Mizar article `ORDERS_1` (queue index 33).
+rendering of Mizar article `ORDERS_1` (queue index 33).
 Eighty-eight absolute theorem slots (`th1`–`th88`), seventeen exported
 lemmas (`lm1`–`lm17` at the end), definitions, two schemes, and five
 registration blocks.

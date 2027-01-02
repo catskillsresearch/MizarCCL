@@ -8,7 +8,7 @@ public import MizarCCL.XREGULAR
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/mcart_1.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Tuples, Projections and Cartesian Products
 
-1–1 Lean rendering of Mizar article `MCART_1`
+Lean rendering of Mizar article `MCART_1`
 (`vendor/mml/mcart_1.miz`). Import is `FUNCT_1`, `ENUMSET1`, and
 `XREGULAR`.
 -/

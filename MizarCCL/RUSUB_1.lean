@@ -24,7 +24,7 @@ public import MizarCCL.BHSP_1
 /-!
 # Mizar RUSUB_1 — Subspaces and Cosets of Subspaces in Real Unitary Space
 
-Faithful translation of Mizar MML article RUSUB_1 (Noboru Endou, Takashi Mitsuishi,
+Translation of Mizar MML article RUSUB_1 (Noboru Endou, Takashi Mitsuishi,
 and Yasunari Shidama, 2002).
 Covers all definitions (Def1–Def5), registrations, and all 43 active theorems:
 - Subspaces of RealUnitarySpace (Def1, Th2–Th3, Th6–Th7, Th9–Th11, Th14–Th22,

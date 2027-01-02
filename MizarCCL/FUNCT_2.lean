@@ -8,7 +8,7 @@ public import MizarCCL.SETFAM_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/funct_2.miz`.
 Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -16,7 +16,7 @@ Authors: Czesław Byliński (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Functions from a Set to a Set
 
-1–1 Lean rendering of Mizar article `FUNCT_2`
+Lean rendering of Mizar article `FUNCT_2`
 (`vendor/mml/funct_2.miz`). Import is `PARTFUN1`, `MCART_1`, and
 `SETFAM_1`. `Th37` is canceled; Def7/Def8 are absent in the source.
 -/

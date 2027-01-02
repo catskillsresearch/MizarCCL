@@ -7,14 +7,14 @@ public import MizarCCL.RUSUB_3
 Copyright (c) 2002-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # RUSUB_4 — Dimension of Real Unitary Space
 
-1-1 Lean 4 translation of Mizar `RUSUB_4`
+Lean 4 translation of Mizar `RUSUB_4`
 (Noboru Endou, Takashi Mitsuishi, Yasunari Shidama, October 9, 2002).
 
 Translates all 9 definitions (`isFiniteDimensional`, `dim`, `nSubspacesOf`,

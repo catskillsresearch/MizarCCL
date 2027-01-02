@@ -37,14 +37,14 @@ public import MizarCCL.RLVECT_4
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # Mizar RLVECT_5 — Dimension of Finite-Dimensional Real Linear Spaces
 
-1–1 translation of Mizar article `RLVECT_5` (`vendor/mml/rlvect_5.miz`,
+Lean 4 translation of Mizar article `RLVECT_5` (`vendor/mml/rlvect_5.miz`,
 "Dimension of Real Linear Space" by Wojciech A. Trybulec).
 Covers linear-combination uniqueness and subspace transfer (`th1`–`th20`),
 the Steinitz exchange lemma (`th21`–`th22`), finite-dimensionality (`Def1`,

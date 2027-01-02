@@ -7,7 +7,7 @@ public import MizarCCL.ORDINAL1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/ordinal2.miz`.
 Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Grzegorz Bancerek (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Sequences of Ordinal Numbers. Beginnings of Ordinal Arithmetics
 
-1–1 Lean rendering of Mizar article `ORDINAL2`
+Lean rendering of Mizar article `ORDINAL2`
 (`vendor/mml/ordinal2.miz`). Imports `FUNCOP_1` and `ORDINAL1`
 (last queue deps actually used).
 

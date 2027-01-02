@@ -49,7 +49,7 @@ public import MizarCCL.YELLOW16
 /-!
 # WAYBEL26 — Continuous Lattices between T₀ Spaces
 
-Full 1-to-1 Lean 4 translation of Mizar MML article WAYBEL26
+Full Lean 4 translation of Mizar MML article WAYBEL26
 ("Continuous Lattices between T$_0$ Spaces", by Grzegorz Bancerek, September 24, 1999).
 -/
 

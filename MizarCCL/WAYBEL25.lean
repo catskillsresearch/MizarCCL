@@ -53,7 +53,7 @@ public import MizarCCL.YELLOW14
 /-!
 # WAYBEL25: Injective Spaces, Part II
 
-Full 1-to-1 Lean 4 translation of Mizar MML article `WAYBEL25`
+Full Lean 4 translation of Mizar MML article `WAYBEL25`
 ("Injective Spaces, Part II" by Artur Korniłowicz and Jarosław Gryko).
 -/
 
@@ -2076,7 +2076,8 @@ theorem th37 {T : PRE_TOPC.TopStruct.{u}} {S : WAYBEL_9.TopRelStr.{u}}
       (by rw [(RELAT_1.th45 (X := T.carrier)).2])
   exact (YELLOW14.th33 hTne (hScar.symm ▸ hTne) hid_fn_TS hid_fn_ST rfl rfl hid_TS hid_ST).symm
 
-/-- `WAYBEL25:38` — every injective `T_0-TopSpace` is compact, locally-compact, and sober. -/
+/-- `WAYBEL25:38` — every injective `T_0-TopSpace` is compact, locally-compact, and sober.
+Hypothesis `hEx`: some Tarski class contains the transitive closure of the carrier `T.carrier`. -/
 theorem th38 {T : PRE_TOPC.TopStruct.{u}}
     (hEx : CLASSES1.hasTarskiClass (CLASSES1.theTransitiveClosureOf T.carrier))
     (hT0 : T_0TOPSP.isT0TopSpace T) (hTinj : WAYBEL18.isInjective T) :

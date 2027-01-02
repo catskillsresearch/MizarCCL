@@ -34,7 +34,7 @@ public import MizarCCL.FUNCT_3
 /-!
 # POWER — Real Exponents and Logarithms
 
-Faithful Lean 4 translation of MML article `POWER` (index 112) by Konrad Raczkowski
+Lean 4 translation of MML article `POWER` (index 112) by Konrad Raczkowski
 and Paweł Sadowski (1990).
 
 - 64 theorems (`th1`–`th64`, 0 canceled)

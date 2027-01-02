@@ -2,7 +2,7 @@
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -32,7 +32,7 @@ public import MizarCCL.METRIC_1
 /-!
 # METRIC_3 — Cartesian Products of Metric Spaces
 
-1–1 translation of Mizar's `METRIC_3` (`vendor/mml/metric_3.miz`,
+Lean 4 translation of Mizar's `METRIC_3` (`vendor/mml/metric_3.miz`,
 *Cartesian Products of Metric Spaces*, by Stanisława Kanas and Adam Lecko).
 
 Covers:

@@ -36,7 +36,7 @@ public import MizarCCL.AXIOMS
 /-!
 # WAYBEL22: Representation Theorem for Free Continuous Lattices
 
-1-to-1 Lean 4 translation of Mizar MML article `WAYBEL22`
+Lean 4 translation of Mizar MML article `WAYBEL22`
 (Piotr Rudnicki, 1998, *Representation Theorem for Free Continuous Lattices*).
 
 Contains:

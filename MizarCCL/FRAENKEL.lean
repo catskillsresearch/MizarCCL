@@ -7,7 +7,7 @@ public import MizarCCL.DOMAIN_1
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*` and the notices in `vendor/mml/fraenkel.miz`.
 Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 -/
@@ -15,7 +15,7 @@ Authors: Andrzej Trybulec (Mizar), Lars Warren Ericson (Lean 4).
 /-!
 # Function Domains and Fraenkel Operator
 
-Faithful 1–1 Lean rendering of Mizar article `FRAENKEL` (queue index 35,
+Lean rendering of Mizar article `FRAENKEL` (queue index 35,
 `vendor/mml/fraenkel.miz`). Covers all 5 labeled theorems (`th1`–`th5`),
 the unlabeled finite-`Funcs` theorem (`th6`) and registration
 (`funcs_isFinite`), and all 28 schemes. There are no definitions or

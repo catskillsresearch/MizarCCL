@@ -14,15 +14,18 @@ unordered pair, inclusion, union, regularity, the Fraenkel scheme,
 the Kuratowski pair, equipotence, and the Tarski–Grothendieck
 universe axiom. The Lean development defines a model (`TarskiSet`)
 and proves the ordinary TARSKI statements plus an explicitly weakened
-universe-polymorphic form of `TARSKI:3`; it is sorry-free. Compared
-laws characterize the cross-universe lift as an equality-reflecting,
-membership-preserving embedding. Compared theorems audit to
+universe-polymorphic form of `TARSKI:3`; it is sorry-free. The
+library-level laws `ulift_eq_iff` and `ulift_mem_iff` characterize the
+cross-universe lift as an equality-reflecting, membership-preserving
+embedding. The library audits to
 `{propext, Classical.choice, Quot.sound}`.
 
-This TARSKI family is an interim Comparator scaffold, not the planned
-research-interest submission. That submission is deferred until the
-368-article YELLOW*/WAYBEL* closure is complete and will select one
-substantive capstone theorem from each of its 58 seeds.
+This note describes the earlier TARSKI stage of the project. The
+current Palomar Challenge compares a curated sample of eight
+continuous-lattice theorems from the completed 368-article
+YELLOW*/WAYBEL* closure, together with 20 foundational supporting
+theorems. It does not compare the adapted `TARSKI:3` statement or the
+lift laws, which remain library-level results.
 
 ---
 
@@ -41,7 +44,7 @@ The compared claim is a machine-checked Lean rendering of the
 Mizar-labelled items `TARSKI:1`–`TARSKI:3`, `TARSKI:def 1`–`def 6`,
 and `TARSKI:sch 1`, together with two Lean-specific audit laws for
 the universe lift. `TARSKI:3` is universe-polymorphic: the collection
-of all `TarskiSet.{u}` lives in `TarskiSet.{u+1}`. The compared laws
+of all `TarskiSet.{u}` lives in `TarskiSet.{u+1}`. The library-level laws
 `ulift_eq_iff` and `ulift_mem_iff` rule out a constant or unspecified
 map: lifting reflects equality and preserves and reflects membership.
 Mizar’s power-set witness (iii) and inaccessibility clause (iv) are
@@ -52,11 +55,13 @@ alternate arguments and must document the variation (example:
 
 The Mizar source is vendored from
 [`MizarSystem/MML`](https://github.com/MizarSystem/MML.git)
-as `vendor/mml/tarski.miz` (AMU dual license). The Lean package is
-Apache-2.0. Pin:
-`vendor/MML_PIN` = `047822c4d814630b28eec8ca6b455e9eb912d5ff`. This
-repository preserves the AMU dual license for vendored `.miz` files;
-the Lean translation and package files use Apache-2.0.
+as `vendor/mml/tarski.miz` (AMU dual license). The repository
+snapshot is released under GPL-3.0. Pin:
+`vendor/MML_PIN` = `047822c4d814630b28eec8ca6b455e9eb912d5ff`. The
+vendored `.miz` files are offered by the Association of Mizar Users
+under GPL-3.0-or-later or CC-BY-SA-3.0, and the whole repository,
+including the Lean translation and package files, is released under
+GPL-3.0, which is GPL version 3.
 
 ## 2. Representation
 
@@ -689,7 +694,7 @@ Environ reduces to `FUNCOP_1` and `ORDINAL1`; both are imported.
 **Complete?** Yes. Full `lake build` and Challenge/Solution type
 comparison pass; no `sorry`. Representative `#print axioms` checks are
 contained in `{propext, Classical.choice, Quot.sound}`. The numbered
-declarations align one-to-one with all 125 absolute Mizar theorem slots.
+declarations match all 125 absolute Mizar theorem slots by number.
 Next unused: `ORDINAL2`.
 
 ## 31. Sequences and arithmetic of ordinals (`ORDINAL2`)

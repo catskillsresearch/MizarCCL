@@ -2,7 +2,7 @@
 Copyright (c) 1991-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 module
@@ -21,7 +21,7 @@ public import MizarCCL.TOPS_2
 /-!
 # GRCAT_1 — Categories of Groups
 
-1–1 translation of Mizar's `GRCAT_1` (`vendor/mml/grcat_1.miz`,
+Lean 4 translation of Mizar's `GRCAT_1` (`vendor/mml/grcat_1.miz`,
 *Categories of Groups*, by Michal Muzalewski).
 
 Covers:

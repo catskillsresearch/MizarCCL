@@ -33,14 +33,14 @@ public import MizarCCL.RLVECT_3
 Copyright (c) 1990-2012 Association of Mizar Users
   (Stowarzyszenie Uzytkownikow Mizara, Bialystok, Poland).
 Copyright (c) 2026 Lars Warren Ericson.
-Released under Apache-2.0.
+Released under GPL-3.0.
 See `doc/COPYING.*`.
 -/
 
 /-!
 # Mizar RLVECT_4 — Linear Independence and Spans of Small Sets in Real Linear Spaces
 
-1–1 translation of Mizar article `RLVECT_4` (`vendor/mml/rlvect_4.miz`,
+Lean 4 translation of Mizar article `RLVECT_4` (`vendor/mml/rlvect_4.miz`,
 "Linear Independence of Subset of Family of Subset" / small-set linear
 independence and spans in real linear spaces by Eugeniusz Kusak & Wojciech Leonczuk).
 Covers `sch_LambdaSep3` and all 39 theorems (`th1`–`th39`).

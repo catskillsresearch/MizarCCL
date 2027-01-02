@@ -32,7 +32,7 @@ public import MizarCCL.VECTSP_1
 /-!
 # Mizar MONOID_0 — Monoids
 
-Faithful translation of Mizar MML article MONOID_0 (Grzegorz Bancerek, 1992).
+Translation of Mizar MML article MONOID_0 (Grzegorz Bancerek, 1992).
 Covers all definitions (Def1–Def42), registrations, and all 44 active theorems:
 - Constituted-Functions and constituted-FinSeqs 1-sorted structures (Def1–Def2).
 - Binary operation attributes: left/right-invertible, invertible, left/right-cancelable,
