@@ -5,17 +5,15 @@ project:
   name: 'MizarCCL: the Mizar YELLOW/WAYBEL dependency closure in Lean'
   description: >-
     A Lean 4 translation of the 368 Mizar articles in the dependency closure of the YELLOW and
-    WAYBEL articles on continuous lattices. Every article in the closure is translated, and every
-    Mizar-labelled item of each article is proved. This coverage is distinct from fidelity to the
-    Mizar statements. The Lean adaptation of the foundational universe axiom TARSKI:3 is stated
-    across Lean universes and omits the power-set witness and inaccessibility clauses of the Mizar
-    axiom; the derived universe theorem ZFMISC_1:112 is adapted in the same way. Later theorems
-    whose Mizar proofs used those clauses, such as Zermelo's well-ordering theorem, keep their
-    Mizar statements and are proved by alternative arguments. The Palomar Challenge compares eight
+    WAYBEL articles on continuous lattices. Every article in the closure is translated, and
+    every Mizar-labelled item has a proved Lean counterpart, with the adaptations noted below.
+    The Lean adaptation of the foundational universe axiom TARSKI:3 is stated across Lean
+    universes and omits the power-set witness and inaccessibility clauses of the Mizar axiom;
+    the derived universe theorem ZFMISC_1:112 is adapted in the same way. Later theorems whose
+    Mizar proofs used those clauses, such as Zermelo's well-ordering theorem, keep their Mizar
+    statements and are proved by alternative arguments. The Palomar Challenge compares eight
     central theorems on continuous lattices, the Scott and Lawson topologies, and injective T0
-    spaces, a curated sample chosen to fit Palomar's limits on the Challenge file. Together these
-    eight theorems depend on 1,547 of the 27,050 public theorems of the library, and 15 domain
-    capstones checked in the library build together cover all 27,050.
+    spaces.
   authors:
   - Lars Warren Ericson
   license: GPL-3.0
@@ -32,7 +30,8 @@ classification:
 status:
   scope: >-
     Substantive development of the full YELLOW*/WAYBEL* used-module closure (368 articles).
-    Every Mizar-labelled item in each translated article is proved in MizarCCL/. This is a
+    Every Mizar-labelled item in each translated article has a proved Lean counterpart in MizarCCL/,
+    with the adaptations noted below. This is a
     statement about coverage, not about fidelity: the Lean adaptation of TARSKI:3, stated across
     Lean universes, omits the power-set witness clause (iii) and the inaccessibility clause (iv)
     of the Mizar axiom, and ZFMISC_1:112 is adapted in the same way; later theorems whose Mizar
@@ -305,7 +304,7 @@ automation:
       role: >-
         Translated tarski.miz into MizarCCL/TARSKI.lean and packaged
         the Palomar Challenge / Solution / comparator /
-        formalization.yaml kit and the arxiv.md write-up.
+        formalization.yaml kit and the initial TARSKI write-up.
     - method: manual
       models: []
       role: >-

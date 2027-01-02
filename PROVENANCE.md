@@ -36,7 +36,8 @@ placed at `vendor/MML` (gitignored) to regenerate the queue.
 No Mathlib is used.
 
 All 368 articles of the YELLOW*/WAYBEL* closure are translated, and
-every Mizar-labelled item of each article is proved. Coverage is
+every Mizar-labelled item has a proved Lean counterpart, with the
+adaptations noted below. Coverage is
 distinct from fidelity to the Mizar statements. The Lean adaptation of
 `TARSKI:3` is stated across Lean universes: it proves clauses (i)–(ii)
 and that every set of the lower universe appears in the universe object

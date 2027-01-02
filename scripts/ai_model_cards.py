@@ -26,8 +26,8 @@ MODEL_CARDS: tuple[ModelCard, ...] = (
         tool_note=(
             "agent-assisted editing in the Cursor IDE: Lean 4 translation of "
             "the MizarCCL YELLOW/WAYBEL dependency closure, interim TARSKI "
-            "Comparator packaging, and this "
-            "narrative (`arxiv.md`). Generated Lean was provisional until it "
+            "Comparator packaging, and the initial TARSKI narrative. "
+            "Generated Lean was provisional until it "
             "compiled under Lean v4.37.1."
         ),
         reference=(

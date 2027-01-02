@@ -5,7 +5,8 @@
 Lean 4 translation of the Mizar articles needed for the YELLOW* /
 WAYBEL* family (continuous lattices / Way-below / Tychonoff). All 368
 articles of this dependency closure are translated, and every
-Mizar-labelled item of each article is proved. This coverage is
+Mizar-labelled item has a proved Lean counterpart, with the
+adaptations noted below. This coverage is
 distinct from fidelity to the Mizar statements: the Lean adaptation of
 the foundational universe axiom `TARSKI:3` is stated across Lean
 universes and omits the power-set witness and inaccessibility clauses
@@ -104,8 +105,6 @@ justify the definitions in the Challenge. `status.main_results` in
 | `CLASSES1.sep_exists` | For any set `X` and property `P`, the set of elements of `X` satisfying `P` exists; this constructs the separated subsets used to define classes. |
 | `CLASSES1.tcSeq_exists` | For every set `X`, there is a sequence indexed by the natural numbers that starts at `X` and whose next term is the union of the previous term. |
 
-Packaging rules and workflow: `docs/PALOMAR_EDITORIAL_AUDIT.md`.
-
 ## Setup
 
 Same layout as sibling Palomar repos (`scott1982`, etc.): `lean-toolchain` pins
@@ -135,7 +134,7 @@ python3 scripts/mizarccl_translation_order.py
 
 Mechanical Comparator checks plus **Cursor SDK editorial audit** using
 vendored [PalomarPolicy](https://github.com/PalomarRegistry/PalomarPolicy)
-prompts. See `docs/PALOMAR_EDITORIAL_AUDIT.md`.
+prompts.
 
 ```bash
 # CI / translation (no API key):
