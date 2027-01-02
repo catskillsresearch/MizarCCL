@@ -41,7 +41,7 @@ status:
     Challenge is a curated sample because Palomar requires Challenge.lean to be standalone
     (no imports of project modules), shorter than 1,000 lines, and smaller than 100 KiB. The
     full capstone statements and their definitions exceed those limits. Challenge.lean imports
-    only Lean core and has 951 lines (56.0 KiB). The eight headline theorems together reach
+    only Lean core and has 956 lines (56.5 KiB). The eight headline theorems together reach
     1,547 of the 27,050 user-declared public theorems (5.72%) in the theorem-level proof dependency
     graph. In the full library build, the 15 domain capstones in MizarCCL/Capstone/Domains.lean
     together cover all 27,050 theorems. comparator.json lists 28 theorems: the eight headline
